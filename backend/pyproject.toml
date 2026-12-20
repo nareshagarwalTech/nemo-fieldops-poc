@@ -1,0 +1,45 @@
+[project]
+name = "fieldops-backend"
+version = "0.1.0"
+description = "FieldOps maintenance triage copilot POC on the NVIDIA NeMo stack (synthetic data only)"
+requires-python = "==3.12.*"
+dependencies = [
+  "nemo-fabric[deepagents,relay]==0.7.1",
+  "nemo-fabric-adapters-deepagents==0.7.1",
+  "nemo-relay==0.11.3",
+  "nemoguardrails==0.25.0",
+  "nemo-helix[nhx-evals-sdk]==0.12.1",
+  "mcp==1.30.0",
+  "lancedb==0.42.1",
+]
+
+[dependency-groups]
+dev = [
+  "ruff==0.17.8",
+  "mypy==2.5.0",
+  "pytest==9.2.0",
+  "pytest-asyncio==1.5.0",
+  "pre-commit==4.7.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+markers = ["live: calls hosted NIM (needs NVIDIA_API_KEY and network)"]
+addopts = "-m 'not live'"
