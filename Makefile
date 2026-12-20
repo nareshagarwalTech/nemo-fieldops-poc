@@ -4,7 +4,7 @@ UV ?= uv
 BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
-.PHONY: setup spike test lint fmt hooks
+.PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -23,3 +23,15 @@ fmt:
 
 hooks:
 	$(BACKEND)/.venv/bin/pre-commit install
+
+data:  ## Regenerate seeded synthetic data and the golden set
+	cd backend && .venv/bin/python ../data/generate.py && .venv/bin/python ../data/gen_golden.py
+
+index:  ## Embed and index the manuals (needs NVIDIA_API_KEY; embeddings are cached in data/cache)
+	cd backend && .venv/bin/python -m tools.index
+
+eval-retrieval:  ## Precision@4 with and without rerank -> eval/results/precision_at_4.json
+	cd backend && .venv/bin/python ../eval/precision_at_4.py
+
+tools-server:  ## Run the five-tool MCP server on 127.0.0.1:8765
+	cd backend && .venv/bin/python -m tools.server

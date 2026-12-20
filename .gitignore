@@ -45,3 +45,6 @@ infra/.terraform.lock.hcl.bak
 .vscode/
 .claude/settings.local.json
 .claude/.cc-writes/
+
+# Built locally from data/generated (embeddings cost API calls; cache is reused)
+data/index/

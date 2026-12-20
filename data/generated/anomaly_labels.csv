@@ -1,0 +1,7 @@
+anomaly_id,asset_id,signal,type,start,end,true_failure_mode
+AN-1,C-104,vibration,drift,2026-12-17T00:00:00Z,2026-12-19T23:00:00Z,bearing_wear
+AN-2,P-207,temperature,spike,2026-12-07T22:00:00Z,2026-12-08T04:00:00Z,mechanical_seal_leak
+AN-3,M-310,vibration,stuck,2026-12-11T16:00:00Z,2026-12-15T00:00:00Z,vibration_sensor_fault
+AN-4,C-108,pressure,drift,2026-11-29T14:00:00Z,2026-12-05T20:00:00Z,valve_leakage
+AN-5,P-211,flow,spike,2026-12-15T10:00:00Z,2026-12-16T16:00:00Z,cavitation
+AN-6,C-104,temperature,spike,2026-11-27T22:00:00Z,2026-11-28T01:00:00Z,surge

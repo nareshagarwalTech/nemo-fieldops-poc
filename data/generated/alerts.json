@@ -1,0 +1,68 @@
+[
+  {
+    "alert_id": "ALT-1001",
+    "asset_id": "C-104",
+    "signal": "vibration",
+    "raised_at": "2026-12-19T23:00:00Z",
+    "severity": "high",
+    "message": "C-104 vibration drifting up for 3 days (now 8.6 mm/s RMS, alarm 7.1)",
+    "window_start": "2026-12-17T00:00:00Z",
+    "window_end": "2026-12-19T23:00:00Z",
+    "status": "open"
+  },
+  {
+    "alert_id": "ALT-1005",
+    "asset_id": "P-211",
+    "signal": "flow",
+    "raised_at": "2026-12-15T10:00:00Z",
+    "severity": "medium",
+    "message": "P-211 erratic flow with drops to 187.6 m3/h and rising vibration",
+    "window_start": "2026-12-15T10:00:00Z",
+    "window_end": "2026-12-16T16:00:00Z",
+    "status": "open"
+  },
+  {
+    "alert_id": "ALT-1003",
+    "asset_id": "M-310",
+    "signal": "vibration",
+    "raised_at": "2026-12-15T00:00:00Z",
+    "severity": "medium",
+    "message": "M-310 vibration reading unchanged at 1.7 mm/s RMS for over 24 hours",
+    "window_start": "2026-12-11T16:00:00Z",
+    "window_end": "2026-12-15T00:00:00Z",
+    "status": "open"
+  },
+  {
+    "alert_id": "ALT-1002",
+    "asset_id": "P-207",
+    "signal": "temperature",
+    "raised_at": "2026-12-07T22:00:00Z",
+    "severity": "high",
+    "message": "P-207 seal chamber temperature spike to 80.2 degC (alarm 75)",
+    "window_start": "2026-12-07T22:00:00Z",
+    "window_end": "2026-12-08T04:00:00Z",
+    "status": "closed"
+  },
+  {
+    "alert_id": "ALT-1004",
+    "asset_id": "C-108",
+    "signal": "pressure",
+    "raised_at": "2026-12-05T20:00:00Z",
+    "severity": "medium",
+    "message": "C-108 discharge pressure falling for 6 days (now 56.3 bar, low alarm 57)",
+    "window_start": "2026-11-29T14:00:00Z",
+    "window_end": "2026-12-05T20:00:00Z",
+    "status": "closed"
+  },
+  {
+    "alert_id": "ALT-1006",
+    "asset_id": "C-104",
+    "signal": "temperature",
+    "raised_at": "2026-11-27T22:00:00Z",
+    "severity": "high",
+    "message": "C-104 discharge temperature spike to 108.8 degC with flow drop",
+    "window_start": "2026-11-27T22:00:00Z",
+    "window_end": "2026-11-28T01:00:00Z",
+    "status": "closed"
+  }
+]

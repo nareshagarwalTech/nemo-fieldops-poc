@@ -41,5 +41,6 @@ warn_unused_ignores = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 markers = ["live: calls hosted NIM (needs NVIDIA_API_KEY and network)"]
 addopts = "-m 'not live'"
