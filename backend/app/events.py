@@ -75,12 +75,26 @@ class FinalAnswer(_Base):
 
 
 class Blocked(_Base):
-    """A guardrail stopped the run (Phase 4). Last event of a blocked run."""
+    """A guardrail blocked something. With ends_run it is the last event of the run (input, citation and output
+    rails); a tool-call rejection (ends_run false) means the tool refused that call and the agent continues."""
 
     type: Literal["blocked"]
     rail: str
     reason: str
     stage: Literal["input", "tool_call", "tool_result", "output"]
+    ends_run: bool = True
+    duration_ms: int | None = Field(default=None, description="Run time until the block (ends_run only).")
+
+
+class RailChecked(_Base):
+    """A guardrail check finished (input rails, citation check, output rail). Draws a row in the trace panel."""
+
+    type: Literal["rail_checked"]
+    stage: Literal["input", "tool_call", "tool_result", "output"]
+    rail: str = Field(description="input_rails, citation_check or output_rails, or the rail that blocked.")
+    decision: Literal["allow", "block"]
+    reason: str | None = None
+    duration_ms: int
 
 
 class Heartbeat(_Base):
@@ -97,5 +111,15 @@ class Error(_Base):
     message: str
 
 
-EVENT_MODELS: list[type[_Base]] = [RunStarted, StepStarted, StepFinished, Token, FinalAnswer, Blocked, Heartbeat, Error]
+EVENT_MODELS: list[type[_Base]] = [
+    RunStarted,
+    StepStarted,
+    StepFinished,
+    Token,
+    FinalAnswer,
+    RailChecked,
+    Blocked,
+    Heartbeat,
+    Error,
+]
 BY_TYPE = {m.model_fields["type"].annotation.__args__[0]: m for m in EVENT_MODELS}  # type: ignore[union-attr]

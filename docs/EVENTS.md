@@ -83,9 +83,26 @@ Last event of a successful run.
 | `usage` | `Record<string, unknown> \| null` |  |
 | `duration_ms` | `number` |  |
 
+## `rail_checked`
+
+A guardrail check finished (input rails, citation check, output rail). Draws a row in the trace panel.
+
+| field | type | notes |
+|---|---|---|
+| `run_id` | `string` | ID of the run; every event of one run shares it. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
+| `ts` | `number` | Unix time in seconds when the server emitted the event. |
+| `type` | `"rail_checked"` |  |
+| `stage` | `"input" \| "tool_call" \| "tool_result" \| "output"` |  |
+| `rail` | `string` | input_rails, citation_check or output_rails, or the rail that blocked. |
+| `decision` | `"allow" \| "block"` |  |
+| `reason` | `string \| null` |  |
+| `duration_ms` | `number` |  |
+
 ## `blocked`
 
-A guardrail stopped the run (Phase 4). Last event of a blocked run.
+A guardrail blocked something. With ends_run it is the last event of the run (input, citation and output
+    rails); a tool-call rejection (ends_run false) means the tool refused that call and the agent continues.
 
 | field | type | notes |
 |---|---|---|
@@ -96,6 +113,8 @@ A guardrail stopped the run (Phase 4). Last event of a blocked run.
 | `rail` | `string` |  |
 | `reason` | `string` |  |
 | `stage` | `"input" \| "tool_call" \| "tool_result" \| "output"` |  |
+| `ends_run` | `boolean` |  |
+| `duration_ms` | `number \| null` | Run time until the block (ends_run only). |
 
 ## `heartbeat`
 

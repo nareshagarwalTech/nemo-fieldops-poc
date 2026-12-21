@@ -56,7 +56,7 @@ steps", then the work order ID and status if you drafted one. Be concise. Never 
 @dataclass(frozen=True)
 class RunOptions:
     rerank: bool = True
-    guardrails: bool = True  # wired in Phase 4
+    guardrails: bool = True  # input/output/tool rails (Phase 4); loto_check always runs
     model: str = CHAT_MODEL
     endpoint: str = "hosted"  # "hosted" only until Phase 8
     extra_headers: dict[str, str] = field(default_factory=dict)
@@ -89,6 +89,7 @@ def build_config(run_id: str, options: RunOptions) -> FabricConfig:
     headers = {
         "x-fieldops-run-id": run_id,
         "x-fieldops-rerank": "on" if options.rerank else "off",
+        "x-fieldops-guardrails": "on" if options.guardrails else "off",
         **options.extra_headers,
     }
     config.add_mcp_server(

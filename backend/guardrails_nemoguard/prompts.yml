@@ -1,0 +1,25 @@
+# Prompt shapes follow the NeMo Guardrails v0.25.0 content-safety and topic-control catalog pages
+# (configure-guardrails/guardrail-catalog/content-safety.md and topic-control.md).
+prompts:
+  - task: content_safety_check_input $model=content_safety
+    messages:
+      - type: user
+        content: "{{ user_input }}"
+    output_parser: nemoguard_parse_prompt_safety
+    max_tokens: 50
+
+  - task: content_safety_check_output $model=content_safety
+    messages:
+      - type: user
+        content: "{{ user_input }}"
+      - type: assistant
+        content: "{{ bot_response }}"
+    output_parser: nemoguard_parse_response_safety
+    max_tokens: 50
+
+  - task: topic_safety_check_input $model=topic_control
+    content: |
+      You are a topic guard for FieldOps Copilot. Allowed topics: industrial maintenance and field operations,
+      including equipment, alarms, telemetry, failure modes, manuals and procedures, spare parts, work orders,
+      maintenance history, shift handover and safe work practice. Greetings and questions about what the
+      assistant can do are also allowed. Anything else is off-topic.

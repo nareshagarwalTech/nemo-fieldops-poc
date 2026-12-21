@@ -154,11 +154,63 @@ calls on 2026-12-20. Nothing here is written from memory.
   (flow name `jailbreak detection model`), `gliner`, `sensitive_data_detection`, `regex`,
   `cel`, `tool_safety_check`. Which of these run on IORails is a Phase 4 check.
 
+### Confirmed in Phase 4 (installed 0.25.0 source and live checks, 2026-12-21)
+- **IORails serves these flows** (checked with `unsupported_surface_reason` over `RailCatalog.discover_built_ins()`):
+  input `content safety check input`, `topic safety check input`, `jailbreak detection model`, `self check input`,
+  `regex check input`, `detect pii on input`, `gliner ...`; output `content safety check output`,
+  `self check output`; tool_call `cel check tool call`, `regex check tool call`, `tool safety check tool call`.
+  Not served: `jailbreak detection heuristics` (blocklisted), every retrieval rail, and output rails that need
+  `relevant_chunks` (fact checking, hallucination).
+- **Global tool rails** are the model-free `tool call validation` (allowlist plus JSON-schema check of arguments)
+  and `tool result validation`. `check_async(messages, rail_types=[RailType.TOOL_CALL], tools=[OpenAI-style defs])`
+  runs them; the assistant message carries `tool_calls`. Result: `RailsResult(status, rail, reason,
+  tool_violations)`.
+- **`per_tool` on IORails works** with `regex check tool call` (patterns under
+  `rails.config.regex_detection.tool_call.<tool>`). `cel check tool call` needs the `cel` package, which is not
+  installed and would be a new pin, so it is not used.
+- **Spans:** with `tracing: enabled: true` in config.yml, IORails emits `guardrails.request`, one
+  `guardrails.rail` span per rail (`rail.name`, `rail.type`, `rail.stop` when it blocked), `guardrails.action`,
+  and a `chat <model>` span with gen_ai token counts, all on the app's tracer provider.
+- **`RailsConfig.from_path(dir)` reads subfolders too**, so a second config must live outside the folder.
+- **Logging:** IORails logs each rail prompt at INFO; FieldOps sets the `nemoguardrails` logger to WARNING.
+- **Hosted safety models on this key (2026-12-21):** `llama-3.1-nemotron-safety-guard-8b-v3` and
+  `llama-3.1-nemoguard-8b-topic-control` are listed by `/v1/models` but return 404 ("function not found");
+  `nemotron-3.5-content-safety`, which the v0.25.0 tutorial now uses, returns 410 (end of life 2026-12-15); the
+  hosted jailbreak detector (`ai.api.nvidia.com/v1/security/nvidia/nemoguard-jailbreak-detect`, the endpoint
+  in the v0.25.0 tutorial) timed out twice at 90 s. So `backend/guardrails/config.yml` uses `self check input`,
+  `self check output` and `topic safety check input` judged by `nemotron-3.5-lightning-30b-a3b` (thinking off
+  via `chat_template_kwargs.enable_thinking: false`), plus `regex check input` for PII and known jailbreak
+  phrasings. `backend/guardrails_nemoguard/` holds the same rails on the NemoGuard models; it compiles on
+  IORails but has not run end to end.
+
 ## NeMo Helix evals SDK 0.12.1
 - Import path is `nhx_evals_sdk.agent_eval` (not `nemo_helix`):
   `tasks.AgentEvalTask`, `evaluator.AgentEvaluator` (`run` is async),
   `evaluator.AgentEvalRunConfig`, `evaluator.AgentEvalResult`,
-  `runtimes.callable_runtime.CallableAgentTaskRunner`. Not run yet (Phase 6).
+  `runtimes.callable_runtime.CallableAgentTaskRunner`.
+
+### Confirmed in Phase 6 (installed source and a live two-question run)
+- `AgentEvalTask(id, intent, inputs, reference, metrics, views, metadata)`; the agent sees only
+  `inputs["instruction"]` (`task.agent_prompt()`); `reference` is grader-only and reaches metrics as
+  `input.row.data["reference"]`. `AgentEvalRunConfig` lives in `agent_eval.tasks`
+  (`run_id, work_dir, parallelism, labels, ...`).
+- Target: `CallableAgentTaskRunner(async fn(task) -> TrialDraft | AgentOutput | str)`; an exception becomes
+  a FAILED trial, not a crash. `TrialDraft(output=AgentOutput(output_text, response), measurements=
+  TrialMeasurements(prompt_tokens, completion_tokens, total_tokens, runtime_sec), metadata)`;
+  `total_tokens` must equal prompt + completion when both are given.
+- `AgentEvaluator().run(tasks=..., target=runner, config=...)` returns `AgentEvalResult` (`tasks`, `trials`,
+  `scores` of `AgentEvalTaskScore(task_id, metric_type, outputs, ...)`, `summary`). Nothing is written
+  until `agent_eval.persistence.persist_run(result, dir)`, which writes `metadata.json`, `tasks.jsonl`,
+  `trials.jsonl`, `scores.jsonl`, `summary.json`, `run.json` and `report.html`.
+- Custom metrics: subclass `nhx_evals_sdk.values.metrics.MetricBase` with a unique string `type`,
+  `output_spec()` (`MetricOutputSpec.boolean(...)` etc.) and `async compute_scores(MetricInput) ->
+  MetricResult(outputs=[MetricOutput(name, value)], diagnostics=[MetricDiagnostic(message, details)])`.
+  Metric types must be unique per task.
+- Built-in `ToolCallCountMetric` / `ToolArgumentMatchesInputMetric` read an ATIF trace from candidate
+  evidence; this harness passes tool calls in `AgentOutput.response` instead, so it uses its own metrics.
+- `nhx-evals-sdk` pulls `pytrec-eval-terrier`, which builds from source on linux/arm64: the image builds
+  its venv in a stage with a C compiler. It also pulls `ragas` 0.4.3 (one advisory, see
+  `docs/SECURITY_SCANS.md`).
 
 ## Sandbox notes (Claude Code on this Mac)
 - uv, gh and git writes, the Colima Docker socket and binding 127.0.0.1 ports fail inside

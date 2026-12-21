@@ -59,6 +59,18 @@ export interface FinalAnswerEvent {
   duration_ms: number;
 }
 
+export interface RailCheckedEvent {
+  run_id: string;
+  trace_id: string | null;
+  ts: number;
+  type: "rail_checked";
+  stage: "input" | "tool_call" | "tool_result" | "output";
+  rail: string;
+  decision: "allow" | "block";
+  reason?: string | null;
+  duration_ms: number;
+}
+
 export interface BlockedEvent {
   run_id: string;
   trace_id: string | null;
@@ -67,6 +79,8 @@ export interface BlockedEvent {
   rail: string;
   reason: string;
   stage: "input" | "tool_call" | "tool_result" | "output";
+  ends_run?: boolean;
+  duration_ms?: number | null;
 }
 
 export interface HeartbeatEvent {
@@ -85,7 +99,7 @@ export interface ErrorEvent {
   message: string;
 }
 
-export type FieldOpsEvent = RunStartedEvent | StepStartedEvent | StepFinishedEvent | TokenEvent | FinalAnswerEvent | BlockedEvent | HeartbeatEvent | ErrorEvent;
+export type FieldOpsEvent = RunStartedEvent | StepStartedEvent | StepFinishedEvent | TokenEvent | FinalAnswerEvent | RailCheckedEvent | BlockedEvent | HeartbeatEvent | ErrorEvent;
 
-export const EVENT_TYPES = ["run_started", "step_started", "step_finished", "token", "final_answer", "blocked", "heartbeat", "error"] as const;
+export const EVENT_TYPES = ["run_started", "step_started", "step_finished", "token", "final_answer", "rail_checked", "blocked", "heartbeat", "error"] as const;
 export type EventType = (typeof EVENT_TYPES)[number];

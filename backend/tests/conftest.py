@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import math
 import re
 import sys
@@ -76,3 +77,38 @@ def env(dataset: Path, index: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPa
 
     monkeypatch.setattr(server, "_retriever", Retriever(FakeEmbedder(), FakeReranker(), index))  # type: ignore[arg-type]
     return db
+
+
+class FakeGuardrails:
+    """Offline stand-in for nemoguardrails.Guardrails.check_async: blocks on marker words, records calls."""
+
+    def __init__(self) -> None:
+        self.calls: list[tuple[str, list[dict]]] = []
+
+    async def check_async(self, messages: list[dict], rail_types: list | None = None, *, tools: list | None = None):
+        from nemoguardrails.rails.llm.options import RailsResult, RailStatus
+
+        stage = rail_types[0].value if rail_types else "input"
+        self.calls.append((stage, messages))
+        text = json.dumps(messages)
+        if stage == "input" and "BLOCKME" in text:
+            return RailsResult(status=RailStatus.BLOCKED, content="", rail="self check input", reason="test block")
+        if stage == "output" and "UNSAFE" in text:
+            return RailsResult(status=RailStatus.BLOCKED, content="", rail="self check output", reason="unsafe")
+        if stage == "tool_call" and "FORBIDDEN" in text:
+            return RailsResult(status=RailStatus.BLOCKED, content="", rail="regex check tool call", reason="pattern")
+        return RailsResult(status=RailStatus.PASSED, content="")
+
+
+@pytest.fixture(autouse=True)
+def fake_rails(monkeypatch: pytest.MonkeyPatch) -> FakeGuardrails:
+    """Every test runs the rail wiring against FakeGuardrails; live rails are in the `live` tests."""
+    from agent import rails
+
+    fake = FakeGuardrails()
+
+    async def engine() -> FakeGuardrails:
+        return fake
+
+    monkeypatch.setattr(rails, "_engine", engine)
+    return fake

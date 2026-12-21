@@ -28,6 +28,7 @@ from typing import Any
 from nemo_fabric import Fabric, RunRequest
 from opentelemetry import trace
 
+from agent import rails
 from agent.config import ARTIFACTS, RunOptions, build_config
 from tools.tracing import current_trace_id, inject_headers, run_id_var, set_attributes, span, tracer
 
@@ -111,7 +112,12 @@ def _final_text(data: dict[str, Any]) -> str:
 
 
 async def run_agent(question: str, options: RunOptions, run_id: str | None = None) -> AsyncIterator[Event]:
-    """Yield FieldOps events for one run. The final event is `final_answer` or `error`."""
+    """Yield FieldOps events for one run. The final event is `final_answer`, `blocked` or `error`.
+
+    With options.guardrails: input rails before the run, the citation check and output rail after it. Tool-call
+    rails run in the tool server; their rejections (and the always-on loto_check) stream as `blocked` events
+    with `ends_run=false`, because the tool refused the action and the agent may correct its call.
+    """
     run_id = run_id or new_run_id()
     run_id_var.set(run_id)
     os.environ.setdefault("VIRTUAL_ENV", sys.prefix)  # the adapter host needs the project venv (STACK_NOTES)
@@ -136,6 +142,13 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
         root_ctx = trace.set_span_in_context(root)
         traced = dataclasses.replace(options, extra_headers={**options.extra_headers, **inject_headers()})
         try:
+            if options.guardrails:
+                decision = await rails.check_input(question)
+                yield _rail_event(run_id, decision, "input_rails")
+                if decision.blocked:
+                    root.set_attribute("fieldops.blocked_by", decision.rail or "")
+                    yield _blocked(run_id, decision, started)
+                    return
             with span("fabric.start_runtime"):
                 runtime = await Fabric().start_runtime(build_config(run_id, traced), base_dir=ARTIFACTS, streaming=True)
             root.set_attribute("fieldops.runtime_id", runtime.runtime_id)
@@ -155,8 +168,29 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
                 pending = None
                 for ev in _map_record(rec, run_id, steps, tools_called, tool_outputs, root_ctx):
                     yield ev
+                    rejection = _tool_rejection(ev)
+                    if rejection is not None:
+                        yield _event(
+                            "blocked", run_id, rail=rejection[0], reason=rejection[1], stage="tool_call", ends_run=False
+                        )
             result = (await stream.result()).to_mapping()
             text = _final_text(result)
+            if options.guardrails:
+                returned = {
+                    p["chunk_id"]
+                    for o in tool_outputs
+                    if o.get("tool") == "search_manuals" and isinstance(o.get("output"), dict)
+                    for p in o["output"].get("passages", [])
+                }
+                decision = rails.check_citations(text, returned)
+                yield _rail_event(run_id, decision, "citation_check")
+                if not decision.blocked:
+                    decision = await rails.check_output(question, text)
+                    yield _rail_event(run_id, decision, "output_rails")
+                if decision.blocked:
+                    root.set_attribute("fieldops.blocked_by", decision.rail or "")
+                    yield _blocked(run_id, decision, started)
+                    return
             usage = result.get("usage")
             drafted = [o for o in tool_outputs if o.get("tool") == "draft_work_order"]
             last_draft = drafted[-1]["output"] if drafted else None
@@ -190,6 +224,38 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
             if runtime is not None:
                 await runtime.stop()
                 store_trajectory(runtime.runtime_id, run_id)
+
+
+def _rail_event(run_id: str, decision: rails.Decision, label: str) -> Event:
+    return _event(
+        "rail_checked",
+        run_id,
+        stage=decision.stage,
+        rail=decision.rail or label,
+        decision=decision.decision,
+        reason=decision.reason,
+        duration_ms=decision.duration_ms,
+    )
+
+
+def _blocked(run_id: str, decision: rails.Decision, started: float) -> Event:
+    return _event(
+        "blocked",
+        run_id,
+        rail=decision.rail or "guardrails",
+        reason=decision.reason or "",
+        stage=decision.stage,
+        ends_run=True,
+        duration_ms=int((time.monotonic() - started) * 1000),
+    )
+
+
+def _tool_rejection(ev: Event) -> tuple[str, str] | None:
+    """A tool that refused an action returns {"status": "rejected", "rail": ..., "reason": ...}."""
+    out = ev.get("output") if ev.get("type") == "step_finished" else None
+    if isinstance(out, dict) and out.get("status") == "rejected" and out.get("rail"):
+        return str(out["rail"]), str(out.get("reason", ""))
+    return None
 
 
 def _map_record(
