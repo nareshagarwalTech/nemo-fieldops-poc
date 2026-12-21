@@ -27,10 +27,22 @@ export interface LlmOutput {
   tool_calls: Array<{ name: string; args: unknown }>;
 }
 
+/** Short names for single rails, as on the Guardrails page. */
+export const RAIL_TITLE: Record<string, string> = {
+  regex_check_input: "input pattern filter",
+  self_check_input: "input safety check",
+  topic_safety_check_input: "topic check",
+  self_check_output: "output safety check",
+  tool_call_validation: "tool-call validation",
+  regex_check_tool_call: "draft approval check",
+  citation_check: "citation check",
+};
+
 /** One plain sentence for what a step is doing (running) or did (finished). */
 export function describeStep(r: TraceRow, llmIndex = 0): string {
   const i = obj(r.input);
   if (r.kind === "rail") {
+    if (r.status === "skipped") return `Skipped ${RAIL_TITLE[r.name] ?? r.name} (switched off)`;
     const what = RAIL_STAGE[r.stage ?? ""] ?? "Guardrail check";
     if (r.status === "blocked") return `${what}: blocked`;
     return r.status === "running" ? `${what}…` : `${what}: passed`;

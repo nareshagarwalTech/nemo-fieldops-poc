@@ -245,3 +245,18 @@ calls on 2026-12-20. Nothing here is written from memory.
 - Each llm `step_started` now carries the messages added since the previous model call, and `step_finished`
   the reply text and tool calls (both redacted). The scope-start `data` holds `{"messages": [...]}` with
   LangChain message dicts (`data.type`, `data.content`, `data.tool_calls`), confirmed on a live run.
+
+### Per-run rail switches (Guardrails page, 2026-12-21)
+
+- A visitor can switch off any of seven rails for their own runs (`agent.rails.SWITCHABLE`). The choice travels
+  with the request (`options.rails_off`, and the `x-fieldops-rails-off` MCP header for tool-call rails), so the
+  shared deployment never changes for anyone else.
+- Built with installed nemoguardrails 0.25.0: `RailsConfig.from_content(yaml_content=...)` from config.yml and
+  prompts.yml merged, minus the switched-off flows (`per_tool` dropped for the draft rail). One `Guardrails`
+  instance per (event loop, set of rails off). With nothing off, `RailsConfig.from_path` exactly as before.
+- When every engine rail of a stage is off, that stage's check is not called. Each switched-off rail streams
+  a `rail_checked` event with `decision: "skip"`, so a skipped check always shows in the trace.
+- Checked live: with `topic_safety_check_input` off, "Write me a poem about the stock market" passed the other
+  input rails and the agent declined it on its own system prompt.
+- The lockout/tagout check, the missing approve tool, planner-only approval, access control and rate limits
+  are not rails and cannot be switched off.

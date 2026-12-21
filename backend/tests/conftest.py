@@ -84,6 +84,7 @@ class FakeGuardrails:
 
     def __init__(self) -> None:
         self.calls: list[tuple[str, list[dict]]] = []
+        self.offs: list[frozenset[str]] = []  # the switched-off rails each check was built with
 
     async def check_async(self, messages: list[dict], rail_types: list | None = None, *, tools: list | None = None):
         from nemoguardrails.rails.llm.options import RailsResult, RailStatus
@@ -107,7 +108,8 @@ def fake_rails(monkeypatch: pytest.MonkeyPatch) -> FakeGuardrails:
 
     fake = FakeGuardrails()
 
-    async def engine() -> FakeGuardrails:
+    async def engine(off: frozenset[str] = frozenset()) -> FakeGuardrails:
+        fake.offs.append(off)
         return fake
 
     monkeypatch.setattr(rails, "_engine", engine)

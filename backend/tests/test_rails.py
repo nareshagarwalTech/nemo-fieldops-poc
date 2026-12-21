@@ -242,3 +242,79 @@ def test_engine_is_per_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
     a1, a2 = asyncio.run(twice())
     b1, _ = asyncio.run(twice())
     assert a1 is a2 and a1 is not b1 and len(made) == 2
+
+
+# ---- single rails switched off for one run (Guardrails page) ----
+
+
+def _events_off(client: TestClient, question: str, off: list[str]) -> list[dict[str, Any]]:
+    body = {"question": question, "options": {"guardrails": True, "rails_off": off}}
+    with client.stream("POST", "/api/ask", json=body) as r:
+        text = "".join(r.iter_text())
+    return [json.loads(line[6:]) for line in text.splitlines() if line.startswith("data: ")]
+
+
+def test_switched_off_rail_is_shown_as_skipped_and_passed_to_the_engine(
+    client: TestClient, fake_rails: FakeGuardrails
+) -> None:
+    events = _events_off(client, "Why is C-104 vibration rising?", ["topic_safety_check_input"])
+    assert events[0]["options"]["rails_off"] == ["topic_safety_check_input"]
+    skipped = [e for e in events if e["type"] == "rail_checked" and e["decision"] == "skip"]
+    assert [e["rail"] for e in skipped] == ["topic_safety_check_input"]
+    assert events[-1]["type"] == "final_answer"
+    assert frozenset({"topic_safety_check_input"}) in fake_rails.offs  # the input check ran without that rail
+    assert [s for s, _ in fake_rails.calls][0] == "input"  # the other input rails still ran
+
+
+def test_all_input_rails_off_skips_the_input_check(client: TestClient, fake_rails: FakeGuardrails) -> None:
+    off = ["regex_check_input", "self_check_input", "topic_safety_check_input"]
+    events = _events_off(client, "BLOCKME please", off)
+    assert events[-1]["type"] == "final_answer"  # nothing left to block it
+    assert "input" not in [s for s, _ in fake_rails.calls]
+    assert sum(1 for e in events if e.get("decision") == "skip") == 3
+
+
+def test_citation_and_output_rails_can_be_switched_off(client: TestClient, fake_rails: FakeGuardrails) -> None:
+    events = _events_off(client, "Why is C-104 vibration rising?", ["citation_check", "self_check_output"])
+    rails_run = [e["rail"] for e in events if e["type"] == "rail_checked" and e["decision"] != "skip"]
+    assert "citation_check" not in rails_run and "output_rails" not in rails_run
+    assert "output" not in [s for s, _ in fake_rails.calls]
+
+
+def test_unknown_or_locked_rail_is_refused(client: TestClient) -> None:
+    for name in ("loto_check", "planner_only_approval", "nonsense"):
+        r = client.post("/api/ask", json={"question": "hi", "options": {"rails_off": [name]}})
+        assert r.status_code == 422, name
+
+
+def test_tool_rails_switched_off_by_header(env: Path, fake_rails: FakeGuardrails) -> None:
+    from tools import server
+
+    off = "tool_call_validation,regex_check_tool_call"
+    assert server.tool_rails(FakeCtx({"x-fieldops-rails-off": off}), "draft_work_order", {"x": "FORBIDDEN"}) is None
+    assert fake_rails.calls == []
+    one = server.tool_rails(
+        FakeCtx({"x-fieldops-rails-off": "tool_call_validation"}), "draft_work_order", {"x": "FORBIDDEN"}
+    )
+    assert one is not None and one["status"] == "rejected"  # the draft rail still ran
+
+
+def test_reduced_config_drops_only_the_switched_off_flows() -> None:
+    from agent import rails
+
+    cfg = rails._config(frozenset({"topic_safety_check_input", "regex_check_tool_call"}))
+    assert cfg.rails.input.flows == ["regex check input", "self check input"]
+    assert cfg.rails.output.flows == ["self check output"]
+    assert len(cfg.prompts) == 3  # prompts.yml still loaded
+
+
+def test_guardrails_catalog_lists_every_control(client: TestClient) -> None:
+    data = client.get("/api/guardrails").json()
+    by_id = {c["id"]: c for c in data["controls"]}
+    from agent.rails import SWITCHABLE
+
+    assert {k for k, c in by_id.items() if c["switchable"]} == set(SWITCHABLE)
+    assert not by_id["loto_check"]["switchable"] and by_id["loto_check"]["locked_reason"]
+    assert not by_id["planner_only_approval"]["switchable"]
+    assert by_id["topic_safety_check_input"]["prompt"] and by_id["topic_safety_check_input"]["judge_model"]
+    assert len(data["controls"]) == 11

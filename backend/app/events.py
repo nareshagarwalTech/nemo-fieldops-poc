@@ -99,8 +99,10 @@ class RailChecked(_Base):
 
     type: Literal["rail_checked"]
     stage: Literal["input", "tool_call", "tool_result", "output"]
-    rail: str = Field(description="input_rails, citation_check or output_rails, or the rail that blocked.")
-    decision: Literal["allow", "block"]
+    rail: str = Field(
+        description="input_rails, citation_check or output_rails, the rail that blocked, or a switched-off rail."
+    )
+    decision: Literal["allow", "block", "skip"] = Field(description="skip: the visitor switched this rail off.")
     reason: str | None = None
     duration_ms: int
 

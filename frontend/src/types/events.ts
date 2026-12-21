@@ -66,7 +66,7 @@ export interface RailCheckedEvent {
   type: "rail_checked";
   stage: "input" | "tool_call" | "tool_result" | "output";
   rail: string;
-  decision: "allow" | "block";
+  decision: "allow" | "block" | "skip";
   reason?: string | null;
   duration_ms: number;
 }

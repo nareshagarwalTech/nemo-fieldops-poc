@@ -94,8 +94,8 @@ A guardrail check finished (input rails, citation check, output rail). Draws a r
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"rail_checked"` |  |
 | `stage` | `"input" \| "tool_call" \| "tool_result" \| "output"` |  |
-| `rail` | `string` | input_rails, citation_check or output_rails, or the rail that blocked. |
-| `decision` | `"allow" \| "block"` |  |
+| `rail` | `string` | input_rails, citation_check or output_rails, the rail that blocked, or a switched-off rail. |
+| `decision` | `"allow" \| "block" \| "skip"` | skip: the visitor switched this rail off. |
 | `reason` | `string \| null` |  |
 | `duration_ms` | `number` |  |
 

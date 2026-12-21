@@ -34,3 +34,14 @@ describe("live run descriptions", () => {
     expect(rows[0]!.input).toEqual({ stage: "input" });
   });
 });
+
+describe("switched-off rails", () => {
+  it("shows a skipped rail as skipped, never as passed", () => {
+    const rows = traceRows([
+      { ...base, ts: 0, type: "run_started", question: "q", options: {} },
+      { ...base, ts: 0.01, type: "rail_checked", stage: "input", rail: "topic_safety_check_input", decision: "skip", reason: "switched off for this run", duration_ms: 0 },
+    ] as FieldOpsEvent[]);
+    expect(rows[0]!.status).toBe("skipped");
+    expect(describeStep(rows[0]!)).toBe("Skipped topic check (switched off)");
+  });
+});

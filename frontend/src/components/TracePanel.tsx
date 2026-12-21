@@ -28,6 +28,7 @@ export function Waterfall({ events, live = false }: { events: FieldOpsEvent[]; l
             className={cn(
               "grid w-full grid-cols-[9rem_1fr_4.5rem] items-center gap-2 rounded px-1 py-0.5 text-left text-sm hover:bg-slate-100",
               r.status === "blocked" && "bg-red-50 text-red-800",
+                  r.status === "skipped" && "text-slate-400 line-through decoration-slate-300",
             )}
             onClick={() => setOpen(open === r.id ? null : r.id)}
           >

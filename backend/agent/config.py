@@ -60,12 +60,16 @@ class RunOptions:
     model: str = CHAT_MODEL
     endpoint: str = "hosted"  # "hosted" only until Phase 8
     extra_headers: dict[str, str] = field(default_factory=dict)
+    rails_off: frozenset[str] = frozenset()  # single rails switched off for this run (agent.rails.SWITCHABLE)
 
     def __post_init__(self) -> None:
         if self.model not in ALLOWED_MODELS:
             raise ValueError(f"model must be one of {sorted(ALLOWED_MODELS)}")
         if self.endpoint != "hosted":
             raise ValueError("only the hosted endpoint is available")
+        from agent.rails import validate_off
+
+        object.__setattr__(self, "rails_off", validate_off(self.rails_off))
 
 
 def mcp_url() -> str:
@@ -90,6 +94,7 @@ def build_config(run_id: str, options: RunOptions) -> FabricConfig:
         "x-fieldops-run-id": run_id,
         "x-fieldops-rerank": "on" if options.rerank else "off",
         "x-fieldops-guardrails": "on" if options.guardrails else "off",
+        "x-fieldops-rails-off": ",".join(sorted(options.rails_off)),
         **options.extra_headers,
     }
     config.add_mcp_server(

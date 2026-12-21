@@ -1,3 +1,4 @@
+import { Link } from "react-router";
 import { HelpTip } from "./HelpTip";
 import { Toggle } from "./ui";
 import { MODELS, useRun } from "../lib/run-context";
@@ -17,6 +18,11 @@ export function SwitchBar() {
           testId="switch-guardrails"
         />
       </HelpTip>
+      {switches.guardrails && switches.railsOff.length > 0 && (
+        <Link to="/guardrails" className="-ml-4 rounded-full bg-ember/15 px-2 py-0.5 text-xs font-semibold text-ember-dark" data-testid="rails-off-chip">
+          {switches.railsOff.length} {switches.railsOff.length === 1 ? "rail" : "rails"} off
+        </Link>
+      )}
       <HelpTip id="switch.model">
         <label className="flex items-center gap-2 text-sm font-medium">
           Model

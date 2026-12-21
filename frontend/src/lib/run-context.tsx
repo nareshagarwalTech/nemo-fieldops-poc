@@ -10,6 +10,8 @@ export const MODELS = [
 export interface Switches {
   rerank: boolean;
   guardrails: boolean;
+  /** Single rails switched off for this visitor's runs (Guardrails page). Sent with each run, never stored server-side. */
+  railsOff: string[];
   model: string;
   role: Role;
   replay: boolean;
@@ -42,6 +44,7 @@ export function RunProvider({ children }: { children: ReactNode }) {
   const [switches, setSwitches] = useState<Switches>({
     rerank: true,
     guardrails: true,
+    railsOff: [],
     model: MODELS[0].id,
     role: "technician",
     replay: false,
@@ -82,8 +85,8 @@ export function RunProvider({ children }: { children: ReactNode }) {
   );
 
   const options = useMemo(
-    () => ({ rerank: switches.rerank, guardrails: switches.guardrails, model: switches.model }),
-    [switches.rerank, switches.guardrails, switches.model],
+    () => ({ rerank: switches.rerank, guardrails: switches.guardrails, rails_off: switches.railsOff, model: switches.model }),
+    [switches.rerank, switches.guardrails, switches.railsOff, switches.model],
   );
 
   const ask = useCallback((q: string) => start("/api/ask", { question: q, options }, q), [start, options]);

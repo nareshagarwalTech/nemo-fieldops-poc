@@ -204,6 +204,7 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
             options={
                 "rerank": options.rerank,
                 "guardrails": options.guardrails,
+                "rails_off": sorted(options.rails_off),
                 "model": options.model,
                 "endpoint": options.endpoint,
             },
@@ -218,8 +219,12 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
         root_ctx = trace.set_span_in_context(root)
         traced = dataclasses.replace(options, extra_headers={**options.extra_headers, **inject_headers()})
         try:
+            off = options.rails_off
             if options.guardrails:
-                decision = await rails.check_input(question)
+                for name in sorted(off):
+                    yield _skip_event(run_id, name)
+            if options.guardrails and not rails.stage_all_off("input", off):
+                decision = await rails.check_input(question, off)
                 yield _rail_event(run_id, decision, "input_rails")
                 if decision.blocked:
                     root.set_attribute("fieldops.blocked_by", decision.rail or "")
@@ -263,10 +268,12 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
                     if o.get("tool") == "search_manuals" and isinstance(o.get("output"), dict)
                     for p in o["output"].get("passages", [])
                 }
-                decision = rails.check_citations(text, returned)
-                yield _rail_event(run_id, decision, "citation_check")
-                if not decision.blocked:
-                    decision = await rails.check_output(question, text)
+                decision = rails.Decision("output", "allow")
+                if "citation_check" not in off:
+                    decision = rails.check_citations(text, returned)
+                    yield _rail_event(run_id, decision, "citation_check")
+                if not decision.blocked and not rails.stage_all_off("output", off):
+                    decision = await rails.check_output(question, text, off)
                     yield _rail_event(run_id, decision, "output_rails")
                 if decision.blocked:
                     root.set_attribute("fieldops.blocked_by", decision.rail or "")
@@ -308,6 +315,20 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
                 with contextlib.suppress(Exception):
                     await asyncio.wait_for(runtime.stop(), CLEANUP_TIMEOUT_SECONDS)
                 store_trajectory(runtime.runtime_id, run_id)
+
+
+def _skip_event(run_id: str, name: str) -> Event:
+    """A rail the visitor switched off for this run: shown in the trace so a skipped check is never silent."""
+    stage = rails.SWITCHABLE[name][0]
+    return _event(
+        "rail_checked",
+        run_id,
+        stage=stage,
+        rail=name,
+        decision="skip",
+        reason="switched off for this run",
+        duration_ms=0,
+    )
 
 
 def _rail_event(run_id: str, decision: rails.Decision, label: str) -> Event:

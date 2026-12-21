@@ -4,7 +4,7 @@ export interface TraceRow {
   id: string;
   kind: "rail" | "llm" | "tool" | "approval";
   name: string;
-  status: "running" | "ok" | "error" | "blocked";
+  status: "running" | "ok" | "error" | "blocked" | "skipped";
   startMs: number;
   durationMs: number | null;
   tokens: number | null;
@@ -26,7 +26,7 @@ export function traceRows(events: FieldOpsEvent[]): TraceRow[] {
         id: `rail-${rows.length}`,
         kind: "rail",
         name: ev.rail,
-        status: ev.decision === "block" ? "blocked" : "ok",
+        status: ev.decision === "block" ? "blocked" : ev.decision === "skip" ? "skipped" : "ok",
         startMs: Math.max(0, at - ev.duration_ms),
         durationMs: ev.duration_ms,
         tokens: null,

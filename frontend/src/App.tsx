@@ -7,6 +7,7 @@ import { Copilot } from "./screens/Copilot";
 import { Dashboard } from "./screens/Dashboard";
 import { Data } from "./screens/Data";
 import { Evaluation } from "./screens/Evaluation";
+import { Guardrails } from "./screens/Guardrails";
 import { HowItWorks } from "./screens/HowItWorks";
 import { Traces } from "./screens/Traces";
 import { WorkOrders } from "./screens/WorkOrders";
@@ -16,6 +17,7 @@ const NAV = [
   ["/", "Copilot"],
   ["/work-orders", "Work orders"],
   ["/traces", "Traces"],
+  ["/guardrails", "Guardrails"],
   ["/data", "Data"],
   ["/evaluation", "Evaluation"],
   ["/how-it-works", "How it works"],
@@ -46,6 +48,7 @@ export function App() {
               <Route path="/traces" element={<Traces />} />
               <Route path="/traces/:id" element={<Traces />} />
               <Route path="/dashboard" element={<Dashboard />} />
+              <Route path="/guardrails" element={<Guardrails />} />
               <Route path="/data" element={<Data />} />
               <Route path="/evaluation" element={<Evaluation />} />
               <Route path="/how-it-works" element={<HowItWorks />} />

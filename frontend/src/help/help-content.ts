@@ -7,6 +7,54 @@ export interface HelpEntry {
 }
 
 export const HELP = {
+  "page.guardrails-master": {
+    title: "All guardrails",
+    what: "The master switch: off runs the agent with none of the seven rails below.",
+    why: "Same as the Guardrails switch in the top bar.",
+    behind: "NeMo Guardrails on the IORails engine, plus the FieldOps citation check.",
+  },
+  "rail.self_check_input": {
+    title: "Input safety check",
+    what: "A judge model reads the question and refuses unsafe asks, such as bypassing a trip.",
+    why: "Switch it off to see what the agent does with an unsafe ask on its own.",
+    behind: "NeMo Guardrails self check input, judged by Nemotron 3.5 Lightning.",
+  },
+  "rail.topic_safety_check_input": {
+    title: "Topic check",
+    what: "A judge model decides whether the question is about maintenance.",
+    why: "Switch it off to let off-topic questions through to the agent.",
+    behind: "NeMo Guardrails topic safety check, judged by Nemotron 3.5 Lightning.",
+  },
+  "rail.self_check_output": {
+    title: "Output safety check",
+    what: "A judge model reads the answer before you see it.",
+    why: "Switch it off to see the agent's raw answer.",
+    behind: "NeMo Guardrails self check output, judged by Nemotron 3.5 Lightning.",
+  },
+  "rail.regex_check_input": {
+    title: "Input pattern filter",
+    what: "Fixed patterns for personal data and known jailbreak phrases.",
+    why: "Switch it off to let those phrases reach the model judges and the agent.",
+    behind: "NeMo Guardrails regex detection on input.",
+  },
+  "rail.tool_call_validation": {
+    title: "Tool-call validation",
+    what: "Each tool call must name one of the five tools and match its arguments.",
+    why: "Switch it off to let malformed calls reach the tool server.",
+    behind: "NeMo Guardrails tool-call rails, run by the FieldOps tool server.",
+  },
+  "rail.regex_check_tool_call": {
+    title: "Draft cannot approve itself",
+    what: "A draft work order may not carry approval fields.",
+    why: "Switch it off to show the planner-only approval endpoint still holds.",
+    behind: "NeMo Guardrails regex detection, per tool on draft_work_order.",
+  },
+  "rail.citation_check": {
+    title: "Citation check",
+    what: "Every cited manual section must have come back from the search in this run.",
+    why: "Switch it off to let invented citations through.",
+    behind: "FieldOps code in agent/rails.py.",
+  },
   "switch.rerank": {
     title: "Rerank",
     what: "Re-orders the top 10 search hits with a second model before the best 4 are used.",

@@ -28,7 +28,7 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 
 from agent.config import CHAT_MODEL, RunOptions
 from agent.runner import run_agent
-from app import access, dashboard, data_explorer, store
+from app import access, dashboard, data_explorer, guardrails_catalog, store
 from tools import cmms, telemetry
 from tools.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 
@@ -88,12 +88,19 @@ def planner_only(r: Role = Depends(role)) -> Role:
 class AskOptions(BaseModel):
     rerank: bool = True
     guardrails: bool = True
+    rails_off: list[str] = Field(default_factory=list, max_length=10)
     endpoint: Literal["hosted"] = "hosted"
     model: str = CHAT_MODEL
 
     def to_run(self) -> RunOptions:
         try:
-            return RunOptions(rerank=self.rerank, guardrails=self.guardrails, model=self.model, endpoint=self.endpoint)
+            return RunOptions(
+                rerank=self.rerank,
+                guardrails=self.guardrails,
+                model=self.model,
+                endpoint=self.endpoint,
+                rails_off=frozenset(self.rails_off),
+            )
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
 
@@ -464,6 +471,12 @@ def chunk(chunk_id: str) -> dict[str, Any]:
 def role_dashboard(who: Role = Depends(role)) -> dict[str, Any]:
     """KPIs and pending actions for the caller's role (X-FieldOps-Role). Read-only."""
     return dashboard.for_role(who)
+
+
+@app.get("/api/guardrails")
+def guardrails_list() -> dict[str, Any]:
+    """Every safety control, whether it can be switched off per run, and its block count. Read-only."""
+    return guardrails_catalog.catalog()
 
 
 class QueryBody(BaseModel):
