@@ -48,3 +48,4 @@ infra/.terraform.lock.hcl.bak
 
 # Built locally from data/generated (embeddings cost API calls; cache is reused)
 data/index/
+.npm-cache/

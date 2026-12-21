@@ -153,3 +153,21 @@ def test_ask_streams_events_and_records_run(client: TestClient, monkeypatch: pyt
 def test_bad_model_is_422(client: TestClient) -> None:
     r = client.post("/api/ask", json={"question": "hi", "options": {"model": "someone/else"}})
     assert r.status_code == 422
+
+
+def test_ui_support_routes(client: TestClient, env: Path) -> None:
+    chunk = client.get("/api/chunks/MAN-CX400-VIB%23s4").json()
+    assert chunk["doc_id"] == "MAN-CX400-VIB" and chunk["section"] and chunk["text"]
+    assert client.get("/api/chunks/MAN-NOPE%23s1").status_code == 404
+    assert client.get("/api/chunks/MAN-CX400-VIB%23s99").status_code == 404
+    tel = client.get("/api/assets/C-104/telemetry").json()
+    assert any(a["signal"] == "vibration" for a in tel["anomalies"])
+    assert all("true_failure_mode" not in a for a in tel["anomalies"])  # eval label stays out of the UI
+    wo_id = _draft()
+    wo = client.get(f"/api/work-orders/{wo_id}").json()
+    assert wo["status"] == "awaiting_approval" and wo["approval_log"] == []
+    assert isinstance(wo["procedure_steps"], list)
+    assert client.get("/api/work-orders/WO-0").status_code == 404
+    assert isinstance(client.get("/api/eval").json(), dict)
+    assert isinstance(client.get("/api/demo-runs").json(), list)
+    assert client.get("/api/demo-runs/..%2Fsecrets").status_code == 404

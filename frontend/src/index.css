@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+  --color-nv: #76b900;
+  --color-nv-dark: #4f7c00;
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+html { font-size: 17px; }
+html.present { font-size: 20px; }
+body { @apply bg-slate-50 text-slate-900 antialiased; }

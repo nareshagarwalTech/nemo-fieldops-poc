@@ -127,6 +127,8 @@ def _configure_logging(service: str) -> None:
         logging.getLogger(noisy).handlers[:] = []
         logging.getLogger(noisy).propagate = True
     logging.getLogger("httpx").setLevel(logging.WARNING)
+    # Guardrails logs every rail prompt at INFO; rail decisions are on spans, so keep its log to warnings.
+    logging.getLogger("nemoguardrails").setLevel(os.environ.get("FIELDOPS_RAILS_LOG_LEVEL", "WARNING"))
 
 
 def log(level: int, msg: str, **fields: Any) -> None:

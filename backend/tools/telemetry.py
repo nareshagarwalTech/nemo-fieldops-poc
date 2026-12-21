@@ -97,3 +97,18 @@ def summary(
         ]
         s.set_attribute("fieldops.points", len(rows))
         return out
+
+
+def anomalies(asset_id: str) -> list[dict[str, Any]]:
+    """Labelled anomaly windows for an asset (the chart draws them as bands). The true failure mode is eval-only."""
+    import csv
+
+    path = data_dir() / "anomaly_labels.csv"
+    if not path.exists():
+        return []
+    with path.open() as f:
+        return [
+            {k: r[k] for k in ("anomaly_id", "signal", "type", "start", "end")}
+            for r in csv.DictReader(f)
+            if r["asset_id"] == asset_id
+        ]

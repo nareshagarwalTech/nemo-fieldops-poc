@@ -15,6 +15,7 @@ import time
 from collections import defaultdict, deque
 from collections.abc import AsyncIterator, Callable
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any, Literal
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
@@ -27,7 +28,7 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 
 from agent.config import CHAT_MODEL, RunOptions
 from agent.runner import run_agent
-from app import store
+from app import access, store
 from tools import cmms, telemetry
 from tools.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 
@@ -36,6 +37,7 @@ Role = Literal["technician", "planner"]
 app = FastAPI(title="FieldOps Copilot API", version="0.3.0")
 FastAPIInstrumentor.instrument_app(app, exclude_spans=["send", "receive"])  # one span per request, not per SSE chunk
 HTTPXClientInstrumentor().instrument()
+app.add_middleware(access.AccessMiddleware)  # security headers; access-code token when required. No CORS: one origin.
 
 RATE_LIMIT_RUNS = int(os.environ.get("FIELDOPS_RATE_LIMIT_RUNS", "30"))
 RATE_LIMIT_WINDOW_S = 600.0
@@ -44,8 +46,12 @@ _rate_lock = threading.Lock()
 
 
 def rate_limited(request: Request) -> None:
-    """Agent runs cost model tokens: at most RATE_LIMIT_RUNS per client per 10 minutes."""
-    client = request.headers.get("x-fieldops-session") or (request.client.host if request.client else "unknown")
+    """Agent runs cost model tokens: per session RATE_LIMIT_RUNS per 10 minutes, per IP, and a daily cap."""
+    ip = access.client_ip(request)
+    client = getattr(request.state, "session_id", None) or request.headers.get("x-fieldops-session") or ip
+    if not access.runs_per_ip.hit(ip):
+        log(logging.WARNING, "ip rate limit exceeded")
+        raise HTTPException(429, "rate limit: too many runs from this address; try again in a few minutes")
     now = time.monotonic()
     with _rate_lock:
         window = _rate[client]
@@ -58,6 +64,9 @@ def rate_limited(request: Request) -> None:
     if not allowed:
         log(logging.WARNING, "rate limit exceeded", client=client)
         raise HTTPException(429, f"rate limit: {RATE_LIMIT_RUNS} runs per 10 minutes")
+    if not access.daily_cap.take():
+        log(logging.WARNING, "daily cap reached")
+        raise HTTPException(429, "Demo limit reached for today. Replay mode still works: switch on Replay.")
 
 
 def role(
@@ -150,6 +159,40 @@ def _cmms(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
         return fn(con, *args, **kwargs)
 
 
+class SessionBody(BaseModel):
+    code: str = Field(default="", max_length=200)
+
+
+@app.get("/api/session/status")
+def session_status() -> dict[str, Any]:
+    """Whether this deployment needs an access code (the UI shows the code screen if so)."""
+    return {"required": access.required()}
+
+
+@app.post("/api/session")
+def session(body: SessionBody, request: Request) -> dict[str, Any]:
+    """Exchange the demo access code for a signed session token (8 hours)."""
+    with span("api.session"):
+        token = access.check_code(body.code, request)
+        log(logging.INFO, "session issued")
+        return {"token": token, "expires_in": access.TOKEN_TTL_S, "roles": ["technician", "planner"]}
+
+
+@app.post("/api/admin/reset-cmms")
+def reset_cmms(r: Role = Depends(planner_only)) -> dict[str, Any]:
+    """Planner only: restore the mock CMMS to its seeded state (drafts and approvals are discarded)."""
+    import shutil
+
+    from tools.paths import cmms_path, data_dir
+
+    with span("api.reset_cmms", role=r):
+        path = cmms_path()
+        shutil.copyfile(data_dir() / "cmms.sqlite", path)
+        count = _cmms(lambda c: c.execute("SELECT COUNT(*) FROM work_orders").fetchone()[0])
+        log(logging.WARNING, "cmms reset to seed", work_orders=count)
+        return {"status": "reset", "work_orders": count}
+
+
 @app.get("/api/health")
 def health() -> dict[str, Any]:
     with span("api.health"):
@@ -228,6 +271,7 @@ def asset_telemetry(asset_id: str, hours: int = 72) -> dict[str, Any]:
         hours = max(6, min(hours, 720))
         summary = telemetry.summary(asset_id, hours=hours)
         summary["series"] = telemetry.series(asset_id, hours)
+        summary["anomalies"] = telemetry.anomalies(asset_id)
         return summary
 
 
@@ -290,6 +334,24 @@ def _decide(
             "originating_run_id": row["run_id"],
             "originating_trace_id": row["trace_id"],
         }
+
+
+@app.get("/api/work-orders/{wo_id}")
+def work_order(wo_id: str) -> dict[str, Any]:
+    """One work order with its approval log."""
+    with span("api.work_order", wo_id=wo_id):
+        rows = _cmms(cmms.query, "SELECT * FROM work_orders WHERE wo_id = ?", (wo_id,))
+        if not rows:
+            raise HTTPException(404, f"unknown work order {wo_id}")
+        wo = dict(rows[0])
+        for key in ("parts_used", "procedure_steps"):
+            if isinstance(wo.get(key), str):
+                try:
+                    wo[key] = json.loads(wo[key])
+                except ValueError:
+                    pass
+        wo["approval_log"] = _cmms(cmms.query, "SELECT * FROM approval_log WHERE wo_id = ? ORDER BY at", (wo_id,))
+        return wo
 
 
 @app.post("/api/work-orders/{wo_id}/approve")
@@ -373,3 +435,81 @@ def run_trace(run_id: str) -> dict[str, Any]:
         for sp in sorted(memory.by_trace(trace_id), key=lambda x: x.start_time or 0)
     ]
     return {"run_id": run_id, "trace_id": trace_id, "spans": spans}
+
+
+@app.get("/api/chunks/{chunk_id:path}")
+def chunk(chunk_id: str) -> dict[str, Any]:
+    """One manual passage by chunk_id, for the citation drawer (read from the synthetic manuals, no index)."""
+    from tools.chunking import chunk_manual
+    from tools.paths import data_dir
+
+    with span("api.chunk", chunk_id=chunk_id):
+        doc_id = chunk_id.split("#", 1)[0]
+        path = data_dir() / "manuals" / f"{doc_id}.md"
+        if not path.exists():
+            raise HTTPException(404, f"unknown document {doc_id}")
+        for c in chunk_manual(path):
+            if c.chunk_id == chunk_id:
+                return {
+                    "chunk_id": c.chunk_id,
+                    "doc_id": c.doc_id,
+                    "title": c.title,
+                    "section": c.section,
+                    "text": c.text,
+                }
+        raise HTTPException(404, f"unknown passage {chunk_id}")
+
+
+EVAL_RESULTS = Path(__file__).resolve().parents[2] / "eval" / "results"
+DEMO_RUNS = Path(__file__).resolve().parents[2] / "data" / "demo_runs"
+
+
+@app.get("/api/eval")
+def eval_results() -> dict[str, Any]:
+    """The committed eval output files, by name (the UI shows only these numbers)."""
+    with span("api.eval"):
+        return {p.stem: json.loads(p.read_text()) for p in sorted(EVAL_RESULTS.glob("*.json"))}
+
+
+@app.get("/api/demo-runs")
+def demo_runs() -> list[dict[str, Any]]:
+    """Saved runs recorded from real runs, committed for replay if hosted NIM is slow or down."""
+    with span("api.demo_runs"):
+        out = []
+        for p in sorted(DEMO_RUNS.glob("*.json")):
+            d = json.loads(p.read_text())
+            out.append(
+                {
+                    k: d.get(k)
+                    for k in ("run_id", "scene", "title", "kind", "question", "status", "trace_id", "recorded_at")
+                }
+            )
+        return sorted(out, key=lambda d: (d.get("scene") or 0, str(d.get("title"))))
+
+
+@app.get("/api/demo-runs/{run_id}")
+def demo_run(run_id: str) -> dict[str, Any]:
+    path = DEMO_RUNS / f"{run_id}.json"
+    if not path.is_file() or path.parent != DEMO_RUNS:
+        raise HTTPException(404, f"unknown demo run {run_id}")
+    return dict(json.loads(path.read_text()))
+
+
+# In the image the API also serves the built React app (one origin, so no CORS). Unknown paths that are
+# not /api fall back to index.html for client-side routes.
+STATIC_DIR = os.environ.get("FIELDOPS_STATIC_DIR")
+if STATIC_DIR and Path(STATIC_DIR).is_dir():
+    from fastapi.responses import FileResponse
+    from fastapi.staticfiles import StaticFiles
+
+    _static = Path(STATIC_DIR).resolve()
+    app.mount("/assets", StaticFiles(directory=_static / "assets"), name="assets")
+
+    @app.get("/{path:path}", include_in_schema=False)
+    def spa(path: str) -> FileResponse:
+        if path.startswith("api/"):
+            raise HTTPException(404, "not found")
+        target = (_static / path).resolve()
+        if path and target.is_file() and target.is_relative_to(_static):
+            return FileResponse(target)
+        return FileResponse(_static / "index.html")
