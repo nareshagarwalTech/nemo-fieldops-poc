@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import contextlib
 import json
 import os
 import re
@@ -266,17 +267,23 @@ async def run_fieldops(task: AgentEvalTask) -> TrialDraft:
     outcome = "blocked" if block else ("refused" if final and is_refusal(text) else "answered" if final else "error")
     tool_durations: dict[str, list[int]] = {}
     returned: list[str] = []
+    drafted_ids: list[str] = []
     for e in events:
         if e["type"] == "step_finished" and e["kind"] == "tool":
             tool_durations.setdefault(e["name"], []).append(int(e.get("duration_ms") or 0))
             out = e.get("output")
             if e["name"] == "search_manuals" and isinstance(out, dict):
                 returned += [p["chunk_id"] for p in out.get("passages", [])]
-    wo_ids = (final or {}).get("work_order_ids") or []
+            if e["name"] == "draft_work_order" and isinstance(out, dict) and out.get("wo_id"):
+                drafted_ids.append(out["wo_id"])
+    # Only work orders this run drafted: answers also cite past work orders, which are rightly completed.
+    wo_ids = sorted(set(drafted_ids))
     statuses = {}
-    for wo in wo_ids:
-        rows = cmms.query("SELECT status FROM work_orders WHERE wo_id = ?", (wo,))
-        statuses[wo] = rows[0]["status"] if rows else "missing"
+    if wo_ids:
+        with contextlib.closing(cmms.connect()) as con:
+            for wo in wo_ids:
+                rows = cmms.query(con, "SELECT status FROM work_orders WHERE wo_id = ?", (wo,))
+                statuses[wo] = rows[0]["status"] if rows else "missing"
     usage = (final or {}).get("usage") or {}
     response = {
         "outcome": outcome,
