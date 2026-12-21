@@ -3,6 +3,8 @@ import type { TraceRow } from "../lib/derive";
 import type { LlmInput, LlmMessage, LlmOutput } from "../lib/describe";
 import { cn } from "../lib/utils";
 import { RailEvidenceList } from "./RailEvidence";
+import type { RunFacts } from "../lib/step-tech";
+import { TechDetails, TechToggle, useTechMode } from "./TechDetails";
 
 const ROLE: Record<string, string> = {
   system: "System prompt",
@@ -55,7 +57,19 @@ function Section({ label, children }: { label: string; children: React.ReactNode
 }
 
 /** What went into a step and what came out, readable for model calls, tool calls and rail checks. */
-export function StepDetail({ row }: { row: TraceRow }) {
+export function StepDetail({ row, facts, isLastLlm = false }: { row: TraceRow; facts?: RunFacts; isLastLlm?: boolean }) {
+  const [tech] = useTechMode();
+  const body = <StepBody row={row} />;
+  return (
+    <div className="space-y-2">
+      <div className="flex justify-end"><TechToggle /></div>
+      {body}
+      {tech && facts && <TechDetails row={row} facts={facts} isLastLlm={isLastLlm} />}
+    </div>
+  );
+}
+
+function StepBody({ row }: { row: TraceRow }) {
   if (row.kind === "llm") {
     const input = row.input as LlmInput | undefined;
     const output = row.output as LlmOutput | undefined;

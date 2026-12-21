@@ -5,6 +5,7 @@ import { describeStep, resultSummary } from "../lib/describe";
 import { useRun } from "../lib/run-context";
 import { cn, ms } from "../lib/utils";
 import { StepDetail } from "./StepDetail";
+import { runFacts } from "../lib/step-tech";
 import { Button, Card } from "./ui";
 
 const ICON: Record<TraceRow["kind"], string> = { rail: "🛡", llm: "🧠", tool: "🔧", approval: "✅" };
@@ -27,6 +28,8 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
   const [open, setOpen] = useState<string | null>(null);
   if (!run.events.length && !run.running) return null;
   const rows = traceRows(run.events);
+  const facts = runFacts(run.events);
+  const lastLlm = [...rows].reverse().find((r) => r.kind === "llm")?.id;
   const final = finalOf(run.events);
   const block = blockOf(run.events);
   const started = run.events.find((e) => e.type === "run_started");
@@ -85,7 +88,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
                   {r.tokens != null && <span className="block">{r.tokens} tok</span>}
                 </span>
               </button>
-              {open === r.id && <div className="ml-8 mt-1"><StepDetail row={r} /></div>}
+              {open === r.id && <div className="ml-8 mt-1"><StepDetail row={r} facts={facts} isLastLlm={r.id === lastLlm} /></div>}
             </li>
           );
         })}

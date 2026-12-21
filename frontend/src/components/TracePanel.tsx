@@ -5,6 +5,7 @@ import { cn, ms } from "../lib/utils";
 import type { FieldOpsEvent } from "../types/events";
 import { HelpTip } from "./HelpTip";
 import { StepDetail } from "./StepDetail";
+import { runFacts } from "../lib/step-tech";
 
 const COLORS: Record<TraceRow["kind"], string> = {
   rail: "bg-violet-500",
@@ -15,6 +16,8 @@ const COLORS: Record<TraceRow["kind"], string> = {
 
 export function Waterfall({ events, live = false }: { events: FieldOpsEvent[]; live?: boolean }) {
   const rows = traceRows(events);
+  const facts = runFacts(events);
+  const lastLlm = [...rows].reverse().find((r) => r.kind === "llm")?.id;
   const [open, setOpen] = useState<string | null>(null);
   const end = Math.max(1, ...rows.map((r) => r.startMs + (r.durationMs ?? (live ? 1000 : 0))));
   if (!rows.length) return <p className="text-sm text-slate-500">No steps yet.</p>;
@@ -52,7 +55,7 @@ export function Waterfall({ events, live = false }: { events: FieldOpsEvent[]; l
             </span>
           </button>
           {r.status === "blocked" && r.detail && <p className="ml-2 text-sm text-red-700">Blocked: {r.detail}</p>}
-          {open === r.id && <div className="mt-1"><StepDetail row={r} /></div>}
+          {open === r.id && <div className="mt-1"><StepDetail row={r} facts={facts} isLastLlm={r.id === lastLlm} /></div>}
         </li>
       ))}
     </ol>

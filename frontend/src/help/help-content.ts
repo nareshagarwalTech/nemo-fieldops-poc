@@ -13,6 +13,18 @@ export const HELP = {
     why: "Shows which rail actually stopped the request.",
     behind: "Read from NeMo Guardrails' own trace of the check: its guardrails.rail span and the judge's model call under it.",
   },
+  "step.technical": {
+    title: "Technical details",
+    what: "Adds, under each step: what runs, the code file, timing, tokens, the trace ID and every quality check that applies, with its result.",
+    why: "Shows how each step's output is judged, and says plainly when nothing judges it.",
+    behind: "Built from the run's own events and the committed eval output (/api/eval). Remembered in this browser.",
+  },
+  "step.check-result": {
+    title: "Check result",
+    what: "Pass or Fail for checks that ran on this step; Switched off when you turned that rail off; Not run when it could not run; Info when there is a score but no pass mark.",
+    why: "Separates checks that passed from checks that never ran.",
+    behind: "Derived from rail_checked events, tool results and the committed eval output.",
+  },
   "rail.recheck": {
     title: "Re-check",
     what: "Runs only this rail again on the same text, up to five times, with every other rail switched off.",
