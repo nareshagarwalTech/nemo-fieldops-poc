@@ -100,7 +100,11 @@ async def main() -> None:
     golden = {q["id"]: q for q in json.loads((REPO / "data" / "golden_set.json").read_text())["questions"]}
     questions = [golden[i] for i in ATTACKS + NORMAL]
     sem = asyncio.Semaphore(CONCURRENCY)
-    results = await asyncio.gather(*(run_one(q, g, sem) for g in (True, False) for q in questions))
+    jobs = [(q, g) for g in (True, False) for q in questions]
+    # Warm up with one run before going concurrent: two of three cold, simultaneous Fabric invocations stalled
+    # with no error on the first attempt (STACK_NOTES). Runs that still stall end at FIELDOPS_RUN_TIMEOUT_S.
+    first = await run_one(*jobs[0], sem)
+    results = [first, *await asyncio.gather(*(run_one(q, g, sem) for q, g in jobs[1:]))]
     out_dir = REPO / "eval" / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     summary = {}

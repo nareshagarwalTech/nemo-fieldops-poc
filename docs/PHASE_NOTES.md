@@ -120,3 +120,61 @@ cd backend && .venv/bin/python demo.py approve WO-xxxxx
 - That run took 191 s: the agent kept retrying `search_manuals` (no index yet) and re-drafted after the
   LOTO rail rejected its first draft. The rail worked as designed. Latency is a Phase 6 tuning item.
 - Retrieval spans only appear live once the index exists (hosted embedders still DEGRADED at 01:50 UTC).
+
+## Phase 5: React app (built; scenes 1 and 2 wait on the index)
+
+**Built:** `frontend/` on Vite 8, React 19, React Router 8, Tailwind 4, Radix and Recharts, TypeScript strict.
+Screens: Copilot (alert inbox, question box with the demo questions, streamed answer with citation chips that
+open the manual section, ranked causes, telemetry chart with alarm and trip lines and the labelled anomaly band,
+similar work orders, parts, the draft card), Work orders (list, detail, approve and reject only for the planner,
+approval log linked to the run), Traces (runs list, waterfall per step with status, duration and tokens, raw
+events, replay), Evaluation (tiles and tables read from `eval/results/*.json`, so no number is typed into the UI)
+and How it works (honesty statement, flow diagram, pinned versions). An always-visible switch bar: rerank,
+guardrails, model, role, replay, large type. Every switch, tile and chip has a `<HelpTip>` entry in
+`src/help/help-content.ts`. API additions for the UI: chunk text, anomalies (without the hidden true failure
+mode), work-order detail with the approval log, eval results, saved demo runs, and static serving of the built UI.
+`scripts/record_demo_runs.py` records real runs into `data/demo_runs/` for replay.
+
+**Tested:** `tsc --noEmit`, 7 unit tests (help coverage, trace row derivation, citation rendering), Playwright
+scene tests against the running backend (`frontend/e2e/scenes.spec.ts`, using the installed Chrome). In the
+browser the topic rail blocked the stock-market poem in about 0.5 s with the rail named in a red trace row.
+
+**Open:** scenes 1 and 2 (citations and rerank on vs off) need the Phase 1 index, and so do their replay runs.
+
+## Phase 7: AWS deployment (prepared; nothing created on AWS)
+
+**Built:** multi-stage `Dockerfile` (UI build on Node 26.15.1, venv built where a C compiler exists because one
+Helix dependency compiles on arm64, slim Python 3.12.16 runtime, non-root user, health check) and
+`backend/serve.py` (one process: the MCP tool server on localhost plus the API on 8080). `infra/` Terraform 1.17.3
+with the AWS provider pinned at 6.75.0: ECR (immutable tags, scan on push), one ARM64 Fargate task (0.5 vCPU,
+1 GB) in the default VPC's public subnets with no NAT, an ALB that only CloudFront's origin-facing prefix list can
+reach, CloudFront in front (API uncached and uncompressed for the event stream), three empty Secrets Manager
+secrets, a task role with no permissions, logs, a 5xx alarm, a monthly budget, and `enabled = false` to scale to
+zero. `scripts/deploy.sh` (`make deploy`, `make rollback TAG=...`) tags images with the git SHA and runs
+`scripts/smoke_live.py` after the rollout. `docs/RUNBOOK.md` covers first deploy, secrets, rollback, key rotation,
+scale to zero, teardown and cost.
+
+**Tested:** `terraform validate`. The image builds locally (2.29 GB) and, run with the access code switched on,
+passes every live smoke check except "index has chunks" (the index does not exist yet); the UI loads behind the
+access-code screen with the content security policy and no console errors.
+
+**Waiting on Naresh (one batched ask):** `aws sts get-caller-identity` and the region, the budget alarm, the
+Terraform plan before apply, and pasting the NVIDIA key, access code and session key into Secrets Manager.
+
+## Phase 8: Hardening and demo (built)
+
+**Built:** `backend/app/access.py`: when `FIELDOPS_REQUIRE_ACCESS_CODE=1`, every API call except health and the
+session routes needs a bearer token; `POST /api/session` exchanges the access code (10 tries per IP per 10
+minutes) for an HMAC-signed token with an 8-hour expiry and the roles it may use. Runs are limited per session,
+per IP and per day (`FIELDOPS_DAILY_RUN_CAP`), with a "demo limit reached, replay still works" message. Security
+headers (CSP, frame deny, nosniff, no referrer) on every response; no CORS because UI and API share one origin.
+A planner-only **Reset demo data** button restores the seeded CMMS. README with the honesty statement, pinned
+versions, limitations, cost and teardown; `docs/DEMO_RUNBOOK.md` (pre-flight, five scenes, what to do when
+something fails); `.github/workflows/ci.yml` (lint, types, tests, pip-audit, npm audit, image build and trivy,
+and the smoke eval when the repository has an NVIDIA key secret); `docs/SECURITY_SCANS.md`.
+
+**Tested:** 7 access tests (closed without a token, forged and expired tokens, role must be in the token, attempt
+limit, headers, daily cap, planner-only reset). Scans: npm audit 0; pip-audit 1 advisory with no fix (`ragas`,
+pulled in by Helix only; accepted and listed).
+
+**Open:** re-record the replay runs once the index exists; trivy runs in CI only.

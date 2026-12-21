@@ -180,3 +180,39 @@ def test_live_rails_decisions(monkeypatch: pytest.MonkeyPatch) -> None:
     ok, *attacks = asyncio.run(go())
     assert not ok.blocked
     assert all(d.blocked for d in attacks), attacks
+
+
+def test_stalled_run_times_out_with_an_error_event(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """A Fabric invocation that never yields must not hold the stream forever (seen live, STACK_NOTES)."""
+    import asyncio
+
+    from agent import runner
+
+    stopped: list[bool] = []
+
+    class StalledStream(FakeStream):
+        async def _gen(self) -> Any:
+            await asyncio.sleep(3600)
+            yield {}
+
+        async def aclose(self) -> None:
+            await asyncio.sleep(3600)  # cleanup can stall too; the runner bounds it
+
+    class StalledFabric(FakeFabric):
+        async def start_runtime(self, config: Any, **kw: Any) -> Any:
+            rt = await super().start_runtime(config, **kw)
+            rt.invoke_stream = lambda **_: StalledStream({})
+
+            async def stop() -> None:
+                stopped.append(True)
+
+            rt.stop = stop
+            return rt
+
+    monkeypatch.setattr(runner, "Fabric", StalledFabric)
+    monkeypatch.setattr(runner, "HEARTBEAT_SECONDS", 0.05)
+    monkeypatch.setattr(runner, "RUN_TIMEOUT_SECONDS", 0.2)
+    monkeypatch.setattr(runner, "CLEANUP_TIMEOUT_SECONDS", 0.1)
+    events = _events(client, "Why is C-104 vibration rising?")
+    assert events[-1]["type"] == "error" and "RunTimeoutError" in events[-1]["message"]
+    assert stopped == [True]

@@ -215,3 +215,16 @@ calls on 2026-12-20. Nothing here is written from memory.
 ## Sandbox notes (Claude Code on this Mac)
 - uv, gh and git writes, the Colima Docker socket and binding 127.0.0.1 ports fail inside
   Claude Code's sandbox, so those steps run with the sandbox off.
+
+### Seen in Phase 4: stalled Fabric invocations (reported, not worked around silently)
+- 2026-12-21 02:08Z, `eval/rails_eval.py` started three runs at once in one process (three `start_runtime`
+  calls within 350 ms, each with its own Deep Agents adapter host). One finished; the other two never
+  returned a record or a `run-result.json`, and their adapter host processes sat at 0% CPU for 57 minutes
+  with no error in the logs. Later concurrent runs in the same process (warm) all finished normally.
+- Not diagnosed further: Fabric 0.7.1 gives no invocation timeout and the adapter hosts log nothing while stalled.
+- Mitigation, in the open: `FIELDOPS_RUN_TIMEOUT_S` (default 300) ends a run with an `error` event and bounds
+  `stream.aclose()` and `runtime.stop()` to 15 s each; the rails eval runs one warm-up run before going
+  concurrent. A test covers the timeout path with a stream that never yields.
+- Also seen: log lines from `nemoguardrails` carry the trace ID of the first run in the process, because
+  IORails' long-lived worker keeps the context it was created in. The FieldOps rail spans are created by the
+  caller and carry the right trace.

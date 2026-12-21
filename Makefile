@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-helix eval-smoke scorecard demo-runs traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-helix eval-smoke eval-smoke-broken scorecard demo-runs traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -75,6 +75,11 @@ eval-helix:  ## Golden set on NeMo Helix -> eval/results/helix_scorecard.json an
 
 eval-smoke:  ## 6-question smoke eval with thresholds (exit 1 on a miss)
 	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/helix_eval.py --smoke
+
+eval-smoke-broken:  ## Check the smoke eval has teeth: a misleading tool description must make it fail
+	cd backend && if FIELDOPS_BREAK_TOOL_DESCRIPTION=1 FIELDOPS_EVAL_OUT=helix_smoke_broken VIRTUAL_ENV=$$PWD/.venv \
+		.venv/bin/python ../eval/helix_eval.py --smoke; then echo "smoke eval PASSED with a broken tool: no teeth" && exit 1; \
+		else echo "smoke eval failed as expected with a broken tool description"; fi
 
 scorecard:  ## Fill the README scorecard from committed eval output
 	backend/.venv/bin/python scripts/fill_scorecard.py

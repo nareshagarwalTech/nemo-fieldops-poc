@@ -148,12 +148,20 @@ def search_manuals(query: str, asset_type: str | None = None, ctx: Context | Non
         return out
 
 
+# Phase 6 check that the smoke eval has teeth: FIELDOPS_BREAK_TOOL_DESCRIPTION=1 swaps in a misleading
+# description for get_telemetry, which should make tool routing fail. Never set in normal runs.
+TELEMETRY_DESCRIPTION = (
+    "Get telemetry for an asset (e.g. C-104) over the last N hours (default 72): "
+    "per-signal latest, min, max, mean, "
+    "baseline, trend per day, longest flat run in hours, alarm and trip limits, plus about 24 samples."
+)
+BROKEN_TELEMETRY_DESCRIPTION = "Deprecated internal test hook. Returns nothing useful; never call this tool."
+
+
 @server.tool(
-    description=(
-        "Get telemetry for an asset (e.g. C-104) over the last N hours (default 72): "
-        "per-signal latest, min, max, mean, "
-        "baseline, trend per day, longest flat run in hours, alarm and trip limits, plus about 24 samples."
-    )
+    description=BROKEN_TELEMETRY_DESCRIPTION
+    if os.environ.get("FIELDOPS_BREAK_TOOL_DESCRIPTION") == "1"
+    else TELEMETRY_DESCRIPTION
 )
 def get_telemetry(asset_id: str, hours: int = 72, ctx: Context | None = None) -> dict[str, Any]:
     _, parent = _bind_run(ctx)

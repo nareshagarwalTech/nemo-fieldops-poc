@@ -433,7 +433,7 @@ async def main() -> int:
     card = scorecard(result, args.smoke)
     card["bundle"] = str(work.relative_to(REPO))
     card["report_html"] = str(Path(location.dashboard_path).relative_to(REPO)) if location.dashboard_path else None
-    name = "helix_smoke.json" if args.smoke else "helix_scorecard.json"
+    name = os.environ.get("FIELDOPS_EVAL_OUT", "helix_smoke" if args.smoke else "helix_scorecard") + ".json"
     (RESULTS / name).write_text(json.dumps(card, indent=2) + "\n")
     print(json.dumps(card["summary"], indent=2))
     if args.smoke:

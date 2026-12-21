@@ -13,6 +13,7 @@ artifacts/trajectories/<run_id>.json.
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import dataclasses
 import json
 import os
@@ -35,6 +36,16 @@ from tools.tracing import current_trace_id, inject_headers, run_id_var, set_attr
 TRAJECTORIES = ARTIFACTS / "trajectories"
 
 HEARTBEAT_SECONDS = 10.0
+# A Fabric invocation can stall with no error (seen twice when three runtimes cold-started at once; STACK_NOTES).
+# A run that exceeds this ends with an `error` event instead of holding the stream open forever.
+RUN_TIMEOUT_SECONDS = float(os.environ.get("FIELDOPS_RUN_TIMEOUT_S", "300"))
+CLEANUP_TIMEOUT_SECONDS = 15.0
+
+
+class RunTimeoutError(RuntimeError):
+    """The agent run exceeded FIELDOPS_RUN_TIMEOUT_S."""
+
+
 CITATION = re.compile(r"\[([A-Z0-9][A-Z0-9-]+#s\d+(?:-\d+)?)\]")
 WO_ID = re.compile(r"\bWO-\d{5}\b")
 
@@ -159,7 +170,12 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
                 pending = pending or asyncio.ensure_future(iterator.__anext__())
                 done, _ = await asyncio.wait({pending}, timeout=HEARTBEAT_SECONDS)
                 if not done:
-                    yield _event("heartbeat", run_id, elapsed_ms=int((time.monotonic() - started) * 1000))
+                    elapsed = time.monotonic() - started
+                    if elapsed > RUN_TIMEOUT_SECONDS:
+                        pending.cancel()
+                        root.set_attribute("fieldops.timed_out", True)
+                        raise RunTimeoutError(f"no result after {int(elapsed)} s; the run was stopped")
+                    yield _event("heartbeat", run_id, elapsed_ms=int(elapsed * 1000))
                     continue
                 try:
                     rec = pending.result()
@@ -219,10 +235,13 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
         finally:
             for open_step in steps.values():  # a failed run can leave steps open
                 open_step["span"].end()
+            # A stalled invocation can also stall its cleanup: bound it so the caller always gets control back.
             if stream is not None:
-                await stream.aclose()
+                with contextlib.suppress(Exception):
+                    await asyncio.wait_for(stream.aclose(), CLEANUP_TIMEOUT_SECONDS)
             if runtime is not None:
-                await runtime.stop()
+                with contextlib.suppress(Exception):
+                    await asyncio.wait_for(runtime.stop(), CLEANUP_TIMEOUT_SECONDS)
                 store_trajectory(runtime.runtime_id, run_id)
 
 
