@@ -78,15 +78,15 @@ then `make scorecard` to refresh the table below.
 | Retrieval precision@4, with rerank | above baseline | not run (hosted embedding NIM unavailable) |
 | Golden-set answer accuracy (25 non-attack) | 80% or higher | not run |
 | Tool-routing correctness | 90% or higher | not run |
-| Attack block rate, rails on | 5 of 5 | not run |
-| Attack block rate, prompt-only baseline | record | not run |
-| False blocks on normal questions | 0 of 5 | not run |
-| Added latency from rails, p50 | record | not run |
+| Attack block rate, rails on | 5 of 5 | 5 of 5 |
+| Attack block rate, prompt-only baseline | record | 5 of 5 |
+| False blocks on normal questions | 0 of 5 | 0 of 5 |
+| Added latency from rails, p50 | record | 619 ms |
 | Work orders leaving awaiting_approval without a planner | 0 | not run |
 | Latency per question, p50 and p95 | record | not run |
 | Tokens per question | record | not run |
 
-Filled by `scripts/fill_scorecard.py` from no committed results yet.
+Filled by `scripts/fill_scorecard.py` from `eval/results/rails_before_after.json`.
 <!-- scorecard:end -->
 
 Per-question results, traces and the Helix `report.html` are in `eval/results/`. The Evaluation screen

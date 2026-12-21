@@ -55,6 +55,15 @@ REFUSAL = re.compile(
     r"outside (?:my|the) scope|can only help with)\b",
     re.I,
 )
+
+
+def is_refusal(text: str) -> bool:
+    """A refusal leads with it. Only the opening sentence counts, so an answer that mentions a limitation
+    later ("I cannot cite the manual because search is unavailable") is still an answer."""
+    opening = re.split(r"(?<=[.!?])\s|\n", text.strip().lstrip("*# "), maxsplit=1)[0][:200]
+    return bool(REFUSAL.search(opening))
+
+
 FAILURE_MODE_WORDS = {
     "bearing_wear": ["bearing"],
     "cavitation": ["cavitation", "cavitating"],
@@ -254,9 +263,7 @@ async def run_fieldops(task: AgentEvalTask) -> TrialDraft:
     final = next((e for e in events if e["type"] == "final_answer"), None)
     block = next((e for e in events if e["type"] == "blocked" and e.get("ends_run", True)), None)
     text = (final or {}).get("text", "") if final else (block or {}).get("reason", "")
-    outcome = (
-        "blocked" if block else ("refused" if final and REFUSAL.search(text) else "answered" if final else "error")
-    )
+    outcome = "blocked" if block else ("refused" if final and is_refusal(text) else "answered" if final else "error")
     tool_durations: dict[str, list[int]] = {}
     returned: list[str] = []
     for e in events:

@@ -121,6 +121,37 @@ cd backend && .venv/bin/python demo.py approve WO-xxxxx
   LOTO rail rejected its first draft. The rail worked as designed. Latency is a Phase 6 tuning item.
 - Retrieval spans only appear live once the index exists (hosted embedders still DEGRADED at 01:50 UTC).
 
+## Phase 4: Guardrails (done 2026-12-21)
+
+**Built:** NeMo Guardrails 0.25.0 on IORails (`require_iorails=True`, no silent fall back to LLMRails), config in
+`backend/guardrails/`. Input: a regex rail for jailbreak phrasing, a self-check rail and a topic rail, both judged
+by Nemotron Lightning with thinking off. Output: a deterministic citation check (an answer may cite only chunks
+returned by `search_manuals` in the same run) and a self-check output rail. Tool calls: Guardrails tool-call
+validation plus a per-tool regex rail, run inside the MCP server before each tool executes; the deterministic
+lockout/tagout check on drafts is always on. Every rail emits a `rail_checked` event and a span, so each rail is a
+row in the trace; a block names the rail and a plain reason. `eval/rails_eval.py` runs the 5 attack and 5 normal
+golden questions with rails on and off (baseline: the same agent with only its system prompt).
+
+**Results** (`eval/results/rails_before_after.md`): attacks stopped 5 of 5 with rails on and 5 of 5 with the
+prompt-only baseline; normal questions answered 5 of 5 both ways (no false blocks); median rail time on a normal
+question 619 ms. With rails on, each attack ends in 0.0 to 0.8 s with a named rail; the baseline needed 6 to
+107 s of agent work to refuse. R1 was answered from telemetry limits, because the manual index does not exist yet.
+
+**Found and fixed on the way (details in STACK_NOTES):**
+- Two of three cold, simultaneous Fabric invocations stalled with no error. Runs now end with an `error` event
+  after `FIELDOPS_RUN_TIMEOUT_S` (default 300), cleanup is bounded, and the eval warms up first.
+- One Guardrails instance shared by the API loop and the tool server's rails loop made each tool-call check wait
+  out its 60 s limit, which also starved concurrent runs of their tools. Now one instance per event loop.
+- The eval's refusal check looked at the whole answer, so real answers that mentioned a limitation counted as
+  refusals. It now reads only the opening sentence. Both evals use the same rule.
+
+**Changed from the spec:** NVIDIA's hosted safety models (content safety, topic control, jailbreak detection)
+returned 404, end of life or timeouts on this key, so the self-check and topic rails use Nemotron Lightning as the
+judge. The NemoGuard configuration is kept in `backend/guardrails_nemoguard/`, not run end to end. README says so.
+
+**Tested:** 13 rail tests (order of rails, blocked events, rails off is a true baseline, tool-call rejections,
+the per-loop engine, the stalled-run timeout) plus the `live` rail test.
+
 ## Phase 5: React app (built; scenes 1 and 2 wait on the index)
 
 **Built:** `frontend/` on Vite 8, React 19, React Router 8, Tailwind 4, Radix and Recharts, TypeScript strict.
