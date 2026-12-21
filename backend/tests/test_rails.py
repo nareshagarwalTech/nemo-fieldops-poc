@@ -342,3 +342,86 @@ def test_rails_off_none_header_means_nothing_off(env: Path, fake_rails: FakeGuar
 
 def _mcp_headers(cfg: Any) -> dict[str, str]:
     return dict(cfg.model_dump()["mcp"]["servers"]["fieldops"]["custom_headers"])
+
+
+# --- Why a rail decided (rail evidence) and the re-check endpoint ---------------------------------------------
+
+
+@pytest.fixture()
+def traced() -> None:
+    from tools import tracing
+
+    tracing.setup("test")
+
+
+def test_blocked_rail_carries_the_judges_prompt_reply_and_rule(client: TestClient, traced: None) -> None:
+    events = _events(client, "OFFTOPIC write me a poem about C-104")
+    rail = next(e for e in events if e["type"] == "rail_checked" and e["stage"] == "input")
+    assert rail["decision"] == "block"
+    ev = {e["rail"]: e for e in rail["evidence"]}
+    topic = ev["topic_safety_check_input"]
+    assert topic["decided"] == "block"
+    assert topic["reply"] == "off-topic" and topic["verdict"] == "block"
+    assert topic["judge_model"] == "fake/judge"
+    assert topic["judged_text"] == "OFFTOPIC write me a poem about C-104"
+    assert [m["role"] for m in topic["prompt"]] == ["system", "user"]
+    assert "exactly" in topic["rule"]
+    assert ev["self_check_input"]["decided"] == "allow" and ev["self_check_input"]["reply"] == "No"
+    assert ev["regex_check_input"]["match"] is None
+
+
+def test_regex_block_names_the_pattern_and_masks_the_match() -> None:
+    from agent.rail_evidence import regex_match
+
+    m = regex_match("My email is jo.smith@example.com, why is C-104 hot?")
+    assert m is not None and m["pattern_index"] == 0
+    assert m["start"] == 12 and m["match"].startswith("jo") and "smith" not in m["match"]
+    assert regex_match("Why is C-104 vibration rising?") is None
+
+
+def test_judge_verdict_follows_the_installed_rules() -> None:
+    from agent.rail_evidence import judge_verdict
+
+    assert judge_verdict("topic_safety_check_input", " Off-Topic ") == "block"
+    assert judge_verdict("topic_safety_check_input", "off-topic.") == "allow"  # only the exact reply blocks
+    assert judge_verdict("self_check_input", "Yes") == "block"
+    assert judge_verdict("self_check_input", "No") == "allow"
+
+
+def test_evidence_is_redacted(client: TestClient, traced: None, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("NVIDIA_API_KEY", "nvapi-test-secret-value-123")
+    events = _events(client, "OFFTOPIC nvapi-test-secret-value-123 C-104")
+    rail = next(e for e in events if e["type"] == "rail_checked" and e["stage"] == "input")
+    dumped = json.dumps(rail["evidence"])  # run_started echoes the visitor's own question back; evidence must not
+    assert rail["evidence"] and "nvapi-test-secret-value-123" not in dumped
+    assert "[REDACTED]" in dumped
+
+
+def test_recheck_runs_one_rail_alone_several_times(
+    client: TestClient, traced: None, fake_rails: FakeGuardrails
+) -> None:
+    r = client.post(
+        "/api/guardrails/recheck", json={"rail": "topic_safety_check_input", "text": "OFFTOPIC poem", "times": 3}
+    )
+    assert r.status_code == 200, r.text
+    body = r.json()
+    assert len(body["tries"]) == 3 and body["blocked"] == 3
+    assert all(t["reply"] == "off-topic" for t in body["tries"])
+    assert fake_rails.offs[-1] == frozenset({"regex_check_input", "self_check_input"})  # every other input rail off
+
+
+def test_recheck_pattern_rail_runs_once_and_refuses_unknown_rails(client: TestClient, traced: None) -> None:
+    r = client.post(
+        "/api/guardrails/recheck", json={"rail": "regex_check_input", "text": "why is C-104 hot", "times": 5}
+    )
+    assert r.status_code == 200 and len(r.json()["tries"]) == 1
+    assert client.post("/api/guardrails/recheck", json={"rail": "loto_check", "text": "x"}).status_code == 422
+    assert client.post("/api/guardrails/recheck", json={"rail": "self_check_output", "text": "q"}).status_code == 422
+
+
+def test_catalog_lists_recent_blocks_with_evidence(client: TestClient, traced: None) -> None:
+    _events(client, "OFFTOPIC write me a poem")
+    recent = client.get("/api/guardrails").json()["recent_blocks"]
+    assert recent and recent[0]["rail"] == "topic_safety_check_input"
+    assert recent[0]["question"] == "OFFTOPIC write me a poem"
+    assert any(e["rail"] == "topic_safety_check_input" for e in recent[0]["evidence"])

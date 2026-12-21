@@ -20,6 +20,7 @@ import time
 import weakref
 from collections.abc import Iterable
 from dataclasses import asdict, dataclass
+from dataclasses import replace as dataclass_replace
 from pathlib import Path
 from typing import Any, Literal
 
@@ -38,13 +39,17 @@ class Decision:
     rail: str | None = None
     reason: str | None = None
     duration_ms: int = 0
+    # Per rail that ran: the text judged, the judge prompt and raw reply, the rule applied (agent.rail_evidence).
+    evidence: tuple[dict[str, Any], ...] = ()
 
     @property
     def blocked(self) -> bool:
         return self.decision == "block"
 
     def to_dict(self) -> dict[str, Any]:
-        return asdict(self)
+        d = asdict(self)
+        d["evidence"] = list(self.evidence)
+        return d
 
 
 # One Guardrails instance per event loop. IORails keeps pooled async HTTP clients bound to the loop that first
@@ -135,6 +140,7 @@ async def _check(
     }[stage]
     with span(f"rails.{stage}", rails_off=",".join(sorted(off))) as s:
         started = time.monotonic()
+        since_ns = time.time_ns()
         engine = await _engine(off)
         result = await engine.check_async(messages, rail_types=[rail_type], tools=tools)
         blocked = result.status == RailStatus.BLOCKED
@@ -144,12 +150,14 @@ async def _check(
         rail = _rail_name(result.rail) if blocked else None
         if blocked and (not reason or reason.replace(" ", "_").startswith(rail or "-")):
             reason = REASONS.get(rail or "", reason)
+        evidence = _evidence(s, stage, messages, rail if blocked else None, result, since_ns)
         decision = Decision(
             stage,
             "block" if blocked else "allow",
             rail,
             reason if blocked else None,
             int((time.monotonic() - started) * 1000),
+            evidence,
         )
         set_attributes(
             s,
@@ -159,6 +167,40 @@ async def _check(
             duration_ms=decision.duration_ms,
         )
         return decision
+
+
+def _evidence(
+    span_: Any, stage: Stage, messages: list[dict[str, Any]], blocked_by: str | None, result: Any, since_ns: int = 0
+) -> tuple[dict[str, Any], ...]:
+    """What each rail in this check judged and why; never fails the check itself."""
+    from agent import rail_evidence
+
+    try:
+        items = rail_evidence.from_spans(span_, messages, since_ns)
+        if blocked_by and not any(e["rail"] == blocked_by for e in items):
+            items.append({"rail": blocked_by, "rule": rail_evidence.RULES.get(blocked_by)})
+        for e in items:
+            if e["rail"] == blocked_by:
+                e["decided"] = "block"
+            elif e.get("judge_model") and e.get("reply") is None:
+                e["decided"] = "stopped"  # another rail blocked first; this judge's call was cancelled
+            else:
+                e["decided"] = "allow"
+            if e["rail"] == "regex_check_input":
+                text = next((m["content"] for m in messages if m.get("role") == "user"), "")
+                e["judged_text"] = e.get("judged_text") or rail_evidence._clip(text)
+                e["match"] = rail_evidence.regex_match(text)
+            if e["rail"] == "regex_check_tool_call":
+                calls = [c for m in messages for c in m.get("tool_calls") or []]
+                args = calls[0]["function"]["arguments"] if calls else ""
+                e["judged_text"] = rail_evidence._clip(args)
+                e["match"] = rail_evidence.regex_match(args, tool=calls[0]["function"]["name"] if calls else None)
+            if e["rail"] == "tool_call_validation" and getattr(result, "tool_violations", None):
+                e["violations"] = [v.reason for v in result.tool_violations if v.reason]
+        return tuple(items)
+    except Exception as exc:  # evidence is for people; a gap in it must not change a decision
+        set_attributes(span_, evidence_error=f"{type(exc).__name__}: {exc}"[:200])
+        return ()
 
 
 # Plain-language reasons for rails whose engine reason is only the flow name.
@@ -187,6 +229,31 @@ async def check_output(question: str, answer: str, off: frozenset[str] = frozens
     return await _check("output", messages, off=off)
 
 
+RECHECKABLE = ("regex_check_input", "self_check_input", "topic_safety_check_input", "self_check_output")
+
+
+async def recheck(rail: str, text: str, answer: str | None = None, times: int = 3) -> list[dict[str, Any]]:
+    """Run one rail, alone, on the same text `times` times: makes a judge's nondeterminism visible.
+
+    Each try is a real check with every other rail of that stage switched off. Pattern rails are deterministic,
+    so they run once. Nothing is stored and no run is created.
+    """
+    if rail not in RECHECKABLE:
+        raise ValueError(f"cannot re-check {rail}; re-check works on {', '.join(RECHECKABLE)}")
+    stage = SWITCHABLE[rail][0]
+    if stage == "output" and not answer:
+        raise ValueError("self_check_output needs the answer it judged")
+    others = frozenset(n for n, (st, flow) in SWITCHABLE.items() if st == stage and flow and n != rail)
+    tries = 1 if rail.startswith("regex") else max(1, min(times, 5))
+    out = []
+    with span("rails.recheck", rail=rail, tries=tries):
+        for i in range(tries):
+            d = await (check_input(text, others) if stage == "input" else check_output(text, answer or "", others))
+            ev = next((e for e in d.evidence if e["rail"] == rail), {"rail": rail})
+            out.append({"try": i + 1, "decision": d.decision, "duration_ms": d.duration_ms, **ev})
+    return out
+
+
 async def check_tool_call(
     name: str, arguments: dict[str, Any], tools: list[dict[str, Any]], off: frozenset[str] = frozenset()
 ) -> Decision:
@@ -197,6 +264,12 @@ async def check_tool_call(
         {"role": "assistant", "content": "", "tool_calls": [call]},
     ]
     return await _check("tool_call", messages, tools, off)
+
+
+def _citation_rule() -> str:
+    from agent.rail_evidence import RULES
+
+    return RULES["citation_check"]
 
 
 def check_citations(answer: str, returned_chunk_ids: set[str]) -> Decision:
@@ -215,6 +288,19 @@ def check_citations(answer: str, returned_chunk_ids: set[str]) -> Decision:
             )
             if unknown
             else Decision("output", "allow", duration_ms=int((time.monotonic() - started) * 1000))
+        )
+        decision = dataclass_replace(
+            decision,
+            evidence=(
+                {
+                    "rail": "citation_check",
+                    "rule": _citation_rule(),
+                    "cited": sorted(cited),
+                    "returned": sorted(returned_chunk_ids),
+                    "not_returned": unknown,
+                    "decided": decision.decision,
+                },
+            ),
         )
         set_attributes(
             s,

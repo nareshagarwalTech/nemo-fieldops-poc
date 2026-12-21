@@ -97,6 +97,7 @@ A guardrail check finished (input rails, citation check, output rail). Draws a r
 | `rail` | `string` | input_rails, citation_check or output_rails, the rail that blocked, or a switched-off rail. |
 | `decision` | `"allow" \| "block" \| "skip"` | skip: the visitor switched this rail off. |
 | `reason` | `string \| null` |  |
+| `evidence` | `Record<string, unknown>[] \| null` | Per rail that ran: text judged, judge model, prompt and raw reply, the rule applied, and for pattern rails the pattern that matched. Redacted. |
 | `duration_ms` | `number` |  |
 
 ## `blocked`

@@ -14,7 +14,7 @@ import yaml
 
 from agent.rails import CONFIG_DIR, SWITCHABLE
 from app import store
-from tools.tracing import set_attributes, span
+from tools.tracing import redact, set_attributes, span
 
 JUDGE = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
@@ -148,6 +148,36 @@ def block_counts() -> tuple[dict[str, int], int]:
     return counts, runs
 
 
+def recent_blocks(limit: int = 10) -> list[dict[str, Any]]:
+    """The latest blocked runs: what was asked, which rail blocked, and the evidence the rail check recorded."""
+    with store.connect() as con:
+        rows = con.execute(
+            "SELECT r.run_id, r.kind, r.question, r.started_at, e.event FROM run_events e JOIN runs r USING (run_id) "
+            'WHERE e.event LIKE \'%"decision": "block"%\' AND e.event LIKE \'%"type": "rail_checked"%\' '
+            "ORDER BY r.started_at DESC LIMIT ?",
+            (limit,),
+        ).fetchall()
+    out = []
+    for run_id, kind, question, started, raw in rows:
+        try:
+            ev = json.loads(raw)
+        except ValueError:
+            continue
+        out.append(
+            {
+                "run_id": run_id,
+                "kind": kind,
+                "question": redact(question or ""),
+                "started_at": started,
+                "stage": ev.get("stage"),
+                "rail": ev.get("rail"),
+                "reason": ev.get("reason"),
+                "evidence": ev.get("evidence") or [],
+            }
+        )
+    return out
+
+
 def catalog() -> dict[str, Any]:
     with span("guardrails.catalog") as s:
         prompts = _prompts()
@@ -161,4 +191,6 @@ def catalog() -> dict[str, Any]:
                 item["prompt"] = prompts.get(task, "")
             controls.append(item)
         set_attributes(s, controls=len(controls), runs=runs)
-        return {"controls": controls, "runs_counted": runs}
+        recent = recent_blocks()
+        set_attributes(s, recent_blocks=len(recent))
+        return {"controls": controls, "runs_counted": runs, "recent_blocks": recent}

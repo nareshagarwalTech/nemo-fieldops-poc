@@ -1,3 +1,4 @@
+import type { RailEvidenceItem } from "../components/RailEvidence";
 import type { BlockedEvent, FieldOpsEvent, FinalAnswerEvent, StepFinishedEvent } from "../types/events";
 
 export interface TraceRow {
@@ -12,6 +13,8 @@ export interface TraceRow {
   input?: unknown;
   output?: unknown;
   stage?: string;
+  /** Rail rows: what each rail judged and why (rail_checked.evidence). */
+  evidence?: RailEvidenceItem[];
 }
 
 /** Turns the event stream into waterfall rows, in order, with start offsets from run_started. */
@@ -34,6 +37,7 @@ export function traceRows(events: FieldOpsEvent[]): TraceRow[] {
         stage: ev.stage,
         input: { stage: ev.stage },
         output: { decision: ev.decision, ...(ev.reason ? { reason: ev.reason } : {}) },
+        evidence: (ev.evidence ?? undefined) as RailEvidenceItem[] | undefined,
       });
     } else if (ev.type === "step_started") {
       const row: TraceRow = {

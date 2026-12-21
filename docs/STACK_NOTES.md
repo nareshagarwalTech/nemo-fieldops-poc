@@ -266,3 +266,22 @@ calls on 2026-12-20. Nothing here is written from memory.
   about 9 s in with `lifecycle_adapter_start_failed`. The fake Fabric in the unit tests never validated headers.
   Fix: the header is "none" when nothing is off, blank headers are dropped, and a test runs the built headers
   through Fabric's own `expand_http_headers`.
+
+## Why a rail decided: rail evidence (2026-12-21)
+- Confirmed in nemoguardrails 0.25.0: with `tracing.enabled` and `tracing.enable_content_capture: true` (config.yml),
+  IORails emits a `guardrails.rail` span per rail (`rail.name`, `guardrails.rail.input` = the messages judged) and,
+  under it, the judge's chat span with one span event per message sent (`gen_ai.system.message`, `gen_ai.user.message`)
+  and a `gen_ai.choice` event holding the raw reply. With `OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental`
+  the same content comes as JSON attributes instead; agent/rail_evidence.py reads both.
+- Verdict rules, read from the installed source: topic_safety/actions.py blocks only when
+  `reply.lower().strip() == "off-topic"`; self check input/output use llm/output_parsers.is_content_safe ("yes" or
+  "unsafe" blocks). Input rails run in parallel (`parallel: true`): when one blocks, the others' calls are cancelled,
+  so they show as "stopped" with no reply.
+- **Does not behave as expected (reported to Naresh):** IORails' AsyncWorkQueue starts its worker tasks on the first
+  `submit`, and an asyncio task keeps the contextvars of the code that created it. Every later check runs inside the
+  first caller's OpenTelemetry context, so in a long-lived process the `guardrails.*` spans of every run after the
+  first are parented under the first run's trace. Our trace view and any OTLP backend therefore file NeMo's rail spans
+  under the wrong run. Workaround in rail_evidence.from_spans: find the rail spans by the exact messages judged and by
+  start time, not by parent. Not fixed upstream in 0.25.0.
+- Re-check (`POST /api/guardrails/recheck`) on 2026-12-21: the WO-24175 post-work summary prompt was blocked by the
+  topic check 5 times out of 5, each reply "off-topic". It is a consistent false positive, not chance.

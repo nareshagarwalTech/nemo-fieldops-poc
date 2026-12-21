@@ -2,6 +2,7 @@ import { useState } from "react";
 import type { TraceRow } from "../lib/derive";
 import type { LlmInput, LlmMessage, LlmOutput } from "../lib/describe";
 import { cn } from "../lib/utils";
+import { RailEvidenceList } from "./RailEvidence";
 
 const ROLE: Record<string, string> = {
   system: "System prompt",
@@ -72,6 +73,21 @@ export function StepDetail({ row }: { row: TraceRow }) {
           {row.status === "running" ? <p className="text-xs text-slate-500">Waiting for the model…</p> : output ? (
             <Message m={{ role: "ai", content: output.text, tool_calls: output.tool_calls }} />
           ) : <p className="text-xs text-slate-500">Not recorded for this run.</p>}
+        </Section>
+      </div>
+    );
+  }
+  if (row.kind === "rail" && row.status !== "skipped") {
+    return (
+      <div className="space-y-2 rounded bg-slate-50 p-2" data-testid="step-detail">
+        <Section label="How and why the rails decided">
+          {row.evidence && row.evidence.length > 0 ? (
+            <RailEvidenceList items={row.evidence} />
+          ) : (
+            <p className="text-xs text-slate-500">
+              {row.detail ? `${row.detail} ` : ""}The judge's prompt and reply were not recorded for this run (it ran before this view existed). Run it again to see them.
+            </p>
+          )}
         </Section>
       </div>
     );

@@ -68,6 +68,7 @@ export interface RailCheckedEvent {
   rail: string;
   decision: "allow" | "block" | "skip";
   reason?: string | null;
+  evidence?: Record<string, unknown>[] | null;
   duration_ms: number;
 }
 

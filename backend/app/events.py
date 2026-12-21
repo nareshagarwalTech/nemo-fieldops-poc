@@ -104,6 +104,11 @@ class RailChecked(_Base):
     )
     decision: Literal["allow", "block", "skip"] = Field(description="skip: the visitor switched this rail off.")
     reason: str | None = None
+    evidence: list[dict[str, Any]] | None = Field(
+        default=None,
+        description="Per rail that ran: text judged, judge model, prompt and raw reply, the rule applied, and for "
+        "pattern rails the pattern that matched. Redacted.",
+    )
     duration_ms: int
 
 

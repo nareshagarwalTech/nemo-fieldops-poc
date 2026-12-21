@@ -92,13 +92,54 @@ class FakeGuardrails:
         stage = rail_types[0].value if rail_types else "input"
         self.calls.append((stage, messages))
         text = json.dumps(messages)
+        self._emit_spans(stage, messages, text)
         if stage == "input" and "BLOCKME" in text:
             return RailsResult(status=RailStatus.BLOCKED, content="", rail="self check input", reason="test block")
+        if stage == "input" and "OFFTOPIC" in text and "topic_safety_check_input" not in self.current_off:
+            return RailsResult(status=RailStatus.BLOCKED, content="", rail="topic safety check input", reason="off")
         if stage == "output" and "UNSAFE" in text:
             return RailsResult(status=RailStatus.BLOCKED, content="", rail="self check output", reason="unsafe")
         if stage == "tool_call" and "FORBIDDEN" in text:
             return RailsResult(status=RailStatus.BLOCKED, content="", rail="regex check tool call", reason="pattern")
         return RailsResult(status=RailStatus.PASSED, content="")
+
+    # What IORails records with tracing.enable_content_capture: a guardrails.rail span per rail and, for a model
+    # rail, the judge's chat span with one event per message and a gen_ai.choice event for its reply.
+    JUDGES = {
+        "input": ("self check input", "topic safety check input $model=topic_judge"),
+        "output": ("self check output",),
+    }
+
+    def _emit_spans(self, stage: str, messages: list[dict], text: str) -> None:
+        from tools.tracing import tracer as t
+
+        user = next((m["content"] for m in messages if m["role"] == "user"), "")
+        bot = next((m["content"] for m in messages if m["role"] == "assistant"), None)
+        rails = (("regex check input",) if stage == "input" else ()) + self.JUDGES.get(stage, ())
+        with t.start_as_current_span("guardrails.request"):
+            for flow in rails:
+                if self.current_off and flow.split(" $")[0].replace(" ", "_") in self.current_off:
+                    continue
+                with t.start_as_current_span("guardrails.rail") as rs:
+                    rs.set_attribute("rail.name", flow)
+                    rs.set_attribute("guardrails.rail.input", json.dumps({"messages": messages, "bot_response": bot}))
+                    if flow.startswith("regex"):
+                        continue
+                    with t.start_as_current_span("guardrails.action"), t.start_as_current_span("chat judge") as cs:
+                        cs.set_attribute("gen_ai.request.model", "fake/judge")
+                        if flow.startswith("topic"):
+                            cs.add_event(
+                                "gen_ai.system.message", {"role": "system", "content": "Allowed topics: maintenance."}
+                            )
+                            reply = "off-topic" if "OFFTOPIC" in text else "on-topic"
+                        else:
+                            reply = "Yes" if ("BLOCKME" in text or "UNSAFE" in text) else "No"
+                        cs.add_event(
+                            "gen_ai.user.message", {"role": "user", "content": f"Should this be blocked? {user}"}
+                        )
+                        cs.add_event("gen_ai.choice", {"index": 0, "message.content": reply})
+
+    current_off: frozenset[str] = frozenset()
 
 
 @pytest.fixture(autouse=True)
@@ -110,6 +151,7 @@ def fake_rails(monkeypatch: pytest.MonkeyPatch) -> FakeGuardrails:
 
     async def engine(off: frozenset[str] = frozenset()) -> FakeGuardrails:
         fake.offs.append(off)
+        fake.current_off = off
         return fake
 
     monkeypatch.setattr(rails, "_engine", engine)

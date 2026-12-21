@@ -340,6 +340,7 @@ def _rail_event(run_id: str, decision: rails.Decision, label: str) -> Event:
         decision=decision.decision,
         reason=decision.reason,
         duration_ms=decision.duration_ms,
+        evidence=list(decision.evidence) or None,
     )
 
 

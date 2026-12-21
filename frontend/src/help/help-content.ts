@@ -7,6 +7,18 @@ export interface HelpEntry {
 }
 
 export const HELP = {
+  "rail.decided": {
+    title: "What this rail decided",
+    what: "Allowed, Blocked, or Stopped early (another rail blocked first, so this one's answer was not needed).",
+    why: "Shows which rail actually stopped the request.",
+    behind: "Read from NeMo Guardrails' own trace of the check: its guardrails.rail span and the judge's model call under it.",
+  },
+  "rail.recheck": {
+    title: "Re-check",
+    what: "Runs only this rail again on the same text, up to five times, with every other rail switched off.",
+    why: "A model judge can answer the same text differently. Several tries show whether a block is stable or chance.",
+    behind: "POST /api/guardrails/recheck. Counts as one run against the rate limit; stores nothing.",
+  },
   "page.guardrails-master": {
     title: "All guardrails",
     what: "The master switch: off runs the agent with none of the seven rails below.",

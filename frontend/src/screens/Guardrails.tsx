@@ -1,6 +1,9 @@
 import { Brain, ChevronDown, Code2, Lock, ShieldCheck, Ruler, Server } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
+import { Link } from "react-router";
 import { HelpTip } from "../components/HelpTip";
+import { RailEvidenceList, type RailEvidenceItem } from "../components/RailEvidence";
+import { RAIL_TITLE } from "../lib/describe";
 import { Toggle } from "../components/ui";
 import type { HelpId } from "../help/help-content";
 import { getJson } from "../lib/api";
@@ -87,15 +90,71 @@ function ControlCard({ c, on, masterOn, onToggle }: { c: Control; on: boolean; m
   );
 }
 
+interface RecentBlock {
+  run_id: string;
+  kind: string;
+  question: string;
+  started_at: number;
+  stage: string;
+  rail: string;
+  reason: string | null;
+  evidence: RailEvidenceItem[];
+}
+
+function RecentBlocks({ blocks }: { blocks: RecentBlock[] }) {
+  const [open, setOpen] = useState<string | null>(null);
+  return (
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" data-testid="recent-blocks">
+      <div className="mb-3 flex flex-wrap items-center gap-3">
+        <span className="rounded-lg bg-red-100 p-1.5 text-red-700"><ShieldCheck className="h-4 w-4" aria-hidden /></span>
+        <h2 className="font-display text-xl font-bold uppercase tracking-wide text-ink">Recent blocks</h2>
+        <span className="text-sm text-slate-500">What was asked, which rail stopped it, and why. Open one to see the judge's prompt and reply, or re-check it.</span>
+      </div>
+      {blocks.length === 0 ? (
+        <p className="text-sm text-slate-500">No run has been blocked yet.</p>
+      ) : (
+        <ul className="divide-y divide-slate-100">
+          {blocks.map((b) => (
+            <li key={b.run_id} className="py-2">
+              <button className="flex w-full items-start gap-3 text-left" onClick={() => setOpen(open === b.run_id ? null : b.run_id)}>
+                <ChevronDown className={cn("mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition", open === b.run_id && "rotate-180")} aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm">{b.question}</span>
+                  <span className="text-xs text-slate-500">
+                    Blocked by the <b>{RAIL_TITLE[b.rail] ?? b.rail}</b> · {new Date(b.started_at * 1000).toLocaleString()} · {b.kind}
+                  </span>
+                </span>
+                <Link className="shrink-0 text-xs text-sky-700 underline" to={`/traces/${b.run_id}`} onClick={(e) => e.stopPropagation()}>
+                  Trace
+                </Link>
+              </button>
+              {open === b.run_id && (
+                <div className="ml-7 mt-2">
+                  {b.evidence.length ? (
+                    <RailEvidenceList items={b.evidence} />
+                  ) : (
+                    <p className="text-xs text-slate-500">{b.reason} The judge's prompt and reply were not recorded for this run (it ran before this view existed).</p>
+                  )}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </section>
+  );
+}
+
 export function Guardrails() {
   const { switches, setSwitch } = useRun();
   const [controls, setControls] = useState<Control[] | null>(null);
   const [runs, setRuns] = useState(0);
+  const [recent, setRecent] = useState<RecentBlock[]>([]);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    getJson<{ controls: Control[]; runs_counted: number }>("/api/guardrails")
-      .then((d) => { setControls(d.controls); setRuns(d.runs_counted); })
+    getJson<{ controls: Control[]; runs_counted: number; recent_blocks?: RecentBlock[] }>("/api/guardrails")
+      .then((d) => { setControls(d.controls); setRuns(d.runs_counted); setRecent(d.recent_blocks ?? []); })
       .catch((e: unknown) => setError(String(e)));
   }, []);
 
@@ -159,6 +218,8 @@ export function Guardrails() {
             </section>
           );
         })}
+
+      {controls && <RecentBlocks blocks={recent} />}
 
       {controls && (
         <p className="flex items-center justify-center gap-1 text-center text-xs text-slate-400">

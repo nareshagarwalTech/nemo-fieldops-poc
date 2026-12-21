@@ -479,6 +479,29 @@ def guardrails_list() -> dict[str, Any]:
     return guardrails_catalog.catalog()
 
 
+class RecheckBody(BaseModel):
+    rail: str = Field(max_length=40)
+    text: str = Field(min_length=1, max_length=4000)
+    answer: str | None = Field(default=None, max_length=8000)
+    times: int = Field(default=3, ge=1, le=5)
+
+
+@app.post("/api/guardrails/recheck", dependencies=[Depends(rate_limited)])
+async def guardrails_recheck(body: RecheckBody) -> dict[str, Any]:
+    """Re-run one rail alone on the same text a few times and return each verdict with its evidence.
+
+    Counts as one run against the rate limit. Changes nothing and stores nothing.
+    """
+    from agent import rails
+
+    try:
+        tries = await rails.recheck(body.rail, body.text, body.answer, body.times)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    blocks = sum(t["decision"] == "block" for t in tries)
+    return {"rail": body.rail, "tries": tries, "blocked": blocks, "allowed": len(tries) - blocks}
+
+
 class QueryBody(BaseModel):
     sql: str = Field(max_length=4000)
 
