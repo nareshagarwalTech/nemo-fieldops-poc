@@ -41,11 +41,16 @@ def _ts(schema: dict[str, Any]) -> str:
 
 
 def render() -> tuple[str, str]:
-    md = ["# FieldOps event schema", "",
-          "Generated from `backend/app/events.py` by `make events`. Do not edit by hand.", "",
-          "Streaming endpoints (`POST /api/ask`, `/api/alerts/{id}/investigate`, `/api/work-orders/{id}/brief`, "
-          "`/summary`) send server-sent events. Each SSE message has `event: <type>`, `id: <run_id>:<seq>` and a "
-          "JSON `data` payload below. A run ends with exactly one of `final_answer`, `blocked` or `error`.", ""]
+    md = [
+        "# FieldOps event schema",
+        "",
+        "Generated from `backend/app/events.py` by `make events`. Do not edit by hand.",
+        "",
+        "Streaming endpoints (`POST /api/ask`, `/api/alerts/{id}/investigate`, `/api/work-orders/{id}/brief`, "
+        "`/summary`) send server-sent events. Each SSE message has `event: <type>`, `id: <run_id>:<seq>` and a "
+        "JSON `data` payload below. A run ends with exactly one of `final_answer`, `blocked` or `error`.",
+        "",
+    ]
     ts = ["// Generated from backend/app/events.py by `make events`. Do not edit by hand.", ""]
     for model in EVENT_MODELS:
         schema = model.model_json_schema()
@@ -61,9 +66,13 @@ def render() -> tuple[str, str]:
         ts += ["}", ""]
         md.append("")
     union = " | ".join(m.__name__ + "Event" for m in EVENT_MODELS)
-    ts += [f"export type FieldOpsEvent = {union};", "",
-           f"export const EVENT_TYPES = [{', '.join(repr(t).replace(chr(39), chr(34)) for t in BY_TYPE)}] as const;",
-           "export type EventType = (typeof EVENT_TYPES)[number];", ""]
+    ts += [
+        f"export type FieldOpsEvent = {union};",
+        "",
+        f"export const EVENT_TYPES = [{', '.join(repr(t).replace(chr(39), chr(34)) for t in BY_TYPE)}] as const;",
+        "export type EventType = (typeof EVENT_TYPES)[number];",
+        "",
+    ]
     return "\n".join(md), "\n".join(ts)
 
 
