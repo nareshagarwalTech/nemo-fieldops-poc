@@ -51,10 +51,16 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - run: mkdir -p data/index
       - run: docker build -t fieldops:ci .
-      - name: trivy (fails on high or critical with a fix)
+      - name: trivy image vulnerabilities (fails on high or critical with a fix)
+        # Vulnerabilities only: trivy's secret rules match example service-account JSON in a third-party
+        # SDK's docstrings inside the venv (docs/SECURITY_SCANS.md). Our own files get the secret scan below.
         run: |
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
-            image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 fieldops:ci
+            image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 fieldops:ci
+      - name: trivy secret scan of the repository
+        run: |
+          docker run --rm -v "$PWD:/src:ro" aquasec/trivy:0.77.0 \
+            fs --scanners secret --exit-code 1 /src
 
   smoke-eval:
     # Six golden questions against hosted NIM with thresholds that fail the build.
