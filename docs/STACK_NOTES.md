@@ -76,6 +76,31 @@ calls on 2026-12-20. Nothing here is written from memory.
 - A one-tool run: 2 model calls + 1 tool call, ~6.4k tokens (most is the Deep Agents
   system prompt), 7-8 s wall time.
 
+### Confirmed in Phase 2 (installed 0.7.1 source and live runs, 2026-12-21)
+
+- **Adapter ID** is `nvidia.fabric.langchain.deepagents` (the short `deepagents` is rejected; available:
+  `nvidia.fabric.langchain.deepagents`, `nvidia.fabric.pi`, `nvidia.helix.compass.analyst`).
+- **Streaming** is `runtime = await Fabric().start_runtime(config, base_dir=..., streaming=True)` then
+  `stream = runtime.invoke_stream(request=RunRequest(...))`, an async iterator of raw Relay ATOF records;
+  `await stream.result()` gives the `RunResult`. It needs the `nemo-fabric[streaming]` extra (pulls
+  `nemo-fabric-collector==0.7.1`), which launches an embedded collector. Without it: `FabricConfigError: local
+  adapter streaming requires the collector`. `invoke_openai_stream` is not supported by this adapter.
+- **ATOF records** have `kind` (`scope` | `mark`), `category` (`agent` | `llm` | `tool`), `scope_category`
+  (`start` | `end`), `name` (tool name or model ID), `uuid`, `parent_uuid`, `data`. Tool start `data` is the
+  arguments; tool end `data.content[].text` is the tool's JSON output and `data.is_error` flags errors. llm end
+  `data.__nemo_relay_integrations_langchain_model_response.messages[].data.content` is the turn's text. There
+  is no token-level streaming: text arrives when each model turn ends.
+- `runtime.stop()` refuses while a stream is active; call `stream.aclose()` first.
+- **Built-in tools:** by default the model also sees Deep Agents' `ls`, `read_file`, `write_file`,
+  `edit_file`, `delete`, `glob`, `grep`, `task`. `tools=ToolsConfig(enabled=[...])` restricts them.
+  `add_mcp_server(..., allowed_tools=...)` is rejected by this adapter ("does not declare per-server MCP
+  tool-filter support").
+- **Per-run headers:** `add_mcp_server(..., custom_headers={...})` reaches the MCP server's HTTP request
+  (read in FastMCP via `ctx.request_context.request.headers`). Headers are fixed per runtime, so the API
+  starts one runtime per run.
+- **Result:** `result.to_mapping()["output"]["messages"]`; the answer is the last `role == "ai"` message
+  with content. `usage` has input, output and total tokens.
+
 ## NeMo Relay 0.11.3
 - **Where output lands:** ATIF v1.7 JSON at
   `<relay output_dir>/<runtime_id>/nemo-relay-atif-<session_id>.json`, written when the

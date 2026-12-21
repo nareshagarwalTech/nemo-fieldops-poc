@@ -721,13 +721,20 @@ name = "fieldops-backend"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
+    { name = "fastapi" },
+    { name = "httpx" },
     { name = "lancedb" },
     { name = "mcp" },
-    { name = "nemo-fabric", extra = ["deepagents", "relay"] },
+    { name = "nemo-fabric", extra = ["deepagents", "relay", "streaming"] },
     { name = "nemo-fabric-adapters-deepagents" },
     { name = "nemo-helix", extra = ["nhx-evals-sdk"] },
     { name = "nemo-relay" },
     { name = "nemoguardrails" },
+    { name = "opentelemetry-api" },
+    { name = "opentelemetry-sdk" },
+    { name = "pydantic" },
+    { name = "sse-starlette" },
+    { name = "uvicorn" },
 ]
 
 [package.dev-dependencies]
@@ -741,13 +748,20 @@ dev = [
 
 [package.metadata]
 requires-dist = [
+    { name = "fastapi", specifier = "==0.168.3" },
+    { name = "httpx", specifier = "==0.29.0" },
     { name = "lancedb", specifier = "==0.42.1" },
     { name = "mcp", specifier = "==1.30.0" },
-    { name = "nemo-fabric", extras = ["deepagents", "relay"], specifier = "==0.7.1" },
+    { name = "nemo-fabric", extras = ["deepagents", "relay", "streaming"], specifier = "==0.7.1" },
     { name = "nemo-fabric-adapters-deepagents", specifier = "==0.7.1" },
     { name = "nemo-helix", extras = ["nhx-evals-sdk"], specifier = "==0.12.1" },
     { name = "nemo-relay", specifier = "==0.11.3" },
     { name = "nemoguardrails", specifier = "==0.25.0" },
+    { name = "opentelemetry-api", specifier = "==1.45.3" },
+    { name = "opentelemetry-sdk", specifier = "==1.45.3" },
+    { name = "pydantic", specifier = "==2.14.4" },
+    { name = "sse-starlette", specifier = "==4.0.1" },
+    { name = "uvicorn", specifier = "==0.58.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -1840,6 +1854,9 @@ deepagents = [
 relay = [
     { name = "nemo-relay" },
 ]
+streaming = [
+    { name = "nemo-fabric-runtime", extra = ["streaming"] },
+]
 
 [[package]]
 name = "nemo-fabric-adapter-contract"
@@ -1888,6 +1905,18 @@ harness = [
 ]
 
 [[package]]
+name = "nemo-fabric-collector"
+version = "0.7.1"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "starlette" },
+    { name = "uvicorn" },
+]
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/a9/e4/0d0bd60f793e2fd79665ec2d22b342ad24f7959ddf348d8b5fdcf035b57c/nemo_fabric_collector-0.7.1-py3-none-any.whl", hash = "sha256:4806a0784fbd6e1f0091b4b22f74c2255cb39393f7f6dbabca7c8b12a07a1ef9", size = 18337, upload-time = "2026-12-03T04:41:16.341Z" },
+]
+
+[[package]]
 name = "nemo-fabric-evidence"
 version = "0.7.1"
 source = { registry = "https://pypi.org/simple" }
@@ -1910,6 +1939,11 @@ wheels = [
     { url = "https://files.pythonhosted.org/packages/d7/3f/800530d9b30ccad024a8c62110e37de41f8c4e4c312974076e6deea2da56/nemo_fabric_runtime-0.7.1-cp311-abi3-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:3a7f52d87d80dcb41173386aa55c9ca6a08e206ad17d37b5018f991f3a6ae621", size = 3840674, upload-time = "2026-12-03T04:41:38.185Z" },
     { url = "https://files.pythonhosted.org/packages/57/1e/104b1c27bae5b4ee95fe6a8596bb51220bcbfcee939d971adc6a7f32147e/nemo_fabric_runtime-0.7.1-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl", hash = "sha256:fcc0585e3380b8ec9e8b6c919a2b22b87deab07aa2cbdca3dff86bdd0ff5f611", size = 4093131, upload-time = "2026-12-03T04:41:55.55Z" },
     { url = "https://files.pythonhosted.org/packages/a8/a6/c24f5b5b4339ad3502dcc7c665a82b9fda2ad2f13055379eece6517a72c9/nemo_fabric_runtime-0.7.1-cp311-abi3-win_amd64.whl", hash = "sha256:f064264934ad1f3acbc931a6943fb7dd8a6b115b77cded1485125f299c7777aa", size = 4032133, upload-time = "2026-12-03T04:42:22.496Z" },
+]
+
+[package.optional-dependencies]
+streaming = [
+    { name = "nemo-fabric-collector" },
 ]
 
 [[package]]

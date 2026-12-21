@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+import shutil
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -21,4 +22,12 @@ def index_dir() -> Path:
 
 
 def cmms_path() -> Path:
-    return Path(os.environ.get("FIELDOPS_CMMS_PATH", data_dir() / "cmms.sqlite"))
+    """The working CMMS. Defaults to a copy of the seeded database under artifacts/, so drafts and approvals
+    never modify the committed seed in data/generated/. Delete the copy (make reset-cmms) to start fresh."""
+    if "FIELDOPS_CMMS_PATH" in os.environ:
+        return Path(os.environ["FIELDOPS_CMMS_PATH"])
+    working = REPO / "artifacts" / "cmms.sqlite"
+    if not working.exists():
+        working.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(data_dir() / "cmms.sqlite", working)
+    return working

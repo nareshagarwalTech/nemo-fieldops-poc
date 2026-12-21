@@ -4,13 +4,20 @@ version = "0.1.0"
 description = "FieldOps maintenance triage copilot POC on the NVIDIA NeMo stack (synthetic data only)"
 requires-python = "==3.12.*"
 dependencies = [
-  "nemo-fabric[deepagents,relay]==0.7.1",
+  "nemo-fabric[deepagents,relay,streaming]==0.7.1",
   "nemo-fabric-adapters-deepagents==0.7.1",
   "nemo-relay==0.11.3",
   "nemoguardrails==0.25.0",
   "nemo-helix[nhx-evals-sdk]==0.12.1",
   "mcp==1.30.0",
   "lancedb==0.42.1",
+    "fastapi==0.168.3",
+    "uvicorn==0.58.0",
+    "sse-starlette==4.0.1",
+    "httpx==0.29.0",
+    "opentelemetry-api==1.45.3",
+    "opentelemetry-sdk==1.45.3",
+    "pydantic==2.14.4",
 ]
 
 [dependency-groups]
@@ -44,3 +51,6 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 markers = ["live: calls hosted NIM (needs NVIDIA_API_KEY and network)"]
 addopts = "-m 'not live'"
+
+[tool.ruff.lint.flake8-bugbear]
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Header"]

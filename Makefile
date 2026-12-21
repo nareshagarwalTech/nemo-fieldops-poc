@@ -4,7 +4,7 @@ UV ?= uv
 BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
-.PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server
+.PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -16,7 +16,7 @@ test: setup
 	cd $(BACKEND) && .venv/bin/pytest -q
 
 lint:
-	cd $(BACKEND) && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy app agent tools spike
+	cd $(BACKEND) && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy app agent tools spike demo.py
 
 fmt:
 	cd $(BACKEND) && .venv/bin/ruff check --fix . && .venv/bin/ruff format .
@@ -35,3 +35,15 @@ eval-retrieval:  ## Precision@4 with and without rerank -> eval/results/precisio
 
 tools-server:  ## Run the five-tool MCP server on 127.0.0.1:8765
 	cd backend && .venv/bin/python -m tools.server
+
+api:  ## Run the API on 127.0.0.1:8077 (FIELDOPS_API_PORT) (start tools-server first)
+	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port $${FIELDOPS_API_PORT:-8077}
+
+events:  ## Regenerate docs/EVENTS.md and frontend/src/types/events.ts from backend/app/events.py
+	backend/.venv/bin/python scripts/gen_events.py
+
+live:  ## Live tests (NVIDIA_API_KEY and a running tools-server)
+	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/pytest -q -m live
+
+reset-cmms:  ## Discard drafts and approvals: the working CMMS is recopied from the seed on next use
+	rm -f artifacts/cmms.sqlite
