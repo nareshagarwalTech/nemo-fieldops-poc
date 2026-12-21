@@ -4,7 +4,8 @@ UV ?= uv
 BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
-.PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms
+.PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
+	ui-setup ui ui-test eval-rails eval-helix eval-smoke scorecard demo-runs traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -56,3 +57,38 @@ live:  ## Live tests (NVIDIA_API_KEY and a running tools-server)
 
 reset-cmms:  ## Discard drafts and approvals: the working CMMS is recopied from the seed on next use
 	rm -f artifacts/cmms.sqlite
+
+ui-setup:  ## Install the pinned frontend deps
+	cd frontend && npm ci
+
+ui:  ## Run the React app on http://127.0.0.1:5173 (proxies /api to the API on 8077)
+	cd frontend && npx vite --port 5173 --host 127.0.0.1
+
+ui-test:  ## Typecheck, unit tests, then the Playwright scene tests (needs make tools-server and make api)
+	cd frontend && npx tsc --noEmit && npx vitest run && npx playwright test
+
+eval-rails:  ## Guardrails on vs prompt-only baseline -> eval/results/rails_before_after.{json,md}
+	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/rails_eval.py
+
+eval-helix:  ## Golden set on NeMo Helix -> eval/results/helix_scorecard.json and helix/<run>/report.html
+	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/helix_eval.py
+
+eval-smoke:  ## 6-question smoke eval with thresholds (exit 1 on a miss)
+	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/helix_eval.py --smoke
+
+scorecard:  ## Fill the README scorecard from committed eval output
+	backend/.venv/bin/python scripts/fill_scorecard.py
+
+deploy:  ## Build linux/arm64, push to ECR with the git SHA tag, roll out, wait, smoke-test the live URL
+	scripts/deploy.sh
+
+rollback:  ## Redeploy an image tag already in ECR: make rollback TAG=<sha>
+	@test -n "$(TAG)" || (echo "usage: make rollback TAG=<image tag>" && exit 1)
+	scripts/deploy.sh $(TAG)
+
+smoke-live:  ## Smoke-test a live URL: make smoke-live URL=https://...
+	backend/.venv/bin/python scripts/smoke_live.py $(URL)
+
+SCENES ?= 3,4
+demo-runs:  ## Record saved replay runs (needs make tools-server and make api); SCENES=1,2,3,4
+	backend/.venv/bin/python scripts/record_demo_runs.py --scenes $(SCENES)
