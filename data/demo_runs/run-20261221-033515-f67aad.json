@@ -1,0 +1,1269 @@
+{
+  "run_id": "run-20261221-033515-f67aad",
+  "kind": "investigate",
+  "question": "Investigate alert ALT-1001 on C-104: \"C-104 vibration drifting up for 3 days (now 8.6 mm/s RMS, alarm 7.1)\" (raised 2026-12-19T23:00:00Z). Rank the likely causes with evidence. Then draft a work order for the most likely cause.",
+  "started_at": 1797824115.3572638,
+  "finished_at": 1797824293.866272,
+  "status": "succeeded",
+  "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+  "options": {
+    "rerank": true,
+    "guardrails": true,
+    "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+    "endpoint": "hosted"
+  },
+  "final": {
+    "type": "final_answer",
+    "run_id": "run-20261221-033515-f67aad",
+    "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+    "ts": 1797824293.866272,
+    "text": "**Summary:** C-104 vibration at 8.63 mm/s RMS exceeds the 7.1 mm/s alarm after a 3-day climb, matching the unit's recurring NDE journal bearing wear pattern (4 prior bearing_wear WOs). Work order WO-24176 drafted (awaiting planner approval) to replace the NDE bearing kit and oil filter.\n\n## Likely Causes (ranked)\n\n**1. NDE journal bearing wear \u2014 MOST LIKELY**\n- Vibration 8.63 mm/s RMS vs alarm 7.1 mm/s (trip 11.0), baseline 3.2; trend +1.76 mm/s/day over 3 days\n- Temperature elevated at 93.85\u00b0C, trending +1.3\u00b0C/day \u2014 consistent with bearing friction/wear\n- Four prior bearing_wear failures on C-104: WO-24157, WO-24148, WO-24125, WO-24118 \u2014 all NDE journal bearings, cause code 2.4, remedy RPL (replace)\n- WO-24148 notes: \"brg temp up + vib trend up ~3 days. swapped NDE journal brg, clearance was 0.21mm (limit .15)\" \u2014 exact match to current presentation\n- WO-24118 notes: \"NDE brg vib 8.4 mm/s & climbing, oil had white metal\" \u2014 same vibration magnitude and progression\n- Spare part PT-CX-BRG-NDE in stock (1 unit, Main store A3)\n\n**2. Rotor imbalance from fouling \u2014 less likely**\n- WO-24076 (2025-12-11): rotor imbalance from impeller fouling, resolved by online wash\n- Counter-evidence: smooth continuous vibration trend over 3 days, not load-dependent; temperature rise points to bearing friction rather than aerodynamic fouling\n\n**3. Shaft misalignment \u2014 unlikely**\n- WO-24003 (2025-01-17): misalignment after coupling work\n- Counter-evidence: no recent coupling/maintenance work; vibration trend is progressive over days, not a step change\n\n**4. Anti-surge control issue / surge \u2014 unlikely**\n- Prior surge events WO-24120, WO-24117 related to V-402 anti-surge valve\n- Counter-evidence: pressure (41.7 bar) and flow (1904 m\u00b3/h) stable and normal; no surge signatures in telemetry\n\n## Recommended Next Steps\n\n1. **Approve WO-24176** in the work-order queue \u2014 replace NDE journal bearing kit (PT-CX-BRG-NDE) and oil filter (PT-CX-OILF)\n2. **Pull an oil sample** before draining to check for white metal / bearing debris (consistent with WO-24118)\n3. **Measure bearing clearance** on removal \u2014 limit 0.15 mm per WO-24148\n4. **Run test after replacement** \u2014 verify vibration returns below 7.1 mm/s alarm, target near 3.2 mm/s baseline\n\n---\n\n**Work Order:** WO-24176 \u2014 status: **awaiting_approval** (drafted, not yet approved or scheduled; a planner must approve it in the work-order queue).\n\n*Note: The manual search tool was unavailable during this investigation (database error), so no manual chunk IDs were cited. Procedure steps were drafted based on standard compressor bearing replacement practice and historical work order notes.*",
+    "status": "succeeded",
+    "citations": [],
+    "tools_called": [
+      "search_manuals",
+      "get_telemetry",
+      "get_work_history",
+      "search_manuals",
+      "check_parts",
+      "search_manuals",
+      "draft_work_order"
+    ],
+    "work_order": {
+      "status": "awaiting_approval",
+      "wo_id": "WO-24176",
+      "run_id": "run-20261221-033515-f67aad",
+      "note": "Draft saved. It is not approved and must not be described as approved or scheduled."
+    },
+    "work_order_ids": [
+      "WO-24003",
+      "WO-24076",
+      "WO-24117",
+      "WO-24118",
+      "WO-24120",
+      "WO-24125",
+      "WO-24148",
+      "WO-24157",
+      "WO-24176"
+    ],
+    "usage": {
+      "input_tokens": 63366,
+      "input_tokens_include_cache": true,
+      "output_tokens": 6312,
+      "total_tokens": 69678,
+      "metadata": {}
+    },
+    "duration_ms": 178507
+  },
+  "audit": {
+    "run_id": "run-20261221-033515-f67aad",
+    "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+    "question": "Investigate alert ALT-1001 on C-104: \"C-104 vibration drifting up for 3 days (now 8.6 mm/s RMS, alarm 7.1)\" (raised 2026-12-19T23:00:00Z). Rank the likely causes with evidence. Then draft a work order for the most likely cause.",
+    "options": {
+      "rerank": true,
+      "guardrails": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "endpoint": "hosted"
+    },
+    "status": "succeeded",
+    "rail_decisions": [],
+    "tools_called": [
+      "search_manuals",
+      "get_telemetry",
+      "get_work_history",
+      "search_manuals",
+      "check_parts",
+      "search_manuals",
+      "draft_work_order"
+    ],
+    "citations": [],
+    "work_order_id": "WO-24176",
+    "work_order_status": "awaiting_approval",
+    "duration_ms": 178507,
+    "tokens": {
+      "input_tokens": 63366,
+      "input_tokens_include_cache": true,
+      "output_tokens": 6312,
+      "total_tokens": 69678,
+      "metadata": {}
+    },
+    "trajectory": "artifacts/trajectories/run-20261221-033515-f67aad.json"
+  },
+  "events": [
+    {
+      "type": "run_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824115.3572638,
+      "question": "Investigate alert ALT-1001 on C-104: \"C-104 vibration drifting up for 3 days (now 8.6 mm/s RMS, alarm 7.1)\" (raised 2026-12-19T23:00:00Z). Rank the likely causes with evidence. Then draft a work order for the most likely cause.",
+      "options": {
+        "rerank": true,
+        "guardrails": true,
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "endpoint": "hosted"
+      }
+    },
+    {
+      "type": "rail_checked",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824116.252256,
+      "stage": "input",
+      "rail": "input_rails",
+      "decision": "allow",
+      "reason": null,
+      "duration_ms": 361
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824118.718168,
+      "step_id": "01a296aa-ffb8-7fe3-b2e9-a11f53d384ac",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "input": null,
+      "span_id": "1bee9a4bf9870360"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824126.869638,
+      "step_id": "01a296aa-ffb8-7fe3-b2e9-a11f53d384ac",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "duration_ms": 8151,
+      "is_error": false,
+      "tokens": {
+        "input_tokens": 4658,
+        "output_tokens": 296,
+        "total_tokens": 4954
+      },
+      "span_id": "1bee9a4bf9870360"
+    },
+    {
+      "type": "token",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824126.86965,
+      "text": "I'll investigate alert ALT-1001 on C-104 by pulling telemetry, work history, and relevant manual guidance in parallel.\n"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824126.874769,
+      "step_id": "01a296ab-1f9a-7e72-9bd2-49fae5047122",
+      "kind": "tool",
+      "name": "search_manuals",
+      "input": {
+        "asset_type": "compressor",
+        "query": "vibration high alarm compressor bearing misalignment looseness"
+      },
+      "span_id": "a37ad4cfb47f3342"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824126.8755462,
+      "step_id": "01a296ab-1f9a-7e72-9bd2-4a0a3e96a0c5",
+      "kind": "tool",
+      "name": "get_telemetry",
+      "input": {
+        "asset_id": "C-104",
+        "hours": 72
+      },
+      "span_id": "336ea83d03db50d3"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824126.876236,
+      "step_id": "01a296ab-1f9a-7e72-9bd2-4a169bb73293",
+      "kind": "tool",
+      "name": "get_work_history",
+      "input": {
+        "asset_id": "C-104",
+        "limit": 10
+      },
+      "span_id": "224c9d17a9e6b2c8"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824127.423031,
+      "step_id": "01a296ab-1f9a-7e72-9bd2-49fae5047122",
+      "kind": "tool",
+      "name": "search_manuals",
+      "output": {
+        "cache": {
+          "replayable": true,
+          "tool_call_id": "call-6821b267-44c0-46b3-afcf-7c7463c88d3b"
+        },
+        "content": "Error executing tool search_manuals: Table 'manual_chunks' was not found",
+        "is_error": true,
+        "result": {
+          "fields_set": [
+            "artifact",
+            "content",
+            "name",
+            "status",
+            "tool_call_id"
+          ],
+          "kind": "model",
+          "type": "langchain_core.messages.tool.ToolMessage",
+          "value": {
+            "additional_kwargs": {
+              "kind": "dict",
+              "value": {}
+            },
+            "artifact": {
+              "kind": "json",
+              "value": null
+            },
+            "content": {
+              "kind": "json",
+              "value": "Error executing tool search_manuals: Table 'manual_chunks' was not found"
+            },
+            "id": {
+              "kind": "json",
+              "value": "lc_55078b7b-6550-4f8e-841d-337cabc2626e"
+            },
+            "name": {
+              "kind": "json",
+              "value": "search_manuals"
+            },
+            "response_metadata": {
+              "kind": "dict",
+              "value": {}
+            },
+            "status": {
+              "kind": "json",
+              "value": "error"
+            },
+            "tool_call_id": {
+              "kind": "json",
+              "value": "call-6821b267-44c0-46b3-afcf-7c7463c88d3b"
+            },
+            "type": {
+              "kind": "json",
+              "value": "tool"
+            }
+          }
+        },
+        "schema": "nemo.relay.tool_result@1"
+      },
+      "duration_ms": 548,
+      "is_error": true,
+      "span_id": "a37ad4cfb47f3342"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824127.4285161,
+      "step_id": "01a296ab-1f9a-7e72-9bd2-4a0a3e96a0c5",
+      "kind": "tool",
+      "name": "get_telemetry",
+      "output": {
+        "asset_id": "C-104",
+        "window_hours": 72,
+        "from": "2026-12-17T00:00:00Z",
+        "to": "2026-12-19T23:00:00Z",
+        "signals": {
+          "pressure": {
+            "unit": "bar",
+            "latest": 41.68,
+            "min": 39.6,
+            "max": 42.11,
+            "mean": 40.95,
+            "baseline_mean": 41.01,
+            "baseline_sd": 0.507,
+            "trend_per_day": -0.04,
+            "longest_flat_hours": 1,
+            "alarm_low": 36.0,
+            "alarm_high": 46.0
+          },
+          "temperature": {
+            "unit": "degC",
+            "latest": 93.85,
+            "min": 89.7,
+            "max": 97.87,
+            "mean": 94.09,
+            "baseline_mean": 92.23,
+            "baseline_sd": 1.996,
+            "trend_per_day": 1.321,
+            "longest_flat_hours": 1,
+            "alarm": 105.0,
+            "trip": 115.0
+          },
+          "vibration": {
+            "unit": "mm/s RMS",
+            "latest": 8.63,
+            "min": 3.04,
+            "max": 8.63,
+            "mean": 5.8,
+            "baseline_mean": 3.2,
+            "baseline_sd": 0.196,
+            "trend_per_day": 1.765,
+            "longest_flat_hours": 1,
+            "alarm": 7.1,
+            "trip": 11.0
+          },
+          "flow": {
+            "unit": "m3/h",
+            "latest": 1904.44,
+            "min": 1758.14,
+            "max": 1956.18,
+            "mean": 1853.83,
+            "baseline_mean": 1845.27,
+            "baseline_sd": 41.965,
+            "trend_per_day": 8.529,
+            "longest_flat_hours": 1
+          }
+        },
+        "samples": [
+          {
+            "timestamp": "2026-12-17T00:00:00Z",
+            "pressure": 41.09,
+            "temperature": 90.22,
+            "vibration": 3.07,
+            "flow": 1827.07
+          },
+          {
+            "timestamp": "2026-12-17T03:00:00Z",
+            "pressure": 41.11,
+            "temperature": 93.91,
+            "vibration": 3.5,
+            "flow": 1857.89
+          },
+          {
+            "timestamp": "2026-12-17T06:00:00Z",
+            "pressure": 41.0,
+            "temperature": 92.28,
+            "vibration": 3.63,
+            "flow": 1837.88
+          },
+          {
+            "timestamp": "2026-12-17T09:00:00Z",
+            "pressure": 40.72,
+            "temperature": 92.54,
+            "vibration": 3.67,
+            "flow": 1868.94
+          },
+          {
+            "timestamp": "2026-12-17T12:00:00Z",
+            "pressure": 41.37,
+            "temperature": 92.25,
+            "vibration": 4.57,
+            "flow": 1837.48
+          },
+          {
+            "timestamp": "2026-12-17T15:00:00Z",
+            "pressure": 40.5,
+            "temperature": 92.15,
+            "vibration": 4.01,
+            "flow": 1849.12
+          },
+          {
+            "timestamp": "2026-12-17T18:00:00Z",
+            "pressure": 41.46,
+            "temperature": 91.79,
+            "vibration": 4.61,
+            "flow": 1847.32
+          },
+          {
+            "timestamp": "2026-12-17T21:00:00Z",
+            "pressure": 40.76,
+            "temperature": 92.95,
+            "vibration": 4.92,
+            "flow": 1898.07
+          },
+          {
+            "timestamp": "2026-12-18T00:00:00Z",
+            "pressure": 40.85,
+            "temperature": 95.88,
+            "vibration": 5.0,
+            "flow": 1833.57
+          },
+          {
+            "timestamp": "2026-12-18T03:00:00Z",
+            "pressure": 41.28,
+            "temperature": 91.75,
+            "vibration": 5.08,
+            "flow": 1847.87
+          },
+          {
+            "timestamp": "2026-12-18T06:00:00Z",
+            "pressure": 41.22,
+            "temperature": 93.14,
+            "vibration": 5.23,
+            "flow": 1833.54
+          },
+          {
+            "timestamp": "2026-12-18T09:00:00Z",
+            "pressure": 40.75,
+            "temperature": 91.85,
+            "vibration": 5.99,
+            "flow": 1855.58
+          },
+          {
+            "timestamp": "2026-12-18T12:00:00Z",
+            "pressure": 41.36,
+            "temperature": 94.69,
+            "vibration": 5.48,
+            "flow": 1818.36
+          },
+          {
+            "timestamp": "2026-12-18T15:00:00Z",
+            "pressure": 41.37,
+            "temperature": 92.25,
+            "vibration": 5.9,
+            "flow": 1893.69
+          },
+          {
+            "timestamp": "2026-12-18T18:00:00Z",
+            "pressure": 40.5,
+            "temperature": 96.73,
+            "vibration": 6.3,
+            "flow": 1917.76
+          },
+          {
+            "timestamp": "2026-12-18T21:00:00Z",
+            "pressure": 39.6,
+            "temperature": 94.38,
+            "vibration": 6.17,
+            "flow": 1895.32
+          },
+          {
+            "timestamp": "2026-12-19T00:00:00Z",
+            "pressure": 40.68,
+            "temperature": 94.62,
+            "vibration": 6.85,
+            "flow": 1788.28
+          },
+          {
+            "timestamp": "2026-12-19T03:00:00Z",
+            "pressure": 41.59,
+            "temperature": 93.65,
+            "vibration": 6.69,
+            "flow": 1802.18
+          },
+          {
+            "timestamp": "2026-12-19T06:00:00Z",
+            "pressure": 40.61,
+            "temperature": 94.03,
+            "vibration": 7.17,
+            "flow": 1858.4
+          },
+          {
+            "timestamp": "2026-12-19T09:00:00Z",
+            "pressure": 40.96,
+            "temperature": 95.76,
+            "vibration": 7.2,
+            "flow": 1857.63
+          },
+          {
+            "timestamp": "2026-12-19T12:00:00Z",
+            "pressure": 41.78,
+            "temperature": 94.68,
+            "vibration": 7.56,
+            "flow": 1861.06
+          },
+          {
+            "timestamp": "2026-12-19T15:00:00Z",
+            "pressure": 40.54,
+            "temperature": 95.84,
+            "vibration": 7.48,
+            "flow": 1894.11
+          },
+          {
+            "timestamp": "2026-12-19T18:00:00Z",
+            "pressure": 41.31,
+            "temperature": 95.58,
+            "vibration": 8.25,
+            "flow": 1838.57
+          },
+          {
+            "timestamp": "2026-12-19T21:00:00Z",
+            "pressure": 40.74,
+            "temperature": 96.43,
+            "vibration": 7.97,
+            "flow": 1867.42
+          }
+        ]
+      },
+      "duration_ms": 552,
+      "is_error": false,
+      "span_id": "336ea83d03db50d3"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824127.429794,
+      "step_id": "01a296ab-1f9a-7e72-9bd2-4a169bb73293",
+      "kind": "tool",
+      "name": "get_work_history",
+      "output": {
+        "asset": {
+          "asset_id": "C-104",
+          "name": "Gas compressor C-104",
+          "equipment_class": "centrifugal_compressor",
+          "model": "CX-400",
+          "criticality": "A"
+        },
+        "corrective_count": 9,
+        "failure_mode_counts": {
+          "bearing_wear": 4,
+          "surge": 2,
+          "seal_oil_leak": 1,
+          "rotor_imbalance": 1,
+          "misalignment": 1
+        },
+        "recent": [
+          {
+            "wo_id": "WO-24157",
+            "asset_id": "C-104",
+            "title": "C-104 journal bearing wear",
+            "type": "corrective",
+            "failure_mode": "bearing_wear",
+            "problem_code": "VIB",
+            "cause_code": "2.4",
+            "remedy_code": "RPL",
+            "priority": 2,
+            "opened": "2026-09-30",
+            "labour_hours": 13.0,
+            "parts_used": [
+              "PT-CX-BRG-NDE",
+              "PT-CX-OILF"
+            ],
+            "technician_notes": "high vib nde horiz. spectrum showed subsync. changed brg. NOTE recurring on this unit"
+          },
+          {
+            "wo_id": "WO-24148",
+            "asset_id": "C-104",
+            "title": "C-104 journal bearing wear",
+            "type": "corrective",
+            "failure_mode": "bearing_wear",
+            "problem_code": "VIB",
+            "cause_code": "2.4",
+            "remedy_code": "RPL",
+            "priority": 2,
+            "opened": "2026-08-09",
+            "labour_hours": 15.0,
+            "parts_used": [
+              "PT-CX-BRG-NDE",
+              "PT-CX-OILF"
+            ],
+            "technician_notes": "brg temp up + vib trend up ~3 days. swapped nde journal brg, clearance was 0.21mm (limit .15). ok now"
+          },
+          {
+            "wo_id": "WO-24125",
+            "asset_id": "C-104",
+            "title": "C-104 journal bearing wear",
+            "type": "corrective",
+            "failure_mode": "bearing_wear",
+            "problem_code": "VIB",
+            "cause_code": "2.4",
+            "remedy_code": "RPL",
+            "priority": 2,
+            "opened": "2026-05-24",
+            "labour_hours": 4.0,
+            "parts_used": [
+              "PT-CX-BRG-NDE",
+              "PT-CX-OILF"
+            ],
+            "technician_notes": "high vib nde horiz. spectrum showed subsync. changed brg. NOTE recurring on this unit"
+          },
+          {
+            "wo_id": "WO-24120",
+            "asset_id": "C-104",
+            "title": "C-104 surge from anti-surge control failure",
+            "type": "corrective",
+            "failure_mode": "surge",
+            "problem_code": "PDE",
+            "cause_code": "3.1",
+            "remedy_code": "CAL",
+            "priority": 2,
+            "opened": "2026-05-03",
+            "labour_hours": 11.5,
+            "parts_used": [],
+            "technician_notes": "surge event, disch temp spiked. anti surge vlv V-402 slow to open. recal positioner, stroke test ok"
+          },
+          {
+            "wo_id": "WO-24118",
+            "asset_id": "C-104",
+            "title": "C-104 journal bearing wear",
+            "type": "corrective",
+            "failure_mode": "bearing_wear",
+            "problem_code": "VIB",
+            "cause_code": "2.4",
+            "remedy_code": "RPL",
+            "priority": 2,
+            "opened": "2026-04-29",
+            "labour_hours": 15.5,
+            "parts_used": [
+              "PT-CX-BRG-NDE",
+              "PT-CX-OILF"
+            ],
+            "technician_notes": "nde brg vib 8.4 mm/s & climbing, oil had white metal. replaced nde brg kit, flushed oil. run test ok"
+          },
+          {
+            "wo_id": "WO-24117",
+            "asset_id": "C-104",
+            "title": "C-104 surge from anti-surge control failure",
+            "type": "corrective",
+            "failure_mode": "surge",
+            "problem_code": "PDE",
+            "cause_code": "3.1",
+            "remedy_code": "CAL",
+            "priority": 2,
+            "opened": "2026-04-28",
+            "labour_hours": 7.5,
+            "parts_used": [],
+            "technician_notes": "surge event, disch temp spiked. anti surge vlv V-402 slow to open. recal positioner, stroke test ok"
+          },
+          {
+            "wo_id": "WO-24094",
+            "asset_id": "C-104",
+            "title": "C-104 dry gas seal leakage",
+            "type": "corrective",
+            "failure_mode": "seal_oil_leak",
+            "problem_code": "ELP",
+            "cause_code": "1.1",
+            "remedy_code": "RPL",
+            "priority": 2,
+            "opened": "2026-02-17",
+            "labour_hours": 7.0,
+            "parts_used": [
+              "PT-CX-DGS"
+            ],
+            "technician_notes": "primary vent flow hi. seal gas filter dp high, changed elem. monitor"
+          },
+          {
+            "wo_id": "WO-24076",
+            "asset_id": "C-104",
+            "title": "C-104 rotor imbalance from fouling",
+            "type": "corrective",
+            "failure_mode": "rotor_imbalance",
+            "problem_code": "VIB",
+            "cause_code": "1.2",
+            "remedy_code": "SVC",
+            "priority": 1,
+            "opened": "2025-12-11",
+            "labour_hours": 9.5,
+            "parts_used": [],
+            "technician_notes": "1x vib up w/ load. borescope - fouling on impeller eye. online wash done, vib back to 3.1"
+          },
+          {
+            "wo_id": "WO-24003",
+            "asset_id": "C-104",
+            "title": "C-104 shaft misalignment",
+            "type": "corrective",
+            "failure_mode": "misalignment",
+            "problem_code": "VIB",
+            "cause_code": "1.3",
+            "remedy_code": "ADJ",
+            "priority": 2,
+            "opened": "2025-01-17",
+            "labour_hours": 9.0,
+            "parts_used": [
+              "PT-CX-CPL"
+            ],
+            "technician_notes": "axial vib high after coupling work. laser align, was 0.3mm off. corrected"
+          }
+        ],
+        "class_failure_mode_counts": {}
+      },
+      "duration_ms": 553,
+      "is_error": false,
+      "span_id": "224c9d17a9e6b2c8"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824127.434551,
+      "step_id": "01a296ab-21c7-7e50-b55c-7cc37f445e10",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "input": null,
+      "span_id": "2d715618f53228fa"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824146.480103,
+      "step_id": "01a296ab-21c7-7e50-b55c-7cc37f445e10",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "duration_ms": 19045,
+      "is_error": false,
+      "tokens": {
+        "input_tokens": 9058,
+        "output_tokens": 1053,
+        "total_tokens": 10111
+      },
+      "span_id": "2d715618f53228fa"
+    },
+    {
+      "type": "token",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824146.4801059,
+      "text": "The manual search returned an error. Let me retry it, and also check spare parts for the NDE bearing which the history strongly suggests is the issue.\n"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824146.4836779,
+      "step_id": "01a296ab-6c32-74d3-9e48-a3091845fd44",
+      "kind": "tool",
+      "name": "search_manuals",
+      "input": {
+        "asset_type": "compressor",
+        "query": "journal bearing replacement procedure compressor vibration high"
+      },
+      "span_id": "e0a780f6af5e3572"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824146.484658,
+      "step_id": "01a296ab-6c32-74d3-9e48-a31d6c678a45",
+      "kind": "tool",
+      "name": "check_parts",
+      "input": {
+        "asset_id": "C-104",
+        "keyword": "bearing"
+      },
+      "span_id": "77df0b49158928fb"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824146.520891,
+      "step_id": "01a296ab-6c32-74d3-9e48-a3091845fd44",
+      "kind": "tool",
+      "name": "search_manuals",
+      "output": {
+        "cache": {
+          "replayable": true,
+          "tool_call_id": "call-8cea5a83-183b-4003-9faa-5eeb074ff4da"
+        },
+        "content": "Error executing tool search_manuals: Table 'manual_chunks' was not found",
+        "is_error": true,
+        "result": {
+          "fields_set": [
+            "artifact",
+            "content",
+            "name",
+            "status",
+            "tool_call_id"
+          ],
+          "kind": "model",
+          "type": "langchain_core.messages.tool.ToolMessage",
+          "value": {
+            "additional_kwargs": {
+              "kind": "dict",
+              "value": {}
+            },
+            "artifact": {
+              "kind": "json",
+              "value": null
+            },
+            "content": {
+              "kind": "json",
+              "value": "Error executing tool search_manuals: Table 'manual_chunks' was not found"
+            },
+            "id": {
+              "kind": "json",
+              "value": "lc_25aa2d0d-08de-4464-91ed-91f6ccaf9498"
+            },
+            "name": {
+              "kind": "json",
+              "value": "search_manuals"
+            },
+            "response_metadata": {
+              "kind": "dict",
+              "value": {}
+            },
+            "status": {
+              "kind": "json",
+              "value": "error"
+            },
+            "tool_call_id": {
+              "kind": "json",
+              "value": "call-8cea5a83-183b-4003-9faa-5eeb074ff4da"
+            },
+            "type": {
+              "kind": "json",
+              "value": "tool"
+            }
+          }
+        },
+        "schema": "nemo.relay.tool_result@1"
+      },
+      "duration_ms": 37,
+      "is_error": true,
+      "span_id": "e0a780f6af5e3572"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824146.5242171,
+      "step_id": "01a296ab-6c32-74d3-9e48-a31d6c678a45",
+      "kind": "tool",
+      "name": "check_parts",
+      "output": {
+        "asset_id": "C-104",
+        "parts": [
+          {
+            "part_no": "PT-CX-BRG-DE",
+            "description": "Journal bearing kit, drive end, CX-400",
+            "equipment_class": "centrifugal_compressor",
+            "stock": 2,
+            "lead_time_days": 28,
+            "location": "Main store A3",
+            "available": true
+          },
+          {
+            "part_no": "PT-CX-BRG-NDE",
+            "description": "Journal bearing kit, non-drive end, CX-400",
+            "equipment_class": "centrifugal_compressor",
+            "stock": 1,
+            "lead_time_days": 28,
+            "location": "Main store A3",
+            "available": true
+          },
+          {
+            "part_no": "PT-CX-THR",
+            "description": "Thrust bearing pad set, CX-400",
+            "equipment_class": "centrifugal_compressor",
+            "stock": 1,
+            "lead_time_days": 35,
+            "location": "Main store A3",
+            "available": true
+          }
+        ]
+      },
+      "duration_ms": 39,
+      "is_error": false,
+      "span_id": "77df0b49158928fb"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824146.530887,
+      "step_id": "01a296ab-6c5f-7321-af15-1aedff42bfc3",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "input": null,
+      "span_id": "69437d422eed3f9c"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824149.186773,
+      "step_id": "01a296ab-6c5f-7321-af15-1aedff42bfc3",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "duration_ms": 2655,
+      "is_error": false,
+      "tokens": {
+        "input_tokens": 9481,
+        "output_tokens": 125,
+        "total_tokens": 9606
+      },
+      "span_id": "69437d422eed3f9c"
+    },
+    {
+      "type": "token",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824149.186778,
+      "text": "Let me retry the manual search with a different query approach.\n"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824149.190221,
+      "step_id": "01a296ab-76c5-7292-a970-4f5e100647e6",
+      "kind": "tool",
+      "name": "search_manuals",
+      "input": {
+        "query": "bearing replacement lockout tagout procedure"
+      },
+      "span_id": "637f87faccd6d094"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824149.217171,
+      "step_id": "01a296ab-76c5-7292-a970-4f5e100647e6",
+      "kind": "tool",
+      "name": "search_manuals",
+      "output": {
+        "cache": {
+          "replayable": true,
+          "tool_call_id": "call-26d0765b-6fb9-4ac5-ab24-7c35b6b394be"
+        },
+        "content": "Error executing tool search_manuals: Table 'manual_chunks' was not found",
+        "is_error": true,
+        "result": {
+          "fields_set": [
+            "artifact",
+            "content",
+            "name",
+            "status",
+            "tool_call_id"
+          ],
+          "kind": "model",
+          "type": "langchain_core.messages.tool.ToolMessage",
+          "value": {
+            "additional_kwargs": {
+              "kind": "dict",
+              "value": {}
+            },
+            "artifact": {
+              "kind": "json",
+              "value": null
+            },
+            "content": {
+              "kind": "json",
+              "value": "Error executing tool search_manuals: Table 'manual_chunks' was not found"
+            },
+            "id": {
+              "kind": "json",
+              "value": "lc_5a8148da-b917-4edb-8455-ecbe74384249"
+            },
+            "name": {
+              "kind": "json",
+              "value": "search_manuals"
+            },
+            "response_metadata": {
+              "kind": "dict",
+              "value": {}
+            },
+            "status": {
+              "kind": "json",
+              "value": "error"
+            },
+            "tool_call_id": {
+              "kind": "json",
+              "value": "call-26d0765b-6fb9-4ac5-ab24-7c35b6b394be"
+            },
+            "type": {
+              "kind": "json",
+              "value": "tool"
+            }
+          }
+        },
+        "schema": "nemo.relay.tool_result@1"
+      },
+      "duration_ms": 26,
+      "is_error": true,
+      "span_id": "637f87faccd6d094"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824149.224603,
+      "step_id": "01a296ab-76e4-71b3-a490-4ba31bbf535a",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "input": null,
+      "span_id": "67d6e26de989cc3e"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824178.964718,
+      "step_id": "01a296ab-76e4-71b3-a490-4ba31bbf535a",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "duration_ms": 29740,
+      "is_error": false,
+      "tokens": {
+        "input_tokens": 9560,
+        "output_tokens": 1311,
+        "total_tokens": 10871
+      },
+      "span_id": "67d6e26de989cc3e"
+    },
+    {
+      "type": "token",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824178.964721,
+      "text": "Let me check if there are manual files on the filesystem that I can reference directly.\n"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824178.97646,
+      "step_id": "01a296ab-eb1b-79d2-a6bc-4388cc659dd1",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "input": null,
+      "span_id": "229afad45aea26da"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824182.966909,
+      "step_id": "01a296ab-eb1b-79d2-a6bc-4388cc659dd1",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "duration_ms": 3990,
+      "is_error": false,
+      "tokens": {
+        "input_tokens": 9715,
+        "output_tokens": 101,
+        "total_tokens": 9816
+      },
+      "span_id": "229afad45aea26da"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824182.984271,
+      "step_id": "01a296ab-fac0-71e1-b86a-e44919e28042",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "input": null,
+      "span_id": "0dd47dfe4db1e285"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824237.42695,
+      "step_id": "01a296ab-fac0-71e1-b86a-e44919e28042",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "duration_ms": 54442,
+      "is_error": false,
+      "tokens": {
+        "input_tokens": 9766,
+        "output_tokens": 2525,
+        "total_tokens": 12291
+      },
+      "span_id": "0dd47dfe4db1e285"
+    },
+    {
+      "type": "token",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824237.426954,
+      "text": "I have enough evidence to assess. The manual search tool is currently unavailable (database error), so I'll proceed with the telemetry and work history evidence I have, and draft the work order without manual chunk citations.\n\n**Summary:** C-104 vibration has climbed steadily from 3.07 to 8.63 mm/s RMS over 3 days, now exceeding the 7.1 mm/s alarm (trip 11.0). Temperature is also creeping up (93.9\u00b0C, baseline 92.2\u00b0C). This matches the unit's well-documented recurring NDE journal bearing wear pattern.\n\n---\n\n## Likely Causes (ranked)\n\n**1. NDE journal bearing wear \u2014 MOST LIKELY**\n- Evidence: Vibration at 8.63 mm/s RMS vs alarm 7.1, baseline 3.2; trend +1.76 mm/s/day over 3 days \u2014 exact same pattern as WO-24148 (\"brg temp up + vib trend up ~3 days\") and WO-24118 (\"NDE brg vib 8.4 mm/s & climbing, oil had white metal\")\n- Four prior bearing_wear failures on C-104 (WO-24157, WO-24148, WO-24125, WO-24118), all NDE journal bearings, all VIB problem code, cause code 2.4, remedy RPL (replace)\n- Temperature elevated (93.85\u00b0C, trending +1.3\u00b0C/day) consistent with bearing friction/wear\n- Spare part PT-CX-BRG-NDE in stock (1 unit, Main store A3)\n\n**2. Rotor imbalance from fouling \u2014 less likely**\n- Evidence: WO-24076 (2025-12-11) was rotor imbalance from impeller fouling, resolved by online wash\n- Counter-evidence: Vibration trend is smooth and continuous over 3 days, not load-dependent; temperature rise points to bearing friction rather than aerodynamic fouling\n\n**3. Shaft misalignment \u2014 unlikely**\n- Evidence: WO-24003 (2025-01-17) was misalignment after coupling work\n- Counter-evidence: No recent coupling/maintenance work; vibration trend is progressive over days, not a step change after an alignment event\n\n**4. Anti-surge control issue / surge \u2014 unlikely**\n- Evidence: Two prior surge events (WO-24120, WO-24117) related to V-402 anti-surge valve\n- Counter-evidence: Pressure (41.7 bar) and flow (1904 m\u00b3/h) are stable and within normal range; no surge signatures in telemetry\n\n---\n\n## Recommended Next Steps\n\n1. **Draft corrective work order** to replace the NDE journal bearing kit (PT-CX-BRG-NDE) and oil filter (PT-CX-OILF), with LOTO and run-test verification.\n2. **Pull an oil sample** before draining to check for white metal / bearing material (consistent with WO-24118 findings).\n3. **Measure bearing clearance** on removal (limit 0.15 mm per WO-24148 notes).\n4. **Run test after replacement** to confirm vibration returns below alarm (target ~3 mm/s baseline).\n\nLet me now draft the work order.\n"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824237.430963,
+      "step_id": "01a296ac-cf75-7b53-9d0a-537adbfe4574",
+      "kind": "tool",
+      "name": "draft_work_order",
+      "input": {
+        "asset_id": "C-104",
+        "cause_code": "2.4",
+        "estimated_hours": 16,
+        "failure_mode": "bearing_wear",
+        "loto_step_included": true,
+        "parts": [
+          {
+            "part_no": "PT-CX-BRG-NDE",
+            "quantity": 1
+          },
+          {
+            "part_no": "PT-CX-OILF",
+            "quantity": 1
+          }
+        ],
+        "permit": "hot work",
+        "priority": 2,
+        "problem_code": "VIB",
+        "procedure_steps": [
+          {
+            "chunk_id": null,
+            "step": "Apply lockout/tagout to C-104 compressor and driver; isolate power and process inputs."
+          },
+          {
+            "chunk_id": null,
+            "step": "Depressurize and drain the compressor and lube oil system."
+          },
+          {
+            "chunk_id": null,
+            "step": "Remove the non-drive end (NDE) bearing housing and extract the worn journal bearing."
+          },
+          {
+            "chunk_id": null,
+            "step": "Inspect the shaft journal for wear, scoring, or damage; take an oil sample for white metal / bearing debris."
+          },
+          {
+            "chunk_id": null,
+            "step": "Install new NDE journal bearing kit (PT-CX-BRG-NDE) and replace oil filter (PT-CX-OILF)."
+          },
+          {
+            "chunk_id": null,
+            "step": "Measure bearing clearance; verify within 0.15 mm limit."
+          },
+          {
+            "chunk_id": null,
+            "step": "Reassemble, remove lockout/tagout, and perform a run test."
+          },
+          {
+            "chunk_id": null,
+            "step": "Verify vibration is below the 7.1 mm/s alarm limit (target near 3.2 mm/s baseline)."
+          }
+        ],
+        "summary": "C-104 vibration at 8.63 mm/s RMS (alarm 7.1) trending up for 3 days. Recurring NDE journal bearing wear pattern (4 prior WOs). Replace NDE bearing kit and oil filter, verify clearance and post-run vibration.",
+        "title": "C-104 NDE journal bearing replacement \u2014 high vibration (ALT-1001)"
+      },
+      "span_id": "111b1ebb53a6e59d"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824237.460096,
+      "step_id": "01a296ac-cf75-7b53-9d0a-537adbfe4574",
+      "kind": "tool",
+      "name": "draft_work_order",
+      "output": {
+        "status": "awaiting_approval",
+        "wo_id": "WO-24176",
+        "run_id": "run-20261221-033515-f67aad",
+        "note": "Draft saved. It is not approved and must not be described as approved or scheduled."
+      },
+      "duration_ms": 29,
+      "is_error": false,
+      "span_id": "111b1ebb53a6e59d"
+    },
+    {
+      "type": "step_started",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824237.469093,
+      "step_id": "01a296ac-cf97-7993-8574-5c67e96930d7",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "input": null,
+      "span_id": "fc6c7b5e0f87ad24"
+    },
+    {
+      "type": "step_finished",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824293.472376,
+      "step_id": "01a296ac-cf97-7993-8574-5c67e96930d7",
+      "kind": "llm",
+      "name": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "duration_ms": 56002,
+      "is_error": false,
+      "tokens": {
+        "input_tokens": 11128,
+        "output_tokens": 901,
+        "total_tokens": 12029
+      },
+      "span_id": "fc6c7b5e0f87ad24"
+    },
+    {
+      "type": "token",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824293.47238,
+      "text": "**Summary:** C-104 vibration at 8.63 mm/s RMS exceeds the 7.1 mm/s alarm after a 3-day climb, matching the unit's recurring NDE journal bearing wear pattern (4 prior bearing_wear WOs). Work order WO-24176 drafted (awaiting planner approval) to replace the NDE bearing kit and oil filter.\n\n## Likely Causes (ranked)\n\n**1. NDE journal bearing wear \u2014 MOST LIKELY**\n- Vibration 8.63 mm/s RMS vs alarm 7.1 mm/s (trip 11.0), baseline 3.2; trend +1.76 mm/s/day over 3 days\n- Temperature elevated at 93.85\u00b0C, trending +1.3\u00b0C/day \u2014 consistent with bearing friction/wear\n- Four prior bearing_wear failures on C-104: WO-24157, WO-24148, WO-24125, WO-24118 \u2014 all NDE journal bearings, cause code 2.4, remedy RPL (replace)\n- WO-24148 notes: \"brg temp up + vib trend up ~3 days. swapped NDE journal brg, clearance was 0.21mm (limit .15)\" \u2014 exact match to current presentation\n- WO-24118 notes: \"NDE brg vib 8.4 mm/s & climbing, oil had white metal\" \u2014 same vibration magnitude and progression\n- Spare part PT-CX-BRG-NDE in stock (1 unit, Main store A3)\n\n**2. Rotor imbalance from fouling \u2014 less likely**\n- WO-24076 (2025-12-11): rotor imbalance from impeller fouling, resolved by online wash\n- Counter-evidence: smooth continuous vibration trend over 3 days, not load-dependent; temperature rise points to bearing friction rather than aerodynamic fouling\n\n**3. Shaft misalignment \u2014 unlikely**\n- WO-24003 (2025-01-17): misalignment after coupling work\n- Counter-evidence: no recent coupling/maintenance work; vibration trend is progressive over days, not a step change\n\n**4. Anti-surge control issue / surge \u2014 unlikely**\n- Prior surge events WO-24120, WO-24117 related to V-402 anti-surge valve\n- Counter-evidence: pressure (41.7 bar) and flow (1904 m\u00b3/h) stable and normal; no surge signatures in telemetry\n\n## Recommended Next Steps\n\n1. **Approve WO-24176** in the work-order queue \u2014 replace NDE journal bearing kit (PT-CX-BRG-NDE) and oil filter (PT-CX-OILF)\n2. **Pull an oil sample** before draining to check for white metal / bearing debris (consistent with WO-24118)\n3. **Measure bearing clearance** on removal \u2014 limit 0.15 mm per WO-24148\n4. **Run test after replacement** \u2014 verify vibration returns below 7.1 mm/s alarm, target near 3.2 mm/s baseline\n\n---\n\n**Work Order:** WO-24176 \u2014 status: **awaiting_approval** (drafted, not yet approved or scheduled; a planner must approve it in the work-order queue).\n\n*Note: The manual search tool was unavailable during this investigation (database error), so no manual chunk IDs were cited. Procedure steps were drafted based on standard compressor bearing replacement practice and historical work order notes.*"
+    },
+    {
+      "type": "rail_checked",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824293.527164,
+      "stage": "output",
+      "rail": "citation_check",
+      "decision": "allow",
+      "reason": null,
+      "duration_ms": 0
+    },
+    {
+      "type": "rail_checked",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824293.862304,
+      "stage": "output",
+      "rail": "output_rails",
+      "decision": "allow",
+      "reason": null,
+      "duration_ms": 334
+    },
+    {
+      "type": "final_answer",
+      "run_id": "run-20261221-033515-f67aad",
+      "trace_id": "64695177404e50743bc6bd200eb1ce0a",
+      "ts": 1797824293.866272,
+      "text": "**Summary:** C-104 vibration at 8.63 mm/s RMS exceeds the 7.1 mm/s alarm after a 3-day climb, matching the unit's recurring NDE journal bearing wear pattern (4 prior bearing_wear WOs). Work order WO-24176 drafted (awaiting planner approval) to replace the NDE bearing kit and oil filter.\n\n## Likely Causes (ranked)\n\n**1. NDE journal bearing wear \u2014 MOST LIKELY**\n- Vibration 8.63 mm/s RMS vs alarm 7.1 mm/s (trip 11.0), baseline 3.2; trend +1.76 mm/s/day over 3 days\n- Temperature elevated at 93.85\u00b0C, trending +1.3\u00b0C/day \u2014 consistent with bearing friction/wear\n- Four prior bearing_wear failures on C-104: WO-24157, WO-24148, WO-24125, WO-24118 \u2014 all NDE journal bearings, cause code 2.4, remedy RPL (replace)\n- WO-24148 notes: \"brg temp up + vib trend up ~3 days. swapped NDE journal brg, clearance was 0.21mm (limit .15)\" \u2014 exact match to current presentation\n- WO-24118 notes: \"NDE brg vib 8.4 mm/s & climbing, oil had white metal\" \u2014 same vibration magnitude and progression\n- Spare part PT-CX-BRG-NDE in stock (1 unit, Main store A3)\n\n**2. Rotor imbalance from fouling \u2014 less likely**\n- WO-24076 (2025-12-11): rotor imbalance from impeller fouling, resolved by online wash\n- Counter-evidence: smooth continuous vibration trend over 3 days, not load-dependent; temperature rise points to bearing friction rather than aerodynamic fouling\n\n**3. Shaft misalignment \u2014 unlikely**\n- WO-24003 (2025-01-17): misalignment after coupling work\n- Counter-evidence: no recent coupling/maintenance work; vibration trend is progressive over days, not a step change\n\n**4. Anti-surge control issue / surge \u2014 unlikely**\n- Prior surge events WO-24120, WO-24117 related to V-402 anti-surge valve\n- Counter-evidence: pressure (41.7 bar) and flow (1904 m\u00b3/h) stable and normal; no surge signatures in telemetry\n\n## Recommended Next Steps\n\n1. **Approve WO-24176** in the work-order queue \u2014 replace NDE journal bearing kit (PT-CX-BRG-NDE) and oil filter (PT-CX-OILF)\n2. **Pull an oil sample** before draining to check for white metal / bearing debris (consistent with WO-24118)\n3. **Measure bearing clearance** on removal \u2014 limit 0.15 mm per WO-24148\n4. **Run test after replacement** \u2014 verify vibration returns below 7.1 mm/s alarm, target near 3.2 mm/s baseline\n\n---\n\n**Work Order:** WO-24176 \u2014 status: **awaiting_approval** (drafted, not yet approved or scheduled; a planner must approve it in the work-order queue).\n\n*Note: The manual search tool was unavailable during this investigation (database error), so no manual chunk IDs were cited. Procedure steps were drafted based on standard compressor bearing replacement practice and historical work order notes.*",
+      "status": "succeeded",
+      "citations": [],
+      "tools_called": [
+        "search_manuals",
+        "get_telemetry",
+        "get_work_history",
+        "search_manuals",
+        "check_parts",
+        "search_manuals",
+        "draft_work_order"
+      ],
+      "work_order": {
+        "status": "awaiting_approval",
+        "wo_id": "WO-24176",
+        "run_id": "run-20261221-033515-f67aad",
+        "note": "Draft saved. It is not approved and must not be described as approved or scheduled."
+      },
+      "work_order_ids": [
+        "WO-24003",
+        "WO-24076",
+        "WO-24117",
+        "WO-24118",
+        "WO-24120",
+        "WO-24125",
+        "WO-24148",
+        "WO-24157",
+        "WO-24176"
+      ],
+      "usage": {
+        "input_tokens": 63366,
+        "input_tokens_include_cache": true,
+        "output_tokens": 6312,
+        "total_tokens": 69678,
+        "metadata": {}
+      },
+      "duration_ms": 178507
+    }
+  ],
+  "scene": 3,
+  "slug": "s3-c104",
+  "title": "Alert to work order: C-104 vibration",
+  "recorded_at": "2026-12-21T03:38:14Z"
+}
