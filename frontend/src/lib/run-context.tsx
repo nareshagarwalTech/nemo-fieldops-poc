@@ -30,6 +30,7 @@ interface Ctx {
   run: RunState;
   ask: (question: string) => Promise<void>;
   investigate: (alertId: string, label: string) => Promise<void>;
+  workOrderRun: (woId: string, kind: "brief" | "summary", label: string) => Promise<void>;
   replay: (events: FieldOpsEvent[], label: string) => Promise<void>;
   stop: () => void;
 }
@@ -91,6 +92,11 @@ export function RunProvider({ children }: { children: ReactNode }) {
       start(`/api/alerts/${encodeURIComponent(alertId)}/investigate`, { options, draft: true }, label),
     [start, options],
   );
+  const workOrderRun = useCallback(
+    (woId: string, kind: "brief" | "summary", label: string) =>
+      start(`/api/work-orders/${encodeURIComponent(woId)}/${kind}`, { options }, label),
+    [start, options],
+  );
 
   /** Replays stored events at their original pace (gaps capped at 4 s so a slow model call does not stall). */
   const replay = useCallback(async (events: FieldOpsEvent[], label: string) => {
@@ -116,8 +122,8 @@ export function RunProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ switches, setSwitch, run, ask, investigate, replay, stop }),
-    [switches, setSwitch, run, ask, investigate, replay, stop],
+    () => ({ switches, setSwitch, run, ask, investigate, workOrderRun, replay, stop }),
+    [switches, setSwitch, run, ask, investigate, workOrderRun, replay, stop],
   );
   return <RunContext.Provider value={value}>{children}</RunContext.Provider>;
 }

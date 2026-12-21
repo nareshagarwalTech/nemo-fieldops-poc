@@ -28,7 +28,7 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 
 from agent.config import CHAT_MODEL, RunOptions
 from agent.runner import run_agent
-from app import access, data_explorer, store
+from app import access, dashboard, data_explorer, store
 from tools import cmms, telemetry
 from tools.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 
@@ -458,6 +458,12 @@ def chunk(chunk_id: str) -> dict[str, Any]:
                     "text": c.text,
                 }
         raise HTTPException(404, f"unknown passage {chunk_id}")
+
+
+@app.get("/api/dashboard")
+def role_dashboard(who: Role = Depends(role)) -> dict[str, Any]:
+    """KPIs and pending actions for the caller's role (X-FieldOps-Role). Read-only."""
+    return dashboard.for_role(who)
 
 
 class QueryBody(BaseModel):

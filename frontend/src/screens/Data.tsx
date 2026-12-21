@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "react-router";
 import { HelpTip } from "../components/HelpTip";
 import { Button, Card, Chip, Empty } from "../components/ui";
 import { getJson, postJson } from "../lib/api";
@@ -36,6 +37,8 @@ function Cell({ v }: { v: unknown }) {
 }
 
 export function Data() {
+  const [params] = useSearchParams();
+  const linked = params.get("sql");
   const [tables, setTables] = useState<TableInfo[] | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [sql, setSql] = useState("");
@@ -67,10 +70,13 @@ export function Data() {
     getJson<TableInfo[]>("/api/data/tables")
       .then((t) => {
         setTables(t);
-        if (t[0]) open(t[0].name);
+        if (linked) {
+          setSql(linked);
+          void run(linked);
+        } else if (t[0]) open(t[0].name);
       })
       .catch((e: unknown) => setError(String(e)));
-  }, [open]);
+  }, [open, run, linked]);
 
   const info = tables?.find((t) => t.name === active);
 

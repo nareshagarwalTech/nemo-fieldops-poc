@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
+import { Link, useNavigate, useParams } from "react-router";
 import { StatusChip } from "../components/StatusChip";
 import { Button, Card, Empty } from "../components/ui";
 import { getJson, postJson } from "../lib/api";
@@ -83,7 +83,8 @@ export function WorkOrders() {
 }
 
 function Detail({ id, onChange }: { id: string; onChange: () => void }) {
-  const { switches } = useRun();
+  const { switches, workOrderRun } = useRun();
+  const navigate = useNavigate();
   const [wo, setWo] = useState<WorkOrder | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [reason, setReason] = useState("");
@@ -130,6 +131,16 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
               <Button variant="danger" onClick={() => decide("reject")} disabled={!planner} data-testid="reject">Reject</Button>
             </div>
             {!planner && <p className="text-slate-500">Switch the role to Planner to approve or reject.</p>}
+          </div>
+        )}
+        {wo.status !== "rejected" && (
+          <div className="flex flex-wrap gap-2">
+            <Button variant="ghost" data-testid="wo-brief" onClick={() => { void workOrderRun(wo.wo_id, "brief", `Pre-work brief for ${wo.wo_id}`); navigate("/"); }}>
+              Pre-work brief
+            </Button>
+            <Button variant="ghost" data-testid="wo-summary" onClick={() => { void workOrderRun(wo.wo_id, "summary", `Post-work summary for ${wo.wo_id}`); navigate("/"); }}>
+              Post-work summary
+            </Button>
           </div>
         )}
         {error && <p className="text-red-700" data-testid="wo-error">{error}</p>}

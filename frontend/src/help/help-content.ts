@@ -127,6 +127,66 @@ export const HELP = {
     why: "Queries can only read: writes, PRAGMA and ATTACH are refused, so nothing here changes the demo.",
     behind: "SQLite opened read-only, with an authorizer that allows SELECT only.",
   },
+  "kpi.open_alerts": {
+    title: "Open alerts",
+    what: "Alerts raised from the telemetry that nobody has closed yet.",
+    why: "Start with the high-severity ones; Investigate runs the agent on the alert.",
+    behind: "alerts.json, counted by the dashboard API.",
+  },
+  "kpi.not_investigated": {
+    title: "Not yet investigated",
+    what: "Open alerts with no investigation run on record.",
+    why: "These are the ones nobody has looked at yet.",
+    behind: "The run store: investigate runs that name the alert.",
+  },
+  "kpi.assets_in_alarm": {
+    title: "Assets in alarm now",
+    what: "Monitored assets whose latest reading is past an alarm or trip limit.",
+    why: "An asset can be in alarm before an alert is raised, or stay in alarm after one closes.",
+    behind: "Latest telemetry row per asset against telemetry_limits.",
+  },
+  "kpi.drafts_waiting": {
+    title: "Drafts with the planner",
+    what: "Work orders the agent drafted that are still awaiting approval.",
+    why: "Nothing gets executed until a planner approves it.",
+    behind: "CMMS work_orders with status awaiting_approval.",
+  },
+  "kpi.ready_to_work": {
+    title: "Ready to work",
+    what: "Work orders a planner approved.",
+    why: "Get a pre-work brief before you start and a post-work summary after.",
+    behind: "CMMS work_orders with status approved.",
+  },
+  "kpi.awaiting_approval": {
+    title: "Awaiting approval",
+    what: "Drafts that need your approve or reject decision, with the age of the oldest.",
+    why: "The model can only draft; this queue is where people decide.",
+    behind: "CMMS work_orders with status awaiting_approval.",
+  },
+  "kpi.decisions_7d": {
+    title: "Decisions, last 7 days",
+    what: "How many drafts you approved and rejected this week.",
+    why: "A high reject rate means the drafts need work.",
+    behind: "The CMMS approval_log.",
+  },
+  "kpi.time_to_decide": {
+    title: "Median time to decide",
+    what: "Typical time from a draft being opened to a planner deciding it.",
+    why: "Shows whether the approval queue is keeping up.",
+    behind: "approval_log time minus work order opened time.",
+  },
+  "kpi.repeat_failures": {
+    title: "Repeat failures",
+    what: "Asset and failure-mode pairs with 3 or more work orders in the past year.",
+    why: "Repeats point to a root cause that fixes are not reaching.",
+    behind: "CMMS work order history, grouped by asset and failure mode.",
+  },
+  "kpi.parts_low": {
+    title: "Parts low on stock",
+    what: "Spare parts with 1 or fewer on hand; rows needed by an open draft are highlighted.",
+    why: "Long lead times can hold up approved work.",
+    behind: "CMMS parts table and the parts listed on drafts.",
+  },
 } as const satisfies Record<string, HelpEntry>;
 
 export type HelpId = keyof typeof HELP;
