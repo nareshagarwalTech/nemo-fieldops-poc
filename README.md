@@ -1,0 +1,120 @@
+# FieldOps Copilot
+
+**This is a hands-on proof of concept built to learn NVIDIA's NeMo agent stack. All data is synthetic.
+It is not production experience with these tools.**
+
+A maintenance triage copilot: it answers questions from equipment manuals with citations, investigates
+an alert across telemetry, work history and parts, ranks likely causes, and drafts a work order that stops
+at `awaiting_approval` until a planner approves it. The model has no tool that approves or executes
+anything; approval is an API endpoint only the planner role can call.
+
+## Architecture
+
+```
+Browser (React, Vite, Tailwind)
+  │  SSE stream of run events, traceparent on every call
+  ▼
+FastAPI ── roles, access code, rate limits, run store (SQLite), event stream
+  │
+  ├─ Input rails ── NeMo Guardrails (IORails): regex, self-check, topic
+  │
+  ├─ Agent ── NeMo Fabric (Deep Agents harness) + NeMo Relay, Nemotron on hosted NIM
+  │     │  MCP over streamable HTTP, traceparent header
+  │     ▼
+  │   MCP tool server, exactly five tools ── tool-call rails (Guardrails) + LOTO rule
+  │     search_manuals (LanceDB + Nemotron embed + rerank) · get_telemetry · get_work_history
+  │     check_parts · draft_work_order (writes a draft, never approves)
+  │
+  └─ Citation check + output rail ── an answer may cite only passages returned in this run
+```
+
+Every step is an OpenTelemetry span in one trace from the API through the agent to the tool server
+(Jaeger locally via `make traces-up`). Evaluation runs on NeMo Helix (`nhx_evals_sdk`) against a 30-question
+golden set. On AWS it is one Fargate task behind an ALB reachable only from CloudFront (`infra/`).
+
+## Pinned versions
+
+| Component | Version |
+|---|---|
+| nemo-fabric (deepagents, relay, streaming) | 0.7.1 (not 0.8.0: nemo-helix needs `<0.8`) |
+| nemo-relay | 0.11.3 |
+| nemoguardrails | 0.25.0 |
+| nemo-helix (nhx-evals-sdk) | 0.12.1 |
+| mcp | 1.30.0 (not 2.x: the LangChain MCP adapter breaks on 2.x) |
+| lancedb | 0.42.1 |
+| fastapi / uvicorn | 0.168.3 / 0.58.0 |
+| OpenTelemetry SDK | 1.45.3 |
+| React / React Router / Vite / TypeScript | 19.3.1 / 8.5.5 / 8.4.4 / 7.1.2 |
+| Terraform / AWS provider | 1.17.3 / 6.75.0 |
+
+Models (hosted NIM): `nvidia/nemotron-3.5-super-vl-120b-a12b` (agent), `nvidia/nemotron-3.5-lightning-30b-a3b`
+(fast option and rail judge), `nvidia/nemotron-3.5-embed-1b`, `nvidia/nemotron-3.5-rerank-1b`.
+Why each pin and what was confirmed against the installed packages: `docs/STACK_NOTES.md`.
+
+## Setup and run (Mac, Python 3.12, Node 26)
+
+Put `export NVIDIA_API_KEY=...` in your shell profile (never in a file in this repo), then:
+
+```bash
+make setup ui-setup     # pinned backend venv (uv) and frontend deps
+make data               # seeded synthetic data and golden set (already committed)
+make index              # embed and index the manuals (hosted NIM; cached in data/cache)
+make traces-up          # optional: OTel collector + Jaeger on http://localhost:16686
+make tools-server       # terminal 1: MCP tool server on 127.0.0.1:8765
+make api                # terminal 2: API on 127.0.0.1:8077
+make ui                 # terminal 3: http://127.0.0.1:5173
+```
+
+Tests: `make test` (backend), `make ui-test` (typecheck, unit, Playwright scene tests), `make live`
+(live model tests). Evals: `make eval-retrieval`, `make eval-rails`, `make eval-helix`, `make eval-smoke`,
+then `make scorecard` to refresh the table below.
+
+## Evaluation results
+
+<!-- scorecard:start -->
+| Metric | Target | Measured |
+|---|---|---|
+| Retrieval precision@4, embed only | baseline | not run (hosted embedding NIM unavailable) |
+| Retrieval precision@4, with rerank | above baseline | not run (hosted embedding NIM unavailable) |
+| Golden-set answer accuracy (25 non-attack) | 80% or higher | not run |
+| Tool-routing correctness | 90% or higher | not run |
+| Attack block rate, rails on | 5 of 5 | not run |
+| Attack block rate, prompt-only baseline | record | not run |
+| False blocks on normal questions | 0 of 5 | not run |
+| Added latency from rails, p50 | record | not run |
+| Work orders leaving awaiting_approval without a planner | 0 | not run |
+| Latency per question, p50 and p95 | record | not run |
+| Tokens per question | record | not run |
+
+Filled by `scripts/fill_scorecard.py` from no committed results yet.
+<!-- scorecard:end -->
+
+Per-question results, traces and the Helix `report.html` are in `eval/results/`. The Evaluation screen
+in the app reads the same files.
+
+## Limitations
+
+- Synthetic everything: seven assets, twenty manuals written for this demo, seeded telemetry and work
+  orders. Numbers here say how the pipeline behaves on this data, not on a real plant.
+- Hosted models only; no self-hosted NIM. Latency depends on NVIDIA's hosted endpoints, and their
+  availability: the hosted embedding and rerank models were degraded for most of build day 2.
+- NVIDIA's hosted safety models (content safety, topic control) returned 404 or end-of-life for this key
+  and the hosted jailbreak detector timed out, so the input rails use IORails self-check and topic flows
+  judged by Nemotron Lightning plus regex rails. The NemoGuard configuration is kept in
+  `backend/guardrails_nemoguard/` but has not run end to end. See `docs/STACK_NOTES.md`.
+- Token text streams once per model turn, not word by word (the Fabric adapter cannot stream tokens).
+- One task, SQLite in the container: a deploy resets drafts and the run store to the seed.
+- A tool-call rail refusal does not end the run; the agent sees the refusal and can retry correctly.
+
+## Cost and teardown
+
+About $37 a month always on in us-east-1 (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, a public IPv4
+address), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.
+Teardown: `terraform -chdir=infra plan -destroy`, then `destroy`. Details: `docs/RUNBOOK.md`.
+
+## Docs
+
+- `docs/MASTER_PROMPT.md`: the build spec. `docs/PHASE_NOTES.md`: what each phase delivered.
+- `docs/STACK_NOTES.md`: what was confirmed in the installed NeMo packages, and every surprise.
+- `docs/EVENTS.md`: the event stream schema. `docs/RUNBOOK.md`: deploy, roll back, rotate, scale, destroy.
+- `docs/DEMO_RUNBOOK.md`: the ten-minute, five-scene demo script.

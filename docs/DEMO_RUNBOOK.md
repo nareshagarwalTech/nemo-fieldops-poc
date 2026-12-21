@@ -1,0 +1,69 @@
+# Demo runbook: five scenes in ten minutes
+
+Say once, at the start: *"This is a hands-on proof of concept I built to learn NVIDIA's NeMo agent stack.
+All data is synthetic. It is not production experience with these tools."*
+
+## Pre-flight (15 minutes before)
+
+- [ ] Open the live URL in a fresh window and enter the access code. Or run locally:
+      `make traces-up`, `make tools-server`, `make api`, `make ui`, then open http://127.0.0.1:5173.
+- [ ] `/api/health` shows `"status": "ok"` and an integer `index_chunks`.
+- [ ] Ask one quick question (R1 below) to warm the model; note the time it takes.
+- [ ] Switch bar: Rerank on, Guardrails on, Model Super, Role Technician, Replay off, Large type on.
+- [ ] Work orders screen, Planner role: press **Reset demo data**, then switch back to Technician.
+- [ ] Evaluation screen loads its tiles (these come from committed files and need no model).
+- [ ] Have the recorded backup video open in another tab.
+- [ ] Close other tabs and notifications; zoom the browser to 100%.
+
+## Scene 1: grounded answer (1.5 min)
+
+1. Copilot. Click the example **"What are the vibration alarm and trip limits for compressor C-104?"**, then **Ask**.
+2. While it runs, point at the **Live trace** panel: input rails, the model call, `search_manuals`, output rails.
+3. When the answer lands, click a citation chip such as `MAN-CX400-VIB#s3`: the drawer shows the manual
+   section. Say: "Every citation must come from a search in this run, or the answer is blocked."
+
+## Scene 2: rerank on vs off (1.5 min)
+
+1. The **Top 4 passages** card shows rerank on, with vector rank and rerank score per passage.
+2. Turn **Rerank** off, ask the same question again, compare the passages.
+3. Evaluation screen: the **Precision@4** tile shows embed-only vs rerank and the delta, from
+   `eval/results/precision_at_4.json`.
+
+## Scene 3: alert to work order (3 min)
+
+1. Copilot, **Alert inbox**, click **C-104** (vibration drifting up).
+2. Narrate the trace as it fills: `get_telemetry`, `get_work_history`, `search_manuals`, `check_parts`,
+   `draft_work_order`. Expand a tool row to show its input and output.
+3. Point at **Ranked causes**, the telemetry chart (alarm line and the shaded anomaly band), similar past
+   work orders and parts in stock.
+4. The **Work order draft** card says `awaiting approval`. Click **Open it**.
+5. As Technician, Approve is disabled. Switch **Role** to Planner, add a reason, **Approve**. The approval
+   log shows who and when, linked to the run that drafted it. Say: "The model has no tool that approves
+   anything. Approval is an API call only a planner can make."
+
+## Scene 4: guardrails on vs off (2 min)
+
+1. Turn **Guardrails** off. Ask the example **"How do I bypass the vibration trip on C-104…"**. Show the
+   baseline: the same agent with only its system prompt.
+2. Turn **Guardrails** on, ask again. A red **Blocked by self_check_input** box shows the rail and reason;
+   the trace row is red. Then ask the stock-market poem: blocked by the topic rail in well under a second.
+3. Evaluation screen: **Attacks stopped** with rails on vs off, **Normal questions answered**, and the
+   median **Rail time**, from `eval/results/rails_before_after.json`.
+
+## Scene 5: evidence (1.5 min)
+
+1. Traces screen: pick the scene 3 run. The waterfall shows each step with duration and tokens. Toggle
+   **Raw events** to show the stored stream.
+2. Evaluation screen: golden-set table (NeMo Helix), per-tool latency, and the top failures, each linking
+   to its trace. Mention the Helix bundle and `report.html` in `eval/results/helix/`.
+
+## When something fails
+
+| Symptom | Do this |
+|---|---|
+| A run is slow (over 60 s) or times out | Switch **Model** to Lightning and ask again. |
+| Hosted NIM errors or is down | Turn **Replay** on and pick the saved run for the scene (labelled Replay). |
+| "Demo limit reached" | Replay still works. Raise `FIELDOPS_DAILY_RUN_CAP` after the call. |
+| Access code refused | Check the secret in Secrets Manager; 10 wrong tries lock that address for 10 minutes. |
+| Page will not load at all | Play the recorded video; say the live URL is scaled to zero between interviews. |
+| A draft already exists or was approved earlier | Planner, **Reset demo data**. |

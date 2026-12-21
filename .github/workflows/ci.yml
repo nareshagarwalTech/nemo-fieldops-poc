@@ -1,0 +1,78 @@
+# CI: tests, scans and the smoke eval. No AWS access from CI (deploys run from a laptop: docs/RUNBOOK.md).
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.14.0"
+      - run: uv sync --frozen --python 3.12
+      - run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
+      - run: .venv/bin/mypy app agent tools demo.py serve.py
+      - run: .venv/bin/pytest -q
+      - name: pip-audit (fails on a fixable finding; see docs/SECURITY_SCANS.md for accepted ones)
+        run: |
+          uv export --frozen --no-dev --no-hashes --no-emit-project > /tmp/req.txt
+          uvx --from pip-audit==2.10.0 pip-audit -r /tmp/req.txt --no-deps --disable-pip \
+            --ignore-vuln PYSEC-2026-3046
+
+  frontend:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: "26.15.1"
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+      - run: npm audit --audit-level=high
+
+  image:
+    runs-on: ubuntu-24.04-arm
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - run: mkdir -p data/index
+      - run: docker build -t fieldops:ci .
+      - name: trivy (fails on high or critical with a fix)
+        run: |
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.77.0 \
+            image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 fieldops:ci
+
+  smoke-eval:
+    # Six golden questions against hosted NIM with thresholds that fail the build.
+    # Runs only when the repository has an NVIDIA_API_KEY secret (set by the owner in GitHub settings).
+    runs-on: ubuntu-24.04
+    needs: backend
+    env:
+      NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        if: env.NVIDIA_API_KEY != ''
+      - uses: astral-sh/setup-uv@v10.4.2
+        if: env.NVIDIA_API_KEY != ''
+        with:
+          version: "0.14.0"
+      - if: env.NVIDIA_API_KEY != ''
+        working-directory: backend
+        run: |
+          uv sync --frozen --python 3.12
+          .venv/bin/python -m tools.index
+          VIRTUAL_ENV=$PWD/.venv .venv/bin/python ../eval/helix_eval.py --smoke
