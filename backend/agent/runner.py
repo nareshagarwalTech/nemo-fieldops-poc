@@ -31,7 +31,7 @@ from opentelemetry import trace
 
 from agent import rails
 from agent.config import ARTIFACTS, RunOptions, build_config
-from tools.tracing import current_trace_id, inject_headers, run_id_var, set_attributes, span, tracer
+from tools.tracing import current_trace_id, inject_headers, redact, run_id_var, set_attributes, span, tracer
 
 TRAJECTORIES = ARTIFACTS / "trajectories"
 
@@ -102,6 +102,70 @@ def store_trajectory(runtime_id: str, run_id: str) -> Path | None:
     return dest
 
 
+MAX_TEXT = 6000  # characters per message shown in the UI; the full request stays in the Relay trajectory
+
+
+def _clean(value: Any) -> Any:
+    """Redact secrets from any JSON-able value before it leaves the process as an event."""
+    try:
+        return json.loads(redact(json.dumps(value, default=str)))
+    except (TypeError, ValueError):
+        return redact(str(value))
+
+
+def _messages(data: Any) -> list[dict[str, Any]]:
+    """The message list of a LangChain request or response as Relay records it (shape seen in the ATIF)."""
+    if not isinstance(data, dict):
+        return []
+    if isinstance(data.get("messages"), list):
+        return [m for m in data["messages"] if isinstance(m, dict)]
+    for v in data.values():
+        if isinstance(v, dict) and isinstance(v.get("messages"), list):
+            return [m for m in v["messages"] if isinstance(m, dict)]
+    return []
+
+
+def _msg_view(msg: dict[str, Any]) -> dict[str, Any]:
+    body = msg.get("data") if isinstance(msg.get("data"), dict) else msg
+    content = body.get("content")
+    if isinstance(content, list):
+        content = "".join(c.get("text", "") for c in content if isinstance(c, dict))
+    text = content if isinstance(content, str) else json.dumps(content, default=str)
+    view: dict[str, Any] = {"role": body.get("type") or msg.get("type") or body.get("role") or "message"}
+    if body.get("name") and view["role"] == "tool":
+        view["tool"] = body["name"]
+    view["content"] = text if len(text) <= MAX_TEXT else text[:MAX_TEXT] + f"… [{len(text) - MAX_TEXT} more characters]"
+    calls = [
+        {"name": c.get("name"), "args": c.get("args")} for c in body.get("tool_calls") or [] if isinstance(c, dict)
+    ]
+    if calls:
+        view["tool_calls"] = calls
+    return view
+
+
+def _llm_input(data: Any, seen: list[int]) -> dict[str, Any] | None:
+    """What this model call was sent: the messages added since the previous call, plus the tools it may call."""
+    msgs = _messages(data)
+    if not msgs:
+        return None
+    new = msgs[seen[0] :] if seen[0] < len(msgs) else msgs[-1:]
+    seen[0] = len(msgs)
+    tools = data.get("tools") if isinstance(data, dict) else None
+    names = [(t.get("function") or t).get("name") for t in tools or [] if isinstance(t, dict)]
+    view: dict[str, Any] = {"message_count": len(msgs), "new_messages": [_msg_view(m) for m in new]}
+    if any(names):
+        view["tools_offered"] = [n for n in names if n]
+    return _clean(view)
+
+
+def _llm_output(data: Any) -> dict[str, Any] | None:
+    msgs = _messages(data)
+    if not msgs:
+        return None
+    view = _msg_view(msgs[-1])
+    return _clean({"text": view.get("content", ""), "tool_calls": view.get("tool_calls", [])})
+
+
 def _tool_output(data: Any) -> Any:
     if isinstance(data, dict) and isinstance(data.get("content"), list):
         text = "".join(c.get("text", "") for c in data["content"] if isinstance(c, dict))
@@ -148,6 +212,7 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
         steps: dict[str, dict[str, Any]] = {}
         tools_called: list[str] = []
         tool_outputs: list[dict[str, Any]] = []
+        llm_seen = [0]
         runtime = None
         stream = None
         root_ctx = trace.set_span_in_context(root)
@@ -182,7 +247,7 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
                 except StopAsyncIteration:
                     break
                 pending = None
-                for ev in _map_record(rec, run_id, steps, tools_called, tool_outputs, root_ctx):
+                for ev in _map_record(rec, run_id, steps, tools_called, tool_outputs, root_ctx, llm_seen):
                     yield ev
                     rejection = _tool_rejection(ev)
                     if rejection is not None:
@@ -284,6 +349,7 @@ def _map_record(
     tools_called: list[str],
     tool_outputs: list[dict[str, Any]],
     parent: Any = None,
+    llm_seen: list[int] | None = None,
 ) -> list[Event]:
     if rec.get("kind") != "scope" or rec.get("category") not in ("tool", "llm"):
         return []
@@ -299,7 +365,11 @@ def _map_record(
             input=rec.get("data") if kind == "tool" else None,
         )
         steps[uid] = {"t": time.monotonic(), "name": name, "kind": kind, "span": new_span}
-        tool_input = rec.get("data") if kind == "tool" else None
+        tool_input = (
+            rec.get("data")
+            if kind == "tool"
+            else _llm_input(rec.get("data"), llm_seen if llm_seen is not None else [0])
+        )
         return [
             _event(
                 "step_started", run_id, step_id=uid, kind=kind, name=name, input=tool_input, span_id=_span_id(new_span)
@@ -347,6 +417,7 @@ def _map_record(
                 name=name,
                 duration_ms=duration,
                 is_error=False,
+                output=_llm_output(rec.get("data")),
                 tokens=usage,
                 span_id=_span_id(step_span),
             )

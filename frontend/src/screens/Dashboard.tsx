@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link } from "react-router";
 import { HelpTip } from "../components/HelpTip";
+import { LiveRun } from "../components/LiveRun";
 import { StatusChip } from "../components/StatusChip";
 import { Button, Card, Chip, Empty } from "../components/ui";
 import type { HelpId } from "../help/help-content";
@@ -99,7 +100,7 @@ const dataLink = (sql: string) => `/data?sql=${encodeURIComponent(sql)}`;
 
 function Technician({ d }: { d: TechDash }) {
   const { investigate, workOrderRun, run } = useRun();
-  const navigate = useNavigate();
+  const toLive = () => requestAnimationFrame(() => document.getElementById("live-run")?.scrollIntoView({ behavior: "smooth", block: "start" }));
   const k = d.kpis;
   return (
     <div className="space-y-4">
@@ -129,7 +130,7 @@ function Technician({ d }: { d: TechDash }) {
                   <Button
                     disabled={run.running}
                     data-testid={`dash-investigate-${a.alert_id}`}
-                    onClick={() => { void investigate(a.alert_id, `Investigate ${a.alert_id} on ${a.asset_id}`); navigate("/"); }}
+                    onClick={() => { void investigate(a.alert_id, `Investigate ${a.alert_id} on ${a.asset_id}`); toLive(); }}
                   >
                     Investigate
                   </Button>
@@ -150,8 +151,8 @@ function Technician({ d }: { d: TechDash }) {
                   <td className={td}>{w.asset_id}</td>
                   <td className={td}>{w.approved_by ?? "–"}</td>
                   <td className={cn(td, "space-x-1 whitespace-nowrap")}>
-                    <Button variant="ghost" disabled={run.running} onClick={() => { void workOrderRun(w.wo_id, "brief", `Pre-work brief for ${w.wo_id}`); navigate("/"); }}>Brief</Button>
-                    <Button variant="ghost" disabled={run.running} onClick={() => { void workOrderRun(w.wo_id, "summary", `Post-work summary for ${w.wo_id}`); navigate("/"); }}>Summary</Button>
+                    <Button variant="ghost" disabled={run.running} onClick={() => { void workOrderRun(w.wo_id, "brief", `Pre-work brief for ${w.wo_id}`); toLive(); }}>Brief</Button>
+                    <Button variant="ghost" disabled={run.running} onClick={() => { void workOrderRun(w.wo_id, "summary", `Post-work summary for ${w.wo_id}`); toLive(); }}>Summary</Button>
                   </td>
                 </tr>
               ))}
@@ -302,6 +303,7 @@ export function Dashboard() {
         <h1 className="text-xl font-semibold" data-testid="dash-title">{title}</h1>
         <span className="text-sm text-slate-500">Switch the role at the top to see the other view.</span>
       </div>
+      <div id="live-run"><LiveRun /></div>
       {error && <p className="text-red-700">{error}</p>}
       {!data && !error && <div className="h-24 animate-pulse rounded bg-slate-100" />}
       {data?.role === "technician" && switches.role === "technician" && <Technician d={data} />}

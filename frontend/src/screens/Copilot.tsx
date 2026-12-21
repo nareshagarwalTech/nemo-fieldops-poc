@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { LiveRun } from "../components/LiveRun";
 import { Answer } from "../components/Answer";
 import { CausesCard, DraftCard, HistoryCard, PartsCard, PassagesCard } from "../components/Evidence";
 import { RunFooter } from "../components/RunFooter";
@@ -151,6 +152,8 @@ export function Copilot() {
             <RunFooter events={run.events} replaying={run.replaying} />
           </Card>
         )}
+
+        <LiveRun showAnswer={false} />
 
         <div className="grid gap-4 2xl:grid-cols-2">
           <CausesCard events={run.events} />

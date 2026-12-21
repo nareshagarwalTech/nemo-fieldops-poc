@@ -35,7 +35,12 @@ class StepStarted(_Base):
     step_id: str
     kind: Literal["llm", "tool"]
     name: str = Field(description="Tool name, or the model ID for llm steps.")
-    input: dict[str, Any] | None = Field(description="Tool arguments; null for llm steps.")
+    input: dict[str, Any] | None = Field(
+        description=(
+            "Tool steps: the arguments. llm steps: {message_count, new_messages[role, content, tool_calls]}, "
+            "the messages added since the previous model call, secrets redacted."
+        )
+    )
     span_id: str | None = Field(default=None, description="OpenTelemetry span ID of this step (16 hex chars).")
 
 
@@ -48,7 +53,10 @@ class StepFinished(_Base):
     name: str
     duration_ms: int | None
     is_error: bool
-    output: Any = Field(default=None, description="Tool result (tool steps only).")
+    output: Any = Field(
+        default=None,
+        description="Tool steps: the result. llm steps: {text, tool_calls}, the model reply, secrets redacted.",
+    )
     tokens: dict[str, int] | None = Field(default=None, description="input, output, total tokens (llm steps).")
     span_id: str | None = Field(default=None, description="Same span ID as the matching step_started.")
 

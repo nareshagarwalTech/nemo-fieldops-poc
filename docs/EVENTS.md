@@ -30,7 +30,7 @@ A model turn or a tool call began.
 | `step_id` | `string` |  |
 | `kind` | `"llm" \| "tool"` |  |
 | `name` | `string` | Tool name, or the model ID for llm steps. |
-| `input` | `Record<string, unknown> \| null` | Tool arguments; null for llm steps. |
+| `input` | `Record<string, unknown> \| null` | Tool steps: the arguments. llm steps: {message_count, new_messages[role, content, tool_calls]}, the messages added since the previous model call, secrets redacted. |
 | `span_id` | `string \| null` | OpenTelemetry span ID of this step (16 hex chars). |
 
 ## `step_finished`
@@ -48,7 +48,7 @@ A model turn or tool call ended. Tool steps carry the tool's JSON output.
 | `name` | `string` |  |
 | `duration_ms` | `number \| null` |  |
 | `is_error` | `boolean` |  |
-| `output` | `unknown` | Tool result (tool steps only). |
+| `output` | `unknown` | Tool steps: the result. llm steps: {text, tool_calls}, the model reply, secrets redacted. |
 | `tokens` | `Record<string, unknown> \| null` | input, output, total tokens (llm steps). |
 | `span_id` | `string \| null` | Same span ID as the matching step_started. |
 

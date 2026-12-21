@@ -1,0 +1,105 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router";
+import { blockOf, finalOf, streamingText, traceRows, type TraceRow } from "../lib/derive";
+import { describeStep, resultSummary } from "../lib/describe";
+import { useRun } from "../lib/run-context";
+import { cn, ms } from "../lib/utils";
+import { StepDetail } from "./StepDetail";
+import { Button, Card } from "./ui";
+
+const ICON: Record<TraceRow["kind"], string> = { rail: "🛡", llm: "🧠", tool: "🔧", approval: "✅" };
+
+function Elapsed({ since, running }: { since: number; running: boolean }) {
+  const [now, setNow] = useState(Date.now());
+  useEffect(() => {
+    if (!running) return;
+    const t = setInterval(() => setNow(Date.now()), 500);
+    return () => clearInterval(t);
+  }, [running]);
+  return <span className="tabular-nums">{Math.max(0, Math.round((now - since * 1000) / 1000))} s</span>;
+}
+
+/** The current run as a step-by-step activity feed: what the agent is doing now, each tool's input and result. */
+export function LiveRun({ className, showAnswer = true }: { className?: string; showAnswer?: boolean }) {
+  const { run, stop } = useRun();
+  const [open, setOpen] = useState<string | null>(null);
+  if (!run.events.length && !run.running) return null;
+  const rows = traceRows(run.events);
+  const final = finalOf(run.events);
+  const block = blockOf(run.events);
+  const started = run.events.find((e) => e.type === "run_started");
+  const runId = started?.run_id;
+  const text = final?.text ?? streamingText(run.events);
+  let llm = 0;
+  const error = run.error ?? (run.events.find((e) => e.type === "error") as { message?: string } | undefined)?.message;
+
+  return (
+    <Card
+      className={className}
+      title={
+        <span className="flex items-center gap-2">
+          {run.running && <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-nv" aria-hidden />}
+          {showAnswer ? <>{run.running ? "Live: " : "Last run: "}{run.label}</> : "Step by step: what went in and what came out"}
+        </span>
+      }
+      right={
+        <span className="flex items-center gap-2 text-sm text-slate-500">
+          {started && <Elapsed since={started.ts} running={run.running} />}
+          {run.running && showAnswer && <Button variant="ghost" onClick={stop}>Stop</Button>}
+          {!run.running && runId && <Link className="text-sky-700 underline" to={`/traces/${runId}`}>Full trace</Link>}
+        </span>
+      }
+    >
+      <ol className="space-y-1" data-testid="live-run">
+        {rows.map((r) => {
+          if (r.kind === "llm") llm += 1;
+          const summary = resultSummary(r);
+          return (
+            <li key={r.id} data-testid={`live-step-${r.kind}`}>
+              <button
+                className={cn(
+                  "grid w-full grid-cols-[1.5rem_1fr_4.5rem] items-start gap-2 rounded px-1 py-1 text-left text-sm hover:bg-slate-100",
+                  r.status === "running" && "bg-sky-50",
+                  r.status === "blocked" && "bg-red-50 text-red-800",
+                  r.status === "error" && "text-amber-800",
+                )}
+                onClick={() => setOpen(open === r.id ? null : r.id)}
+                aria-expanded={open === r.id}
+              >
+                <span aria-hidden>{ICON[r.kind]}</span>
+                <span>
+                  <span className={cn(r.status === "running" && "font-medium")}>{describeStep(r, llm)}</span>
+                  {summary && <span className="block text-xs text-slate-600">{summary}</span>}
+                  {r.status === "blocked" && r.detail && <span className="block text-xs">{r.detail}</span>}
+                </span>
+                <span className="text-right tabular-nums text-xs text-slate-500">
+                  {r.status === "running" ? <span className="animate-pulse">running</span> : ms(r.durationMs)}
+                  {r.tokens != null && <span className="block">{r.tokens} tok</span>}
+                </span>
+              </button>
+              {open === r.id && <div className="ml-8 mt-1"><StepDetail row={r} /></div>}
+            </li>
+          );
+        })}
+        {run.running && !rows.some((r) => r.status === "running") && (
+          <li className="px-1 py-1 text-sm text-slate-500">Waiting for the next step…</li>
+        )}
+      </ol>
+      {showAnswer && (text || block || error) && (
+        <div className="mt-3 border-t pt-2">
+          <p className="mb-1 text-xs font-semibold text-slate-600">{final ? "Answer" : block ? "Blocked" : error ? "Error" : "Latest model text"}</p>
+          {block ? <p className="text-sm text-red-800">{block.reason}</p> : error && !text ? <p className="text-sm text-red-800">{error}</p> : (
+            <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words text-sm">{text}</pre>
+          )}
+          {final?.work_order_ids?.length ? (
+            <p className="mt-1 text-sm">
+              Work order:{" "}
+              {final.work_order_ids.map((id) => <Link key={id} className="mr-2 font-mono text-sky-700 underline" to={`/work-orders/${id}`}>{id}</Link>)}
+            </p>
+          ) : null}
+        </div>
+      )}
+      <p className="mt-2 text-xs text-slate-500">Click any step to see exactly what went in and what came out.</p>
+    </Card>
+  );
+}

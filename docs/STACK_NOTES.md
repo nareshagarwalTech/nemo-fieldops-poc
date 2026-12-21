@@ -233,3 +233,15 @@ calls on 2026-12-20. Nothing here is written from memory.
   one shared instance every tool-call check waited out its 60 s limit (rail time 240-360 s per normal
   question, all three tool-using questions timed out with rails on). The same layout runs in the container
   (`serve.py`). Fix: one instance per event loop (`agent/rails.py`), with a test.
+
+### Seen on 2026-12-21: built-in tools still listed in the model request (reported, not changed)
+
+- `ToolsConfig(enabled=[five FieldOps tools])` is set, yet the Relay ATIF `llm_request.tools` of a fresh run
+  still lists Deep Agents' `ls`, `read_file`, `write_file`, `edit_file`, `delete`, `glob`, `grep`, `task`
+  alongside the five MCP tools. The llm scope-start record the stream yields carries the messages but no
+  tool list, so it is unclear whether the model is really offered them or only the ATIF lists the registry.
+- In practice no run has called one, and with guardrails on the tool-call rail's allowlist blocks any of them.
+  Open question for the Fabric docs or team; not worked around.
+- Each llm `step_started` now carries the messages added since the previous model call, and `step_finished`
+  the reply text and tool calls (both redacted). The scope-start `data` holds `{"messages": [...]}` with
+  LangChain message dicts (`data.type`, `data.content`, `data.tool_calls`), confirmed on a live run.

@@ -11,6 +11,7 @@ export interface TraceRow {
   detail?: string;
   input?: unknown;
   output?: unknown;
+  stage?: string;
 }
 
 /** Turns the event stream into waterfall rows, in order, with start offsets from run_started. */
@@ -30,6 +31,9 @@ export function traceRows(events: FieldOpsEvent[]): TraceRow[] {
         durationMs: ev.duration_ms,
         tokens: null,
         detail: ev.reason ?? undefined,
+        stage: ev.stage,
+        input: { stage: ev.stage },
+        output: { decision: ev.decision, ...(ev.reason ? { reason: ev.reason } : {}) },
       });
     } else if (ev.type === "step_started") {
       const row: TraceRow = {
@@ -65,6 +69,9 @@ export function traceRows(events: FieldOpsEvent[]): TraceRow[] {
         durationMs: 0,
         tokens: null,
         detail: ev.reason,
+        stage: ev.stage,
+        input: { stage: ev.stage },
+        output: { decision: "block", reason: ev.reason },
       });
     }
   }

@@ -4,6 +4,7 @@ import { useRun } from "../lib/run-context";
 import { cn, ms } from "../lib/utils";
 import type { FieldOpsEvent } from "../types/events";
 import { HelpTip } from "./HelpTip";
+import { StepDetail } from "./StepDetail";
 
 const COLORS: Record<TraceRow["kind"], string> = {
   rail: "bg-violet-500",
@@ -18,6 +19,8 @@ export function Waterfall({ events, live = false }: { events: FieldOpsEvent[]; l
   const end = Math.max(1, ...rows.map((r) => r.startMs + (r.durationMs ?? (live ? 1000 : 0))));
   if (!rows.length) return <p className="text-sm text-slate-500">No steps yet.</p>;
   return (
+    <>
+    <p className="text-xs text-slate-500">Click a step to see its input and output.</p>
     <ol className="space-y-1" data-testid="waterfall">
       {rows.map((r) => (
         <li key={r.id} data-testid={`trace-row-${r.kind}`} data-status={r.status}>
@@ -48,14 +51,11 @@ export function Waterfall({ events, live = false }: { events: FieldOpsEvent[]; l
             </span>
           </button>
           {r.status === "blocked" && r.detail && <p className="ml-2 text-sm text-red-700">Blocked: {r.detail}</p>}
-          {open === r.id && (r.input !== undefined || r.output !== undefined) && (
-            <pre className="mt-1 max-h-60 overflow-auto rounded bg-slate-900 p-2 text-xs text-slate-100">
-              {JSON.stringify({ input: r.input, output: r.output }, null, 2)}
-            </pre>
-          )}
+          {open === r.id && <div className="mt-1"><StepDetail row={r} /></div>}
         </li>
       ))}
     </ol>
+    </>
   );
 }
 
