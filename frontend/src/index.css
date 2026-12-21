@@ -4,8 +4,23 @@
   --color-nv: #76b900;
   --color-nv-dark: #4f7c00;
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+  --color-ember: #f2762e;
+  --color-ember-dark: #c95a17;
+  --color-ink: #0d1220;
+  --color-ai: #6d5ce8;
 }
 
 html { font-size: 17px; }
 html.present { font-size: 20px; }
-body { @apply bg-slate-50 text-slate-900 antialiased; }
+body { @apply bg-slate-100 text-slate-900 antialiased; }
+
+/* Dark hero band: a faint engineering grid over a deep navy gradient. */
+.hero-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    radial-gradient(120% 140% at 100% 0%, #2a2470 0%, transparent 55%),
+    linear-gradient(135deg, #0d1220 0%, #141b2e 60%, #1a1f3d 100%);
+  background-size: 32px 32px, 32px 32px, auto, auto;
+}

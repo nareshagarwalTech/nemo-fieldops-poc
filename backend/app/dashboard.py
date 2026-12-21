@@ -55,8 +55,33 @@ def asset_states() -> list[dict[str, Any]]:
             bound = lim["pressure_low"] if p < lim.get("pressure_low", p) else lim["pressure_high"]
             crossed.append({"signal": "pressure", "value": p, "limit": bound, "level": "alarm"})
         state = "trip" if any(c["level"] == "trip" for c in crossed) else "alarm" if crossed else "ok"
-        out.append({**a, "state": state, "crossed": crossed, "as_of": last["timestamp"]})
+        out.append({**a, "state": state, "crossed": crossed, "as_of": last["timestamp"], "focus": _focus(rows, lim)})
     return out
+
+
+SIGNAL_UNITS = {"vibration": "mm/s", "temperature": "degC", "pressure": "bar", "flow": "m3/h"}
+TREND_HOURS = 72
+
+
+def _focus(rows: list[dict[str, Any]], lim: dict[str, Any]) -> dict[str, Any] | None:
+    """The signal closest to its alarm limit (latest / alarm for high limits), with the last 72 hours for a sparkline.
+    `pct_of_alarm` is that ratio as a percent: a plain reading of the data, not a model score."""
+    best: dict[str, Any] | None = None
+    last = rows[-1]
+    for sig in ("vibration", "temperature"):
+        if sig in lim and lim[sig][0]:
+            pct = round(100 * last[sig] / lim[sig][0])
+            if best is None or pct > best["pct_of_alarm"]:
+                best = {"signal": sig, "alarm": lim[sig][0], "trip": lim[sig][1], "pct_of_alarm": pct}
+    if best is None:
+        return None
+    sig = best["signal"]
+    return {
+        **best,
+        "unit": SIGNAL_UNITS[sig],
+        "latest": last[sig],
+        "points": [round(r[sig], 2) for r in rows[-TREND_HOURS:]],
+    }
 
 
 def _alerts(now: datetime) -> list[dict[str, Any]]:

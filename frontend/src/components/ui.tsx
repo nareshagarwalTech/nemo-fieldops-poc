@@ -48,10 +48,10 @@ export function Card({ title, children, className, right }: {
   right?: ReactNode;
 }) {
   return (
-    <section className={cn("rounded-lg border border-slate-200 bg-white p-4 shadow-sm", className)}>
+    <section className={cn("rounded-2xl border border-slate-200 bg-white p-4 shadow-sm", className)}>
       {title && (
         <div className="mb-2 flex items-center justify-between gap-2">
-          <h2 className="font-semibold">{title}</h2>
+          <h2 className="font-display text-lg font-bold uppercase tracking-wide text-ink">{title}</h2>
           {right}
         </div>
       )}

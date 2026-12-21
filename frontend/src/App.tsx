@@ -25,11 +25,11 @@ export function App() {
   return (
     <Tooltip.Provider delayDuration={400}>
       <div className="grid h-screen grid-rows-[auto_auto_1fr]">
-        <header className="flex items-center gap-6 bg-slate-900 px-4 py-2 text-white">
-          <span className="font-semibold"><span className="text-nv">FieldOps</span> Copilot</span>
+        <header className="flex items-center gap-6 border-b border-white/10 bg-ink px-4 py-2 text-white">
+          <span className="font-display text-xl font-bold uppercase tracking-wide"><span className="text-ember">FieldOps</span> Copilot</span>
           <nav className="flex gap-1">
             {NAV.map(([to, label]) => (
-              <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => cn("rounded px-3 py-1", isActive ? "bg-white/15" : "hover:bg-white/10")}>
+              <NavLink key={to} to={to} end={to === "/"} className={({ isActive }) => cn("rounded-md px-3 py-1 text-sm font-medium", isActive ? "bg-white/15 text-white shadow-[inset_0_-2px_0_var(--color-ember)]" : "text-slate-300 hover:bg-white/10 hover:text-white")}>
                 {label}
               </NavLink>
             ))}
