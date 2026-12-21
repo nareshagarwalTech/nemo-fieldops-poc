@@ -50,6 +50,11 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
         </span>
       }
     >
+      {run.running && (
+        <div className="-mt-1 mb-2 h-1 overflow-hidden rounded-full bg-ai/15" role="progressbar" aria-label="The agent is working">
+          <div className="h-1 w-1/3 animate-[slide_1.4s_ease-in-out_infinite] rounded-full bg-ai" />
+        </div>
+      )}
       <ol className="space-y-1" data-testid="live-run">
         {rows.map((r) => {
           if (r.kind === "llm") llm += 1;
@@ -82,7 +87,9 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
           );
         })}
         {run.running && !rows.some((r) => r.status === "running") && (
-          <li className="px-1 py-1 text-sm text-slate-500">Waiting for the next step…</li>
+          <li className="px-1 py-1 text-sm text-slate-500">
+            {rows.length === 0 ? "Starting the agent and connecting to the model (about 10 seconds)…" : "Waiting for the next step…"}
+          </li>
         )}
       </ol>
       {showAnswer && (text || block || error) && (

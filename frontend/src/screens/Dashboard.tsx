@@ -1,5 +1,5 @@
-import { ArrowRight, Clock, History, Package, ShieldCheck, Sparkles, Wrench } from "lucide-react";
-import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { ArrowRight, Clock, History, Loader2, Package, ShieldCheck, Sparkles, Wrench } from "lucide-react";
+import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { HelpTip } from "../components/HelpTip";
 import { LiveRun } from "../components/LiveRun";
@@ -128,15 +128,17 @@ function Section({ title, hint, children, right }: { title: string; hint?: strin
   );
 }
 
-function AiButton({ children, onClick, disabled, testId }: { children: ReactNode; onClick: () => void; disabled?: boolean; testId?: string }) {
+function AiButton({ children, onClick, disabled, busy, title, testId }: { children: ReactNode; onClick: () => void; disabled?: boolean; busy?: boolean; title?: string; testId?: string }) {
   return (
     <button
       onClick={onClick}
-      disabled={disabled}
+      disabled={disabled || busy}
+      aria-busy={busy || undefined}
+      title={title}
       data-testid={testId}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-ai to-indigo-500 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-ai to-indigo-500 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 aria-busy:opacity-100 aria-busy:cursor-progress"
     >
-      <Sparkles className="h-4 w-4" aria-hidden />
+      {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}
       {children}
     </button>
   );
@@ -182,9 +184,14 @@ function AssetCard({ a }: { a: AssetState }) {
   );
 }
 
+const BUSY_TITLE = "Another AI run is in progress. Its live steps are shown on this page.";
+
 function Technician({ d }: { d: TechDash }) {
   const { investigate, workOrderRun, run } = useRun();
-  const toLive = () => requestAnimationFrame(() => document.getElementById("live-run")?.scrollIntoView({ behavior: "smooth", block: "start" }));
+  // The alert whose investigation this page started: its live steps open right under that alert.
+  const [activeAlert, setActiveAlert] = useState<string | null>(null);
+  const scrollTo = (id: string) => setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+  const toLive = () => { setActiveAlert(null); scrollTo("live-run"); };
   const k = d.kpis;
   return (
     <div className="space-y-5">
@@ -201,13 +208,14 @@ function Technician({ d }: { d: TechDash }) {
         <Tile help="kpi.ready_to_work" label="Ready to work" value={k.ready_to_work} sub="approved work orders" tone={k.ready_to_work ? "ok" : undefined} />
       </Hero>
 
-      <div id="live-run"><LiveRun /></div>
+      {!activeAlert && <div id="live-run"><LiveRun /></div>}
 
       <Section title="Needs attention" hint="open alerts, highest severity first">
         {d.alerts.length === 0 ? <p className="text-sm text-slate-500">No open alerts.</p> : (
           <ul className="grid gap-3 lg:grid-cols-2" data-testid="dash-alerts">
             {d.alerts.map((a) => (
-              <li key={a.alert_id} className="relative flex overflow-hidden rounded-xl border border-slate-200 bg-white">
+              <Fragment key={a.alert_id}>
+              <li className={cn("relative flex overflow-hidden rounded-xl border bg-white", activeAlert === a.alert_id ? "border-ai ring-2 ring-ai/30" : "border-slate-200")}>
                 <span className={cn("w-1.5 shrink-0", SEV[a.severity] ?? "bg-slate-400")} aria-hidden />
                 <div className="flex flex-1 flex-col gap-2 p-4">
                   <div className="flex items-baseline justify-between gap-2">
@@ -225,15 +233,27 @@ function Technician({ d }: { d: TechDash }) {
                       ) : <span className="font-semibold text-ember-dark">Not investigated</span>}
                     </span>
                     <AiButton
+                      busy={run.running && activeAlert === a.alert_id}
                       disabled={run.running}
+                      title={run.running && activeAlert !== a.alert_id ? BUSY_TITLE : undefined}
                       testId={`dash-investigate-${a.alert_id}`}
-                      onClick={() => { void investigate(a.alert_id, `Investigate ${a.alert_id} on ${a.asset_id}`); toLive(); }}
+                      onClick={() => {
+                        setActiveAlert(a.alert_id);
+                        void investigate(a.alert_id, `Investigate ${a.alert_id} on ${a.asset_id}`);
+                        scrollTo(`live-${a.alert_id}`);
+                      }}
                     >
-                      Investigate
+                      {run.running && activeAlert === a.alert_id ? "Investigating…" : "Investigate"}
                     </AiButton>
                   </div>
                 </div>
               </li>
+              {activeAlert === a.alert_id && (
+                <li id={`live-${a.alert_id}`} className="scroll-mt-4 lg:col-span-2" data-testid={`dash-live-${a.alert_id}`}>
+                  <LiveRun className="border-ai/40" />
+                </li>
+              )}
+              </Fragment>
             ))}
           </ul>
         )}
@@ -257,8 +277,8 @@ function Technician({ d }: { d: TechDash }) {
                     <p className="truncate text-sm text-slate-700">{w.title}</p>
                   </div>
                   <div className="flex gap-2">
-                    <AiButton disabled={run.running} onClick={() => { void workOrderRun(w.wo_id, "brief", `Pre-work brief for ${w.wo_id}`); toLive(); }}>Brief</AiButton>
-                    <AiButton disabled={run.running} onClick={() => { void workOrderRun(w.wo_id, "summary", `Post-work summary for ${w.wo_id}`); toLive(); }}>Summary</AiButton>
+                    <AiButton disabled={run.running} title={run.running ? BUSY_TITLE : undefined} onClick={() => { void workOrderRun(w.wo_id, "brief", `Pre-work brief for ${w.wo_id}`); toLive(); }}>Brief</AiButton>
+                    <AiButton disabled={run.running} title={run.running ? BUSY_TITLE : undefined} onClick={() => { void workOrderRun(w.wo_id, "summary", `Post-work summary for ${w.wo_id}`); toLive(); }}>Summary</AiButton>
                   </div>
                 </li>
               ))}
