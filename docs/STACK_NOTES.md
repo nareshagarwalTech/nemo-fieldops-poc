@@ -260,3 +260,9 @@ calls on 2026-12-20. Nothing here is written from memory.
   input rails and the agent declined it on its own system prompt.
 - The lockout/tagout check, the missing approve tool, planner-only approval, access control and rate limits
   are not rails and cannot be switched off.
+- Regression found live the same day: with no rail switched off, the `x-fieldops-rails-off` header was an empty
+  string, and the Deep Agents adapter refuses a blank MCP header value at runtime start
+  (`nemo_fabric_adapters.common.utils.validate_http_header`: "must not be blank"), so every default run failed
+  about 9 s in with `lifecycle_adapter_start_failed`. The fake Fabric in the unit tests never validated headers.
+  Fix: the header is "none" when nothing is off, blank headers are dropped, and a test runs the built headers
+  through Fabric's own `expand_http_headers`.

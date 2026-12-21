@@ -318,3 +318,27 @@ def test_guardrails_catalog_lists_every_control(client: TestClient) -> None:
     assert not by_id["planner_only_approval"]["switchable"]
     assert by_id["topic_safety_check_input"]["prompt"] and by_id["topic_safety_check_input"]["judge_model"]
     assert len(data["controls"]) == 11
+
+
+def test_mcp_headers_pass_fabrics_own_validation() -> None:
+    """Regression: a blank x-fieldops-rails-off value made every run fail at adapter start (live, 2026-12-21)."""
+    from nemo_fabric_adapters.common.utils import expand_http_headers
+
+    from agent.config import RunOptions, build_config
+
+    for off in (frozenset(), frozenset({"topic_safety_check_input"})):
+        cfg = build_config("run-test", RunOptions(rails_off=off))
+        headers = _mcp_headers(cfg)
+        assert headers["x-fieldops-rails-off"] == (",".join(sorted(off)) or "none")
+        expand_http_headers("fieldops", headers)  # raises on a blank or invalid value
+
+
+def test_rails_off_none_header_means_nothing_off(env: Path, fake_rails: FakeGuardrails) -> None:
+    from tools import server
+
+    rejected = server.tool_rails(FakeCtx({"x-fieldops-rails-off": "none"}), "draft_work_order", {"x": "FORBIDDEN"})
+    assert rejected is not None and rejected["status"] == "rejected"
+
+
+def _mcp_headers(cfg: Any) -> dict[str, str]:
+    return dict(cfg.model_dump()["mcp"]["servers"]["fieldops"]["custom_headers"])

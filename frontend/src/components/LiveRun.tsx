@@ -9,14 +9,16 @@ import { Button, Card } from "./ui";
 
 const ICON: Record<TraceRow["kind"], string> = { rail: "🛡", llm: "🧠", tool: "🔧", approval: "✅" };
 
-function Elapsed({ since, running }: { since: number; running: boolean }) {
+/** Live seconds while running; once finished, the run's own length (first to last event), not time since it began. */
+function Elapsed({ since, until, running }: { since: number; until: number; running: boolean }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
     if (!running) return;
     const t = setInterval(() => setNow(Date.now()), 500);
     return () => clearInterval(t);
   }, [running]);
-  return <span className="tabular-nums">{Math.max(0, Math.round((now - since * 1000) / 1000))} s</span>;
+  const end = running ? now / 1000 : until;
+  return <span className="tabular-nums" title={running ? "Running for" : "Run took"}>{Math.max(0, Math.round(end - since))} s</span>;
 }
 
 /** The current run as a step-by-step activity feed: what the agent is doing now, each tool's input and result. */
@@ -44,7 +46,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       }
       right={
         <span className="flex items-center gap-2 text-sm text-slate-500">
-          {started && <Elapsed since={started.ts} running={run.running} />}
+          {started && <Elapsed since={started.ts} until={run.events[run.events.length - 1]?.ts ?? started.ts} running={run.running} />}
           {run.running && showAnswer && <Button variant="ghost" onClick={stop}>Stop</Button>}
           {!run.running && runId && <Link className="text-sky-700 underline" to={`/traces/${runId}`}>Full trace</Link>}
         </span>

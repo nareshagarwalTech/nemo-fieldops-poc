@@ -94,9 +94,11 @@ def build_config(run_id: str, options: RunOptions) -> FabricConfig:
         "x-fieldops-run-id": run_id,
         "x-fieldops-rerank": "on" if options.rerank else "off",
         "x-fieldops-guardrails": "on" if options.guardrails else "off",
-        "x-fieldops-rails-off": ",".join(sorted(options.rails_off)),
+        # Fabric's adapter refuses a blank header value at runtime start (validate_http_header), so "none".
+        "x-fieldops-rails-off": ",".join(sorted(options.rails_off)) or "none",
         **options.extra_headers,
     }
+    headers = {k: v for k, v in headers.items() if v and v.strip()}  # never hand Fabric a blank value
     config.add_mcp_server(
         "fieldops", transport="streamable-http", url=mcp_url(), custom_headers=headers, exposure="harness_native"
     )

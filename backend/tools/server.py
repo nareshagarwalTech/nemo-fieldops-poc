@@ -85,7 +85,7 @@ def tool_rails(ctx: Context | None, name: str, arguments: dict[str, Any]) -> dic
         return None
     from agent.rails import check_tool_call, stage_all_off, validate_off
 
-    off = validate_off(n for n in (_header(ctx, "x-fieldops-rails-off") or "").split(",") if n)
+    off = validate_off(n for n in (_header(ctx, "x-fieldops-rails-off") or "").split(",") if n and n != "none")
     if stage_all_off("tool_call", off):
         return None
 
