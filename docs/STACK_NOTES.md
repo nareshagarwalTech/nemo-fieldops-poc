@@ -228,3 +228,8 @@ calls on 2026-12-20. Nothing here is written from memory.
 - Also seen: log lines from `nemoguardrails` carry the trace ID of the first run in the process, because
   IORails' long-lived worker keeps the context it was created in. The FieldOps rail spans are created by the
   caller and carry the right trace.
+- One Guardrails (IORails) instance must not be shared across event loops. The first full eval ran the agent
+  and the MCP tool server in one process; the tool server checks tool calls on its own loop thread, and with
+  one shared instance every tool-call check waited out its 60 s limit (rail time 240-360 s per normal
+  question, all three tool-using questions timed out with rails on). The same layout runs in the container
+  (`serve.py`). Fix: one instance per event loop (`agent/rails.py`), with a test.

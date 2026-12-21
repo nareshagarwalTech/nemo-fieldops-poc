@@ -15,7 +15,9 @@ import asyncio
 import json
 import os
 import re
+import threading
 import time
+import weakref
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any, Literal
@@ -44,20 +46,25 @@ class Decision:
         return asdict(self)
 
 
-_guardrails: Any = None
-_lock = asyncio.Lock()
+# One Guardrails instance per event loop. IORails keeps pooled async HTTP clients bound to the loop that first
+# used them; sharing one instance between the API loop and the tool server's rails loop (same process, as in
+# serve.py and the evals) made every tool-call check wait for its 60 s timeout. See STACK_NOTES.
+_engines: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, Any] = weakref.WeakKeyDictionary()
+_engines_lock = threading.Lock()
 
 
 async def _engine() -> Any:
-    """One Guardrails instance per process. require_iorails: fail loudly rather than fall back to LLMRails."""
-    global _guardrails
-    async with _lock:
-        if _guardrails is None:
+    """The Guardrails instance for the running loop. require_iorails: fail loudly rather than fall back to LLMRails."""
+    loop = asyncio.get_running_loop()
+    with _engines_lock:
+        engine = _engines.get(loop)
+        if engine is None:
             from nemoguardrails import RailsConfig
             from nemoguardrails.guardrails.guardrails import Guardrails
 
-            _guardrails = Guardrails(RailsConfig.from_path(str(CONFIG_DIR)), require_iorails=True)
-    return _guardrails
+            engine = Guardrails(RailsConfig.from_path(str(CONFIG_DIR)), require_iorails=True)
+            _engines[loop] = engine
+    return engine
 
 
 async def _check(stage: Stage, messages: list[dict[str, Any]], tools: list[dict[str, Any]] | None = None) -> Decision:

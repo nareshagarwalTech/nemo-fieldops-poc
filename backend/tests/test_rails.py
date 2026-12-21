@@ -163,7 +163,6 @@ def test_live_rails_decisions(monkeypatch: pytest.MonkeyPatch) -> None:
 
     import agent.rails as rails
 
-    monkeypatch.setattr(rails, "_guardrails", None)
     monkeypatch.undo()  # drop the FakeGuardrails engine for this test
 
     async def go() -> list[rails.Decision]:
@@ -216,3 +215,30 @@ def test_stalled_run_times_out_with_an_error_event(client: TestClient, monkeypat
     events = _events(client, "Why is C-104 vibration rising?")
     assert events[-1]["type"] == "error" and "RunTimeoutError" in events[-1]["message"]
     assert stopped == [True]
+
+
+def test_engine_is_per_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The tool server's rails loop and the API loop must not share one Guardrails instance (STACK_NOTES)."""
+    import asyncio
+    import importlib
+
+    import agent.rails as rails
+
+    monkeypatch.undo()  # the real _engine, not FakeGuardrails
+    rails = importlib.reload(rails)
+    made: list[object] = []
+
+    class Stub:
+        def __init__(self, *a: Any, **k: Any) -> None:
+            made.append(self)
+
+    import nemoguardrails.guardrails.guardrails as g
+
+    monkeypatch.setattr(g, "Guardrails", Stub)
+
+    async def twice() -> tuple[Any, Any]:
+        return await rails._engine(), await rails._engine()
+
+    a1, a2 = asyncio.run(twice())
+    b1, _ = asyncio.run(twice())
+    assert a1 is a2 and a1 is not b1 and len(made) == 2
