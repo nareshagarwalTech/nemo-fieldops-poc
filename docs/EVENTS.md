@@ -11,7 +11,7 @@ First event of every run.
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"run_started"` |  |
 | `question` | `string` |  |
@@ -24,13 +24,14 @@ A model turn or a tool call began.
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"step_started"` |  |
 | `step_id` | `string` |  |
 | `kind` | `"llm" \| "tool"` |  |
 | `name` | `string` | Tool name, or the model ID for llm steps. |
 | `input` | `Record<string, unknown> \| null` | Tool arguments; null for llm steps. |
+| `span_id` | `string \| null` | OpenTelemetry span ID of this step (16 hex chars). |
 
 ## `step_finished`
 
@@ -39,7 +40,7 @@ A model turn or tool call ended. Tool steps carry the tool's JSON output.
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"step_finished"` |  |
 | `step_id` | `string` |  |
@@ -48,6 +49,8 @@ A model turn or tool call ended. Tool steps carry the tool's JSON output.
 | `duration_ms` | `number \| null` |  |
 | `is_error` | `boolean` |  |
 | `output` | `unknown` | Tool result (tool steps only). |
+| `tokens` | `Record<string, unknown> \| null` | input, output, total tokens (llm steps). |
+| `span_id` | `string \| null` | Same span ID as the matching step_started. |
 
 ## `token`
 
@@ -56,7 +59,7 @@ Text from one model turn. The Deep Agents adapter does not stream tokens, so thi
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"token"` |  |
 | `text` | `string` |  |
@@ -68,7 +71,7 @@ Last event of a successful run.
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"final_answer"` |  |
 | `text` | `string` |  |
@@ -87,7 +90,7 @@ A guardrail stopped the run (Phase 4). Last event of a blocked run.
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"blocked"` |  |
 | `rail` | `string` |  |
@@ -101,7 +104,7 @@ Sent every 10 s while a step is running, so clients and proxies keep the stream 
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"heartbeat"` |  |
 | `elapsed_ms` | `number` |  |
@@ -113,7 +116,7 @@ The run failed. Last event of a failed run.
 | field | type | notes |
 |---|---|---|
 | `run_id` | `string` | ID of the run; every event of one run shares it. |
-| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"error"` |  |
 | `message` | `string` |  |

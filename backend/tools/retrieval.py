@@ -46,8 +46,9 @@ class Retriever:
 
     def search(self, query: str, rerank: bool = True, asset_type: str | None = None) -> RetrievalResult:
         with span("retrieval.search", query=query, rerank=rerank, asset_type=asset_type) as root:
-            qvec = self.embedder.embed([query], input_type="query")[0]
-            with span("retrieval.vector_search", k=CANDIDATES):
+            with span("retrieval.embed", input_type="query"):
+                qvec = self.embedder.embed([query], input_type="query")[0]
+            with span("retrieval.vector_search", k=CANDIDATES) as vs:
                 q = self.table.search(qvec).distance_type("cosine").limit(CANDIDATES)  # type: ignore[attr-defined]
                 if asset_type:
                     q = q.where(f"asset_type = '{asset_type.replace(chr(39), '')}'", prefilter=True)
@@ -64,10 +65,13 @@ class Retriever:
                 )
                 for i, r in enumerate(rows)
             ]
+            vs.set_attribute("fieldops.scores", ",".join(f"{c.chunk_id}={c.vector_score}" for c in candidates))
             if rerank and candidates:
-                scores = self.reranker.rerank(query, [f"{c.title}. {c.section}. {c.text}" for c in candidates])
-                for c, s in zip(candidates, scores, strict=True):
-                    c.rerank_score = round(s, 4)
+                with span("retrieval.rerank", count=len(candidates)) as rs:
+                    scores = self.reranker.rerank(query, [f"{c.title}. {c.section}. {c.text}" for c in candidates])
+                    for c, s in zip(candidates, scores, strict=True):
+                        c.rerank_score = round(s, 4)
+                    rs.set_attribute("fieldops.scores", ",".join(f"{c.chunk_id}={c.rerank_score}" for c in candidates))
                 ordered = sorted(candidates, key=lambda c: c.rerank_score or 0.0, reverse=True)
                 for i, c in enumerate(ordered):
                     c.rerank_rank = i + 1

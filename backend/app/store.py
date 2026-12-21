@@ -24,10 +24,12 @@ def connect() -> sqlite3.Connection:
     con.executescript(
         """
         CREATE TABLE IF NOT EXISTS runs (run_id TEXT PRIMARY KEY, kind TEXT, question TEXT, started_at REAL,
-            finished_at REAL, status TEXT, trace_id TEXT, options TEXT, final TEXT);
+            finished_at REAL, status TEXT, trace_id TEXT, options TEXT, final TEXT, audit TEXT);
         CREATE TABLE IF NOT EXISTS run_events (run_id TEXT, seq INTEGER, event TEXT, PRIMARY KEY (run_id, seq));
         """
     )
+    if "audit" not in {r[1] for r in con.execute("PRAGMA table_info(runs)")}:  # databases from Phase 2
+        con.execute("ALTER TABLE runs ADD COLUMN audit TEXT")
     return con
 
 
@@ -54,10 +56,52 @@ def record(con: sqlite3.Connection, seq: int, event: dict[str, Any], kind: str) 
         elif etype in ("final_answer", "error", "blocked"):
             status = {"final_answer": "succeeded", "error": "failed", "blocked": "blocked"}[etype]
             con.execute(
-                "UPDATE runs SET finished_at=?, status=?, final=? WHERE run_id=?",
-                (event["ts"], status, json.dumps(event, default=str), run_id),
+                "UPDATE runs SET finished_at=?, status=?, final=?, audit=? WHERE run_id=?",
+                (
+                    event["ts"],
+                    status,
+                    json.dumps(event, default=str),
+                    json.dumps(audit(con, run_id, event, status)),
+                    run_id,
+                ),
             )
         con.commit()
+
+
+def audit(con: sqlite3.Connection, run_id: str, final: dict[str, Any], status: str) -> dict[str, Any]:
+    """One audit record per run: question, rail decisions, tools, citations, work order, duration, tokens."""
+    events = [
+        json.loads(r["event"])
+        for r in con.execute("SELECT event FROM run_events WHERE run_id=? ORDER BY seq", (run_id,))
+    ]
+    started: dict[str, Any] = next((e for e in events if e["type"] == "run_started"), {})
+    rails = [
+        {"rail": e["rail"], "decision": "block", "stage": e.get("stage"), "reason": e.get("reason")}
+        for e in events
+        if e["type"] == "blocked"
+    ]
+    for e in events:
+        out = e.get("output") if e["type"] == "step_finished" else None
+        if isinstance(out, dict) and out.get("rail"):
+            rails.append({"rail": out["rail"], "decision": "block", "stage": "tool_call", "reason": out.get("reason")})
+    wo = final.get("work_order") or {}
+    return {
+        "run_id": run_id,
+        "trace_id": final.get("trace_id") or started.get("trace_id"),
+        "question": started.get("question"),
+        "options": started.get("options"),
+        "status": status,
+        "rail_decisions": rails,
+        "tools_called": final.get(
+            "tools_called", [e["name"] for e in events if e["type"] == "step_finished" and e.get("kind") == "tool"]
+        ),
+        "citations": final.get("citations", []),
+        "work_order_id": wo.get("wo_id"),
+        "work_order_status": wo.get("status"),
+        "duration_ms": final.get("duration_ms"),
+        "tokens": final.get("usage"),
+        "trajectory": f"artifacts/trajectories/{run_id}.json",
+    }
 
 
 def list_runs(con: sqlite3.Connection, limit: int = 50) -> list[dict[str, Any]]:
@@ -76,6 +120,7 @@ def get_run(con: sqlite3.Connection, run_id: str) -> dict[str, Any] | None:
     out = dict(row)
     out["options"] = json.loads(out["options"] or "null")
     out["final"] = json.loads(out["final"] or "null")
+    out["audit"] = json.loads(out.get("audit") or "null")
     out["events"] = [
         json.loads(r["event"])
         for r in con.execute("SELECT event FROM run_events WHERE run_id=? ORDER BY seq", (run_id,))

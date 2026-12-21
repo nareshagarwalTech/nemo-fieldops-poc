@@ -2,24 +2,36 @@
 
 The Deep Agents adapter does not stream model tokens, so `token` events carry each model turn's text when that
 turn ends. Step events come from ATOF scope start/end records for tool and llm scopes.
+
+Tracing (Phase 3): the run is one `agent.run` span under the API request. Each model call and tool call becomes a
+child span (`agent.llm`, `agent.tool`) with model ID, tokens and duration, and the W3C `traceparent` of
+`agent.run` goes to the MCP server in the runtime's custom headers, so the server's `tool.*` spans (and their
+retrieval and SQLite children) land in the same trace. The Relay ATIF trajectory is copied to
+artifacts/trajectories/<run_id>.json.
 """
 
 from __future__ import annotations
 
 import asyncio
+import dataclasses
 import json
 import os
 import re
+import shutil
 import sys
 import time
 import uuid
 from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Any
 
 from nemo_fabric import Fabric, RunRequest
+from opentelemetry import trace
 
 from agent.config import ARTIFACTS, RunOptions, build_config
-from tools.tracing import current_trace_id, run_id_var, span
+from tools.tracing import current_trace_id, inject_headers, run_id_var, set_attributes, span, tracer
+
+TRAJECTORIES = ARTIFACTS / "trajectories"
 
 HEARTBEAT_SECONDS = 10.0
 CITATION = re.compile(r"\[([A-Z0-9][A-Z0-9-]+#s\d+(?:-\d+)?)\]")
@@ -49,6 +61,33 @@ def _llm_text(data: Any) -> str:
         elif isinstance(content, list):
             texts.extend(c.get("text", "") for c in content if isinstance(c, dict))
     return "".join(texts)
+
+
+def _llm_usage(data: Any) -> dict[str, int] | None:
+    """Token counts of one model call, from the LangChain response Relay recorded."""
+    if not isinstance(data, dict):
+        return None
+    resp = data.get("__nemo_relay_integrations_langchain_model_response") or data
+    for msg in resp.get("messages", []) if isinstance(resp, dict) else []:
+        body = (msg.get("data") or msg) if isinstance(msg, dict) else {}
+        usage = body.get("usage_metadata") or (body.get("response_metadata") or {}).get("token_usage")
+        if isinstance(usage, dict):
+            inp = usage.get("input_tokens", usage.get("prompt_tokens"))
+            out = usage.get("output_tokens", usage.get("completion_tokens"))
+            if isinstance(inp, int) and isinstance(out, int):
+                return {"input_tokens": inp, "output_tokens": out, "total_tokens": inp + out}
+    return None
+
+
+def store_trajectory(runtime_id: str, run_id: str) -> Path | None:
+    """Copy the Relay ATIF trajectory for one runtime to artifacts/trajectories/<run_id>.json."""
+    files = sorted((ARTIFACTS / "relay" / runtime_id).glob("nemo-relay-atif-*.json"))
+    if not files:
+        return None
+    TRAJECTORIES.mkdir(parents=True, exist_ok=True)
+    dest = TRAJECTORIES / f"{run_id}.json"
+    shutil.copyfile(files[-1], dest)
+    return dest
 
 
 def _tool_output(data: Any) -> Any:
@@ -94,11 +133,12 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
         tool_outputs: list[dict[str, Any]] = []
         runtime = None
         stream = None
+        root_ctx = trace.set_span_in_context(root)
+        traced = dataclasses.replace(options, extra_headers={**options.extra_headers, **inject_headers()})
         try:
             with span("fabric.start_runtime"):
-                runtime = await Fabric().start_runtime(
-                    build_config(run_id, options), base_dir=ARTIFACTS, streaming=True
-                )
+                runtime = await Fabric().start_runtime(build_config(run_id, traced), base_dir=ARTIFACTS, streaming=True)
+            root.set_attribute("fieldops.runtime_id", runtime.runtime_id)
             stream = runtime.invoke_stream(request=RunRequest(input=question, context={"run_id": run_id}))
             iterator = stream.__aiter__()
             pending: asyncio.Task[dict[str, Any]] | None = None
@@ -113,14 +153,20 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
                 except StopAsyncIteration:
                     break
                 pending = None
-                for ev in _map_record(rec, run_id, steps, tools_called, tool_outputs):
+                for ev in _map_record(rec, run_id, steps, tools_called, tool_outputs, root_ctx):
                     yield ev
             result = (await stream.result()).to_mapping()
             text = _final_text(result)
             usage = result.get("usage")
             drafted = [o for o in tool_outputs if o.get("tool") == "draft_work_order"]
             last_draft = drafted[-1]["output"] if drafted else None
-            root.set_attribute("fieldops.tools_called", ",".join(tools_called))
+            set_attributes(
+                root,
+                tools_called=",".join(tools_called),
+                answer=text,
+                input_tokens=(usage or {}).get("input_tokens"),
+                output_tokens=(usage or {}).get("output_tokens"),
+            )
             yield _event(
                 "final_answer",
                 run_id,
@@ -137,10 +183,13 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
             root.record_exception(exc)
             yield _event("error", run_id, message=f"{type(exc).__name__}: {exc}"[:500])
         finally:
+            for open_step in steps.values():  # a failed run can leave steps open
+                open_step["span"].end()
             if stream is not None:
                 await stream.aclose()
             if runtime is not None:
                 await runtime.stop()
+                store_trajectory(runtime.runtime_id, run_id)
 
 
 def _map_record(
@@ -149,24 +198,43 @@ def _map_record(
     steps: dict[str, dict[str, Any]],
     tools_called: list[str],
     tool_outputs: list[dict[str, Any]],
+    parent: Any = None,
 ) -> list[Event]:
     if rec.get("kind") != "scope" or rec.get("category") not in ("tool", "llm"):
         return []
     kind, name, uid = rec["category"], rec.get("name", ""), rec.get("uuid", "")
     if rec.get("scope_category") == "start":
-        steps[uid] = {"t": time.monotonic(), "name": name, "kind": kind}
+        new_span = tracer.start_span(f"agent.{kind}", context=parent)
+        set_attributes(
+            new_span,
+            run_id=run_id,
+            step_kind=kind,
+            name=name,
+            model=name if kind == "llm" else None,
+            input=rec.get("data") if kind == "tool" else None,
+        )
+        steps[uid] = {"t": time.monotonic(), "name": name, "kind": kind, "span": new_span}
         tool_input = rec.get("data") if kind == "tool" else None
-        return [_event("step_started", run_id, step_id=uid, kind=kind, name=name, input=tool_input)]
+        return [
+            _event(
+                "step_started", run_id, step_id=uid, kind=kind, name=name, input=tool_input, span_id=_span_id(new_span)
+            )
+        ]
     started = steps.pop(uid, None) or next(
         (steps.pop(k) for k, v in list(steps.items()) if v["name"] == name and v["kind"] == kind), None
     )
     duration = int((time.monotonic() - started["t"]) * 1000) if started else None
+    step_span = started["span"] if started else None
     events: list[Event] = []
     if kind == "tool":
         output = _tool_output(rec.get("data"))
         tools_called.append(name)
         tool_outputs.append({"tool": name, "output": output})
         is_error = bool(isinstance(rec.get("data"), dict) and rec["data"].get("is_error"))
+        if step_span is not None:
+            set_attributes(
+                step_span, is_error=is_error, result_size=len(json.dumps(output, default=str)), output=output
+            )
         events.append(
             _event(
                 "step_finished",
@@ -177,13 +245,36 @@ def _map_record(
                 output=output,
                 duration_ms=duration,
                 is_error=is_error,
+                span_id=_span_id(step_span),
             )
         )
     else:
         text = _llm_text(rec.get("data"))
+        usage = _llm_usage(rec.get("data"))
+        if step_span is not None:
+            set_attributes(step_span, output=text, **(usage or {}))
         events.append(
-            _event("step_finished", run_id, step_id=uid, kind=kind, name=name, duration_ms=duration, is_error=False)
+            _event(
+                "step_finished",
+                run_id,
+                step_id=uid,
+                kind=kind,
+                name=name,
+                duration_ms=duration,
+                is_error=False,
+                tokens=usage,
+                span_id=_span_id(step_span),
+            )
         )
         if text:
             events.append(_event("token", run_id, text=text))
+    if step_span is not None:
+        step_span.end()
     return events
+
+
+def _span_id(s: Any) -> str | None:
+    if s is None:
+        return None
+    ctx = s.get_span_context()
+    return format(ctx.span_id, "016x") if ctx.is_valid else None

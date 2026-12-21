@@ -87,3 +87,36 @@ make api              # terminal 2
 cd backend && .venv/bin/python demo.py alert C-104
 cd backend && .venv/bin/python demo.py approve WO-xxxxx
 ```
+
+## Phase 3: Tracing everywhere (done 2026-12-21)
+
+**Built**
+- `backend/tools/tracing.py`: tracer provider per process (`fieldops-api`, `fieldops-tools`), OTLP/HTTP
+  export when `OTEL_EXPORTER_OTLP_ENDPOINT` is set, an in-process span buffer, JSON log lines with
+  `trace_id` and `run_id`, secret redaction (NVIDIA keys, bearer tokens, key/password fields, the value of
+  `NVIDIA_API_KEY`), and `FIELDOPS_CAPTURE_PAYLOADS` (default on) for prompts, answers and tool payloads.
+- API: FastAPI and httpx instrumentation, role and session on the request span, a rate limit
+  (`FIELDOPS_RATE_LIMIT_RUNS` per 10 minutes, decision on the span), an `api.stream` span for the
+  stream's lifetime, approval spans linked to the originating run and trace, `GET /api/runs/{id}/trace`.
+- Agent: `agent.llm` and `agent.tool` spans from Relay ATOF records; `traceparent` sent to the tool server.
+- Tools: `tool.*` spans parented by the incoming `traceparent`; retrieval child spans
+  (`retrieval.embed`, `retrieval.vector_search`, `retrieval.rerank`, the last two with scores);
+  `db.query` per SQLite statement.
+- One audit record per run in `runs.sqlite` (question, rail decisions, tools, citations, work order ID
+  and status, duration, tokens, trajectory path). Relay ATIF trajectory stored per run.
+- `docker-compose.yml`: OTel collector 0.167.0 (host ports 14317/14318, because another local project
+  holds 4317) and Jaeger 2.23.0 (UI on http://localhost:16686). `make traces-up`.
+
+**Done-when checks**
+- Live `demo.py alert C-104` (run-20261221-014625-39458e): Jaeger shows one trace
+  (095b2a13befc34f042c17384da6f7542) with spans from both services: request, stream, agent run,
+  6 model calls, 8 tool calls, the LOTO rail, SQLite queries.
+- `GET /api/runs/{id}` returned the same 36 non-heartbeat events the stream sent (also asserted in tests).
+- Tests: 46 pass. New: one request yields API, agent, tool and retrieval spans under one trace with the
+  tool span parented by `agent.run`; no secret in spans or logs; payload capture off removes prompts and
+  answers; stored run equals the stream; redaction patterns.
+
+**Notes**
+- That run took 191 s: the agent kept retrying `search_manuals` (no index yet) and re-drafted after the
+  LOTO rail rejected its first draft. The rail worked as designed. Latency is a Phase 6 tuning item.
+- Retrieval spans only appear live once the index exists (hosted embedders still DEGRADED at 01:50 UTC).

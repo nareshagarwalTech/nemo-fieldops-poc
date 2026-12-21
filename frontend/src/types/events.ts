@@ -18,6 +18,7 @@ export interface StepStartedEvent {
   kind: "llm" | "tool";
   name: string;
   input: Record<string, unknown> | null;
+  span_id?: string | null;
 }
 
 export interface StepFinishedEvent {
@@ -31,6 +32,8 @@ export interface StepFinishedEvent {
   duration_ms: number | null;
   is_error: boolean;
   output?: unknown;
+  tokens?: Record<string, unknown> | null;
+  span_id?: string | null;
 }
 
 export interface TokenEvent {

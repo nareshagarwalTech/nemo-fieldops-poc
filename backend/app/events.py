@@ -14,7 +14,9 @@ from pydantic import BaseModel, ConfigDict, Field
 class _Base(BaseModel):
     model_config = ConfigDict(extra="forbid")
     run_id: str = Field(description="ID of the run; every event of one run shares it.")
-    trace_id: str | None = Field(description="OpenTelemetry trace ID (32 hex chars); null until Phase 3 tracing.")
+    trace_id: str | None = Field(
+        description="OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans."
+    )
     ts: float = Field(description="Unix time in seconds when the server emitted the event.")
 
 
@@ -34,6 +36,7 @@ class StepStarted(_Base):
     kind: Literal["llm", "tool"]
     name: str = Field(description="Tool name, or the model ID for llm steps.")
     input: dict[str, Any] | None = Field(description="Tool arguments; null for llm steps.")
+    span_id: str | None = Field(default=None, description="OpenTelemetry span ID of this step (16 hex chars).")
 
 
 class StepFinished(_Base):
@@ -46,6 +49,8 @@ class StepFinished(_Base):
     duration_ms: int | None
     is_error: bool
     output: Any = Field(default=None, description="Tool result (tool steps only).")
+    tokens: dict[str, int] | None = Field(default=None, description="input, output, total tokens (llm steps).")
+    span_id: str | None = Field(default=None, description="Same span ID as the matching step_started.")
 
 
 class Token(_Base):

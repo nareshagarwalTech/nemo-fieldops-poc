@@ -116,6 +116,26 @@ calls on 2026-12-20. Nothing here is written from memory.
   Phase 3 will test `RunRequest.context` and, failing that, join on a shared `run_id`
   attribute (the spec allows either).
 
+### Confirmed in Phase 3 (2026-12-21): how the request trace joins Relay
+- **Chosen join: shared trace ID, built from the ATOF stream in the API process.** Every ATOF
+  `scope` start/end for `llm` and `tool` that `invoke_stream` yields becomes an OpenTelemetry span
+  (`agent.llm` with model ID and token counts, `agent.tool` with arguments and result size) under the
+  request's `agent.run` span. Nothing has to cross into the adapter host process for this.
+- **Tool server joins by `traceparent`.** The W3C header of `agent.run` is added to
+  `add_mcp_server(custom_headers=...)`; the adapter forwards it on every MCP HTTP request, and the tool
+  server starts its `tool.*` spans with that parent. Live check: one trace ID across services
+  `fieldops-api` and `fieldops-tools` in Jaeger (run-20261221-014625-39458e).
+- Not used: `RunRequest.relay_session_root` is a UUID that groups Relay turns, not an OTel trace ID,
+  and Relay's own OpenTelemetry exporter (`RelayOpenTelemetryConfig`, endpoint types `full`, `gen_ai`,
+  `openinference`) would emit a second trace from the adapter process. The ATOF mapping keeps one trace.
+- **Token counts per model call:** in the llm scope-end payload at
+  `messages[].data.usage_metadata` (`input_tokens`, `output_tokens`); the runner reads it there.
+- **Trajectory per run:** the ATIF file is copied to `artifacts/trajectories/<run_id>.json` after the
+  runtime stops.
+- OpenTelemetry pins already present through Fabric's extras: api/sdk 1.45.3, OTLP HTTP exporter
+  1.45.3, FastAPI and httpx instrumentation 0.66b3. FastAPI instrumentation uses
+  `exclude_spans=["send","receive"]`, otherwise every SSE chunk becomes a span.
+
 ## NeMo Guardrails 0.25.0
 - `Guardrails(config: RailsConfig, llm=None, verbose=False, *, use_iorails=True, require_iorails=False)`;
   methods `check_async`, `generate_async`, `stream_async`. Pass `require_iorails=True`.

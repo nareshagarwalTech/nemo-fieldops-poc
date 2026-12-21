@@ -51,7 +51,7 @@ class Embedder:
         return self.cache / digest[:2] / f"{digest}.json"
 
     def embed(self, texts: Sequence[str], input_type: InputType) -> list[list[float]]:
-        with span("retrieval.embed", model=self.model, input_type=input_type, count=len(texts)) as s:
+        with span("nim.embed", model=self.model, input_type=input_type, count=len(texts)) as s:
             out: list[list[float] | None] = []
             missing: list[int] = []
             for i, text in enumerate(texts):
@@ -97,7 +97,7 @@ class Reranker:
 
     def rerank(self, query: str, passages: Sequence[str]) -> list[float]:
         """Return one relevance logit per passage, in the input order."""
-        with span("retrieval.rerank", model=self.model, count=len(passages)):
+        with span("nim.rerank", model=self.model, count=len(passages)):
             url = f"{NIM_RETRIEVAL_BASE_URL}/{self.model}/reranking"
             body = {
                 "model": self.model,

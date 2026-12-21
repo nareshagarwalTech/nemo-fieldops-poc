@@ -8,11 +8,20 @@ front of this; the role header is a demo stand-in for real identity.
 from __future__ import annotations
 
 import json
+import logging
+import os
+import threading
+import time
+from collections import defaultdict, deque
 from collections.abc import AsyncIterator, Callable
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
+from opentelemetry import context as otel_context
+from opentelemetry import trace
+from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
+from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from pydantic import BaseModel, Field
 from sse_starlette import EventSourceResponse, ServerSentEvent
 
@@ -20,14 +29,42 @@ from agent.config import CHAT_MODEL, RunOptions
 from agent.runner import run_agent
 from app import store
 from tools import cmms, telemetry
-from tools.tracing import current_trace_id, span
+from tools.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 
+setup("fieldops-api")
 Role = Literal["technician", "planner"]
-app = FastAPI(title="FieldOps Copilot API", version="0.2.0")
+app = FastAPI(title="FieldOps Copilot API", version="0.3.0")
+FastAPIInstrumentor.instrument_app(app, exclude_spans=["send", "receive"])  # one span per request, not per SSE chunk
+HTTPXClientInstrumentor().instrument()
+
+RATE_LIMIT_RUNS = int(os.environ.get("FIELDOPS_RATE_LIMIT_RUNS", "30"))
+RATE_LIMIT_WINDOW_S = 600.0
+_rate: dict[str, deque[float]] = defaultdict(deque)
+_rate_lock = threading.Lock()
 
 
-def role(x_fieldops_role: str | None = Header(default=None)) -> Role:
+def rate_limited(request: Request) -> None:
+    """Agent runs cost model tokens: at most RATE_LIMIT_RUNS per client per 10 minutes."""
+    client = request.headers.get("x-fieldops-session") or (request.client.host if request.client else "unknown")
+    now = time.monotonic()
+    with _rate_lock:
+        window = _rate[client]
+        while window and now - window[0] > RATE_LIMIT_WINDOW_S:
+            window.popleft()
+        allowed = len(window) < RATE_LIMIT_RUNS
+        if allowed:
+            window.append(now)
+    set_attributes(trace.get_current_span(), rate_limit="allow" if allowed else "deny", rate_limit_used=len(window))
+    if not allowed:
+        log(logging.WARNING, "rate limit exceeded", client=client)
+        raise HTTPException(429, f"rate limit: {RATE_LIMIT_RUNS} runs per 10 minutes")
+
+
+def role(
+    x_fieldops_role: str | None = Header(default=None), x_fieldops_session: str | None = Header(default=None)
+) -> Role:
     value = (x_fieldops_role or "technician").lower()
+    set_attributes(trace.get_current_span(), role=value, session=x_fieldops_session)
     if value not in ("technician", "planner"):
         raise HTTPException(400, "X-FieldOps-Role must be technician or planner")
     return value  # type: ignore[return-value]
@@ -68,14 +105,35 @@ class DecisionBody(BaseModel):
 
 
 def _stream(kind: str, question: str, options: RunOptions) -> EventSourceResponse:
+    """Stream one run as SSE. The `api.stream` span covers the stream's whole lifetime, under the request span."""
+    request_ctx = otel_context.get_current()
+
     async def events() -> AsyncIterator[ServerSentEvent]:
         con = store.connect()
-        try:
-            async for seq, ev in _enumerate(run_agent(question, options)):
-                store.record(con, seq, ev, kind)
-                yield ServerSentEvent(data=json.dumps(ev, default=str), event=ev["type"], id=f"{ev['run_id']}:{seq}")
-        finally:
-            con.close()
+        last: dict[str, Any] = {}
+        with tracer.start_as_current_span("api.stream", context=request_ctx) as s:
+            set_attributes(s, kind=kind, question=question)
+            started = time.monotonic()
+            try:
+                async for seq, ev in _enumerate(run_agent(question, options)):
+                    store.record(con, seq, ev, kind)
+                    last = ev
+                    if ev["type"] == "run_started":
+                        set_attributes(s, run_id=ev["run_id"])
+                        log(logging.INFO, "run started", kind=kind, question=question)
+                    yield ServerSentEvent(
+                        data=json.dumps(ev, default=str), event=ev["type"], id=f"{ev['run_id']}:{seq}"
+                    )
+            finally:
+                con.close()
+                set_attributes(s, outcome=last.get("type"), stream_ms=int((time.monotonic() - started) * 1000))
+                log(
+                    logging.INFO,
+                    "run finished",
+                    kind=kind,
+                    outcome=last.get("type"),
+                    duration_ms=last.get("duration_ms"),
+                )
 
     return EventSourceResponse(events())
 
@@ -113,7 +171,7 @@ def health() -> dict[str, Any]:
         return {"status": "ok" if ok else "degraded", "checks": checks, "trace_id": current_trace_id()}
 
 
-@app.post("/api/ask")
+@app.post("/api/ask", dependencies=[Depends(rate_limited)])
 def ask(body: AskBody) -> EventSourceResponse:
     return _stream("ask", body.question, body.options.to_run())
 
@@ -136,7 +194,7 @@ def alerts() -> list[dict[str, Any]]:
         return list(json.loads((data_dir() / "alerts.json").read_text()))
 
 
-@app.post("/api/alerts/{alert_id}/investigate")
+@app.post("/api/alerts/{alert_id}/investigate", dependencies=[Depends(rate_limited)])
 def investigate(alert_id: str, body: InvestigateBody | None = None) -> EventSourceResponse:
     body = body or InvestigateBody()
     alert = _alert(alert_id)
@@ -196,13 +254,15 @@ def _decide(
     wo_id: str, decision: Literal["approved", "rejected"], body: DecisionBody, actor_role: Role
 ) -> dict[str, Any]:
     """The only place a work order's status changes. Callers are planner-only routes."""
-    with span("api.work_order_decision", wo_id=wo_id, decision=decision):
+    with span("api.work_order_decision", wo_id=wo_id, decision=decision, actor=body.actor, actor_role=actor_role) as s:
         with cmms.connect() as con:
-            row = con.execute("SELECT status FROM work_orders WHERE wo_id=?", (wo_id,)).fetchone()
+            row = con.execute("SELECT status, run_id, trace_id FROM work_orders WHERE wo_id=?", (wo_id,)).fetchone()
             if row is None:
                 raise HTTPException(404, f"unknown work order {wo_id}")
             if row["status"] != cmms.AWAITING_APPROVAL:
                 raise HTTPException(409, f"{wo_id} is {row['status']}, not awaiting_approval")
+            # Link the decision to the run (and trace) that drafted the work order.
+            set_attributes(s, originating_run_id=row["run_id"], originating_trace_id=row["trace_id"])
             now = datetime.now(UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
             con.execute(
                 "UPDATE work_orders SET status=?, approved_by=?, approved_at=?, decision_reason=? "
@@ -214,7 +274,22 @@ def _decide(
                 (wo_id, decision, body.actor, actor_role, now, body.reason, current_trace_id()),
             )
             con.commit()
-        return {"wo_id": wo_id, "status": decision, "by": body.actor, "at": now}
+        log(
+            logging.INFO,
+            "work order decision",
+            wo_id=wo_id,
+            decision=decision,
+            actor=body.actor,
+            originating_trace_id=row["trace_id"],
+        )
+        return {
+            "wo_id": wo_id,
+            "status": decision,
+            "by": body.actor,
+            "at": now,
+            "originating_run_id": row["run_id"],
+            "originating_trace_id": row["trace_id"],
+        }
 
 
 @app.post("/api/work-orders/{wo_id}/approve")
@@ -234,7 +309,7 @@ def _work_order(wo_id: str) -> dict[str, Any]:
     return found[0]
 
 
-@app.post("/api/work-orders/{wo_id}/brief")
+@app.post("/api/work-orders/{wo_id}/brief", dependencies=[Depends(rate_limited)])
 def brief(wo_id: str, body: InvestigateBody | None = None) -> EventSourceResponse:
     wo = _work_order(wo_id)
     question = (
@@ -246,7 +321,7 @@ def brief(wo_id: str, body: InvestigateBody | None = None) -> EventSourceRespons
     return _stream("brief", question, (body or InvestigateBody()).options.to_run())
 
 
-@app.post("/api/work-orders/{wo_id}/summary")
+@app.post("/api/work-orders/{wo_id}/summary", dependencies=[Depends(rate_limited)])
 def summary(wo_id: str, body: InvestigateBody | None = None) -> EventSourceResponse:
     wo = _work_order(wo_id)
     question = (
@@ -277,3 +352,24 @@ def run_detail(run_id: str) -> dict[str, Any]:
     if run is None:
         raise HTTPException(404, f"unknown run {run_id}")
     return run
+
+
+@app.get("/api/runs/{run_id}/trace")
+def run_trace(run_id: str) -> dict[str, Any]:
+    """Spans this API process recorded for a run's trace (tool-server spans are in the trace viewer)."""
+    run = run_detail(run_id)
+    trace_id = run.get("trace_id")
+    if not trace_id:
+        raise HTTPException(404, f"run {run_id} has no trace")
+    spans = [
+        {
+            "name": sp.name,
+            "span_id": format(sp.context.span_id, "016x") if sp.context else None,
+            "parent_id": format(sp.parent.span_id, "016x") if sp.parent else None,
+            "start_ns": sp.start_time,
+            "end_ns": sp.end_time,
+            "attributes": dict(sp.attributes or {}),
+        }
+        for sp in sorted(memory.by_trace(trace_id), key=lambda x: x.start_time or 0)
+    ]
+    return {"run_id": run_id, "trace_id": trace_id, "spans": spans}

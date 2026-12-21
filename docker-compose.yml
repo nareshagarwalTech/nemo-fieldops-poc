@@ -1,0 +1,17 @@
+# Local tracing: an OpenTelemetry collector (OTLP in on host ports 14317 gRPC / 14318 HTTP) that forwards to Jaeger (UI on 16686).
+# Run `docker compose up -d`, then start the API and tool server with `make trace-env` exported (see Makefile).
+services:
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.167.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./ops/otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "14317:4317"
+      - "14318:4318"
+    depends_on:
+      - jaeger
+  jaeger:
+    image: jaegertracing/jaeger:2.23.0
+    ports:
+      - "16686:16686"
