@@ -4,6 +4,7 @@ import { SwitchBar } from "./components/SwitchBar";
 import { TracePanel } from "./components/TracePanel";
 import { cn } from "./lib/utils";
 import { Copilot } from "./screens/Copilot";
+import { Data } from "./screens/Data";
 import { Evaluation } from "./screens/Evaluation";
 import { HowItWorks } from "./screens/HowItWorks";
 import { Traces } from "./screens/Traces";
@@ -13,6 +14,7 @@ const NAV = [
   ["/", "Copilot"],
   ["/work-orders", "Work orders"],
   ["/traces", "Traces"],
+  ["/data", "Data"],
   ["/evaluation", "Evaluation"],
   ["/how-it-works", "How it works"],
 ] as const;
@@ -41,6 +43,7 @@ export function App() {
               <Route path="/work-orders/:id" element={<WorkOrders />} />
               <Route path="/traces" element={<Traces />} />
               <Route path="/traces/:id" element={<Traces />} />
+              <Route path="/data" element={<Data />} />
               <Route path="/evaluation" element={<Evaluation />} />
               <Route path="/how-it-works" element={<HowItWorks />} />
             </Routes>

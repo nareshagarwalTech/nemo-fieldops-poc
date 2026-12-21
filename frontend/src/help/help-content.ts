@@ -121,6 +121,12 @@ export const HELP = {
     why: "Measured on the committed run, not claimed.",
     behind: "NeMo Helix evals.",
   },
+  "chip.data-readonly": {
+    title: "Read-only data",
+    what: "Every synthetic dataset behind the demo, as SQL tables you can browse and query.",
+    why: "Queries can only read: writes, PRAGMA and ATTACH are refused, so nothing here changes the demo.",
+    behind: "SQLite opened read-only, with an authorizer that allows SELECT only.",
+  },
 } as const satisfies Record<string, HelpEntry>;
 
 export type HelpId = keyof typeof HELP;

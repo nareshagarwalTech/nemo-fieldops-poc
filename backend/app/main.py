@@ -28,7 +28,7 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 
 from agent.config import CHAT_MODEL, RunOptions
 from agent.runner import run_agent
-from app import access, store
+from app import access, data_explorer, store
 from tools import cmms, telemetry
 from tools.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 
@@ -458,6 +458,25 @@ def chunk(chunk_id: str) -> dict[str, Any]:
                     "text": c.text,
                 }
         raise HTTPException(404, f"unknown passage {chunk_id}")
+
+
+class QueryBody(BaseModel):
+    sql: str = Field(max_length=4000)
+
+
+@app.get("/api/data/tables")
+def data_tables() -> list[dict[str, Any]]:
+    """Every dataset in the synthetic data, with its columns and row count (the Data tab)."""
+    return data_explorer.tables()
+
+
+@app.post("/api/data/query")
+def data_query(body: QueryBody) -> dict[str, Any]:
+    """Run one read-only SELECT over the whole dataset. Writes, PRAGMA and ATTACH are refused."""
+    try:
+        return data_explorer.run_query(body.sql)
+    except data_explorer.QueryError as e:
+        raise HTTPException(400, str(e)) from e
 
 
 EVAL_RESULTS = Path(__file__).resolve().parents[2] / "eval" / "results"
