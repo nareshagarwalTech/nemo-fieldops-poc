@@ -209,3 +209,19 @@ limit, headers, daily cap, planner-only reset). Scans: npm audit 0; pip-audit 1 
 pulled in by Helix only; accepted and listed).
 
 **Open:** re-record the replay runs once the index exists; trivy runs in CI only.
+
+## Stage 0: Baseline, audit and platform plan (2026-12-22; waiting for "go")
+
+New spec: `docs/MASTER_PROMPT_V3.md`. Baseline tag: `fieldops-baseline` (78e9425).
+
+**Done:** ran every test and scene (results in `docs/PLATFORM_AUDIT.md`), read the AWS account and prices
+(`docs/COST_LOG.md`), wrote the audit and `docs/PLATFORM_PLAN.md`. Fixed 5 mypy errors in `agent/runner.py` that had
+kept CI from reaching its tests. No other product code changed.
+
+**Not done, and why:** the index, the retrieval eval, the golden-set eval and new replay runs. Hosted embedding and
+rerank are still down.
+
+**Open for Naresh:** approve the plan; decide when FieldOps scales to zero; what to do about the topic check, which
+wrongly blocked 8 of 30 checks on the seeded alerts; GPU quota; Databricks workspace.
+
+**Resume:** after "go", tag `stage-0-done`, run the Stage 0 quiz, then start Stage 1 at step 1 of the migration order.

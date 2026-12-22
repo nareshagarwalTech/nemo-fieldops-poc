@@ -108,8 +108,8 @@ in the app reads the same files.
 
 ## Cost and teardown
 
-About $37 a month always on in us-east-1 (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, a public IPv4
-address), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.
+About $44 a month always on in us-east-2 at list prices (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, three
+public IPv4 addresses; breakdown in `docs/COST_LOG.md`), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.
 Teardown: `terraform -chdir=infra plan -destroy`, then `destroy`. Details: `docs/RUNBOOK.md`.
 
 ## Docs
