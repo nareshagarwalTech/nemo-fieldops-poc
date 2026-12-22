@@ -126,7 +126,8 @@ def _messages(data: Any) -> list[dict[str, Any]]:
 
 
 def _msg_view(msg: dict[str, Any]) -> dict[str, Any]:
-    body = msg.get("data") if isinstance(msg.get("data"), dict) else msg
+    data = msg.get("data")
+    body: dict[str, Any] = data if isinstance(data, dict) else msg
     content = body.get("content")
     if isinstance(content, list):
         content = "".join(c.get("text", "") for c in content if isinstance(c, dict))
