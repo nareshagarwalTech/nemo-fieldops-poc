@@ -145,6 +145,8 @@ k8s-image:  ## Exception Desk: build the image inside the cluster's VM
 
 k8s-up:  ## Exception Desk: start the local cluster with every service (the first time takes several minutes)
 	colima status -p $(VM) 2>/dev/null || colima start -p $(VM) --activate=false --kubernetes --cpu 6 --memory 9 --disk 40
+	@# The VM already takes its time from the Mac. With a second source the clock jumps, and Kafka sessions expire.
+	colima ssh -p $(VM) -- sudo systemctl disable --now systemd-timesyncd
 	$(MAKE) k8s-image
 	$(K8S) apply --server-side -f https://github.com/kedacore/keda/releases/download/v$(KEDA)/keda-$(KEDA).yaml
 	$(K8S) -n keda rollout status deploy --timeout=300s

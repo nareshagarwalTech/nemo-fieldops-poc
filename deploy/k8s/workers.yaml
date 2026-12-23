@@ -34,8 +34,6 @@ metadata:
   name: worker
 spec:
   scaleTargetRef: {name: worker}
-  pollingInterval: 5
-  cooldownPeriod: 60
   minReplicaCount: 1
   maxReplicaCount: 8
   advanced:

@@ -137,6 +137,12 @@ class SqlStore:
         rows, _ = self._run(("SELECT event FROM run_events WHERE run_id=? ORDER BY seq", (run_id,)))
         return [json.loads(r["event"]) for r in rows]
 
+    def next_seq(self, run_id: str) -> int:
+        """Where a continued run writes its next event. Not the number of stored events: heartbeats take a number
+        and are not stored, so counting would overwrite the last ones."""
+        rows, _ = self._run(("SELECT max(seq) AS n FROM run_events WHERE run_id=?", (run_id,)))
+        return 0 if rows[0]["n"] is None else int(rows[0]["n"]) + 1
+
     def list_runs(self, limit: int = 50, domain: str | None = None, kind: str | None = None) -> list[Row]:
         where, args = _where(domain=domain, kind=kind)
         rows, _ = self._run(

@@ -358,11 +358,11 @@ async def carry_on(run_id: str, chat: ChatClient | None = None) -> list[Event]:
             return []  # still waiting for a person
         # The process stopped after the draft was parked and before the run said so.
         ev = waiting_for(run_id, row)
-        db.record(len(stored["events"]), ev, "investigate", DOMAIN, values["exception"]["tenant_id"])
+        db.record(db.next_seq(run_id), ev, "investigate", DOMAIN, values["exception"]["tenant_id"])
         return [ev]
     waiting = row is not None and "decision" not in values
     session = SESSIONS[options.orchestration](Command(resume=True) if waiting else None, options, chat)
-    seq, started = len(stored["events"]), time.monotonic()
+    seq, started = db.next_seq(run_id), time.monotonic()
     out: list[Event] = []
     run_id_var.set(run_id)
     x = values["exception"]

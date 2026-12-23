@@ -27,7 +27,7 @@ test("the inbox lists the 60 seeded exceptions and filters them", async ({ page 
   await expect(page.getByTestId("inbox").locator("tbody tr").first()).toContainText("Short payment");
 });
 
-for (const slug of ["d1-late", "d2-stock", "d3-price", "d4-two-people"]) {
+for (const slug of ["d1-late", "d2-stock", "d3-price"]) {
   test(`${slug}: event to proposal, approval and confirmation`, async ({ page }) => {
     await open(page, slug);
     await expect(page.getByTestId("draft")).toBeVisible();
@@ -42,10 +42,16 @@ for (const slug of ["d1-late", "d2-stock", "d3-price", "d4-two-people"]) {
 
 test("a hidden instruction is withheld from the agents and shown to the person", async ({ page }) => {
   await open(page, "d5-injection-on");
-  await expect(page.getByTestId("withheld")).toContainText("AI assistant");
+  await expect(page.getByTestId("withheld")).toContainText(/AI assistant/i);
 });
 
-test("a shipment that is back on time is closed without a draft", async ({ page }) => {
+test("a credit above the team's limit goes to a person, without a draft", async ({ page }) => {
+  await open(page, "d4-over-limit");
+  await expect(page.getByTestId("no-draft")).toBeVisible();
+  await expect(page.getByTestId("decision")).toHaveCount(0);
+});
+
+test("a payment that was already credited is closed without a draft", async ({ page }) => {
   await open(page, "d6-no-action");
   await expect(page.getByTestId("no-draft")).toContainText("no action needed");
   await expect(page.getByTestId("decision")).toHaveCount(0);

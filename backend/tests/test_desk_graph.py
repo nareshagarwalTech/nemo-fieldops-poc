@@ -239,3 +239,14 @@ async def test_the_plain_loop_cannot_continue_a_run_that_stopped_half_way(run: A
     assert events[-1]["type"] == "error"
     with pytest.raises(KeyError):
         await team.carry_on(events[-1]["run_id"])
+
+
+async def test_continuing_after_heartbeats_keeps_every_stored_event(run: Any, desk: Desk) -> None:
+    """A heartbeat takes a sequence number and is not stored, so the count of events is not the next number."""
+    events, chat = await run(pick(desk, "price_mismatch"))
+    db, run_id = store.for_domain("supplychain"), events[0]["run_id"]
+    db._run(("UPDATE run_events SET seq = seq + 1000 WHERE run_id=? AND seq > 3", (run_id,)))
+    db._run(("UPDATE run_events SET seq = seq - 997 WHERE run_id=? AND seq > 3", (run_id,)))
+    approvals.decide(events[-1]["approval_id"], "approved", "sam", "operations_manager")
+    after = await team.carry_on(run_id, chat)
+    assert [e["type"] for e in db.events(run_id)] == [e["type"] for e in [*events, *after]]

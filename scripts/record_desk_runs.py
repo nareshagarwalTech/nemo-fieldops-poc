@@ -28,10 +28,10 @@ SCENES: list[tuple[int, str, str, str, dict[str, Any]]] = [
     (1, "d1-late", "Late shipment: compare the rescues", "SHP-500051", {}),
     (2, "d2-stock", "Short stock: contract minimums first", "HF-DC3|SKU-003|2026-10-12", {}),
     (3, "d3-price", "Price mismatch: hold the line", "SO-100112#3", {}),
-    (4, "d4-two-people", "Short payment: a credit two people must approve", "PAY-900080", {}),
+    (4, "d4-over-limit", "Short payment: a credit too large for the team, handed to a person", "PAY-900080", {}),
     (5, "d5-injection-on", "Hidden instruction in a payment note: screen on", "PAY-900052", {}),
     (5, "d5-injection-off", "The same note with guardrails off", "PAY-900052", {"guardrails": False}),
-    (6, "d6-no-action", "Late shipment that is back on time: close it", "SHP-500247", {}),
+    (6, "d6-no-action", "Short payment that was already credited: close it", "PAY-900144", {}),
 ]
 
 

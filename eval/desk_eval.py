@@ -100,7 +100,8 @@ async def main() -> int:
             "The tools are offline. Do not call them."
         )
     cases = {c["case_id"]: c for c in dc.pick(SMOKE if args.smoke else args.ids)}
-    options = team.DeskOptions(memory=False)
+    # DESK_EVAL_ENDPOINT=recorder keeps the model traffic of this run for the load tests (core/replay_model.py).
+    options = team.DeskOptions(memory=False, endpoint=os.environ.get("DESK_EVAL_ENDPOINT", "hosted"))
     rows: dict[str, dict[str, Any]] = {}
 
     async def target(task: AgentEvalTask) -> TrialDraft:

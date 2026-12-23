@@ -29,7 +29,7 @@ spec:
             - --smp=1
             - --memory=700M
             - --kafka-addr=internal://0.0.0.0:9092
-            - --advertise-kafka-addr=internal://redpanda:9092
+            - --advertise-kafka-addr=internal://redpanda.exceptiondesk.svc.cluster.local:9092
           ports: [{containerPort: 9092}, {containerPort: 9644}]
           readinessProbe:
             exec: {command: [rpk, cluster, info, -X, "brokers=127.0.0.1:9092"]}
