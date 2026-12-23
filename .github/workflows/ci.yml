@@ -12,6 +12,15 @@ permissions:
 jobs:
   backend:
     runs-on: ubuntu-24.04
+    services:
+      postgres:  # throwaway database for tests/test_store.py; reachable only inside this job
+        image: postgres:17-alpine
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1 -U postgres" --health-interval 2s --health-retries 20
+    env:
+      CORE_TEST_POSTGRES_URL: postgresql://postgres@127.0.0.1:5432/postgres
     defaults:
       run:
         working-directory: backend
@@ -22,7 +31,7 @@ jobs:
           version: "0.14.0"
       - run: uv sync --frozen --python 3.12
       - run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
-      - run: .venv/bin/mypy app agent tools demo.py serve.py
+      - run: .venv/bin/mypy core packs app demo.py serve.py
       - run: .venv/bin/pytest -q
       - name: pip-audit (fails on a fixable finding; see docs/SECURITY_SCANS.md for accepted ones)
         run: |
@@ -80,5 +89,5 @@ jobs:
         working-directory: backend
         run: |
           uv sync --frozen --python 3.12
-          .venv/bin/python -m tools.index
+          .venv/bin/python -m packs.fieldops.index
           VIRTUAL_ENV=$PWD/.venv .venv/bin/python ../eval/helix_eval.py --smoke

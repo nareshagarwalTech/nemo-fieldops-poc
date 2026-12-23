@@ -1,0 +1,72 @@
+import { useEffect, useState } from "react";
+import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { getJson } from "../../../shell/lib/api";
+import { Card, Empty } from "../../../shell/components/ui";
+
+interface Signal {
+  unit: string;
+  latest: number;
+  alarm?: number;
+  trip?: number;
+  alarm_high?: number;
+  alarm_low?: number;
+  trend_per_day: number;
+}
+interface Telemetry {
+  asset_id: string;
+  signals: Record<string, Signal>;
+  series: Array<Record<string, number | string>>;
+  anomalies: Array<{ anomaly_id: string; signal: string; start: string; end: string; type: string }>;
+}
+
+export function TelemetryChart({ assetId, signal = "vibration" }: { assetId: string; signal?: string }) {
+  const [data, setData] = useState<Telemetry | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    setData(null);
+    getJson<Telemetry>(`/api/assets/${assetId}/telemetry?hours=168`).then(setData, (e: Error) => setError(e.message));
+  }, [assetId]);
+  const s = data?.signals[signal];
+  const high = s?.alarm ?? s?.alarm_high;
+  return (
+    <Card title={`${assetId} ${signal}${s ? ` (${s.unit})` : ""}`} right={s && <span className="text-sm">now {s.latest}, {s.trend_per_day > 0 ? "+" : ""}{s.trend_per_day}/day</span>}>
+      <div className="h-48" data-testid="telemetry-chart">
+        {error && <Empty>Telemetry unavailable: {error}</Empty>}
+        {!data && !error && <div className="h-full animate-pulse rounded bg-slate-100" />}
+        {data && (
+          <ResponsiveContainer width="100%" height="100%">
+            <LineChart data={data.series} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
+              <CartesianGrid stroke="#e2e8f0" />
+              <XAxis dataKey="timestamp" tickFormatter={(t: string) => t.slice(5, 10)} minTickGap={40} />
+              <YAxis width={40} domain={["auto", (max: number) => Math.max(max, (s?.trip ?? high ?? max) * 1.05)]} />
+              <Tooltip />
+              {data.anomalies
+                .filter((a) => a.signal === signal)
+                .map((a) => (
+                  <ReferenceArea key={a.anomaly_id} x1={nearest(data.series, a.start)} x2={nearest(data.series, a.end)} fill="#fde68a" fillOpacity={0.4} />
+                ))}
+              {high != null && <ReferenceLine y={high} stroke="#d97706" strokeDasharray="4 3" label={{ value: "alarm", position: "insideTopLeft" }} />}
+              {s?.trip != null && <ReferenceLine y={s.trip} stroke="#dc2626" strokeDasharray="4 3" label={{ value: "trip", position: "insideTopLeft" }} />}
+              <Line type="monotone" dataKey={signal} stroke="#4f7c00" dot={false} strokeWidth={2} isAnimationActive={false} />
+            </LineChart>
+          </ResponsiveContainer>
+        )}
+      </div>
+    </Card>
+  );
+}
+
+function nearest(series: Array<Record<string, number | string>>, iso: string): string | undefined {
+  const target = Date.parse(iso);
+  let best: string | undefined;
+  let bestGap = Infinity;
+  for (const row of series) {
+    const t = String(row.timestamp);
+    const gap = Math.abs(Date.parse(t) - target);
+    if (gap < bestGap) {
+      bestGap = gap;
+      best = t;
+    }
+  }
+  return best;
+}

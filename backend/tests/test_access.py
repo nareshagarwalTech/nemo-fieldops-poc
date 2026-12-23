@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app import access
+from core import access
 
 CODE = "test-code-not-a-real-secret"
 

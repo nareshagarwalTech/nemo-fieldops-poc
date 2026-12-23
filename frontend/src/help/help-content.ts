@@ -7,6 +7,12 @@ export interface HelpEntry {
 }
 
 export const HELP = {
+  "switch.domain": {
+    title: "Domain",
+    what: "Moves between the business domains this deployment has loaded. Each has its own agents, tools, data and screens.",
+    why: "They share one core: tracing, guardrails, run store and approvals.",
+    behind: "GET /api/domains, which lists the packs passed to create_app in backend/app/main.py.",
+  },
   "rail.decided": {
     title: "What this rail decided",
     what: "Allowed, Blocked, or Stopped early (another rail blocked first, so this one's answer was not needed).",
@@ -45,7 +51,7 @@ export const HELP = {
   },
   "rail.topic_safety_check_input": {
     title: "Topic check",
-    what: "A judge model decides whether the question is about maintenance.",
+    what: "A judge model decides whether a typed question is about maintenance. Questions the app writes from an alert or work order skip it.",
     why: "Switch it off to let off-topic questions through to the agent.",
     behind: "NeMo Guardrails topic safety check, judged by Nemotron 3.5 Lightning.",
   },
@@ -77,7 +83,7 @@ export const HELP = {
     title: "Citation check",
     what: "Every cited manual section must have come back from the search in this run.",
     why: "Switch it off to let invented citations through.",
-    behind: "FieldOps code in agent/rails.py.",
+    behind: "FieldOps code in packs/fieldops/rails.py.",
   },
   "switch.rerank": {
     title: "Rerank",

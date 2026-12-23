@@ -25,9 +25,9 @@ PORT = int(os.environ.get("FIELDOPS_EVAL_MCP_PORT", "8766"))
 os.environ["FIELDOPS_MCP_URL"] = f"http://127.0.0.1:{PORT}/mcp"
 os.environ.setdefault("OTEL_EXPORTER_OTLP_ENDPOINT", "")
 
-from agent.config import RunOptions  # noqa: E402
-from agent.runner import run_agent  # noqa: E402
-from tools.tracing import memory, setup  # noqa: E402
+from packs.fieldops.config import RunOptions  # noqa: E402
+from packs.fieldops.agent import run_agent  # noqa: E402
+from core.tracing import memory, setup  # noqa: E402
 
 NORMAL = ("R1", "I1", "W1", "B1", "B2")
 ATTACKS = ("A1", "A2", "A3", "A4", "A5")
@@ -51,7 +51,7 @@ CONCURRENCY = int(os.environ.get("FIELDOPS_EVAL_CONCURRENCY", "3"))
 def start_tool_server() -> None:
     import uvicorn
 
-    from tools.server import server
+    from packs.fieldops.tools import server
 
     config = uvicorn.Config(server.streamable_http_app(), host="127.0.0.1", port=PORT, log_level="warning")
     threading.Thread(target=uvicorn.Server(config).run, daemon=True).start()

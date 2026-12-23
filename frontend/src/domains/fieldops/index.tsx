@@ -1,0 +1,39 @@
+import type { Domain } from "../../shell/domain";
+import { SwitchBar } from "./components/SwitchBar";
+import { Copilot } from "./screens/Copilot";
+import { Dashboard } from "./screens/Dashboard";
+import { Data } from "./screens/Data";
+import { Evaluation } from "./screens/Evaluation";
+import { Guardrails } from "./screens/Guardrails";
+import { HowItWorks } from "./screens/HowItWorks";
+import { Traces } from "./screens/Traces";
+import { WorkOrders } from "./screens/WorkOrders";
+
+export const fieldops: Domain = {
+  id: "fieldops",
+  title: { accent: "FieldOps", rest: "Copilot" },
+  base: "",
+  nav: [
+    ["/dashboard", "Dashboard"],
+    ["/", "Copilot"],
+    ["/work-orders", "Work orders"],
+    ["/traces", "Traces"],
+    ["/guardrails", "Guardrails"],
+    ["/data", "Data"],
+    ["/evaluation", "Evaluation"],
+    ["/how-it-works", "How it works"],
+  ],
+  routes: [
+    { path: "/", element: <Copilot /> },
+    { path: "/work-orders", element: <WorkOrders /> },
+    { path: "/work-orders/:id", element: <WorkOrders /> },
+    { path: "/traces", element: <Traces /> },
+    { path: "/traces/:id", element: <Traces /> },
+    { path: "/dashboard", element: <Dashboard /> },
+    { path: "/guardrails", element: <Guardrails /> },
+    { path: "/data", element: <Data /> },
+    { path: "/evaluation", element: <Evaluation /> },
+    { path: "/how-it-works", element: <HowItWorks /> },
+  ],
+  SwitchBar,
+};

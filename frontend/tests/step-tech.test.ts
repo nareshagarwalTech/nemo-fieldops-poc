@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import type { TraceRow } from "../src/lib/derive";
-import { runFacts, stepTech } from "../src/lib/step-tech";
+import type { TraceRow } from "../src/shell/lib/derive";
+import { runFacts, stepTech } from "../src/shell/lib/step-tech";
 import type { FieldOpsEvent } from "../src/types/events";
 
 const row = (r: Partial<TraceRow>): TraceRow => ({ id: "s1", kind: "tool", name: "get_telemetry", status: "ok", startMs: 0, durationMs: 5, tokens: null, ...r });

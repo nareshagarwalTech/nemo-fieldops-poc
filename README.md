@@ -101,15 +101,15 @@ in the app reads the same files.
 - NVIDIA's hosted safety models (content safety, topic control) returned 404 or end-of-life for this key
   and the hosted jailbreak detector timed out, so the input rails use IORails self-check and topic flows
   judged by Nemotron Lightning plus regex rails. The NemoGuard configuration is kept in
-  `backend/guardrails_nemoguard/` but has not run end to end. See `docs/STACK_NOTES.md`.
+  `backend/packs/fieldops/guardrails_nemoguard/` but has not run end to end. See `docs/STACK_NOTES.md`.
 - Token text streams once per model turn, not word by word (the Fabric adapter cannot stream tokens).
 - One task, SQLite in the container: a deploy resets drafts and the run store to the seed.
 - A tool-call rail refusal does not end the run; the agent sees the refusal and can retry correctly.
 
 ## Cost and teardown
 
-About $37 a month always on in us-east-1 (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, a public IPv4
-address), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.
+About $44 a month always on in us-east-2 at list prices (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, three
+public IPv4 addresses; breakdown in `docs/COST_LOG.md`), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.
 Teardown: `terraform -chdir=infra plan -destroy`, then `destroy`. Details: `docs/RUNBOOK.md`.
 
 ## Docs

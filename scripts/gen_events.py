@@ -1,4 +1,4 @@
-"""Generate docs/EVENTS.md and frontend/src/types/events.ts from backend/app/events.py.
+"""Generate docs/EVENTS.md and frontend/src/types/events.ts from backend/core/events.py.
 
 Run from the repo root: backend/.venv/bin/python scripts/gen_events.py [--check]
 """
@@ -12,7 +12,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from app.events import BY_TYPE, EVENT_MODELS  # noqa: E402
+from core.events import BY_TYPE, EVENT_MODELS  # noqa: E402
 
 MD, TS = ROOT / "docs" / "EVENTS.md", ROOT / "frontend" / "src" / "types" / "events.ts"
 
@@ -44,14 +44,14 @@ def render() -> tuple[str, str]:
     md = [
         "# FieldOps event schema",
         "",
-        "Generated from `backend/app/events.py` by `make events`. Do not edit by hand.",
+        "Generated from `backend/core/events.py` by `make events`. Do not edit by hand.",
         "",
         "Streaming endpoints (`POST /api/ask`, `/api/alerts/{id}/investigate`, `/api/work-orders/{id}/brief`, "
         "`/summary`) send server-sent events. Each SSE message has `event: <type>`, `id: <run_id>:<seq>` and a "
         "JSON `data` payload below. A run ends with exactly one of `final_answer`, `blocked` or `error`.",
         "",
     ]
-    ts = ["// Generated from backend/app/events.py by `make events`. Do not edit by hand.", ""]
+    ts = ["// Generated from backend/core/events.py by `make events`. Do not edit by hand.", ""]
     for model in EVENT_MODELS:
         schema = model.model_json_schema()
         etype = schema["properties"]["type"]["const"]

@@ -1,0 +1,1961 @@
+{
+ "events": {
+  "Blocked": {
+   "additionalProperties": false,
+   "properties": {
+    "duration_ms": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Duration Ms"
+    },
+    "ends_run": {
+     "default": true,
+     "title": "Ends Run",
+     "type": "boolean"
+    },
+    "rail": {
+     "title": "Rail",
+     "type": "string"
+    },
+    "reason": {
+     "title": "Reason",
+     "type": "string"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "stage": {
+     "enum": [
+      "input",
+      "tool_call",
+      "tool_result",
+      "output"
+     ],
+     "title": "Stage",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "blocked",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "rail",
+    "reason",
+    "stage"
+   ],
+   "title": "Blocked",
+   "type": "object"
+  },
+  "Error": {
+   "additionalProperties": false,
+   "properties": {
+    "message": {
+     "title": "Message",
+     "type": "string"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "error",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "message"
+   ],
+   "title": "Error",
+   "type": "object"
+  },
+  "FinalAnswer": {
+   "additionalProperties": false,
+   "properties": {
+    "citations": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Citations",
+     "type": "array"
+    },
+    "duration_ms": {
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "status": {
+     "title": "Status",
+     "type": "string"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "tools_called": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Tools Called",
+     "type": "array"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "final_answer",
+     "title": "Type",
+     "type": "string"
+    },
+    "usage": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Usage"
+    },
+    "work_order": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Work Order"
+    },
+    "work_order_ids": {
+     "items": {
+      "type": "string"
+     },
+     "title": "Work Order Ids",
+     "type": "array"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "text",
+    "status",
+    "citations",
+    "tools_called",
+    "work_order",
+    "work_order_ids",
+    "usage",
+    "duration_ms"
+   ],
+   "title": "FinalAnswer",
+   "type": "object"
+  },
+  "Heartbeat": {
+   "additionalProperties": false,
+   "properties": {
+    "elapsed_ms": {
+     "title": "Elapsed Ms",
+     "type": "integer"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "heartbeat",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "elapsed_ms"
+   ],
+   "title": "Heartbeat",
+   "type": "object"
+  },
+  "RailChecked": {
+   "additionalProperties": false,
+   "properties": {
+    "decision": {
+     "enum": [
+      "allow",
+      "block",
+      "skip"
+     ],
+     "title": "Decision",
+     "type": "string"
+    },
+    "duration_ms": {
+     "title": "Duration Ms",
+     "type": "integer"
+    },
+    "evidence": {
+     "anyOf": [
+      {
+       "items": {
+        "additionalProperties": true,
+        "type": "object"
+       },
+       "type": "array"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Evidence"
+    },
+    "rail": {
+     "title": "Rail",
+     "type": "string"
+    },
+    "reason": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Reason"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "stage": {
+     "enum": [
+      "input",
+      "tool_call",
+      "tool_result",
+      "output"
+     ],
+     "title": "Stage",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "rail_checked",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "stage",
+    "rail",
+    "decision",
+    "duration_ms"
+   ],
+   "title": "RailChecked",
+   "type": "object"
+  },
+  "RunStarted": {
+   "additionalProperties": false,
+   "properties": {
+    "options": {
+     "additionalProperties": true,
+     "title": "Options",
+     "type": "object"
+    },
+    "question": {
+     "title": "Question",
+     "type": "string"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "run_started",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "question",
+    "options"
+   ],
+   "title": "RunStarted",
+   "type": "object"
+  },
+  "StepFinished": {
+   "additionalProperties": false,
+   "properties": {
+    "duration_ms": {
+     "anyOf": [
+      {
+       "type": "integer"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Duration Ms"
+    },
+    "is_error": {
+     "title": "Is Error",
+     "type": "boolean"
+    },
+    "kind": {
+     "enum": [
+      "llm",
+      "tool"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "output": {
+     "default": null,
+     "title": "Output"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "span_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Span Id"
+    },
+    "step_id": {
+     "title": "Step Id",
+     "type": "string"
+    },
+    "tokens": {
+     "anyOf": [
+      {
+       "additionalProperties": {
+        "type": "integer"
+       },
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Tokens"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "step_finished",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "step_id",
+    "kind",
+    "name",
+    "duration_ms",
+    "is_error"
+   ],
+   "title": "StepFinished",
+   "type": "object"
+  },
+  "StepStarted": {
+   "additionalProperties": false,
+   "properties": {
+    "input": {
+     "anyOf": [
+      {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Input"
+    },
+    "kind": {
+     "enum": [
+      "llm",
+      "tool"
+     ],
+     "title": "Kind",
+     "type": "string"
+    },
+    "name": {
+     "title": "Name",
+     "type": "string"
+    },
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "span_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "title": "Span Id"
+    },
+    "step_id": {
+     "title": "Step Id",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "step_started",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "step_id",
+    "kind",
+    "name",
+    "input"
+   ],
+   "title": "StepStarted",
+   "type": "object"
+  },
+  "Token": {
+   "additionalProperties": false,
+   "properties": {
+    "run_id": {
+     "title": "Run Id",
+     "type": "string"
+    },
+    "text": {
+     "title": "Text",
+     "type": "string"
+    },
+    "trace_id": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Trace Id"
+    },
+    "ts": {
+     "title": "Ts",
+     "type": "number"
+    },
+    "type": {
+     "const": "token",
+     "title": "Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "run_id",
+    "trace_id",
+    "ts",
+    "type",
+    "text"
+   ],
+   "title": "Token",
+   "type": "object"
+  }
+ },
+ "paths": {
+  "/api/admin/reset-cmms": {
+   "post": {
+    "operationId": "reset_cmms_api_admin_reset_cmms_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-fieldops-role",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Role"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-fieldops-session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Reset Cmms Api Admin Reset Cmms Post",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/alerts": {
+   "get": {
+    "operationId": "alerts_api_alerts_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Alerts Api Alerts Get",
+         "type": "array"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/alerts/{alert_id}/investigate": {
+   "post": {
+    "operationId": "investigate_api_alerts__alert_id__investigate_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "alert_id",
+      "required": true,
+      "schema": {
+       "title": "Alert Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/InvestigateBody"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/ask": {
+   "post": {
+    "operationId": "ask_api_ask_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AskBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assets": {
+   "get": {
+    "operationId": "assets_api_assets_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Assets Api Assets Get",
+         "type": "array"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/assets/{asset_id}/telemetry": {
+   "get": {
+    "operationId": "asset_telemetry_api_assets__asset_id__telemetry_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "asset_id",
+      "required": true,
+      "schema": {
+       "title": "Asset Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "hours",
+      "required": false,
+      "schema": {
+       "default": 72,
+       "title": "Hours",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Asset Telemetry Api Assets  Asset Id  Telemetry Get",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/chunks/{chunk_id}": {
+   "get": {
+    "operationId": "chunk_api_chunks__chunk_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "chunk_id",
+      "required": true,
+      "schema": {
+       "title": "Chunk Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Chunk Api Chunks  Chunk Id  Get",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/dashboard": {
+   "get": {
+    "operationId": "role_dashboard_api_dashboard_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-fieldops-role",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Role"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-fieldops-session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Session"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Role Dashboard Api Dashboard Get",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/data/query": {
+   "post": {
+    "operationId": "data_query_api_data_query_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QueryBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Data Query Api Data Query Post",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/data/tables": {
+   "get": {
+    "operationId": "data_tables_api_data_tables_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Data Tables Api Data Tables Get",
+         "type": "array"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/demo-runs": {
+   "get": {
+    "operationId": "demo_runs_api_demo_runs_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Demo Runs Api Demo Runs Get",
+         "type": "array"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/demo-runs/{run_id}": {
+   "get": {
+    "operationId": "demo_run_api_demo_runs__run_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Demo Run Api Demo Runs  Run Id  Get",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/eval": {
+   "get": {
+    "operationId": "eval_results_api_eval_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Eval Results Api Eval Get",
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/guardrails": {
+   "get": {
+    "operationId": "guardrails_list_api_guardrails_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Guardrails List Api Guardrails Get",
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/guardrails/recheck": {
+   "post": {
+    "operationId": "guardrails_recheck_api_guardrails_recheck_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RecheckBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Guardrails Recheck Api Guardrails Recheck Post",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/health": {
+   "get": {
+    "operationId": "health_api_health_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Health Api Health Get",
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs": {
+   "get": {
+    "operationId": "runs_api_runs_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Runs Api Runs Get",
+         "type": "array"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}": {
+   "get": {
+    "operationId": "run_detail_api_runs__run_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Run Detail Api Runs  Run Id  Get",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/runs/{run_id}/trace": {
+   "get": {
+    "operationId": "run_trace_api_runs__run_id__trace_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "run_id",
+      "required": true,
+      "schema": {
+       "title": "Run Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Run Trace Api Runs  Run Id  Trace Get",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/session": {
+   "post": {
+    "operationId": "session_api_session_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionBody"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Session Api Session Post",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/session/status": {
+   "get": {
+    "operationId": "session_status_api_session_status_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Session Status Api Session Status Get",
+         "type": "object"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/work-orders": {
+   "get": {
+    "operationId": "work_orders_api_work_orders_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "query",
+      "name": "asset_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Asset Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "title": "Limit",
+       "type": "integer"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "items": {
+          "additionalProperties": true,
+          "type": "object"
+         },
+         "title": "Response Work Orders Api Work Orders Get",
+         "type": "array"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/work-orders/{wo_id}": {
+   "get": {
+    "operationId": "work_order_api_work_orders__wo_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "wo_id",
+      "required": true,
+      "schema": {
+       "title": "Wo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Work Order Api Work Orders  Wo Id  Get",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/work-orders/{wo_id}/approve": {
+   "post": {
+    "operationId": "approve_api_work_orders__wo_id__approve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "wo_id",
+      "required": true,
+      "schema": {
+       "title": "Wo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-fieldops-role",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Role"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-fieldops-session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Session"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/DecisionBody"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Approve Api Work Orders  Wo Id  Approve Post",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/work-orders/{wo_id}/brief": {
+   "post": {
+    "operationId": "brief_api_work_orders__wo_id__brief_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "wo_id",
+      "required": true,
+      "schema": {
+       "title": "Wo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/InvestigateBody"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/work-orders/{wo_id}/reject": {
+   "post": {
+    "operationId": "reject_api_work_orders__wo_id__reject_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "wo_id",
+      "required": true,
+      "schema": {
+       "title": "Wo Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-fieldops-role",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Role"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-fieldops-session",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Fieldops-Session"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/DecisionBody"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "additionalProperties": true,
+         "title": "Response Reject Api Work Orders  Wo Id  Reject Post",
+         "type": "object"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/api/work-orders/{wo_id}/summary": {
+   "post": {
+    "operationId": "summary_api_work_orders__wo_id__summary_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "wo_id",
+      "required": true,
+      "schema": {
+       "title": "Wo Id",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/InvestigateBody"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "schemas": {
+  "AskBody": {
+   "properties": {
+    "options": {
+     "$ref": "#/components/schemas/AskOptions",
+     "default": {
+      "endpoint": "hosted",
+      "guardrails": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rails_off": [],
+      "rerank": true
+     }
+    },
+    "question": {
+     "maxLength": 4000,
+     "minLength": 1,
+     "title": "Question",
+     "type": "string"
+    }
+   },
+   "required": [
+    "question"
+   ],
+   "title": "AskBody",
+   "type": "object"
+  },
+  "AskOptions": {
+   "properties": {
+    "endpoint": {
+     "const": "hosted",
+     "default": "hosted",
+     "title": "Endpoint",
+     "type": "string"
+    },
+    "guardrails": {
+     "default": true,
+     "title": "Guardrails",
+     "type": "boolean"
+    },
+    "model": {
+     "default": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+     "title": "Model",
+     "type": "string"
+    },
+    "rails_off": {
+     "items": {
+      "type": "string"
+     },
+     "maxItems": 10,
+     "title": "Rails Off",
+     "type": "array"
+    },
+    "rerank": {
+     "default": true,
+     "title": "Rerank",
+     "type": "boolean"
+    }
+   },
+   "title": "AskOptions",
+   "type": "object"
+  },
+  "DecisionBody": {
+   "properties": {
+    "actor": {
+     "default": "planner",
+     "maxLength": 100,
+     "title": "Actor",
+     "type": "string"
+    },
+    "reason": {
+     "default": "",
+     "maxLength": 1000,
+     "title": "Reason",
+     "type": "string"
+    }
+   },
+   "title": "DecisionBody",
+   "type": "object"
+  },
+  "HTTPValidationError": {
+   "properties": {
+    "detail": {
+     "items": {
+      "$ref": "#/components/schemas/ValidationError"
+     },
+     "title": "Detail",
+     "type": "array"
+    }
+   },
+   "title": "HTTPValidationError",
+   "type": "object"
+  },
+  "InvestigateBody": {
+   "properties": {
+    "draft": {
+     "default": true,
+     "title": "Draft",
+     "type": "boolean"
+    },
+    "options": {
+     "$ref": "#/components/schemas/AskOptions",
+     "default": {
+      "endpoint": "hosted",
+      "guardrails": true,
+      "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "rails_off": [],
+      "rerank": true
+     }
+    }
+   },
+   "title": "InvestigateBody",
+   "type": "object"
+  },
+  "QueryBody": {
+   "properties": {
+    "sql": {
+     "maxLength": 4000,
+     "title": "Sql",
+     "type": "string"
+    }
+   },
+   "required": [
+    "sql"
+   ],
+   "title": "QueryBody",
+   "type": "object"
+  },
+  "RecheckBody": {
+   "properties": {
+    "answer": {
+     "anyOf": [
+      {
+       "maxLength": 8000,
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "title": "Answer"
+    },
+    "rail": {
+     "maxLength": 40,
+     "title": "Rail",
+     "type": "string"
+    },
+    "text": {
+     "maxLength": 4000,
+     "minLength": 1,
+     "title": "Text",
+     "type": "string"
+    },
+    "times": {
+     "default": 3,
+     "maximum": 5.0,
+     "minimum": 1.0,
+     "title": "Times",
+     "type": "integer"
+    }
+   },
+   "required": [
+    "rail",
+    "text"
+   ],
+   "title": "RecheckBody",
+   "type": "object"
+  },
+  "SessionBody": {
+   "properties": {
+    "code": {
+     "default": "",
+     "maxLength": 200,
+     "title": "Code",
+     "type": "string"
+    }
+   },
+   "title": "SessionBody",
+   "type": "object"
+  },
+  "ValidationError": {
+   "properties": {
+    "ctx": {
+     "title": "Context",
+     "type": "object"
+    },
+    "input": {
+     "title": "Input"
+    },
+    "loc": {
+     "items": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "integer"
+       }
+      ]
+     },
+     "title": "Location",
+     "type": "array"
+    },
+    "msg": {
+     "title": "Message",
+     "type": "string"
+    },
+    "type": {
+     "title": "Error Type",
+     "type": "string"
+    }
+   },
+   "required": [
+    "loc",
+    "msg",
+    "type"
+   ],
+   "title": "ValidationError",
+   "type": "object"
+  }
+ }
+}

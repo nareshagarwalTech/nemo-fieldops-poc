@@ -12,8 +12,8 @@ from typing import Any
 import pytest
 from fastapi.testclient import TestClient
 
-from tools import server
-from tools.server import ProcedureStep
+from packs.fieldops import tools as server
+from packs.fieldops.tools import ProcedureStep
 
 BACKEND = Path(__file__).resolve().parents[1]
 
@@ -89,17 +89,20 @@ def _status_writers(path: Path) -> list[str]:
 
 
 def test_no_run_code_path_changes_work_order_status() -> None:
-    run_side = [*sorted((BACKEND / "agent").glob("*.py")), *sorted((BACKEND / "tools").glob("*.py"))]
+    run_side = [
+        *(p for p in sorted((BACKEND / "packs").rglob("*.py")) if p.name != "router.py"),
+        *sorted((BACKEND / "core").rglob("*.py")),
+    ]
     offenders = {str(p.relative_to(BACKEND)): _status_writers(p) for p in run_side}
     assert {k: v for k, v in offenders.items() if v} == {}
     # The API's only status writer is _decide, reached from the two planner-only routes.
-    assert len(_status_writers(BACKEND / "app" / "main.py")) == 1
+    assert len(_status_writers(BACKEND / "packs" / "fieldops" / "router.py")) == 1
     # The tool server exposes nothing that approves or executes.
     assert not any(w in name for name in server.TOOL_NAMES for w in ("approve", "execute", "schedule"))
 
 
 def test_insert_draft_ignores_requested_status(env: Path) -> None:
-    from tools import cmms
+    from packs.fieldops import cmms
 
     with cmms.connect(env) as con:
         wo = cmms.insert_draft(
@@ -130,7 +133,7 @@ def test_read_routes(client: TestClient) -> None:
 
 
 def test_ask_streams_events_and_records_run(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    from app import main
+    from packs.fieldops import router
 
     async def fake_run(question: str, options: Any, run_id: str | None = None) -> AsyncIterator[dict[str, Any]]:
         base = {"run_id": "run-test", "trace_id": None, "ts": 1.0}
@@ -139,7 +142,7 @@ def test_ask_streams_events_and_records_run(client: TestClient, monkeypatch: pyt
         yield {**base, "type": "heartbeat", "elapsed_ms": 10}
         yield {**base, "type": "final_answer", "text": "ok", "citations": [], "tools_called": ["get_telemetry"]}
 
-    monkeypatch.setattr(main, "run_agent", fake_run)
+    monkeypatch.setattr(router, "run_agent", fake_run)
     with client.stream("POST", "/api/ask", json={"question": "hi", "options": {"rerank": False}}) as r:
         body = "".join(r.iter_text())
     events = [json.loads(line[6:]) for line in body.splitlines() if line.startswith("data: ")]

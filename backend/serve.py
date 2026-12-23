@@ -14,7 +14,7 @@ import uvicorn
 
 
 def main() -> None:
-    from tools.server import server
+    from packs.fieldops.tools import server
 
     # Tracing is set up once, by app.main on import ("fieldops-api"); tool spans share that provider.
     host, port = "127.0.0.1", int(os.environ.get("FIELDOPS_MCP_PORT", "8765"))

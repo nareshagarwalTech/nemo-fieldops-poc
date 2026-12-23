@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { causesOf } from "../src/components/Evidence";
-import { blockOf, finalOf, toolBlocks, toolOutput, traceRows } from "../src/lib/derive";
+import { causesOf } from "../src/domains/fieldops/components/Evidence";
+import { blockOf, finalOf, toolBlocks, toolOutput, traceRows } from "../src/shell/lib/derive";
 import type { FieldOpsEvent } from "../src/types/events";
 
 const base = { run_id: "r1", trace_id: "t1" };

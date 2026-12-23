@@ -1,4 +1,4 @@
-"""Event schema: runner events validate against app/events.py; generated docs and TS types are current."""
+"""Event schema: runner events validate against core/events.py; generated docs and TS types are current."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ from pathlib import Path
 
 import pytest
 
-from agent import runner
-from app.events import BY_TYPE
+from core.events import BY_TYPE
+from packs.fieldops import agent as runner
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -93,7 +93,7 @@ def test_live_investigation_calls_expected_tools() -> None:
     import asyncio
     import json
 
-    from agent.config import RunOptions
+    from packs.fieldops.config import RunOptions
 
     golden = json.loads((ROOT / "data" / "golden_set.json").read_text())["questions"]
     for q in [q for q in golden if q["category"] == "investigation"][:3]:

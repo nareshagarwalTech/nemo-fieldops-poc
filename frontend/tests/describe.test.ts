@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { traceRows } from "../src/lib/derive";
-import { describeStep, resultSummary } from "../src/lib/describe";
+import { traceRows } from "../src/shell/lib/derive";
+import { describeStep, resultSummary } from "../src/shell/lib/describe";
 import type { FieldOpsEvent } from "../src/types/events";
 
 const base = { run_id: "r1", trace_id: "t1" };
@@ -43,5 +43,13 @@ describe("switched-off rails", () => {
     ] as FieldOpsEvent[]);
     expect(rows[0]!.status).toBe("skipped");
     expect(describeStep(rows[0]!)).toBe("Skipped topic check (switched off)");
+  });
+
+  it("says why the topic check was not needed on a question the app wrote", () => {
+    const rows = traceRows([
+      { ...base, ts: 0, type: "run_started", question: "q", options: {} },
+      { ...base, ts: 0.01, type: "rail_checked", stage: "input", rail: "topic_safety_check_input", decision: "skip", reason: "not needed: the app wrote this question from its own maintenance records", duration_ms: 0 },
+    ] as FieldOpsEvent[]);
+    expect(describeStep(rows[0]!)).toBe("Skipped topic check (not needed: the app wrote this question)");
   });
 });

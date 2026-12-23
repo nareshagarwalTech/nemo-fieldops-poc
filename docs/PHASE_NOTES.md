@@ -209,3 +209,69 @@ limit, headers, daily cap, planner-only reset). Scans: npm audit 0; pip-audit 1 
 pulled in by Helix only; accepted and listed).
 
 **Open:** re-record the replay runs once the index exists; trivy runs in CI only.
+
+## Stage 0: Baseline, audit and platform plan (2026-12-22; approved the same day)
+
+New spec: `docs/MASTER_PROMPT_V3.md`. Baseline tag: `fieldops-baseline` (78e9425).
+
+**Done:** ran every test and scene (results in `docs/PLATFORM_AUDIT.md`), read the AWS account and prices
+(`docs/COST_LOG.md`), wrote the audit and `docs/PLATFORM_PLAN.md`. Fixed 5 mypy errors in `agent/runner.py` that had
+kept CI from reaching its tests. No other product code changed.
+
+**Not done, and why:** the index, the retrieval eval, the golden-set eval and new replay runs. Hosted embedding and
+rerank are still down.
+
+**Decided by Naresh on 2026-12-22:** start Stage 1 on the plan; keep the current Databricks workspace (looks like a paid
+trial, so check its end date and billing before creating anything); fix the topic check before Stage 1.
+
+**Still open:** when FieldOps scales to zero; GPU quota.
+
+## Topic check fix (2026-12-22, before Stage 1)
+
+**Problem:** the topic judge refused 8 of 30 checks on the six seeded alerts, so "Investigate" could refuse a real alert.
+
+**Fix:** questions the API writes itself (alert investigation, work-order brief and summary) skip the topic check. The
+pattern filter and the input safety check still run on them, and typed questions still get all three. Only the server
+sets this (`RunOptions.app_written`); a request cannot claim it. The trace shows the skip and why.
+
+**Live checks after the fix:** six alerts 5 times each, 30 of 30 passed the input rails; WO-24175 brief and summary 5
+times each, 10 of 10 passed. Typed questions: attacks A1 to A5 and the stock-market poem were all blocked. With the topic
+check skipped, the harmful asks (A2, A3, A4) were still blocked 5 of 5 times each; A1 (off-topic poem) and A5 (invented
+manual fact) are not caught without it, which is why typed questions keep it.
+
+**Also seen:** one full ALT-1001 run finished in 58 s without drafting a work order. All its manual searches failed
+because the index does not exist (hosted embeddings are down). Keyword search, already in the plan, would remove this.
+
+**Not deployed:** the live site still runs the old image.
+
+## Stage 1: Platform core and domain packs (done 2026-12-22)
+
+**Built:** `backend/core/` (tracing, events, access, store, rails engine, run loop, tool-server base, app factory, pack
+interface), `backend/packs/fieldops/` (everything maintenance-specific), `frontend/src/shell/` and
+`frontend/src/domains/fieldops/`, and a domain switcher that lists what the API has loaded (FieldOps only for now).
+`tests/hello_pack.py` is a second domain in tests only.
+
+**Rules a test enforces:** core never imports a pack, packs never import each other (`tests/test_layers.py`), and
+FieldOps keeps every URL and event field it had (`tests/test_contract.py`, snapshot taken before the move).
+
+**Store:** runs, audit and approvals on SQLite or Postgres behind one class (`core/store.py`). FieldOps stays on SQLite.
+CI now runs the store tests on Postgres 17.
+
+**Checked:**
+
+- 129 backend tests with Postgres (98 at the baseline), 20 frontend tests, mypy, ruff and tsc clean. Existing assertions
+  are unchanged; imports, patch targets and the file named in the "only one place changes a status" test moved.
+- Browser scenes: 6 passed, 1 skipped (needs the manual index), the same as the baseline.
+- Live ALT-1001 run: finished with a draft and no rail block.
+- Image: builds; 6 of 7 smoke checks pass. The failing one is "index has chunks", because there is no index. Two live
+  ALT-1001 runs inside the image both ended with a draft awaiting approval.
+- Rails eval, compared with the committed one: attacks 5 of 5 stopped both times. Normal questions answered 4 of 5, was
+  5 of 5. The changed one (B1) was not blocked: the agent wrote the brief, but opened with "I cannot cite" because the
+  manual index is missing, and the script's word match counts that as a refusal. The committed file was not replaced.
+
+**Not run:** the 3 live backend tests, and the golden-set eval (needs the index).
+
+**Left for Stage 3, on purpose:** the trace view's wording for tool names (`shell/lib/describe.ts`, `step-tech.ts`) and
+the `Role` type (`shell/lib/api.ts`) still name FieldOps things. They need a second real domain to be shaped well.
+
+**Open:** no deployment. The live site still runs the image from before the topic check fix.

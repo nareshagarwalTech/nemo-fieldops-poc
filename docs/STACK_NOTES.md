@@ -177,10 +177,10 @@ calls on 2026-12-20. Nothing here is written from memory.
   `llama-3.1-nemoguard-8b-topic-control` are listed by `/v1/models` but return 404 ("function not found");
   `nemotron-3.5-content-safety`, which the v0.25.0 tutorial now uses, returns 410 (end of life 2026-12-15); the
   hosted jailbreak detector (`ai.api.nvidia.com/v1/security/nvidia/nemoguard-jailbreak-detect`, the endpoint
-  in the v0.25.0 tutorial) timed out twice at 90 s. So `backend/guardrails/config.yml` uses `self check input`,
+  in the v0.25.0 tutorial) timed out twice at 90 s. So `backend/packs/fieldops/guardrails/config.yml` uses `self check input`,
   `self check output` and `topic safety check input` judged by `nemotron-3.5-lightning-30b-a3b` (thinking off
   via `chat_template_kwargs.enable_thinking: false`), plus `regex check input` for PII and known jailbreak
-  phrasings. `backend/guardrails_nemoguard/` holds the same rails on the NemoGuard models; it compiles on
+  phrasings. `backend/packs/fieldops/guardrails_nemoguard/` holds the same rails on the NemoGuard models; it compiles on
   IORails but has not run end to end.
 
 ## NeMo Helix evals SDK 0.12.1
@@ -285,3 +285,34 @@ calls on 2026-12-20. Nothing here is written from memory.
   start time, not by parent. Not fixed upstream in 0.25.0.
 - Re-check (`POST /api/guardrails/recheck`) on 2026-12-21: the WO-24175 post-work summary prompt was blocked by the
   topic check 5 times out of 5, each reply "off-topic". It is a consistent false positive, not chance.
+
+## Stage 0 checks for the V3 build (2026-12-22)
+- **Hosted endpoints, about 23:13 UTC:** 33 models listed. `nemotron-3.5-super-vl-120b` and
+  `nemotron-3.5-lightning-30b` answer with tool calls (1.2 s and 1.8 s). Embed-1b and rerank-1b time out at 60 s;
+  embed-8b and rerank-8b return 400 DEGRADED.
+- **LangGraph 1.3.5** (installed): `interrupt` and `Command` are in `langgraph.types`. From the official docs: a node
+  runs again from its first line on resume, the same thread ID is required, and checkpoints are saved between steps,
+  not inside a node. `langgraph-checkpoint-sqlite` 3.2.0 is installed.
+- **Trial resolve in a temporary copy:** `langgraph-checkpoint-postgres` 3.3.0, `psycopg` 3.3.10, `duckdb` 2.0.1 and
+  `confluent-kafka` 2.16.2 move no existing pin. `databricks-sql-connector` 4.11.0 moves `python-dateutil` 4.0.0 to
+  2.9.0.post0. Nothing was added to the project.
+- **Fabric and LangGraph:** no general LangGraph adapter is shipped. The documented way is a dedicated adapter beside
+  the graph (`examples/langgraph_custom_agent` in the NeMo-Fabric repository, present at tag v0.7.1). Relay 0.11.3
+  has `nemo_relay.integrations.langgraph` (callback handler, `configure_graph`, tool node). Neither has been run yet.
+- **LanceDB 0.42.1** keyword search works without embeddings. `create_fts_index` is deprecated: use `create_index()`
+  with `config=FTS()`.
+- **Databricks Free Edition** (docs page dated 2026-11-16): serverless only, one 2X-Small warehouse, 5 concurrent job
+  tasks, one active pipeline per type, one AI Search endpoint, outbound internet limited to trusted domains,
+  non-commercial use, compute stops for the day when the quota is used up. The page does not say whether personal
+  access tokens work; check in the workspace.
+- **AWS GPU quotas, us-east-2:** all zero (On-Demand G and VT `L-DB2E81BA`, Spot `L-3819A6DF`). On-demand hourly list
+  prices: g6.xlarge $0.8048, g6.2xlarge $0.9776, g5.xlarge $1.006, g5.2xlarge $1.212, g6e.xlarge $1.861, g6e.2xlarge
+  $2.24208.
+
+## Stage 1 notes (2026-12-22)
+
+- `psycopg[binary]` 3.3.10 and `psycopg-pool` 3.3.4 were added for the Postgres store. No existing pin moved.
+- FastAPI's OpenTelemetry instrumentation is per app, but the httpx one is per process. `create_app` therefore checks
+  `is_instrumented_by_opentelemetry` before instrumenting httpx, so tests can build several apps.
+- Docker on this Mac is shared with other projects and its disk was full on 2026-12-22. A run in a container then fails
+  with `FabricRuntimeError: failed to write /app/artifacts/runs: No space left on device`. That is the disk, not the app.

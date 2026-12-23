@@ -55,7 +55,7 @@ def dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 @pytest.fixture(scope="session")
 def index(dataset: Path, tmp_path_factory: pytest.TempPathFactory) -> Path:
-    from tools.index import build_index
+    from packs.fieldops.index import build_index
 
     out = tmp_path_factory.mktemp("index")
     build_index(dataset / "manuals", out, embedder=FakeEmbedder())  # type: ignore[arg-type]
@@ -72,11 +72,19 @@ def env(dataset: Path, index: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("FIELDOPS_DATA_DIR", str(dataset))
     monkeypatch.setenv("FIELDOPS_INDEX_DIR", str(index))
     monkeypatch.setenv("FIELDOPS_CMMS_PATH", str(db))
-    from tools import server
-    from tools.retrieval import Retriever
+    from packs.fieldops import tools as server
+    from packs.fieldops.retrieval import Retriever
 
     monkeypatch.setattr(server, "_retriever", Retriever(FakeEmbedder(), FakeReranker(), index))  # type: ignore[arg-type]
     return db
+
+
+@pytest.fixture(autouse=True)
+def fresh_rate_limit() -> None:
+    """The API's 30-runs-per-10-minutes window is per process; without this, late tests would be refused."""
+    from core import serving
+
+    serving._rate.clear()
 
 
 class FakeGuardrails:
@@ -111,7 +119,7 @@ class FakeGuardrails:
     }
 
     def _emit_spans(self, stage: str, messages: list[dict], text: str) -> None:
-        from tools.tracing import tracer as t
+        from core.tracing import tracer as t
 
         user = next((m["content"] for m in messages if m["role"] == "user"), "")
         bot = next((m["content"] for m in messages if m["role"] == "assistant"), None)
@@ -145,7 +153,7 @@ class FakeGuardrails:
 @pytest.fixture(autouse=True)
 def fake_rails(monkeypatch: pytest.MonkeyPatch) -> FakeGuardrails:
     """Every test runs the rail wiring against FakeGuardrails; live rails are in the `live` tests."""
-    from agent import rails
+    from packs.fieldops.rails import rails
 
     fake = FakeGuardrails()
 
