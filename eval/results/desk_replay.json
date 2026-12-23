@@ -1,0 +1,14 @@
+{
+  "run_at": "2026-12-23T00:59:09Z",
+  "speed": 1.0,
+  "seconds": 89.6,
+  "events_sent": 2334,
+  "exceptions_expected": 60,
+  "exceptions_found": 60,
+  "missing": [],
+  "extra": [],
+  "repeated": 0,
+  "dead_letters": 0,
+  "failed_expectations": {},
+  "expectations_checked": 10
+}

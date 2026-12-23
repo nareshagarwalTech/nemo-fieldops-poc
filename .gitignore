@@ -50,3 +50,6 @@ infra/.terraform.lock.hcl.bak
 data/index/
 .npm-cache/
 *.tsbuildinfo
+
+# Databricks bundle state
+infra/databricks/.databricks/

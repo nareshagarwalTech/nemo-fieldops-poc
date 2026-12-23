@@ -15,3 +15,49 @@ services:
     image: jaegertracing/jaeger:2.23.0
     ports:
       - "16686:16686"
+
+  # Exception Desk: `docker compose --profile desk up -d` (or `make desk-up`). Local demo data only.
+  redpanda:
+    image: redpandadata/redpanda:v26.2.1
+    profiles: [desk]
+    command:
+      - redpanda
+      - start
+      - --mode=dev-container
+      - --smp=1
+      - --memory=512M
+      - --kafka-addr=internal://0.0.0.0:9092,external://0.0.0.0:19092
+      - --advertise-kafka-addr=internal://redpanda:9092,external://127.0.0.1:19092
+    ports:
+      - "127.0.0.1:19092:19092"
+    healthcheck:
+      test: ["CMD", "rpk", "cluster", "info", "-X", "brokers=127.0.0.1:9092"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+  desk-postgres:
+    image: postgres:17-alpine
+    profiles: [desk]
+    environment:
+      POSTGRES_USER: desk
+      POSTGRES_DB: desk
+      POSTGRES_HOST_AUTH_METHOD: trust # reachable from this computer only; holds no secrets
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "desk"]
+      interval: 3s
+      retries: 20
+  mock-erp:
+    build:
+      context: .
+      dockerfile: ops/erp.Dockerfile
+    image: exceptiondesk-erp:local
+    profiles: [desk]
+    environment:
+      DESK_KAFKA: redpanda:9092
+    ports:
+      - "127.0.0.1:8790:8790"
+    depends_on:
+      redpanda:
+        condition: service_healthy

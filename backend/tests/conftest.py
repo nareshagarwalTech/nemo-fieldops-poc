@@ -14,6 +14,8 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "data"))
 
+from tests.desk import Desk, make_desk  # noqa: E402
+
 
 class FakeEmbedder:
     """Deterministic hashed bag-of-words vectors: good enough to exercise retrieval without NIM."""
@@ -164,3 +166,8 @@ def fake_rails(monkeypatch: pytest.MonkeyPatch) -> FakeGuardrails:
 
     monkeypatch.setattr(rails, "_engine", engine)
     return fake
+
+
+@pytest.fixture(scope="session")
+def desk(tmp_path_factory: pytest.TempPathFactory) -> Desk:
+    return make_desk(tmp_path_factory.mktemp("desk"))
