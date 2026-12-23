@@ -69,6 +69,13 @@ Tests: `make test` (backend), `make ui-test` (typecheck, unit, Playwright scene 
 (live model tests). Evals: `make eval-retrieval`, `make eval-rails`, `make eval-helix`, `make eval-smoke`,
 then `make scorecard` to refresh the table below.
 
+## Exception Desk (in progress)
+
+A second domain on the same core: supply chain and order-to-cash exceptions of two invented distributors. The data, event
+log, rule-based detector and local data tables work. There are no agents or screens for it yet, and the Databricks side is
+not built. `make desk-up` then `make desk-replay` plays 90 days of events and checks the exceptions found; see
+[Stage 2 explained](docs/explain/STAGE-2.md).
+
 ## Evaluation results
 
 <!-- scorecard:start -->

@@ -325,3 +325,19 @@ calls on 2026-12-20. Nothing here is written from memory.
   `lancedb.connect("memory://")` keeps the table in the process. 120 passages index in under 0.2 s.
 - **Hosted retrieval models are still down:** embed-1b returns 400 DEGRADED at once; the reranker hangs until the 30 s
   timeout. That is why keyword search never calls the reranker.
+
+## Stage 2 checks (2026-12-22)
+
+- **New packages:** `confluent-kafka` 2.16.2 (librdkafka 2.16.0) and `duckdb` 2.0.1. No existing pin moved.
+- **confluent-kafka:** with `enable.auto.commit: False`, `commit(asynchronous=False)` commits the current positions and
+  blocks. `flush()` returns the number of messages still waiting; delivery errors arrive only in the `on_delivery`
+  callback, so `core/bus.py` collects both and raises. `enable.idempotence` is set on the producer.
+- **Redpanda v26.2.1** runs as one broker with `--mode=dev-container --smp=1 --memory=512M` (about 185 MB used). It needs
+  separate internal and external listeners, because clients connect to the address the broker advertises.
+- **DuckDB 2.0.1:** `get_json_object` does not exist, but a macro over `json_extract_string` gives the same result, so one
+  SQL text serves both engines. `QUALIFY`, `date_trunc('week', ...)` (Monday) and `CAST(x AS STRING)` work. The SQL has
+  **not** been run on Databricks yet.
+- **Databricks, from the docs only, not run:** statements go to `POST /api/2.0/sql/statements` with `:name` markers and a
+  `parameters` list (name, value, optional type); `wait_timeout` is 0 or 5 to 50 seconds. Pipelines take
+  `CREATE OR REFRESH MATERIALIZED VIEW ... CONSTRAINT ... EXPECT (...) ON VIOLATION FAIL UPDATE`, and `read_files` reads
+  Parquet from a volume.

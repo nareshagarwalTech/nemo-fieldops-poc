@@ -289,3 +289,29 @@ the `Role` type (`shell/lib/api.ts`) still name FieldOps things. They need a sec
   nothing. Tokens were not recorded because the eval read the wrong field name; that is fixed for the next run.
 - All six seeded alerts ended in a draft with no failed manual search. ALT-1003 and ALT-1005 gave no citation in that run.
 - Demo scenes 1 and 3 were recorded again, because the old recordings showed failed manual searches.
+
+## Stage 2: supply chain data, events and lakehouse (local part done, Databricks open)
+
+**Built:** seed generators, 25 documents, 60 labelled cases, mock ERP with an outbox, replayer, detector with dead
+letters, lake writer, one SQL model with 10 data expectations, 12 named queries, local DuckDB mirror, document search.
+`make desk-data`, `make desk-up`, `make desk-replay` and `make desk-down` run it.
+
+**Done when, checked 2026-12-22:**
+- Same seed gives identical bytes: yes, tested, and the committed files are checked against the generator.
+- `make desk-replay` at 1x yields the seeded exceptions with no dead letters: yes, 60 of 60, none extra, 90 seconds.
+- The two data planes agree: **not done.** Only the local plane exists.
+- Databricks expectations pass: **not done.** The workspace looks like a paid trial. Nothing is created there until Naresh
+  has checked its end date and billing. The 10 expectations pass on the local mirror.
+
+**Choices worth knowing**
+- Every case has an "as of" time and every query applies it, so an agent cannot see what happened later.
+- Five edge cases tell the agent to stop: missing or conflicting proof, or a credit over the limit, end in "escalate";
+  three more end in "close with no action". The spec listed only the five drafts, so Stage 3 needs these two outcomes.
+- An already credited short payment is still detected. The rule compares payment with invoice, and finding the credit is
+  left to the investigation on purpose.
+- Speed 1 means one simulated day a second.
+- Document search uses keywords, because the hosted embedding models are down.
+- Company names are invented; web searches on 2026-12-22 found no company with any of them.
+- Exception Desk is not in the running API or the UI yet. That is Stage 3.
+
+**Tests:** 161 backend tests pass (4 Postgres tests skipped locally, 3 live tests not run).

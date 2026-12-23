@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -100,3 +100,19 @@ smoke-live:  ## Smoke-test a live URL: make smoke-live URL=https://...
 SCENES ?= 3,4
 demo-runs:  ## Record saved replay runs (needs make tools-server and make api); SCENES=1,2,3,4
 	backend/.venv/bin/python scripts/record_demo_runs.py --scenes $(SCENES)
+
+DESK := docker compose -p exceptiondesk --profile desk
+DESK_SERVICES := redpanda desk-postgres mock-erp
+
+desk-data:  ## Exception Desk: regenerate the 90 seeded days, documents and hidden answers (same seed, same bytes)
+	cd $(BACKEND) && .venv/bin/python -m packs.supplychain.seed
+
+desk-up:  ## Exception Desk: start Redpanda, Postgres and the mock ERP in containers
+	$(DESK) up -d --build --wait $(DESK_SERVICES)
+
+desk-down:  ## Exception Desk: stop those containers and drop their data
+	$(DESK) rm -sfv $(DESK_SERVICES)
+
+SPEED ?= 1
+desk-replay:  ## Exception Desk: replay the events and check the exceptions (SPEED=1 is one day a second)
+	$(PY) eval/desk_replay.py --speed $(SPEED)
