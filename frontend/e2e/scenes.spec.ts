@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const API = "http://127.0.0.1:8077";
+const API = process.env.FIELDOPS_API ?? "http://127.0.0.1:8077";
 
 async function demoRuns(page: Page): Promise<Array<{ run_id: string; scene: number; slug?: string; title: string }>> {
   const r = await page.request.get(`${API}/api/demo-runs`);

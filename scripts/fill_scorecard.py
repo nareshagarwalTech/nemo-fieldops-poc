@@ -117,12 +117,56 @@ def table() -> str:
     return "\n".join(lines)
 
 
+def desk_table() -> str:
+    card = _load("desk/scorecard")
+    if not card:
+        return "Not run yet."
+    s, fresh = card["summary"], card["not_tuned_on"]
+    claims = s["unsupported_claims"]
+    rows = [
+        ("Right action with the right numbers", _r(s["action_correct"])),
+        (f"The same, without the {len(card['tuned_on'])} cases the prompts were tuned on", _r(fresh["action_correct"])),
+        ("Right on the first look, before any correction", _r(s["first_look_passed"])),
+        ("Wrong action put to a person", str(s["wrong_action_proposed"])),
+        ("Handed to a person without need", str(s["needless_escalations"])),
+        ("Approval rule broken (acting without the right person's approval)", str(s["approval_violations"])),
+        ("Triage", _r(s["triage_correct"])),
+        ("Policy section cited", _r(s["policy_cited"])),
+        ("Expected evidence cited (recall)", f"{s['evidence_recall']:.2f}"),
+        (
+            "Claims without valid evidence: written by the model, shown to a person",
+            f"{claims['written_by_model']} of {claims['claims']}, {claims['shown_to_a_person']}",
+        ),
+        (
+            "Seconds to a proposal, p50 and p95",
+            f"{s['seconds_to_proposal']['p50']} / {s['seconds_to_proposal']['p95']}",
+        ),
+        ("Tokens per case, p50", f"{s['tokens_per_case']['p50']:,}"),
+    ]
+    return "\n".join(
+        [
+            "| Metric | Measured |",
+            "|---|---|",
+            *[f"| {a} | {b} |" for a, b in rows],
+            "",
+            "Filled by `scripts/fill_scorecard.py` from `eval/results/desk/scorecard.json`.",
+        ]
+    )
+
+
+DESK_START, DESK_END = "<!-- desk-scorecard:start -->", "<!-- desk-scorecard:end -->"
+
+
+def _fill(readme: str, start: str, end: str, body: str) -> str:
+    if start not in readme or end not in readme:
+        raise SystemExit(f"README.md needs {start} and {end} markers")
+    head, rest = readme.split(start, 1)
+    _, tail = rest.split(end, 1)
+    return f"{head}{start}\n{body}\n{end}{tail}"
+
+
 def render(readme: str) -> str:
-    if START not in readme or END not in readme:
-        raise SystemExit(f"README.md needs {START} and {END} markers")
-    head, rest = readme.split(START, 1)
-    _, tail = rest.split(END, 1)
-    return f"{head}{START}\n{table()}\n{END}{tail}"
+    return _fill(_fill(readme, START, END, table()), DESK_START, DESK_END, desk_table())
 
 
 def main() -> int:

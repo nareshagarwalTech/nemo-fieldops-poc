@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay desk-tools desk-eval desk-eval-smoke desk-eval-smoke-broken desk-demo-runs lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -116,6 +116,24 @@ desk-down:  ## Exception Desk: stop those containers and drop their data
 SPEED ?= 1
 desk-replay:  ## Exception Desk: replay the events and check the exceptions (SPEED=1 is one day a second)
 	$(PY) eval/desk_replay.py --speed $(SPEED)
+
+DESK_EVAL := cd $(BACKEND) && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/desk_eval.py
+desk-tools:  ## Exception Desk: run its MCP tool server on 127.0.0.1:8767
+	cd $(BACKEND) && $(OTEL_ENV) .venv/bin/python -m packs.supplychain.tools
+
+desk-eval:  ## Exception Desk: all 60 seeded cases on NeMo Helix (about an hour) -> eval/results/desk/scorecard.json
+	$(DESK_EVAL)
+
+desk-eval-smoke:  ## Exception Desk: six cases with thresholds (exit 1 on a miss)
+	$(DESK_EVAL) --smoke
+
+desk-eval-smoke-broken:  ## Check that smoke eval has teeth: a broken tool must make it fail
+	@if DESK_BREAK_TOOL=1 DESK_EVAL_OUT=smoke_broken $(MAKE) desk-eval-smoke; then \
+		echo "smoke eval PASSED with a broken tool: no teeth" && exit 1; \
+		else echo "smoke eval failed as expected with a broken tool"; fi
+
+desk-demo-runs:  ## Exception Desk: record the replay runs (needs make desk-tools and make api)
+	$(PY) scripts/record_desk_runs.py
 
 BUNDLE := cd infra/databricks && databricks bundle
 PROFILE ?= exceptiondesk

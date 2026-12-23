@@ -1,5 +1,6 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router";
+import { useDomain } from "../domain";
 import { getJson } from "../lib/api";
 import type { TraceRow } from "../lib/derive";
 import { stepTech, type CheckKind, type CheckResult, type RunFacts } from "../lib/step-tech";
@@ -63,7 +64,8 @@ function score(v: number | null | undefined) {
 
 /** The technical view of one step: what runs, where the code is, timing, tokens, and how its quality is judged. */
 export function TechDetails({ row, facts, isLastLlm }: { row: TraceRow; facts: RunFacts; isLastLlm: boolean }) {
-  const t = stepTech(row, facts, isLastLlm);
+  const domain = useDomain();
+  const t = domain?.stepTech?.(row, facts) ?? stepTech(row, facts, isLastLlm);
   const ev = useEval();
   const on = ev?.rails_before_after?.results.filter((r) => r.guardrails) ?? [];
   const named = on.filter((r) => r.rail === row.name);

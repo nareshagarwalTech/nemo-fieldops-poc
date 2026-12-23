@@ -7,8 +7,8 @@ const other: Domain = { ...first, id: "other", base: "/other" };
 const both = [first, other];
 
 describe("domains", () => {
-  it("lists only FieldOps, at the root, with its original tabs", () => {
-    expect(DOMAINS.map((d) => [d.id, d.base])).toEqual([["fieldops", ""]]);
+  it("keeps FieldOps at the root with its original tabs, and adds Exception Desk under its own path", () => {
+    expect(DOMAINS.map((d) => [d.id, d.base])).toEqual([["fieldops", ""], ["supplychain", "/supplychain"]]);
     expect(first.nav.map(([to]) => to)).toEqual(["/dashboard", "/", "/work-orders", "/traces", "/guardrails", "/data", "/evaluation", "/how-it-works"]);
   });
 

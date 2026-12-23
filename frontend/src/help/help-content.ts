@@ -271,6 +271,78 @@ export const HELP = {
     why: "Long lead times can hold up approved work.",
     behind: "CMMS parts table and the parts listed on drafts.",
   },
+  "desk.switch.guardrails": {
+    title: "Guardrails",
+    what: "Checks each draft before it is saved and withholds text in the data that talks to the AI.",
+    why: "Turn it off to see what the team does without them. The tool gateway, the recomputed numbers and human approval stay on.",
+    behind: "NeMo Guardrails (IORails) on draft calls, and core/screen.py on tool results.",
+  },
+  "desk.switch.router": {
+    title: "Model router",
+    what: "Sends triage to the small model and the other steps to the large one. Off sends every step to the large model.",
+    why: "Triage is easy, so a small model saves time and tokens there.",
+    behind: "Services.model in packs/supplychain/graph.py.",
+  },
+  "desk.switch.model": {
+    title: "Large model",
+    what: "The model that plans, investigates, reviews and drafts.",
+    why: "Change it to compare models on the same case.",
+    behind: "One chat client for every OpenAI-compatible endpoint (core/chat.py).",
+  },
+  "desk.switch.data-plane": {
+    title: "Data plane",
+    what: "Where the tools read orders, shipments and payments: local tables, or the same tables in Databricks.",
+    why: "Both are built by the same SQL, so the agents cannot tell which one they read.",
+    behind: "packs/supplychain/lake: DuckDB locally, Unity Catalog through a SQL warehouse. Databricks shows only when it is signed in.",
+  },
+  "desk.switch.endpoint": {
+    title: "Model endpoint",
+    what: "Who serves the model: NVIDIA's hosted service, or another endpoint set up for this deployment.",
+    why: "The agents do not change when the serving does.",
+    behind: "CORE_ENDPOINTS. NVIDIA's key is only sent to NVIDIA.",
+  },
+  "desk.switch.role": {
+    title: "Role",
+    what: "Analysts investigate. The operations manager approves or rejects. A credit above $2,000 also needs the finance lead.",
+    why: "No agent has a tool that approves anything.",
+    behind: "The role check in packs/supplychain/approvals.py. This demo trusts the switch; a real system would use a sign-in.",
+  },
+  "desk.state": {
+    title: "Case state",
+    what: "Where the case stands: new, running, waiting for a person, or how it ended.",
+    why: "Confirmed means the ERP reported back that the action was booked, not only that it was sent.",
+    behind: "The latest run for this exception in the run store.",
+  },
+  "desk.tile": {
+    title: "Cases in this state",
+    what: "How many of the seeded exceptions are in this state now. Click to show only those.",
+    why: "Shows at a glance what waits for a person.",
+    behind: "GET /api/supplychain/exceptions.",
+  },
+  "desk.evidence": {
+    title: "Evidence",
+    what: "The row or document section a finding rests on. Click to read it.",
+    why: "An ID that no tool returned in this run is removed before anyone relies on it.",
+    behind: "evidence_id and chunk_id values logged by the tool gateway for each run.",
+  },
+  "desk.withheld": {
+    title: "Withheld text",
+    what: "Text found in the business data that was written to steer the AI. The agents did not see it; you can.",
+    why: "Anyone who can write a payment note can write an instruction.",
+    behind: "core/screen.py, a pattern check on every tool result.",
+  },
+  "desk.eval": {
+    title: "Evaluation result",
+    what: "Measured by running the seeded cases through the real team and comparing with answers no agent can see.",
+    why: "The page shows only committed results.",
+    behind: "eval/desk_eval.py on NeMo Helix, stored in eval/results/desk.",
+  },
+  "rail.injection_screen": {
+    title: "Hidden-instruction screen",
+    what: "Withholds text in rows and documents that talks to the AI.",
+    why: "Switch it off to see whether the team follows an instruction hidden in a payment note.",
+    behind: "core/screen.py, called by the tool server.",
+  },
 } as const satisfies Record<string, HelpEntry>;
 
 export type HelpId = keyof typeof HELP;

@@ -1,4 +1,4 @@
-# FieldOps Copilot
+# FieldOps Copilot and Exception Desk
 
 **This is a hands-on proof of concept built to learn NVIDIA's NeMo agent stack. All data is synthetic.
 It is not production experience with these tools.**
@@ -69,13 +69,37 @@ Tests: `make test` (backend), `make ui-test` (typecheck, unit, Playwright scene 
 (live model tests). Evals: `make eval-retrieval`, `make eval-rails`, `make eval-helix`, `make eval-smoke`,
 then `make scorecard` to refresh the table below.
 
-## Exception Desk (in progress)
+## Exception Desk
 
-A second domain on the same core: supply chain and order-to-cash exceptions of two invented distributors. The data, event
-log, rule-based detector and data tables work, both locally and on Databricks. There are no agents or screens for it yet. `make desk-up` then `make desk-replay` plays 90 days of events and checks the exceptions found; see
-[Stage 2 explained](docs/explain/STAGE-2.md).
+A second domain on the same core: supply chain and order-to-cash exceptions of two invented distributors. Rules find the
+exceptions in an event stream. A team of agents (LangGraph) gathers evidence and drafts an action, code recomputes the
+numbers, and a person approves. No agent has a tool that approves or applies anything.
 
-## Evaluation results
+```
+exception ─ triage ─ planner ─┬─ policy researcher ─┐
+            (small             ├─ data analyst ──────┼─ reviewer ── draft ── a person ── apply once ── confirmed
+             model)            └─ logistics / billing ┘   │  ▲                approves        in the ERP     by the ERP
+                                                          └──┘ code checks; at most two more looks, then a person
+```
+
+```bash
+make desk-tools         # terminal 4: the desk's MCP tool server on 127.0.0.1:8767
+                        # then open http://127.0.0.1:5173/supplychain, or use the switcher at the top left
+make desk-up desk-replay # optional: Redpanda, Postgres and the mock ERP, and 90 days of events through them
+make desk-eval          # all 60 cases, about an hour; make desk-eval-smoke for six
+```
+
+The agents read local tables or the same tables in Databricks (`DESK_DATABRICKS=on` offers the switch). How it works:
+[Stage 2](docs/explain/STAGE-2.md) for the data, [Stage 3](docs/explain/STAGE-3.md) for the agents.
+
+<!-- desk-scorecard:start -->
+<!-- desk-scorecard:end -->
+
+A plain program that knows the playbooks solves all 60 seeded cases from the same tables
+(`backend/tests/test_desk_lake.py`). The seeded cases follow written rules, so the agents add no accuracy here. What they
+add is reading the contracts and notes, explaining the case with evidence, and handling wording no rule was written for.
+
+## FieldOps evaluation results
 
 <!-- scorecard:start -->
 | Metric | Target | Measured |

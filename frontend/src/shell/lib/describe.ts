@@ -41,6 +41,7 @@ export const RAIL_TITLE: Record<string, string> = {
 /** One plain sentence for what a step is doing (running) or did (finished). */
 export function describeStep(r: TraceRow, llmIndex = 0): string {
   const i = obj(r.input);
+  if (r.kind === "node") return `${r.name.replaceAll("_", " ")}${r.status === "running" ? " is working…" : r.status === "error" ? " failed" : " finished"}`;
   if (r.kind === "rail") {
     if (r.status === "skipped") {
       const why = r.detail?.startsWith("not needed") ? "not needed: the app wrote this question" : "switched off";

@@ -3,12 +3,13 @@ import { NavLink, Route, Routes, useLocation } from "react-router";
 import { DOMAINS } from "../domains";
 import { DomainSwitcher } from "./components/DomainSwitcher";
 import { TracePanel } from "./components/TracePanel";
-import { domainAt } from "./domain";
+import { DomainContext, domainAt } from "./domain";
 import { cn } from "./lib/utils";
 
 export function App() {
   const domain = domainAt(useLocation().pathname, DOMAINS);
   return (
+    <DomainContext.Provider value={domain}>
     <Tooltip.Provider delayDuration={400}>
       <div className="grid h-screen grid-rows-[auto_auto_1fr]">
         <header className="flex items-center gap-6 border-b border-white/10 bg-ink px-4 py-2 text-white">
@@ -36,5 +37,6 @@ export function App() {
         </div>
       </div>
     </Tooltip.Provider>
+    </DomainContext.Provider>
   );
 }

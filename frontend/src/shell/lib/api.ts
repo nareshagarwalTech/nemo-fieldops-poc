@@ -1,7 +1,9 @@
 import type { FieldOpsEvent } from "../../types/events";
 import { newTraceparent } from "./trace";
 
-export type Role = "technician" | "planner";
+export type FieldOpsRole = "technician" | "planner";
+export type DeskRole = "analyst" | "operations_manager" | "finance_lead";
+export type Role = FieldOpsRole | DeskRole;
 
 export interface RunOptions {
   rerank: boolean;

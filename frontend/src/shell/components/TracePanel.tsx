@@ -12,6 +12,7 @@ const COLORS: Record<TraceRow["kind"], string> = {
   llm: "bg-sky-500",
   tool: "bg-nv",
   approval: "bg-amber-500",
+  node: "bg-ink",
 };
 
 export function Waterfall({ events, live = false }: { events: FieldOpsEvent[]; live?: boolean }) {
@@ -31,12 +32,14 @@ export function Waterfall({ events, live = false }: { events: FieldOpsEvent[]; l
             className={cn(
               "grid w-full grid-cols-[9rem_1fr_4.5rem] items-center gap-2 rounded px-1 py-0.5 text-left text-sm hover:bg-slate-100",
               r.status === "blocked" && "bg-red-50 text-red-800",
+              r.kind === "node" && "mt-1 font-semibold",
+              r.agent && "pl-3",
                   r.status === "skipped" && "text-slate-400 line-through decoration-slate-300",
             )}
             onClick={() => setOpen(open === r.id ? null : r.id)}
           >
-            <span className="truncate" title={r.name}>
-              <span className="mr-1 text-xs uppercase text-slate-400">{r.kind}</span>
+            <span className="truncate" title={r.agent ? `${r.agent}: ${r.name}` : r.name}>
+              <span className="mr-1 text-xs uppercase text-slate-400">{r.kind === "node" ? "agent" : r.kind}</span>
               {r.name.replace(/^nvidia\//, "")}
             </span>
             <span className="relative h-3 rounded bg-slate-100">

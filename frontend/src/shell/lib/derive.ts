@@ -3,7 +3,7 @@ import type { BlockedEvent, FieldOpsEvent, FinalAnswerEvent, StepFinishedEvent }
 
 export interface TraceRow {
   id: string;
-  kind: "rail" | "llm" | "tool" | "approval";
+  kind: "rail" | "llm" | "tool" | "approval" | "node";
   name: string;
   status: "running" | "ok" | "error" | "blocked" | "skipped";
   startMs: number;
@@ -13,6 +13,8 @@ export interface TraceRow {
   input?: unknown;
   output?: unknown;
   stage?: string;
+  /** The agent (graph node) this step belongs to, when the run has agents. */
+  agent?: string;
   /** Rail rows: what each rail judged and why (rail_checked.evidence). */
   evidence?: RailEvidenceItem[];
 }
@@ -22,8 +24,33 @@ export function traceRows(events: FieldOpsEvent[]): TraceRow[] {
   const t0 = events.find((e) => e.type === "run_started")?.ts ?? events[0]?.ts ?? 0;
   const rows: TraceRow[] = [];
   const open = new Map<string, TraceRow>();
+  const agents = new Map<string, string>(); // node span -> node name
+  let waited = 0; // time a person took to decide is not the run's own time, so it is left out
+  let asked: number | null = null;
   for (const ev of events) {
-    const at = Math.max(0, (ev.ts - t0) * 1000);
+    if (asked != null) {
+      waited += ev.ts - asked;
+      asked = null;
+    }
+    const at = Math.max(0, (ev.ts - t0 - waited) * 1000);
+    if (ev.type === "node_started") {
+      if (ev.span_id) agents.set(ev.span_id, ev.node);
+      const row: TraceRow = { id: ev.step_id, kind: "node", name: ev.node, status: "running", startMs: at, durationMs: null, tokens: null };
+      open.set(ev.step_id, row);
+      rows.push(row);
+      continue;
+    }
+    if (ev.type === "node_finished") {
+      const row = open.get(ev.step_id);
+      if (row) Object.assign(row, { status: ev.is_error ? "error" : "ok", durationMs: ev.duration_ms, output: ev.output });
+      open.delete(ev.step_id);
+      continue;
+    }
+    if (ev.type === "awaiting_approval") {
+      asked = ev.ts;
+      rows.push({ id: `wait-${rows.length}`, kind: "approval", name: "waits for a person", status: "ok", startMs: at, durationMs: 0, tokens: null, output: { roles: ev.roles, payload: ev.payload } });
+      continue;
+    }
     if (ev.type === "rail_checked") {
       rows.push({
         id: `rail-${rows.length}`,
@@ -49,6 +76,7 @@ export function traceRows(events: FieldOpsEvent[]): TraceRow[] {
         durationMs: null,
         tokens: null,
         input: ev.input ?? undefined,
+        agent: ev.span_id ? agents.get(ev.span_id) : undefined,
       };
       open.set(ev.step_id, row);
       rows.push(row);

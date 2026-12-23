@@ -346,3 +346,39 @@ calls on 2026-12-20. Nothing here is written from memory.
   `gold_payment_links` does that join first. A pipeline that is not in development mode retries a failed update by itself.
   Expectation counts are in the pipeline events API under `details.flow_progress.data_quality.expectations`.
 - **Databricks CLI** 1.31.0 deploys the bundle in `infra/databricks`. Resource keys must be unique across types.
+
+## Stage 3 checks (2026-12-22 and 23)
+
+**LangGraph 1.3.5**, confirmed in the installed package:
+- `StateGraph.add_node(..., input_schema=, retry_policy=, timeout=, destinations=)`, `compile(checkpointer=...)`, and
+  `Send("node", {...})` for a fan-out whose results a reducer joins.
+- `interrupt(value)` stops the graph and saves it. `Command(resume=...)` with the same `thread_id` continues it. The node
+  runs again **from its first line**, so nothing before the `interrupt` may have a side effect.
+- After a crash, calling the graph with input `None` continues from the last checkpoint. `durability="sync"` writes each
+  checkpoint before the next step starts.
+- `astream(stream_mode="custom")` with `get_stream_writer()` carries our own events out of a node.
+- `AsyncSqliteSaver.from_conn_string(...)` locally; the Postgres saver has the same interface.
+- The type overloads refuse a node built by a factory function, so the graph variable is typed `Any`.
+
+**MCP 1.30.0 (FastMCP):** the streamable HTTP session manager can be started once per server object. `stateless_http=True`
+with `json_response=True` lets any replica answer, and removes the "Error in standalone SSE writer" log lines.
+
+**NeMo Guardrails 0.25.0:** an IORails configuration that has only tool-call rails and no input or output rails works. The
+desk uses it to check drafts.
+
+**Hosted models, probed 2026-12-22** with one tool-call request each:
+
+| Answered with a correct tool call | Seconds |
+|---|---|
+| poolside/laguna-xs-2.1 | 0.6 |
+| nvidia/nemotron-3.5-lightning-30b-a3b | 0.8 |
+| nvidia/nemotron-3-ultra-550b-a55b | 1.1 |
+| nvidia/nemotron-3.5-super-vl-120b-a12b | 1.4 |
+| qwen/qwen4-35b-a3b | 1.4 |
+| nvidia/nemotron-3-nano-omni-30b-a3b-reasoning | 2.0 |
+| thinkingmachines/inkling-2-small | 44.3 |
+
+No answer in 60 s: minimax-m3.1-flash, kimi-k3.1-pro, nemotron-3.5-bolt-e4b, step-5-preview, glm-5.3-flash. Listed but
+not served (404, 503 or "degraded"): inkling-2-mini, starcoder2-15b, gemma-3-12b-it, gemma-3-4b-it, cosmos-reason2-8b,
+nemotron-3.5-decision-8b, pplx-decider-v1.3, ising-calibration-1.5-31b. One request each, so this says what was up that
+day, not how good a model is.

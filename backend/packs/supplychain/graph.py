@@ -317,9 +317,12 @@ class Desk:
     async def _complete(self, step: _Step, role: str, talk: list[Message], tools: list[dict[str, Any]]) -> Reply:
         model, step_id, started = self.s.model(role), uuid.uuid4().hex, time.monotonic()
         new = [_shown(m) for m in talk[-6:] if len(talk) == 2 or m["role"] != "system"][-3:]
-        step.emit("step_started", step_id=step_id, kind="llm", name=model, input={"message_count": len(talk),
+        sid = format(
+            trace.get_current_span().get_span_context().span_id, "016x"
+        )  # the node's, so the UI can group steps
+        step.emit("step_started", step_id=step_id, kind="llm", name=model, span_id=sid, input={"message_count": len(talk),
                   "new_messages": new, "tools_offered": [t["function"]["name"] for t in tools]})  # fmt: skip
-        done = {"step_id": step_id, "kind": "llm", "name": model}
+        done = {"step_id": step_id, "kind": "llm", "name": model, "span_id": sid}
         try:
             reply = await self.s.chat.complete(model, talk, tools, budget=self.s.budget)
         except Exception as exc:

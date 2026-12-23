@@ -7,7 +7,7 @@ and the right approvals must apply the action exactly once.
     cd backend && VIRTUAL_ENV=$PWD/.venv .venv/bin/python ../eval/desk_eval.py            # all 60, about 40 minutes
     cd backend && VIRTUAL_ENV=$PWD/.venv .venv/bin/python ../eval/desk_eval.py --smoke    # 6 cases with thresholds
 
-DESK_BREAK_TOOL=1 makes the data tool describe itself wrongly; `make desk-eval-broken` checks that the smoke set then
+DESK_BREAK_TOOL=1 makes the data tool describe itself wrongly; `make desk-eval-smoke-broken` checks that the smoke set then
 fails. Past-case memory is off, so the order of the cases cannot change a result.
 """
 
