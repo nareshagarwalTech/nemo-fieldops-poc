@@ -33,7 +33,7 @@ def run(
     monkeypatch.setenv("DESK_CHECKPOINTS", str(tmp_path / "checkpoints.sqlite"))
     monkeypatch.setenv("EXCEPTIONDESK_DATA_DIR", str(desk.data))
     monkeypatch.setenv("DESK_MCP_URL", desk_tools_url)
-    monkeypatch.setattr(tools.lake_access, "plane", lambda: desk.mirror)
+    monkeypatch.setattr(tools.lake_access, "plane", lambda *_: desk.mirror)
     monkeypatch.setattr(team, "_link", approvals.embedded_link())
 
     async def go(case: dict[str, Any], spoil: Any = None) -> tuple[list[dict[str, Any]], FakeChat]:

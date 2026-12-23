@@ -21,7 +21,7 @@ from tests.desk import Desk
 def call(desk_tools_url: str, desk: Desk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
     monkeypatch.setenv("FIELDOPS_RUNS_PATH", str(tmp_path / "runs.sqlite"))
     monkeypatch.setenv("EXCEPTIONDESK_DATA_DIR", str(desk.data))
-    monkeypatch.setattr(tools.lake_access, "plane", lambda: desk.mirror)
+    monkeypatch.setattr(tools.lake_access, "plane", lambda *_: desk.mirror)
 
     def one(case: dict[str, Any], role: str, tool: str, args: dict[str, Any], token: str | None = None) -> Any:
         caller = Caller(case["tenant_id"], role, f"run-{case['case_id']}", case["as_of"])

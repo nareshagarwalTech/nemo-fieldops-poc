@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import os
 from collections.abc import Callable
+from contextvars import ContextVar
 from datetime import date, datetime, timedelta
 from functools import partial
 from pathlib import Path
@@ -46,11 +47,16 @@ gateway = Gateway(
 )
 
 
+PLANE_HEADER = "x-desk-data-plane"  # sent by the team's own client, never written by a model
+_plane: ContextVar[str] = ContextVar("desk_data_plane", default="")
+
+
 def governed(
     ctx: Context | None, tool: str, arguments: dict[str, Any], run: Callable[[Caller], dict[str, Any]]
 ) -> dict[str, Any]:
     """The gateway first (who calls, and may they), then a draft's rails, the tool, and the screen on its result."""
     _, parent = bind_run(ctx)
+    _plane.set(header(ctx, PLANE_HEADER) or "")
 
     def guarded(caller: Caller) -> dict[str, Any]:
         if tool.startswith("draft_"):
@@ -78,7 +84,9 @@ def refused(reason: str) -> dict[str, Any]:
 def ask(caller: Caller, name: str, **params: Any) -> list[dict[str, Any]]:
     if caller.as_of is None:
         raise QueryRefusedError("the run token has no as-of time")
-    return lake_access.plane().query(name, params, caller.tenant_id, datetime.fromisoformat(caller.as_of)).rows
+    return (
+        lake_access.plane(_plane.get()).query(name, params, caller.tenant_id, datetime.fromisoformat(caller.as_of)).rows
+    )
 
 
 @server.tool(

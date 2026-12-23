@@ -22,7 +22,7 @@ from mcp.client.streamable_http import streamablehttp_client
 from core import runner, store
 from core.chat import Budget, ChatClient
 from core.gateway import TOKEN_HEADER, Caller, issue_run_token
-from core.models import CHAT_MODEL, CHAT_MODEL_FAST
+from core.models import CHAT_MODEL, CHAT_MODEL_FAST, endpoints, key_variable
 from core.paths import ARTIFACTS
 from core.runner import AgentResult, Event, RunPlan, RunState, make_event
 from core.toolserver import definitions
@@ -55,11 +55,20 @@ class DeskOptions:
     memory: bool = True
     guardrails: bool = True
     rails_off: tuple[str, ...] = ()
+    data_plane: str = ""  # "" is the deployment's default
+    endpoint: str = "hosted"
 
     def __post_init__(self) -> None:
         rails.validate_off(self.rails_off)
         if unknown := {self.small, self.large, *self.models.values()} - ALLOWED_MODELS:
             raise ValueError(f"unknown models: {', '.join(sorted(unknown))}")
+        if self.data_plane and self.data_plane not in lake_access.offered():
+            raise ValueError(f"the data plane {self.data_plane} is not set up here")
+        if self.endpoint not in endpoints():
+            raise ValueError(f"unknown endpoint: {self.endpoint}")
+
+    def client(self) -> ChatClient:
+        return ChatClient(endpoints()[self.endpoint], key_variable(self.endpoint))
 
 
 def checkpoint_path() -> Path:
@@ -97,17 +106,18 @@ async def mcp_tools(options: DeskOptions, state: dict[str, Any], role: str) -> A
     headers = {TOKEN_HEADER: token, "x-fieldops-run-id": state["run_id"], **inject_headers()}
     headers["x-fieldops-guardrails"] = "on" if options.guardrails else "off"
     headers["x-fieldops-rails-off"] = ",".join(options.rails_off)
+    headers[tools.PLANE_HEADER] = options.data_plane
     async with streamablehttp_client(url, headers=headers) as (r, w, _), ClientSession(r, w) as session:
         await session.initialize()
         yield McpTools(session, tools.gateway.policy.roles[role])
 
 
-def asker(state: dict[str, Any]) -> Callable[..., list[dict[str, Any]]]:
+def asker(state: dict[str, Any], data_plane: str = "") -> Callable[..., list[dict[str, Any]]]:
     x = state["exception"]
     at = datetime.fromisoformat(x["as_of"])
 
     def ask(name: str, **params: Any) -> list[dict[str, Any]]:
-        return lake_access.plane().query(name, params, x["tenant_id"], at).rows
+        return lake_access.plane(data_plane).query(name, params, x["tenant_id"], at).rows
 
     return ask
 
@@ -127,7 +137,7 @@ def services(options: DeskOptions, chat: ChatClient, used: dict[str, Any] | None
     return Services(
         chat=chat,
         tools=partial(mcp_tools, options),
-        ask=asker,
+        ask=partial(asker, data_plane=options.data_plane),
         shown=lambda run_id: store.for_domain(DOMAIN).evidence(run_id),
         approval=approvals.standing,
         erp=erp_link(),
@@ -153,7 +163,7 @@ class GraphSession:
     """The graph as core.runner sees it. `start` is the first input, a resume command, or None after a crash."""
 
     def __init__(self, start: Any, options: DeskOptions, chat: ChatClient | None = None) -> None:
-        self.start, self.options, self.chat = start, options, chat or ChatClient()
+        self.start, self.options, self.chat = start, options, chat or options.client()
         self.values: dict[str, Any] = {}
 
     async def events(self, state: RunState) -> AsyncIterator[Event]:

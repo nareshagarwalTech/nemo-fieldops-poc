@@ -19,7 +19,7 @@ def client(desk_tools_url: str, desk: Desk, tmp_path: Any, monkeypatch: pytest.M
     monkeypatch.setenv("DESK_CHECKPOINTS", str(tmp_path / "checkpoints.sqlite"))
     monkeypatch.setenv("EXCEPTIONDESK_DATA_DIR", str(desk.data))
     monkeypatch.setenv("DESK_MCP_URL", desk_tools_url)
-    monkeypatch.setattr(tools.lake_access, "plane", lambda: desk.mirror)
+    monkeypatch.setattr(tools.lake_access, "plane", lambda *_: desk.mirror)
     monkeypatch.setattr(team, "_link", approvals.embedded_link())
     from app import main
 
@@ -38,7 +38,7 @@ def stream(client: TestClient, path: str, body: dict[str, Any] | None = None) ->
 
 def work(client: TestClient, desk: Desk, monkeypatch: pytest.MonkeyPatch, edge: str | None, **body: Any) -> Any:
     case = next(c for c in desk.cases if c["type"] == "short_pay" and c["edge"] == edge)
-    monkeypatch.setattr(team, "ChatClient", lambda: FakeChat(desk, case))
+    monkeypatch.setattr(team, "ChatClient", lambda *_: FakeChat(desk, case))
     return case, stream(client, f"/api/supplychain/exceptions/{case['exception_id']}/investigate", body)
 
 
@@ -89,6 +89,17 @@ def test_unknown_models_and_rails_are_refused(client: TestClient, desk: Desk) ->
     path = f"/api/supplychain/exceptions/{desk.cases[0]['exception_id']}/investigate"
     assert client.post(path, json={"model": "someone/else"}).status_code == 422
     assert client.post(path, json={"rails_off": ["gateway"]}).status_code == 422
+    assert client.post(path, json={"data_plane": "databricks"}).status_code == 422  # no sign-in here
+    assert client.post(path, json={"endpoint": "https://elsewhere.example"}).status_code == 422
+    offered = client.get("/api/supplychain/settings").json()
+    assert (offered["data_planes"], offered["endpoints"]) == (["local"], ["hosted"])
+
+
+def test_the_nvidia_key_only_goes_to_nvidia(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("CORE_ENDPOINTS", "own=http://127.0.0.1:9/v1")
+    own, hosted = team.DeskOptions(endpoint="own").client(), team.DeskOptions().client()
+    assert (own.base_url, own.api_key_env) == ("http://127.0.0.1:9/v1", "CORE_ENDPOINT_KEY_OWN")
+    assert (hosted.base_url, hosted.api_key_env) == ("https://integrate.api.nvidia.com/v1", "NVIDIA_API_KEY")
 
 
 def test_passages_and_guardrails(client: TestClient) -> None:

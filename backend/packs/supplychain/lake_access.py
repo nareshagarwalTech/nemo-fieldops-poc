@@ -1,4 +1,4 @@
-"""Which data plane the tools read: DESK_DATA_PLANE is "local" (default) or "databricks"."""
+"""Which data plane a run reads: "local" or "databricks". DESK_DATA_PLANE sets the default, "local" if it is unset."""
 
 from __future__ import annotations
 
@@ -15,6 +15,7 @@ from packs.supplychain.lake.writer import write_batch
 from packs.supplychain.paths import desk_dir
 from packs.supplychain.replay import load_events
 
+PLANES = ("local", "databricks")
 _planes: dict[str, DataPlane] = {}
 _lock = threading.Lock()
 
@@ -23,10 +24,20 @@ def mirror_path() -> Path:
     return Path(os.environ.get("DESK_MIRROR", ARTIFACTS / "desk" / "mirror.duckdb"))
 
 
-def plane() -> DataPlane:
-    name = os.environ.get("DESK_DATA_PLANE", "local")
-    if name not in ("local", "databricks"):
-        raise ValueError("DESK_DATA_PLANE must be local or databricks")
+def default_plane() -> str:
+    return os.environ.get("DESK_DATA_PLANE", "local")
+
+
+def offered() -> list[str]:
+    """Planes this deployment can read. Databricks needs a sign-in, so it is offered only when one is set up."""
+    signed_in = default_plane() == "databricks" or os.environ.get("DESK_DATABRICKS") == "on"
+    return ["local", "databricks"] if signed_in else ["local"]
+
+
+def plane(name: str = "") -> DataPlane:
+    name = name or default_plane()
+    if name not in PLANES:
+        raise ValueError(f"the data plane must be one of {', '.join(PLANES)}")
     key = f"local:{mirror_path()}" if name == "local" else name
     with _lock:
         if key not in _planes:

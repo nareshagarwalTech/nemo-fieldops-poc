@@ -12,7 +12,7 @@ from pydantic import BaseModel, Field
 from sse_starlette import EventSourceResponse
 
 from core import store
-from core.models import CHAT_MODEL, CHAT_MODEL_FAST
+from core.models import CHAT_MODEL, CHAT_MODEL_FAST, endpoints
 from core.serving import rate_limited, stream_run
 from core.tracing import set_attributes, span
 from packs.supplychain import approvals, documents, inbox, lake_access, team
@@ -37,6 +37,8 @@ class RunBody(BaseModel):
     model: str = CHAT_MODEL
     router: bool = True  # the small model does triage; off sends every step to the large model
     memory: bool = True
+    data_plane: str = ""
+    endpoint: str = "hosted"
 
     def options(self) -> team.DeskOptions:
         try:
@@ -46,6 +48,8 @@ class RunBody(BaseModel):
                 memory=self.memory,
                 guardrails=self.guardrails,
                 rails_off=tuple(self.rails_off),
+                data_plane=self.data_plane,
+                endpoint=self.endpoint,
             )
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
@@ -70,6 +74,17 @@ def _state(run: dict[str, Any] | None) -> str:
     if run["status"] == "succeeded":
         return str((run["final"] or {}).get("status", "closed"))
     return str(run["status"])
+
+
+@router.get("/settings")
+def settings() -> dict[str, Any]:
+    """What the switch bar can offer here. URLs and keys are not shown."""
+    return {
+        "models": sorted(team.ALLOWED_MODELS),
+        "data_planes": lake_access.offered(),
+        "default_data_plane": lake_access.default_plane(),
+        "endpoints": list(endpoints()),
+    }
 
 
 @router.get("/exceptions")

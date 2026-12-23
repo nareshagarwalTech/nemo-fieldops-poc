@@ -316,7 +316,7 @@ class Desk:
 
     async def _complete(self, step: _Step, role: str, talk: list[Message], tools: list[dict[str, Any]]) -> Reply:
         model, step_id, started = self.s.model(role), uuid.uuid4().hex, time.monotonic()
-        new = [m for m in talk[-6:] if m["role"] != "system"][-3:]
+        new = [_shown(m) for m in talk[-6:] if len(talk) == 2 or m["role"] != "system"][-3:]
         step.emit("step_started", step_id=step_id, kind="llm", name=model, input={"message_count": len(talk),
                   "new_messages": new, "tools_offered": [t["function"]["name"] for t in tools]})  # fmt: skip
         done = {"step_id": step_id, "kind": "llm", "name": model}
@@ -402,6 +402,16 @@ class _Step:
         ms = int((time.monotonic() - started) * 1000)
         self.emit("step_finished", **ids, duration_ms=ms, is_error=bool(out.get("is_error")), output=out)
         return out
+
+
+def _shown(m: Message) -> dict[str, Any]:
+    """A message as the trace shows it: the same role names and call format for every agent in the app."""
+    calls = [
+        {"name": c["function"]["name"], "args": json.loads(c["function"]["arguments"])}
+        for c in m.get("tool_calls") or []
+    ]
+    role = {"user": "human", "assistant": "ai"}.get(m["role"], m["role"])
+    return {"role": role, "content": m.get("content") or ""} | ({"tool_calls": calls} if calls else {})
 
 
 def _single(exc: Exception) -> Exception:
