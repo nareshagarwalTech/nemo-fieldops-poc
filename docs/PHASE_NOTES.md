@@ -320,3 +320,33 @@ these commands do not touch. If the trial ends, the local mirror answers the sam
 - Exception Desk is not in the running API or the UI yet. That is Stage 3.
 
 **Tests:** 168 backend tests pass (4 Postgres tests skipped locally, 3 live tests not run).
+
+## Stage 3: the exception team, approval, screens and evals (done 2026-12-23)
+
+**Built:** a LangGraph graph (triage, planner, three specialists at the same time, reviewer with code checks, draft,
+approval, apply, confirm), a tool gateway with signed run tokens and a log of every call, approval with roles and a second
+approver, a screen for hidden instructions in data, the Exception Desk pages, a 60-case evaluation on Helix, a smoke
+evaluation in CI, and seven recorded runs.
+
+**Done when, checked 2026-12-23:**
+- One exception of each kind goes from event to confirmation in the browser: yes, by Playwright, all 14 scene tests pass.
+- Full evaluation committed: yes. Right action 60 of 60, 53 of 53 without the seven cases the prompts were tuned on. The
+  full run before it had 59 of 60.
+- Approval rule broken: 0 of 60, tested on every case, wrong roles included.
+- FieldOps still passes its tests, and its contract has not changed.
+- The smoke evaluation passes (6 of 6), and misses its thresholds when the tools are broken (0 of 6).
+
+**Weak spots, as measured**
+- The expected policy section is cited in 36 of 60 cases, and expected evidence recall is 0.74. Probable reason: the final
+  claims cite the rows they count from, and often leave out the clause that the rule comes from. The code checks apply the
+  rule either way, so the action is right and its explanation is thinner than it should be.
+- About 44,000 tokens and 16 model calls for one case. Most of it is the specialists reading.
+- A plain program that knows the rules also solves all 60. The seeded cases do not show what a model adds.
+
+**Choices worth knowing**
+- The credit above 5,000 dollars is handed to a person and not drafted. Between 2,000 and 5,000 it needs two approvers.
+  No recorded scene shows two approvers; tests do.
+- When the gateway says a tenant is at its limit, the client waits and asks again. Before this, the model got the refusal
+  and wasted a turn. A replay of all 60 cases at 50 times the speed showed it.
+
+**CI:** the backend job is red for one reason, `pillow` 13.0.0 (CVE-2026-137940), which has no fixed version yet.

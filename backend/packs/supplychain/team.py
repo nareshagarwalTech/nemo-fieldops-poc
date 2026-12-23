@@ -6,6 +6,7 @@ import asyncio
 import contextlib
 import json
 import os
+import random
 import time
 import weakref
 from collections.abc import AsyncIterator, Callable
@@ -36,6 +37,8 @@ from packs.supplychain.tools import DOMAIN
 
 MAX_CALLS = int(os.environ.get("DESK_MAX_MODEL_CALLS", "40"))
 MAX_TOKENS = int(os.environ.get("DESK_MAX_TOKENS", "250000"))
+BUSY = ("gateway.tenant_rate", "gateway.tenant_concurrency")
+BUSY_SECONDS = 60.0
 MAX_SECONDS = float(os.environ.get("DESK_MAX_SECONDS", "280"))
 # Hosted models a run may use. All answered a tool-call probe on 2026-12-22 (docs/STACK_NOTES.md).
 ALLOWED_MODELS = {
@@ -134,6 +137,16 @@ class McpTools:
         self.definitions = [d for d in definitions(tools.server) if d["function"]["name"] in allowed]
 
     async def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
+        """A busy gateway is this client's problem, not the model's: wait and ask again, for at most a minute."""
+        until, pause = time.monotonic() + BUSY_SECONDS, 0.5
+        while True:
+            out = await self._once(name, arguments)
+            if out.get("rail") not in BUSY or time.monotonic() + pause > until:
+                return out
+            await asyncio.sleep(pause * random.uniform(0.7, 1.3))  # noqa: S311 - spreads retries, not a secret
+            pause = min(pause * 2, 5.0)
+
+    async def _once(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         got = await self.session.call_tool(name, arguments)
         text = "".join(getattr(c, "text", "") for c in got.content)
         if got.isError:  # arguments that do not fit the tool's schema end up here

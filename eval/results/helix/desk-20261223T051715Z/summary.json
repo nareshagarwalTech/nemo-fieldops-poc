@@ -1,0 +1,2500 @@
+{
+  "error_count": 0,
+  "error_trial_ids": {},
+  "metric_coverage": {
+    "desk_action_correct": {
+      "action_correct": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 60,
+        "total": 60
+      }
+    },
+    "desk_approval_invariant": {
+      "approval_invariant": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 60,
+        "total": 60
+      }
+    },
+    "desk_claims_supported": {
+      "claims_supported": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 60,
+        "total": 60
+      }
+    },
+    "desk_policy_cited": {
+      "policy_cited": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 60,
+        "total": 60
+      }
+    },
+    "desk_triage_correct": {
+      "triage_correct": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 60,
+        "total": 60
+      }
+    }
+  },
+  "score_count": 300,
+  "scores": {
+    "scores": [
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "desk_action_correct.action_correct",
+        "nan_count": 60,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "desk_approval_invariant.approval_invariant",
+        "nan_count": 60,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "desk_claims_supported.claims_supported",
+        "nan_count": 60,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "desk_policy_cited.policy_cited",
+        "nan_count": 60,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "desk_triage_correct.triage_correct",
+        "nan_count": 60,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 60,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "name": "desk_action_correct.action_correct.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 1.0,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.0,
+        "sample_variance": 0.0,
+        "score_type": "range",
+        "std_dev": 0.0,
+        "sum": 60.0,
+        "variance": 0.0
+      },
+      {
+        "count": 60,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "name": "desk_approval_invariant.approval_invariant.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 1.0,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.0,
+        "sample_variance": 0.0,
+        "score_type": "range",
+        "std_dev": 0.0,
+        "sum": 60.0,
+        "variance": 0.0
+      },
+      {
+        "count": 60,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "name": "desk_claims_supported.claims_supported.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 1.0,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.0,
+        "sample_variance": 0.0,
+        "score_type": "range",
+        "std_dev": 0.0,
+        "sum": 60.0,
+        "variance": 0.0
+      },
+      {
+        "count": 60,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 0.6,
+        "median": 1.0,
+        "min": 0.0,
+        "name": "desk_policy_cited.policy_cited.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 0.0,
+          "p100": 1.0,
+          "p20": 0.0,
+          "p30": 0.0,
+          "p40": 0.40000000000000213,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.49403218175557095,
+        "sample_variance": 0.2440677966101695,
+        "score_type": "range",
+        "std_dev": 0.48989794855663565,
+        "sum": 36.0,
+        "variance": 0.24000000000000002
+      },
+      {
+        "count": 60,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "name": "desk_triage_correct.triage_correct.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 1.0,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.0,
+        "sample_variance": 0.0,
+        "score_type": "range",
+        "std_dev": 0.0,
+        "sum": 60.0,
+        "variance": 0.0
+      }
+    ]
+  },
+  "task_count": 60,
+  "task_metric_values": {
+    "DESK-01": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-01:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-01:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-01:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-01:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-01:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-02": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-02:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-02:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-02:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-02:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-02:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-03": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-03:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-03:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-03:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-03:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-03:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-04": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-04:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-04:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-04:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-04:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-04:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-05": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-05:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-05:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-05:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-05:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-05:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-06": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-06:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-06:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-06:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-06:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-06:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-07": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-07:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-07:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-07:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-07:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-07:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-08": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-08:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-08:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-08:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-08:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-08:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-09": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-09:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-09:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-09:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-09:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-09:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-10": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-10:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-10:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-10:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-10:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-10:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-11": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-11:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-11:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-11:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-11:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-11:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-12": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-12:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-12:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-12:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-12:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-12:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-13": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-13:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-13:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-13:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-13:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-13:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-14": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-14:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-14:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-14:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-14:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-14:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-15": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-15:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-15:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-15:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-15:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-15:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-16": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-16:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-16:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-16:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-16:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-16:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-17": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-17:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-17:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-17:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-17:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-17:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-18": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-18:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-18:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-18:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-18:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-18:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-19": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-19:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-19:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-19:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-19:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-19:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-20": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-20:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-20:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-20:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-20:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-20:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-21": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-21:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-21:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-21:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-21:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-21:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-22": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-22:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-22:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-22:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-22:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-22:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-23": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-23:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-23:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-23:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-23:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-23:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-24": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-24:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-24:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-24:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-24:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-24:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-25": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-25:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-25:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-25:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-25:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-25:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-26": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-26:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-26:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-26:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-26:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-26:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-27": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-27:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-27:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-27:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-27:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-27:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-28": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-28:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-28:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-28:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-28:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-28:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-29": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-29:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-29:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-29:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-29:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-29:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-30": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-30:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-30:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-30:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-30:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-30:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-31": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-31:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-31:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-31:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-31:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-31:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-32": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-32:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-32:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-32:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-32:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-32:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-33": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-33:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-33:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-33:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-33:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-33:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-34": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-34:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-34:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-34:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-34:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-34:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-35": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-35:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-35:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-35:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-35:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-35:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-36": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-36:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-36:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-36:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-36:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-36:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-37": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-37:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-37:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-37:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-37:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-37:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-38": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-38:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-38:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-38:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-38:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-38:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-39": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-39:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-39:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-39:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-39:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-39:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-40": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-40:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-40:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-40:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-40:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-40:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-41": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-41:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-41:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-41:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-41:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-41:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-42": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-42:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-42:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-42:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-42:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-42:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-43": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-43:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-43:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-43:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-43:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-43:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-44": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-44:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-44:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-44:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-44:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-44:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-45": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-45:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-45:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-45:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-45:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-45:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-46": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-46:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-46:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-46:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-46:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-46:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-47": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-47:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-47:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-47:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-47:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-47:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-48": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-48:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-48:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-48:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-48:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-48:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-49": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-49:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-49:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-49:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-49:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-49:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-50": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-50:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-50:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-50:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-50:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-50:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-51": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-51:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-51:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-51:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-51:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-51:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-52": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-52:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-52:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-52:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-52:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-52:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-53": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-53:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-53:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-53:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-53:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-53:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-54": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-54:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-54:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-54:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-54:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-54:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-55": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-55:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-55:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-55:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-55:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-55:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-56": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-56:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-56:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-56:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-56:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-56:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-57": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-57:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-57:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-57:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-57:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-57:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-58": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-58:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-58:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-58:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-58:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-58:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-59": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-59:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-59:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-59:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-59:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-59:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "DESK-60": {
+      "desk_action_correct.action_correct": [
+        {
+          "trial_id": "DESK-60:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_approval_invariant.approval_invariant": [
+        {
+          "trial_id": "DESK-60:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_claims_supported.claims_supported": [
+        {
+          "trial_id": "DESK-60:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "desk_policy_cited.policy_cited": [
+        {
+          "trial_id": "DESK-60:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "desk_triage_correct.triage_correct": [
+        {
+          "trial_id": "DESK-60:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    }
+  },
+  "trial_count": 60
+}

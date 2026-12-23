@@ -367,6 +367,11 @@ def limit(w: Watch) -> dict[str, Any]:
             "cpu_millis": {k: round(sum(u.get(k, 0) for u in use) / len(use)) for k in sorted({k for u in use for k in u})}
             if use else {},
         }  # fmt: skip
+        told = sql(
+            "SELECT count(*) AS n FROM tool_calls WHERE rule IN ('tenant_rate', 'tenant_concurrency') "
+            f"AND at BETWEEN {ended - 120} AND {ended}"
+        )
+        step["calls_told_to_wait_per_minute"] = round(told[0]["n"] / 2)
         step["kept_up"] = step["p95_seconds"] <= 2 * (steps[0]["p95_seconds"] if steps else step["p95_seconds"])
         steps.append(step)
         print("   ", json.dumps(step), flush=True)
@@ -387,7 +392,8 @@ def limit_answer(r: dict[str, Any]) -> str:
         f"It kept up with {good[-1]['sent_per_minute']} cases a minute (95% within {good[-1]['p95_seconds']} s) and fell "
         f"behind at {bad['sent_per_minute']} (95% within {bad['p95_seconds']} s). There {bad['workers']} workers had "
         f"{busy:.0%} of their slots in use, and the pods used {cpu:.0%} of the machine's processors, most of it by "
-        f"{top}."
+        f"{top}. The tool gateway told {bad['calls_told_to_wait_per_minute']} calls a minute to wait, because each "
+        f"company has a limit of its own."
     )
 
 

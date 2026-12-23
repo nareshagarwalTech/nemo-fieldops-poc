@@ -124,13 +124,13 @@ desk-tools:  ## Exception Desk: run its MCP tool server on 127.0.0.1:8767
 desk-eval:  ## Exception Desk: all 60 seeded cases on NeMo Helix (about an hour) -> eval/results/desk/scorecard.json
 	$(DESK_EVAL)
 
-desk-eval-smoke:  ## Exception Desk: six cases with thresholds (exit 1 on a miss)
+desk-eval-smoke:  ## Exception Desk: six cases with thresholds (exit 3 on a miss)
 	$(DESK_EVAL) --smoke
 
 desk-eval-smoke-broken:  ## Check that smoke eval has teeth: a broken tool must make it fail
-	@if DESK_BREAK_TOOL=1 DESK_EVAL_OUT=smoke_broken $(MAKE) desk-eval-smoke; then \
-		echo "smoke eval PASSED with a broken tool: no teeth" && exit 1; \
-		else echo "smoke eval failed as expected with a broken tool"; fi
+	@code=0; (DESK_BREAK_TOOL=1 DESK_EVAL_OUT=smoke_broken; export DESK_BREAK_TOOL DESK_EVAL_OUT; $(DESK_EVAL) --smoke) || code=$$?; \
+		if [ $$code -eq 3 ]; then echo "smoke eval missed its thresholds, as it must with a broken tool"; \
+		else echo "exit $$code: no teeth, or it crashed" && exit 1; fi
 
 desk-demo-runs:  ## Exception Desk: record the replay runs (needs make desk-tools and make api)
 	$(PY) scripts/record_desk_runs.py

@@ -1,0 +1,18 @@
+{
+  "duration_sec": 1670.3735,
+  "finished_at": "2026-12-23T05:45:06.164091Z",
+  "labels": {
+    "suite": "desk"
+  },
+  "sdk_version": null,
+  "started_at": "2026-12-23T05:17:15.790591Z",
+  "target": {
+    "config": {
+      "agent_fn": "__main__.main.<locals>.target",
+      "parallelism": null
+    },
+    "kind": "runner",
+    "name": "callable",
+    "version": null
+  }
+}

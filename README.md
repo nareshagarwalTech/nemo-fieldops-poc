@@ -102,6 +102,22 @@ make k8s-down           # deletes it, after asking
 ```
 
 <!-- desk-scorecard:start -->
+| Metric | Measured |
+|---|---|
+| Right action with the right numbers | 60/60 (100%) |
+| The same, without the 7 cases the prompts were tuned on | 53/53 (100%) |
+| Right on the first look, before any correction | 55/60 (92%) |
+| Wrong action put to a person | 0 |
+| Handed to a person without need | 0 |
+| Approval rule broken (acting without the right person's approval) | 0 |
+| Triage | 60/60 (100%) |
+| Policy section cited | 36/60 (60%) |
+| Expected evidence cited (recall) | 0.74 |
+| Claims without valid evidence: written by the model, shown to a person | 4 of 201, 0 |
+| Seconds to a proposal, p50 and p95 | 53.1 / 85.3 |
+| Tokens per case, p50 | 44,465 |
+
+Filled by `scripts/fill_scorecard.py` from `eval/results/desk/scorecard.json`.
 <!-- desk-scorecard:end -->
 
 A plain program that knows the playbooks solves all 60 seeded cases from the same tables

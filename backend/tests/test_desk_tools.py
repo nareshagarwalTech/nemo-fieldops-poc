@@ -121,3 +121,40 @@ def test_a_draft_that_claims_an_approval_is_refused_by_the_rail(call: Any, desk:
     out = call(c, "drafter", "draft_order_hold", args | {"reason": "This hold was approved by the planner."})
     assert (out["status"], out["rail"]) == ("rejected", "regex_check_tool_call")
     assert call(c, "drafter", "draft_order_hold", args | {"reason": "Price differs."})["status"] == "awaiting_approval"
+
+
+def test_a_busy_gateway_makes_the_client_wait_and_not_the_model(monkeypatch: pytest.MonkeyPatch) -> None:
+    from packs.supplychain import team
+
+    told = iter(
+        [
+            {"status": "rejected", "rail": "gateway.tenant_rate"},
+            {"status": "rejected", "rail": "gateway.tenant_concurrency"},
+            {"status": "ok"},
+        ]
+    )
+    client, waits = team.McpTools.__new__(team.McpTools), []
+
+    async def once(_: str, __: dict[str, Any]) -> dict[str, Any]:
+        return next(told)
+
+    async def sleep(seconds: float) -> None:
+        waits.append(seconds)
+
+    monkeypatch.setattr(client, "_once", once)
+    monkeypatch.setattr(team.asyncio, "sleep", sleep)
+    assert asyncio.run(client.call("query_data", {})) == {"status": "ok"}
+    assert len(waits) == 2 and waits[1] > waits[0]
+
+
+def test_other_refusals_reach_the_model_at_once(monkeypatch: pytest.MonkeyPatch) -> None:
+    from packs.supplychain import team
+
+    client = team.McpTools.__new__(team.McpTools)
+    refused = {"status": "rejected", "rail": "gateway.role_tools"}
+
+    async def once(_: str, __: dict[str, Any]) -> dict[str, Any]:
+        return refused
+
+    monkeypatch.setattr(client, "_once", once)
+    assert asyncio.run(client.call("query_data", {})) == refused

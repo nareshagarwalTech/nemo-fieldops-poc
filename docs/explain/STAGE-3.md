@@ -53,7 +53,13 @@ decides. No model works below that line.
 
 ## Numbers to remember
 
-NUMBERS
+| Number | From |
+|---|---|
+| Right action with the right numbers in 60 of 60 cases. An earlier full run had 59, so read it as "one miss or none" | `eval/results/desk/scorecard.json` |
+| 55 of 60 right on the first look; the checks sent the other five back | the same file |
+| 0 actions without the right person's approval | the same file |
+| 53 seconds to a proposal at the median, 85 seconds for 95% | the same file |
+| 4 of 201 claims had no valid evidence, and none of them reached a person | the same file |
 
 ## What broke and how we found it
 
@@ -63,6 +69,9 @@ NUMBERS
 - **One specialist made 66 data calls** for a short-stock case. It now has at most ten, and the stock split is one tool.
 - **A library sent usage statistics** to its maker when it loaded. We saw the address in a blocked network request. All such
   reporting is off, before any library loads.
+- **The test that proves the test can fail had proved nothing.** It broke a tool on purpose and expected the check to fail. It
+  "failed" because the script crashed. After that repair it passed, because the model ignored the note that its tools were
+  offline. Now the tools really refuse, all six cases miss, and a crash has a different exit code.
 - **Two demo scenes did not show what their titles said.** The app starts a case when it is detected, and the evaluation
   starts it later, when more is known. We chose other cases.
 

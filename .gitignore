@@ -54,3 +54,4 @@ data/index/
 # Databricks bundle state
 infra/databricks/.databricks/
 frontend/e2e/*.tmp.mjs
+eval/results/helix/desk-*-smoke/

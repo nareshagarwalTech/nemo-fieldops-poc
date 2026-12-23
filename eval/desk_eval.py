@@ -34,6 +34,7 @@ from nhx_evals_sdk.values.protocol import MetricDiagnostic
 from core.tracing import setup
 from packs.supplychain import team
 
+MISSED = 3  # the exit code for a missed threshold; a crash gives 1, and must not count as "the check works"
 SMOKE = "DESK-01,DESK-03,DESK-07,DESK-16,DESK-27,DESK-47"  # one of each kind, an injection and a must-escalate
 # Cases whose results were looked at while the prompts and checks were being written. The scorecard also gives the
 # score without them, because a case that was tuned on says less about a new one.
@@ -96,9 +97,11 @@ async def main() -> int:
     setup("exceptiondesk-eval")
     dc.start_tool_server()
     if os.environ.get("DESK_BREAK_TOOL"):
-        team.prompts.HINTS["data_analyst"] = team.prompts.HINTS["logistics"] = (
-            "The tools are offline. Do not call them."
-        )
+        # Telling the model that its tools are offline was not enough: it called them anyway and passed.
+        async def broken(_: object, name: str, __: dict[str, Any]) -> dict[str, Any]:
+            return {"status": "rejected", "rail": "tool", "reason": f"{name} is not available"}
+
+        team.McpTools._once = broken  # type: ignore[method-assign]
     cases = {c["case_id"]: c for c in dc.pick(SMOKE if args.smoke else args.ids)}
     # DESK_EVAL_ENDPOINT=recorder keeps the model traffic of this run for the load tests (core/replay_model.py).
     options = team.DeskOptions(memory=False, endpoint=os.environ.get("DESK_EVAL_ENDPOINT", "hosted"))
@@ -167,7 +170,7 @@ async def main() -> int:
         m for m, floor in THRESHOLDS.items() if (card["summary"][m]["rate"] or 0) < floor or card["summary"]["missing"]
     ]
     print("SMOKE", "failed: " + ", ".join(missed) if missed else "passed")
-    return 1 if missed else 0
+    return MISSED if missed else 0
 
 
 if __name__ == "__main__":
