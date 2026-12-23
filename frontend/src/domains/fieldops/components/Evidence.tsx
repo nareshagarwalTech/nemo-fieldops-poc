@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import { finalOf, toolOutput } from "../lib/derive";
-import type { FieldOpsEvent } from "../types/events";
-import { StatusChip } from "./StatusChip";
-import { Card, Chip } from "./ui";
+import { finalOf, toolOutput } from "../../../shell/lib/derive";
+import type { FieldOpsEvent } from "../../../types/events";
+import { StatusChip } from "../../../shell/components/StatusChip";
+import { Card, Chip } from "../../../shell/components/ui";
 
 interface Passage {
   chunk_id: string;

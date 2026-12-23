@@ -1,7 +1,7 @@
 import { Link } from "react-router";
-import { HelpTip } from "./HelpTip";
-import { Toggle } from "./ui";
-import { MODELS, useRun } from "../lib/run-context";
+import { HelpTip } from "../../../shell/components/HelpTip";
+import { Toggle } from "../../../shell/components/ui";
+import { MODELS, useRun } from "../../../shell/lib/run-context";
 
 export function SwitchBar() {
   const { switches, setSwitch } = useRun();

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { CartesianGrid, Line, LineChart, ReferenceArea, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { getJson } from "../lib/api";
-import { Card, Empty } from "./ui";
+import { getJson } from "../../../shell/lib/api";
+import { Card, Empty } from "../../../shell/components/ui";
 
 interface Signal {
   unit: string;

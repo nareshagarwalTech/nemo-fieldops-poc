@@ -1,5 +1,5 @@
-import { Card } from "../components/ui";
-import pkg from "../../package.json";
+import { Card } from "../../../shell/components/ui";
+import pkg from "../../../../package.json";
 
 const BACKEND_PINS: Array<[string, string]> = [
   ["nemo-fabric (deepagents, relay, streaming)", "0.7.1"],

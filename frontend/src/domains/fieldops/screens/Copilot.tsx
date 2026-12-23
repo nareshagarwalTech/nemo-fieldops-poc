@@ -1,14 +1,15 @@
 import { useEffect, useMemo, useState } from "react";
-import { LiveRun } from "../components/LiveRun";
+import { LiveRun } from "../../../shell/components/LiveRun";
 import { Answer } from "../components/Answer";
 import { CausesCard, DraftCard, HistoryCard, PartsCard, PassagesCard } from "../components/Evidence";
-import { RunFooter } from "../components/RunFooter";
+import { RunFooter } from "../../../shell/components/RunFooter";
 import { TelemetryChart } from "../components/Telemetry";
-import { Button, Card, Chip, Empty } from "../components/ui";
-import { getJson } from "../lib/api";
-import { blockOf, finalOf, streamingText, toolBlocks } from "../lib/derive";
-import { useRun } from "../lib/run-context";
-import type { FieldOpsEvent } from "../types/events";
+import { Button, Card, Chip, Empty } from "../../../shell/components/ui";
+import { getJson } from "../../../shell/lib/api";
+import { blockOf, finalOf, streamingText, toolBlocks } from "../../../shell/lib/derive";
+import { useRun } from "../../../shell/lib/run-context";
+import { useFieldOpsRuns } from "../runs";
+import type { FieldOpsEvent } from "../../../types/events";
 
 interface Alert {
   alert_id: string;
@@ -33,7 +34,8 @@ const EXAMPLES = [
 ];
 
 export function Copilot() {
-  const { run, ask, investigate, replay, switches, stop } = useRun();
+  const { run, replay, switches, stop } = useRun();
+  const { ask, investigate } = useFieldOpsRuns();
   const [alerts, setAlerts] = useState<Alert[] | null>(null);
   const [demo, setDemo] = useState<DemoRun[]>([]);
   const [q, setQ] = useState("");

@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
-import type { FieldOpsEvent } from "../types/events";
+import type { FieldOpsEvent } from "../../types/events";
 import { streamRun, type Role } from "./api";
 
 export const MODELS = [
@@ -30,9 +30,10 @@ interface Ctx {
   switches: Switches;
   setSwitch: <K extends keyof Switches>(key: K, value: Switches[K]) => void;
   run: RunState;
-  ask: (question: string) => Promise<void>;
-  investigate: (alertId: string, label: string) => Promise<void>;
-  workOrderRun: (woId: string, kind: "brief" | "summary", label: string) => Promise<void>;
+  /** Starts a run on any domain's streaming endpoint and shows its events. */
+  start: (path: string, body: unknown, label: string) => Promise<void>;
+  /** The run options the switches add up to, as every run endpoint takes them. */
+  options: { rerank: boolean; guardrails: boolean; rails_off: string[]; model: string };
   replay: (events: FieldOpsEvent[], label: string) => Promise<void>;
   stop: () => void;
 }
@@ -89,18 +90,6 @@ export function RunProvider({ children }: { children: ReactNode }) {
     [switches.rerank, switches.guardrails, switches.railsOff, switches.model],
   );
 
-  const ask = useCallback((q: string) => start("/api/ask", { question: q, options }, q), [start, options]);
-  const investigate = useCallback(
-    (alertId: string, label: string) =>
-      start(`/api/alerts/${encodeURIComponent(alertId)}/investigate`, { options, draft: true }, label),
-    [start, options],
-  );
-  const workOrderRun = useCallback(
-    (woId: string, kind: "brief" | "summary", label: string) =>
-      start(`/api/work-orders/${encodeURIComponent(woId)}/${kind}`, { options }, label),
-    [start, options],
-  );
-
   /** Replays stored events at their original pace (gaps capped at 4 s so a slow model call does not stall). */
   const replay = useCallback(async (events: FieldOpsEvent[], label: string) => {
     abort.current?.abort();
@@ -125,8 +114,8 @@ export function RunProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ switches, setSwitch, run, ask, investigate, workOrderRun, replay, stop }),
-    [switches, setSwitch, run, ask, investigate, workOrderRun, replay, stop],
+    () => ({ switches, setSwitch, run, start, options, replay, stop }),
+    [switches, setSwitch, run, start, options, replay, stop],
   );
   return <RunContext.Provider value={value}>{children}</RunContext.Provider>;
 }

@@ -2,7 +2,7 @@ import * as Popover from "@radix-ui/react-popover";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { CircleHelp } from "lucide-react";
 import { useRef, type ReactNode } from "react";
-import { HELP, type HelpId } from "../help/help-content";
+import { HELP, type HelpId } from "../../help/help-content";
 
 function Body({ id }: { id: HelpId }) {
   const h = HELP[id];

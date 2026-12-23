@@ -1,4 +1,4 @@
-import type { HelpId } from "../help/help-content";
+import type { HelpId } from "../../help/help-content";
 import { Chip } from "./ui";
 import { HelpTip } from "./HelpTip";
 

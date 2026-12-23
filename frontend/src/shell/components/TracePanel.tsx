@@ -2,7 +2,7 @@ import { useState } from "react";
 import { traceRows, type TraceRow } from "../lib/derive";
 import { useRun } from "../lib/run-context";
 import { cn, ms } from "../lib/utils";
-import type { FieldOpsEvent } from "../types/events";
+import type { FieldOpsEvent } from "../../types/events";
 import { HelpTip } from "./HelpTip";
 import { StepDetail } from "./StepDetail";
 import { runFacts } from "../lib/step-tech";

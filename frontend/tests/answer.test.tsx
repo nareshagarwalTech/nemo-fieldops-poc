@@ -1,7 +1,7 @@
 import * as Tooltip from "@radix-ui/react-tooltip";
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { Answer } from "../src/components/Answer";
+import { Answer } from "../src/domains/fieldops/components/Answer";
 
 describe("Answer", () => {
   it("renders each citation as a chip", () => {

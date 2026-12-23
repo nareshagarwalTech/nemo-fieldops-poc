@@ -1,10 +1,10 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { HelpTip } from "../components/HelpTip";
-import { Card, Chip, Empty } from "../components/ui";
-import type { HelpId } from "../help/help-content";
-import { getJson } from "../lib/api";
-import { ms } from "../lib/utils";
+import { HelpTip } from "../../../shell/components/HelpTip";
+import { Card, Chip, Empty } from "../../../shell/components/ui";
+import type { HelpId } from "../../../help/help-content";
+import { getJson } from "../../../shell/lib/api";
+import { ms } from "../../../shell/lib/utils";
 
 interface RailsRow {
   id: string;

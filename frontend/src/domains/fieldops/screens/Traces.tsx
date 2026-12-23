@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { Waterfall } from "../components/TracePanel";
-import { Button, Card, Chip, Empty } from "../components/ui";
-import { getJson } from "../lib/api";
-import { useRun } from "../lib/run-context";
-import { ms } from "../lib/utils";
-import type { FieldOpsEvent } from "../types/events";
+import { Waterfall } from "../../../shell/components/TracePanel";
+import { Button, Card, Chip, Empty } from "../../../shell/components/ui";
+import { getJson } from "../../../shell/lib/api";
+import { useRun } from "../../../shell/lib/run-context";
+import { ms } from "../../../shell/lib/utils";
+import type { FieldOpsEvent } from "../../../types/events";
 import type { DemoRun } from "./Copilot";
 
 interface RunSummary {

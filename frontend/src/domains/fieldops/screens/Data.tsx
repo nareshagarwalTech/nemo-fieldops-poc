@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
-import { HelpTip } from "../components/HelpTip";
-import { Button, Card, Chip, Empty } from "../components/ui";
-import { getJson, postJson } from "../lib/api";
-import { cn } from "../lib/utils";
+import { HelpTip } from "../../../shell/components/HelpTip";
+import { Button, Card, Chip, Empty } from "../../../shell/components/ui";
+import { getJson, postJson } from "../../../shell/lib/api";
+import { cn } from "../../../shell/lib/utils";
 
 interface TableInfo {
   name: string;

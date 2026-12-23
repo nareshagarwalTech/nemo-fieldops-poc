@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import { blockOf, finalOf, totalTokens, traceRows } from "../lib/derive";
 import { ms } from "../lib/utils";
-import type { FieldOpsEvent } from "../types/events";
+import type { FieldOpsEvent } from "../../types/events";
 import { HelpTip } from "./HelpTip";
 import { Chip } from "./ui";
 

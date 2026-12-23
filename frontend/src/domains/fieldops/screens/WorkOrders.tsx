@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
-import { StatusChip } from "../components/StatusChip";
-import { Button, Card, Empty } from "../components/ui";
-import { getJson, postJson } from "../lib/api";
-import { useRun } from "../lib/run-context";
+import { StatusChip } from "../../../shell/components/StatusChip";
+import { Button, Card, Empty } from "../../../shell/components/ui";
+import { getJson, postJson } from "../../../shell/lib/api";
+import { useRun } from "../../../shell/lib/run-context";
+import { useFieldOpsRuns } from "../runs";
 
 interface WorkOrder {
   wo_id: string;
@@ -83,7 +84,8 @@ export function WorkOrders() {
 }
 
 function Detail({ id, onChange }: { id: string; onChange: () => void }) {
-  const { switches, workOrderRun } = useRun();
+  const { switches } = useRun();
+  const { workOrderRun } = useFieldOpsRuns();
   const navigate = useNavigate();
   const [wo, setWo] = useState<WorkOrder | null>(null);
   const [error, setError] = useState<string | null>(null);

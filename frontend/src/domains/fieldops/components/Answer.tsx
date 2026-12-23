@@ -1,7 +1,7 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Fragment, useEffect, useState } from "react";
-import { getJson } from "../lib/api";
-import { HelpTip } from "./HelpTip";
+import { getJson } from "../../../shell/lib/api";
+import { HelpTip } from "../../../shell/components/HelpTip";
 
 const CITE = /\[([A-Z0-9][A-Z0-9-]+#s\d+(?:-\d+)?)\]/g;
 

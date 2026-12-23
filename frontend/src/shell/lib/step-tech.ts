@@ -1,5 +1,5 @@
 import type { TraceRow } from "./derive";
-import type { FieldOpsEvent } from "../types/events";
+import type { FieldOpsEvent } from "../../types/events";
 
 /** How a step's output is judged. "none" is stated honestly: not every step has a check. */
 export type CheckKind = "deterministic" | "model" | "offline" | "none";

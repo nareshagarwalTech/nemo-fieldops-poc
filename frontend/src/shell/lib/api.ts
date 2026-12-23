@@ -1,4 +1,4 @@
-import type { FieldOpsEvent } from "../types/events";
+import type { FieldOpsEvent } from "../../types/events";
 import { newTraceparent } from "./trace";
 
 export type Role = "technician" | "planner";

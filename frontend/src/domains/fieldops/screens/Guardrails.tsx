@@ -1,14 +1,14 @@
 import { Brain, ChevronDown, Code2, Lock, ShieldCheck, Ruler, Server } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { HelpTip } from "../components/HelpTip";
-import { RailEvidenceList, type RailEvidenceItem } from "../components/RailEvidence";
-import { RAIL_TITLE } from "../lib/describe";
-import { Toggle } from "../components/ui";
-import type { HelpId } from "../help/help-content";
-import { getJson } from "../lib/api";
-import { useRun } from "../lib/run-context";
-import { cn } from "../lib/utils";
+import { HelpTip } from "../../../shell/components/HelpTip";
+import { RailEvidenceList, type RailEvidenceItem } from "../../../shell/components/RailEvidence";
+import { RAIL_TITLE } from "../../../shell/lib/describe";
+import { Toggle } from "../../../shell/components/ui";
+import type { HelpId } from "../../../help/help-content";
+import { getJson } from "../../../shell/lib/api";
+import { useRun } from "../../../shell/lib/run-context";
+import { cn } from "../../../shell/lib/utils";
 
 interface Control {
   id: string;

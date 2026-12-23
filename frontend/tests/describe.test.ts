@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { traceRows } from "../src/lib/derive";
-import { describeStep, resultSummary } from "../src/lib/describe";
+import { traceRows } from "../src/shell/lib/derive";
+import { describeStep, resultSummary } from "../src/shell/lib/describe";
 import type { FieldOpsEvent } from "../src/types/events";
 
 const base = { run_id: "r1", trace_id: "t1" };

@@ -1,5 +1,5 @@
 import type { RailEvidenceItem } from "../components/RailEvidence";
-import type { BlockedEvent, FieldOpsEvent, FinalAnswerEvent, StepFinishedEvent } from "../types/events";
+import type { BlockedEvent, FieldOpsEvent, FinalAnswerEvent, StepFinishedEvent } from "../../types/events";
 
 export interface TraceRow {
   id: string;

@@ -1,14 +1,15 @@
 import { ArrowRight, Clock, History, Loader2, Package, ShieldCheck, Sparkles, Wrench } from "lucide-react";
 import { Fragment, useCallback, useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { HelpTip } from "../components/HelpTip";
-import { LiveRun } from "../components/LiveRun";
-import { StatusChip } from "../components/StatusChip";
-import { Bar, pctTone, Ring, Sparkline } from "../components/viz";
-import type { HelpId } from "../help/help-content";
-import { getJson } from "../lib/api";
-import { useRun } from "../lib/run-context";
-import { cn } from "../lib/utils";
+import { HelpTip } from "../../../shell/components/HelpTip";
+import { LiveRun } from "../../../shell/components/LiveRun";
+import { StatusChip } from "../../../shell/components/StatusChip";
+import { Bar, pctTone, Ring, Sparkline } from "../../../shell/components/viz";
+import type { HelpId } from "../../../help/help-content";
+import { getJson } from "../../../shell/lib/api";
+import { useRun } from "../../../shell/lib/run-context";
+import { useFieldOpsRuns } from "../runs";
+import { cn } from "../../../shell/lib/utils";
 
 interface Wo {
   wo_id: string;
@@ -187,7 +188,8 @@ function AssetCard({ a }: { a: AssetState }) {
 const BUSY_TITLE = "Another AI run is in progress. Its live steps are shown on this page.";
 
 function Technician({ d }: { d: TechDash }) {
-  const { investigate, workOrderRun, run } = useRun();
+  const { run } = useRun();
+  const { investigate, workOrderRun } = useFieldOpsRuns();
   // The alert whose investigation this page started: its live steps open right under that alert.
   const [activeAlert, setActiveAlert] = useState<string | null>(null);
   const scrollTo = (id: string) => setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
