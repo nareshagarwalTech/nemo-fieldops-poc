@@ -9,7 +9,9 @@ from __future__ import annotations
 import asyncio
 import json
 import os
+import socket
 import threading
+from collections.abc import Callable
 from typing import Any
 
 import httpx
@@ -103,8 +105,12 @@ def approved_action(action_id: str) -> ev.ApprovedAction:
 class ErpLink:
     """Sends approved actions to the ERP and listens for its confirmation events."""
 
-    def __init__(self, http: httpx.AsyncClient, publisher: Publisher, consumer: Consumer, embedded: Any = None) -> None:
-        self.http, self.publisher, self.consumer, self.embedded = http, publisher, consumer, embedded
+    def __init__(
+        self, http: httpx.AsyncClient, publisher: Publisher, listen: Callable[[], Consumer], embedded: Any = None
+    ) -> None:
+        self.http, self.publisher, self.embedded = http, publisher, embedded
+        self._listen = listen  # connects when somebody first waits for a confirmation
+        self._consumer: Consumer | None = None
         self.seen: dict[str, dict[str, Any]] = {}
         self.lock = threading.Lock()
 
@@ -133,10 +139,11 @@ class ErpLink:
         with self.lock:
             if self.embedded is not None:
                 self.embedded.publish_outbox(self.publisher)
-            for m in self.consumer.poll(timeout=0.2):
+            self._consumer = self._consumer or self._listen()
+            for m in self._consumer.poll(timeout=0.2):
                 e = ev.Event.model_validate_json(m.value)
                 self.seen[e.payload["action_id"]] = e.model_dump(mode="json")
-            self.consumer.commit()
+            self._consumer.commit()
 
 
 def embedded_link(path: str = ":memory:") -> ErpLink:
@@ -145,12 +152,17 @@ def embedded_link(path: str = ":memory:") -> ErpLink:
 
     bus, erp = MemoryBus(), Erp(path)
     http = httpx.AsyncClient(transport=httpx.ASGITransport(create_erp(erp, None)), base_url="http://erp.local")
-    return ErpLink(http, bus, bus.consumer("desk", (ev.CONFIRMATIONS,)), erp)
+    return ErpLink(http, bus, lambda: bus.consumer("desk", (ev.CONFIRMATIONS,)), erp)
 
 
 def link_from_env() -> ErpLink:
     if not (url := os.environ.get("DESK_ERP_URL")):
         return embedded_link(os.environ.get("DESK_ERP_DB", ":memory:"))
     servers = os.environ["DESK_KAFKA"]
-    consumer = KafkaConsumer(servers, "desk-confirmations", (ev.CONFIRMATIONS,))
-    return ErpLink(httpx.AsyncClient(base_url=url, timeout=20), KafkaPublisher(servers), consumer)
+    # Every process hears every confirmation: with one shared group, the one that waits might not be the one told.
+    group = f"desk-confirmations-{socket.gethostname()}-{os.getpid()}"
+    return ErpLink(
+        httpx.AsyncClient(base_url=url, timeout=20),
+        KafkaPublisher(servers),
+        lambda: KafkaConsumer(servers, group, (ev.CONFIRMATIONS,)),
+    )

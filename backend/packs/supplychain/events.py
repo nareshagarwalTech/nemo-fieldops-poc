@@ -17,6 +17,8 @@ PAYMENTS, INVENTORY, CARRIER = "desk.payments", "desk.inventory", "desk.carrier_
 EXCEPTIONS, ACTIONS, CONFIRMATIONS = "desk.exceptions", "desk.actions", "desk.confirmations"
 DEAD_LETTER = "desk.dead_letter"
 SOURCE_TOPICS = (ORDERS, SHIP_NOTICES, INVOICES, PAYMENTS, INVENTORY, CARRIER)
+# A worker group can have as many members as the topic has partitions.
+PARTITIONS = {EXCEPTIONS: 24} | dict.fromkeys((*SOURCE_TOPICS, ACTIONS, CONFIRMATIONS, DEAD_LETTER), 3)
 ALL_TOPICS = (*SOURCE_TOPICS, EXCEPTIONS, ACTIONS, CONFIRMATIONS, DEAD_LETTER)
 
 ExceptionKind = Literal["allocation_shortfall", "late_shipment", "short_pay", "price_mismatch"]

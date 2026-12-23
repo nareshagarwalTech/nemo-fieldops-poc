@@ -239,7 +239,7 @@ def detect_batch(consumer: Consumer, publisher: Publisher, detector: Detector) -
                 event = parse(m)
                 with span("detector.event", parent=extract_context(m.headers), event_id=event.event_id, topic=m.topic):
                     for x in detector.handle(event):
-                        publisher.publish(ev.EXCEPTIONS, x.tenant_id, x.model_dump_json().encode())
+                        publisher.publish(ev.EXCEPTIONS, x.exception_id, x.model_dump_json().encode())
                         raised += 1
             except (ValidationError, ValueError, KeyError) as exc:
                 dead_letter(publisher, m, exc)

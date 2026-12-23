@@ -7,6 +7,7 @@ import contextlib
 import json
 import os
 import time
+import weakref
 from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from dataclasses import asdict, dataclass, field
@@ -79,8 +80,46 @@ def checkpoint_path() -> Path:
     return Path(os.environ.get("DESK_CHECKPOINTS", ARTIFACTS / "desk" / "checkpoints.sqlite"))
 
 
+_savers: weakref.WeakKeyDictionary[asyncio.AbstractEventLoop, asyncio.Future[Any]] = weakref.WeakKeyDictionary()
+
+
+async def _postgres_saver(url: str) -> Any:
+    """One pooled saver for each event loop, with its tables made once even when several processes start together."""
+    from langgraph.checkpoint.postgres.aio import AsyncPostgresSaver
+    from psycopg.rows import dict_row
+    from psycopg_pool import AsyncConnectionPool
+
+    loop = asyncio.get_running_loop()
+    if loop in _savers:
+        return await asyncio.shield(_savers[loop])
+    ready = _savers[loop] = loop.create_future()
+    try:
+        # autocommit and dict_row are what the saver requires of a connection it did not make itself.
+        kwargs: dict[str, Any] = {"autocommit": True, "prepare_threshold": 0, "row_factory": dict_row}
+        pool: Any = AsyncConnectionPool(url, min_size=1, max_size=8, kwargs=kwargs, open=False)
+        await pool.open()
+        saver = AsyncPostgresSaver(pool)
+        async with pool.connection() as con:
+            await con.execute("SELECT pg_advisory_lock(712034)")
+            try:
+                await saver.setup()
+            finally:
+                await con.execute("SELECT pg_advisory_unlock(712034)")
+    except BaseException as exc:
+        del _savers[loop]
+        ready.set_exception(exc)
+        ready.exception()  # seen here, so a lone failure is not reported twice
+        raise
+    ready.set_result(saver)
+    return saver
+
+
 @asynccontextmanager
 async def checkpointer() -> AsyncIterator[Any]:
+    """Where the graph saves its state after every step: Postgres when DESK_CHECKPOINT_URL is set, else a file."""
+    if url := os.environ.get("DESK_CHECKPOINT_URL"):
+        yield await _postgres_saver(url)
+        return
     path = checkpoint_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     async with AsyncSqliteSaver.from_conn_string(str(path)) as saver:
@@ -162,11 +201,18 @@ def services(options: DeskOptions, chat: ChatClient, used: dict[str, Any] | None
 
 def prepare(exception: dict[str, Any], as_of: str | None = None) -> dict[str, Any]:
     """The case as the team gets it: the detected exception, the time it is worked at, and the customer's contract."""
-    x = exception | {"as_of": as_of or exception["detected_at"]}
+    # One spelling of the time, so the same case always makes the same prompts.
+    at = datetime.fromisoformat(str(as_of or exception["detected_at"])).isoformat()
+    x = exception | {"as_of": at}
     if x.get("customer_id"):
         terms = asker({"exception": x})("contract_terms", customer_id=x["customer_id"])
         x["contract_id"] = terms[0]["contract_id"] if terms else None
     return x
+
+
+def waiting_for(run_id: str, row: dict[str, Any]) -> Event:
+    ids = {"approval_id": row["approval_id"], "action": row["action"], "roles": row["roles"]}
+    return make_event("awaiting_approval", run_id, **ids, payload=row["payload"])
 
 
 class GraphSession:
@@ -193,8 +239,7 @@ class GraphSession:
         if now.next:
             row = approvals.standing(self.values["draft"]["action_id"])
             assert row is not None
-            ids = {"approval_id": row["approval_id"], "action": row["action"], "roles": row["roles"]}
-            yield make_event("awaiting_approval", state.run_id, **ids, payload=row["payload"])
+            yield waiting_for(state.run_id, row)
 
     async def result(self) -> AgentResult:
         v = self.values
@@ -225,8 +270,7 @@ class LoopSession(GraphSession):
             loop.save(path, self.values)
             row = approvals.standing(self.values["draft"]["action_id"])
             assert row is not None
-            ids = {"approval_id": row["approval_id"], "action": row["action"], "roles": row["roles"]}
-            yield make_event("awaiting_approval", state.run_id, **ids, payload=row["payload"])
+            yield waiting_for(state.run_id, row)
 
     async def _propose(self, desk: Desk, state: RunState) -> None:
         await loop.propose(desk, self.values)
@@ -310,7 +354,12 @@ async def carry_on(run_id: str, chat: ChatClient | None = None) -> list[Event]:
     draft = values.get("draft")
     row = approvals.standing(draft["action_id"]) if draft else None
     if row is not None and "decision" not in values and row["status"] not in ("approved", "rejected"):
-        return []  # still waiting for a person
+        if stored["status"] == "awaiting_approval":
+            return []  # still waiting for a person
+        # The process stopped after the draft was parked and before the run said so.
+        ev = waiting_for(run_id, row)
+        db.record(len(stored["events"]), ev, "investigate", DOMAIN, values["exception"]["tenant_id"])
+        return [ev]
     waiting = row is not None and "decision" not in values
     session = SESSIONS[options.orchestration](Command(resume=True) if waiting else None, options, chat)
     seq, started = len(stored["events"]), time.monotonic()

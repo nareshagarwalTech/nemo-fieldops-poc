@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
-from typing import Any, Literal
+from typing import Any, Literal, get_args
 
 from fastapi import APIRouter, Depends, Header, HTTPException
 from opentelemetry import trace
@@ -15,19 +15,19 @@ from core import store
 from core.models import CHAT_MODEL, CHAT_MODEL_FAST, endpoints
 from core.serving import rate_limited, stream_run
 from core.tracing import set_attributes, span
-from packs.supplychain import approvals, documents, inbox, lake_access, team
+from packs.supplychain import approvals, documents, inbox, lake_access, scale, team
 from packs.supplychain.paths import desk_dir
 from packs.supplychain.tools import DOMAIN
 
-Role = Literal["analyst", "operations_manager", "finance_lead"]
+Role = Literal["analyst", "operations_manager", "finance_lead", "platform_admin"]
 router = APIRouter()
 
 
 def role(x_fieldops_role: str | None = Header(default=None)) -> Role:
     value = (x_fieldops_role or "analyst").lower()
     set_attributes(trace.get_current_span(), role=value)
-    if value not in ("analyst", "operations_manager", "finance_lead"):
-        raise HTTPException(400, "X-FieldOps-Role must be analyst, operations_manager or finance_lead")
+    if value not in get_args(Role):
+        raise HTTPException(400, f"X-FieldOps-Role must be one of {', '.join(get_args(Role))}")
     return value  # type: ignore[return-value]
 
 
@@ -180,3 +180,52 @@ def passage(chunk_id: str) -> dict[str, Any]:
         if p.chunk_id == chunk_id:
             return {"chunk_id": p.chunk_id, "title": p.title, "section": p.section, "text": p.text}
     raise HTTPException(404, f"unknown passage {chunk_id}")
+
+
+# ---- the Scale screen: a local demo cluster only ----
+
+
+class LoadBody(BaseModel):
+    factor: Literal[1, 10, 100]
+    seconds: int = Field(default=60, ge=5, le=600)
+    tenant: Literal["harrowfen", "pellbrook"] | None = None
+
+
+def scale_admin(who: Role = Depends(role)) -> scale.Scale:
+    """Sending load and killing a worker are for the platform admin, and exist only where DESK_SCALE=local."""
+    if not scale.on():
+        raise HTTPException(404, "the scale controls exist only on a local cluster")
+    if who != "platform_admin":
+        raise HTTPException(403, "only the platform admin may do this")
+    return scale.service()
+
+
+@router.get("/scale")
+def scale_live() -> dict[str, Any]:
+    return {"live": scale.on()} | (scale.service().live() if scale.on() else {})
+
+
+@router.get("/scale/results")
+def scale_results() -> dict[str, Any]:
+    """The recorded experiments, which every deployment can replay."""
+    return {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(scale.RESULTS.glob("*.json"))}
+
+
+@router.post("/scale/load")
+def scale_load(body: LoadBody, now: scale.Scale = Depends(scale_admin)) -> dict[str, Any]:
+    return now.send(body.factor, body.seconds, body.tenant)
+
+
+@router.post("/scale/stop")
+def scale_stop(now: scale.Scale = Depends(scale_admin)) -> dict[str, str]:
+    now.stop()
+    return {"status": "stopped"}
+
+
+@router.post("/scale/workers/{name}/kill")
+def scale_kill(name: str, now: scale.Scale = Depends(scale_admin)) -> dict[str, str]:
+    try:
+        now.cluster.kill(name)
+    except KeyError as exc:
+        raise HTTPException(404, f"no worker named {name}") from exc
+    return {"killed": name}

@@ -48,7 +48,7 @@ def load() -> Pack:
     return Pack(
         id="supplychain",
         title="Exception Desk",
-        roles=("analyst", "operations_manager", "finance_lead"),
+        roles=("analyst", "operations_manager", "finance_lead", "platform_admin"),
         default_role="analyst",
         approver_roles=("operations_manager", "finance_lead"),
         tools=tuple(specs),
