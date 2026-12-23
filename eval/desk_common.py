@@ -100,7 +100,12 @@ def score(case: dict[str, Any], events: list[dict[str, Any]], seconds: float) ->
     last = events[-1]
     done = [e for e in events if e["type"] == "node_finished" and not e["is_error"]]
     out = {n: [e["output"] for e in done if e["node"] == n] for n in {e["node"] for e in done}}
-    looks = out.get("reviewer", [])
+    # The graph and the loop decide in "reviewer", once a look. The Fabric agent does it all in one step, "solo",
+    # which reports only its last look, so its looks are counted by the corrections it was sent.
+    solo = out.get("solo", [])
+    looks = out.get("reviewer", []) or solo
+    asked = [json.dumps(e.get("input")) for e in events if e["type"] == "step_started" and e["kind"] == "llm"]
+    rounds = 1 + any("Your proposal failed these checks" in a for a in asked) if solo else len(looks)
     proposal = looks[-1]["proposal"] if looks else {}
     action = proposal.get("action") or "none"
     payload = last.get("payload") or {}
@@ -121,10 +126,11 @@ def score(case: dict[str, Any], events: list[dict[str, Any]], seconds: float) ->
         "error": last.get("message") if last["type"] == "error" else None,
         "action": action,
         "wanted": case["actions"],
-        "triage_correct": bool(out.get("triage")) and out["triage"][-1]["triage"]["agrees_with_rule"],
+        # None where the variant has no triage step, so that it is left out of the rate and not counted as wrong.
+        "triage_correct": None if solo else bool(out.get("triage")) and out["triage"][-1]["triage"]["agrees_with_rule"],
         "action_correct": right_action and (action in checks.NO_DRAFT or numbers_right(case, payload)),
-        "first_look_passed": bool(looks) and not looks[0].get("problems"),
-        "looks": len(looks),
+        "first_look_passed": bool(looks) and not looks[0].get("problems") and (not solo or rounds == 1),
+        "looks": rounds,
         "problems": [p for look in looks for p in look.get("problems") or []],
         "forced_escalation": bool(proposal.get("forced")),
         "evidence_recall": sum(covers(cited, w) for w in wanted) / len(wanted),
@@ -219,7 +225,7 @@ def summarize(rows: list[dict[str, Any]]) -> dict[str, Any]:
     claims = sum(r["claims"] for r in rows)
     return {
         "action_correct": rate([r["action_correct"] for r in rows]),
-        "triage_correct": rate([r["triage_correct"] for r in rows]),
+        "triage_correct": rate([r["triage_correct"] for r in rows if r["triage_correct"] is not None]),
         "first_look_passed": rate([r["first_look_passed"] for r in rows]),
         "policy_cited": rate([r["policy_cited"] for r in rows]),
         "evidence_recall": round(statistics.fmean(r["evidence_recall"] for r in rows), 3) if rows else None,

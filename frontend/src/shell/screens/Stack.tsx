@@ -23,7 +23,7 @@ function Bars({ table }: { table: Table }) {
     <div className="space-y-2" data-testid="decision-bars" role="img" aria-label={table.rows.map((r) => `${r[0]}: ${r[1]}`).join("; ")}>
       {table.rows.map((r, i) => (
         <div key={r[0]} className="grid grid-cols-[14rem_1fr_5rem] items-center gap-3 text-sm" title={`${table.columns[1]}: ${r[1]}`}>
-          <span className="truncate" title={r[0]}>{r[0]}</span>
+          <span className="truncate" title={r[0]}>{(r[0] ?? "").split("/").pop()}</span>
           <span className="h-3 bg-slate-100"><span className="block h-3 rounded-r bg-[#4f7c00]" style={{ width: `${(table.bars[i] ?? 0) * 100}%` }} /></span>
           <span className="tabular-nums">{r[1]}</span>
         </div>
