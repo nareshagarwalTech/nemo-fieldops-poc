@@ -87,3 +87,11 @@ def test_json_is_found_among_words() -> None:
 def test_thinking_is_removed_even_when_it_was_cut_off() -> None:
     assert chat.strip_thinking("<think>x</think> answer") == "answer"
     assert chat.strip_thinking("answer <think>cut") == "answer"
+
+
+def test_missing_closing_brackets_are_added_and_nothing_else_is_repaired() -> None:
+    whole = '{"action": "a}", "claims": [{"ids": ["x"]}]}'
+    assert find_json(whole[:-1]) == json.loads(whole)
+    assert find_json("```json\n" + whole[:-1] + "\n```") == json.loads(whole)
+    assert find_json('{"amount": 12') is None
+    assert find_json('{"text": "cut off in the mid') is None

@@ -74,6 +74,8 @@ class SqlStore:
             "tenant TEXT, run_id TEXT, agent_role TEXT, tool TEXT NOT NULL, args_hash TEXT NOT NULL, "
             f"decision TEXT NOT NULL, rule TEXT, reason TEXT, duration_ms {f}, trace_id TEXT, policy_version TEXT, "
             "evidence TEXT)",
+            "CREATE TABLE IF NOT EXISTS cases (case_id TEXT PRIMARY KEY, domain TEXT NOT NULL, tenant TEXT NOT NULL, "
+            "kind TEXT NOT NULL, as_of TEXT NOT NULL, body TEXT NOT NULL)",
         ]
 
     # ---- runs ----
@@ -202,6 +204,29 @@ class SqlStore:
             )
         )
         return {e for r in rows for e in json.loads(r["evidence"])}
+
+    # ---- resolved cases: an agent's long-term memory ----
+
+    def remember_case(self, case_id: str, domain: str, tenant: str, kind: str, as_of: str, body: Row) -> None:
+        values = (case_id, domain, tenant, kind, as_of, json.dumps(body, default=str))
+        self._run(
+            (
+                "INSERT INTO cases (case_id, domain, tenant, kind, as_of, body) VALUES (?,?,?,?,?,?) "
+                "ON CONFLICT (case_id) DO UPDATE SET as_of = excluded.as_of, body = excluded.body",
+                values,
+            )
+        )
+
+    def past_cases(self, domain: str, tenant: str, kind: str, before: str, limit: int = 50) -> list[Row]:
+        """Resolved cases of one tenant and kind, newest first, none later than `before`."""
+        rows, _ = self._run(
+            (
+                "SELECT case_id, body FROM cases WHERE domain=? AND tenant=? AND kind=? AND as_of < ? "
+                "ORDER BY as_of DESC LIMIT ?",
+                (domain, tenant, kind, before, limit),
+            )
+        )
+        return [{"case_id": r["case_id"], **json.loads(r["body"])} for r in rows]
 
     # ---- approvals ----
 

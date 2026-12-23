@@ -124,6 +124,21 @@ class Event(Strict):
     payload: dict[str, Any]
 
 
+class Approver(Strict):
+    actor: str = Field(min_length=1)
+    role: str = Field(min_length=1)
+
+
+class ApprovedAction(Strict):
+    """What the ERP is asked to do. It carries who approved it; the ERP refuses one that nobody did."""
+
+    action_id: str
+    tenant_id: str
+    action: str
+    payload: dict[str, Any]
+    approved_by: list[Approver] = Field(min_length=1)
+
+
 class DetectedException(Strict):
     exception_id: str
     tenant_id: str

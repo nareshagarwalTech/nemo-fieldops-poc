@@ -3,17 +3,11 @@
 from __future__ import annotations
 
 import asyncio
-import contextlib
 import json
-import socket
-import threading
-import time
-from collections.abc import Iterator
 from pathlib import Path
 from typing import Any
 
 import pytest
-import uvicorn
 from mcp.client.session import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
 
@@ -23,25 +17,8 @@ from packs.supplychain import tools
 from tests.desk import Desk
 
 
-@pytest.fixture(scope="module")
-def url() -> Iterator[str]:
-    with contextlib.closing(socket.socket()) as s:
-        s.bind(("127.0.0.1", 0))
-        port = s.getsockname()[1]
-    srv = uvicorn.Server(
-        uvicorn.Config(tools.server.streamable_http_app(), host="127.0.0.1", port=port, log_level="warning")
-    )
-    thread = threading.Thread(target=srv.run, daemon=True)
-    thread.start()
-    while not srv.started:
-        time.sleep(0.02)
-    yield f"http://127.0.0.1:{port}/mcp"
-    srv.should_exit = True
-    thread.join(5)
-
-
 @pytest.fixture
-def call(url: str, desk: Desk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
+def call(desk_tools_url: str, desk: Desk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Any:
     monkeypatch.setenv("FIELDOPS_RUNS_PATH", str(tmp_path / "runs.sqlite"))
     monkeypatch.setenv("EXCEPTIONDESK_DATA_DIR", str(desk.data))
     monkeypatch.setattr(tools.lake_access, "plane", lambda: desk.mirror)
@@ -51,7 +28,10 @@ def call(url: str, desk: Desk, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
         headers = {TOKEN_HEADER: issue_run_token(caller) if token is None else token}
 
         async def go() -> Any:
-            async with streamablehttp_client(url, headers=headers) as (r, w, _), ClientSession(r, w) as session:
+            async with (
+                streamablehttp_client(desk_tools_url, headers=headers) as (r, w, _),
+                ClientSession(r, w) as session,
+            ):
                 await session.initialize()
                 got = await session.call_tool(tool, args)
                 return json.loads(got.content[0].text)  # type: ignore[union-attr]

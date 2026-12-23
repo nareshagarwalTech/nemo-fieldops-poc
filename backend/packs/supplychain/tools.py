@@ -12,6 +12,7 @@ import hashlib
 import os
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
+from functools import partial
 from pathlib import Path
 from typing import Any, Literal
 
@@ -35,6 +36,8 @@ server = FastMCP(
     instructions="Synthetic order, shipment and payment tools. Drafts only; a person approves.",
     host=os.environ.get("DESK_MCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("DESK_MCP_PORT", "8767")),
+    stateless_http=True,  # no session to lose, so any replica can answer any call
+    json_response=True,
 )
 gateway = Gateway(
     DOMAIN, Policy.load(Path(__file__).with_name("gateway_policy.yaml")), lambda: store.for_domain(DOMAIN)
@@ -133,10 +136,17 @@ def compare_rescue_options(order_id: str, ctx: Context | None = None) -> dict[st
 
 
 def late_options(caller: Caller, order_id: str) -> dict[str, Any]:
-    lines, updates = ask(caller, "order_lines", order_id=order_id), ask(caller, "carrier_updates", order_id=order_id)
+    if caller.as_of is None:
+        raise QueryRefusedError("the run token has no as-of time")
+    return late_options_from(partial(ask, caller), order_id, datetime.fromisoformat(caller.as_of))
+
+
+def late_options_from(ask: Callable[..., list[dict[str, Any]]], order_id: str, as_of: datetime) -> dict[str, Any]:
+    """Shared with the reviewer's checks, which bring their own way to ask."""
+    lines, updates = ask("order_lines", order_id=order_id), ask("carrier_updates", order_id=order_id)
     if not lines or not updates:
         return refused("no order lines or no carrier update for that order")
-    (terms,) = ask(caller, "contract_terms", customer_id=lines[0]["customer_id"])
+    (terms,) = ask("contract_terms", customer_id=lines[0]["customer_id"])
     window_end = date.fromisoformat(lines[0]["delivery_date"]) + timedelta(days=terms["grace_days"])
     eta = date.fromisoformat(updates[0]["eta"])
     out = {
@@ -149,18 +159,17 @@ def late_options(caller: Caller, order_id: str) -> dict[str, Any]:
     }
     if eta <= window_end:
         return out | {"options": []}
-    rates = ask(caller, "expedite_rate", order_id=order_id)
-    offers = ask(caller, "rescue_sources", order_id=order_id)
+    rates = ask("expedite_rate", order_id=order_id)
+    offers = ask("rescue_sources", order_id=order_id)
     sources = {}
     for dc in {x["from_dc"] for x in offers}:
         mine = [x for x in offers if x["from_dc"] == dc]
         if len(mine) == len(lines) and all(x["spare"] >= x["qty_needed"] for x in mine):
             sources[dc] = mine[0]["transfer_per_case"]
-    assert caller.as_of is not None
     options = rescue_options(
         cases=sum(x["qty"] for x in lines),
         order_value=sum(x["line_value"] for x in lines),
-        decided=datetime.fromisoformat(caller.as_of).date(),
+        decided=as_of.date(),
         eta=eta,
         window_end=window_end,
         pct_per_day=terms["late_pct_per_day"],

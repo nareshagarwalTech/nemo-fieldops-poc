@@ -225,16 +225,44 @@ def strip_thinking(text: str) -> str:
 
 
 def find_json(text: str) -> dict[str, Any] | None:
-    """The first JSON object in a reply, with or without a code fence or words around it."""
+    """The first JSON object in a reply, with or without a code fence or words around it.
+
+    A model may stop one or two brackets early, so an object that only lacks its closing brackets is closed. Nothing
+    else is repaired, and the caller still validates every field.
+    """
     decoder = json.JSONDecoder()
     for m in re.finditer(r"\{", text):
-        try:
-            value, _ = decoder.raw_decode(text[m.start() :])
-        except ValueError:
-            continue
-        if isinstance(value, dict):
-            return value
+        rest = text[m.start() :]
+        for candidate in (rest, _closed(rest)):
+            if candidate is None:
+                continue
+            try:
+                value, _ = decoder.raw_decode(candidate)
+            except ValueError:
+                continue
+            if isinstance(value, dict):
+                return value
     return None
+
+
+def _closed(text: str) -> str | None:
+    """The text with its missing closing brackets added, or None when it ends inside a value."""
+    text = text.rstrip().removesuffix("```").rstrip()
+    if not text.endswith(("}", "]")):
+        return None
+    waiting: list[str] = []
+    in_string = escaped = False
+    for c in text:
+        if in_string:
+            in_string = escaped or c != '"'
+            escaped = c == "\\" and not escaped
+        elif c == '"':
+            in_string = True
+        elif c in "{[":
+            waiting.append("}" if c == "{" else "]")
+        elif c in "}]" and (not waiting or waiting.pop() != c):
+            return None
+    return None if in_string else text + "".join(reversed(waiting))
 
 
 async def ask_json(
