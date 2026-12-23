@@ -68,7 +68,9 @@ def search_manuals(query: str, asset_type: str | None = None, ctx: Context | Non
         RETURNED_CHUNKS.setdefault(run_id, set()).update(p.chunk_id for p in result.passages)
         out = {
             "query": query,
-            "rerank": rerank,
+            "search": result.method,
+            "rerank": result.rerank,
+            **({"note": result.note} if result.note else {}),
             "passages": [
                 {
                     "chunk_id": p.chunk_id,
@@ -78,6 +80,7 @@ def search_manuals(query: str, asset_type: str | None = None, ctx: Context | Non
                     "text": p.text,
                     "vector_rank": p.vector_rank,
                     "vector_score": p.vector_score,
+                    "keyword_score": p.keyword_score,
                     "rerank_score": p.rerank_score,
                 }
                 for p in result.passages

@@ -40,7 +40,7 @@ Everything here runs from your Mac with your own AWS credentials. No step needs 
 ## Deploy a new version
 
 Commit, then `make deploy`. The image tag is the short git SHA. The script waits for the service to be
-stable and runs `scripts/smoke_live.py` against the live URL (health, index loaded, access code required,
+stable and runs `scripts/smoke_live.py` against the live URL (health, manual search works, access code required,
 API closed without a token, UI served, security headers).
 
 ## Roll back

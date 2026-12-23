@@ -105,12 +105,13 @@ export function TechDetails({ row, facts, isLastLlm }: { row: TraceRow; facts: R
         <div>
           <p className="mb-1 font-semibold text-slate-700">Retrieval scores per passage</p>
           <table className="w-full border-collapse text-left">
-            <thead><tr className="text-slate-500"><th className="pr-2">Passage</th><th className="pr-2">Vector similarity</th><th>Rerank score</th></tr></thead>
+            <thead><tr className="text-slate-500"><th className="pr-2">Passage</th><th className="pr-2">Vector similarity</th><th className="pr-2">Keyword score</th><th>Rerank score</th></tr></thead>
             <tbody>
               {t.passages.map((p) => (
                 <tr key={p.chunk_id} className="border-t border-slate-200">
                   <td className="pr-2 font-mono">{p.chunk_id}{p.section ? ` §${p.section}` : ""}</td>
                   <td className="pr-2 tabular-nums">{score(p.vector_score)}</td>
+                  <td className="pr-2 tabular-nums">{score(p.keyword_score)}</td>
                   <td className="tabular-nums">{score(p.rerank_score)}</td>
                 </tr>
               ))}

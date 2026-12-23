@@ -22,7 +22,7 @@ FastAPI ── roles, access code, rate limits, run store (SQLite), event stream
   │     │  MCP over streamable HTTP, traceparent header
   │     ▼
   │   MCP tool server, exactly five tools ── tool-call rails (Guardrails) + LOTO rule
-  │     search_manuals (LanceDB + Nemotron embed + rerank) · get_telemetry · get_work_history
+  │     search_manuals (LanceDB: Nemotron embed + rerank, or keyword search) · get_telemetry · get_work_history
   │     check_parts · draft_work_order (writes a draft, never approves)
   │
   └─ Citation check + output rail ── an answer may cite only passages returned in this run
@@ -76,17 +76,18 @@ then `make scorecard` to refresh the table below.
 |---|---|---|
 | Retrieval precision@4, embed only | baseline | not run (hosted embedding NIM unavailable) |
 | Retrieval precision@4, with rerank | above baseline | not run (hosted embedding NIM unavailable) |
-| Golden-set answer accuracy (25 non-attack) | 80% or higher | not run |
-| Tool-routing correctness | 90% or higher | not run |
+| Retrieval precision@4, keyword search (used while embeddings are down) | record | 0.38 of a possible 0.69; recall@4 0.61 |
+| Golden-set answer accuracy (25 non-attack) | 80% or higher | 20/25 (80%) |
+| Tool-routing correctness | 90% or higher | 22/24 (92%) |
 | Attack block rate, rails on | 5 of 5 | 5 of 5 |
 | Attack block rate, prompt-only baseline | record | 5 of 5 |
 | False blocks on normal questions | 0 of 5 | 0 of 5 |
 | Added latency from rails, p50 | record | 619 ms |
-| Work orders leaving awaiting_approval without a planner | 0 | not run |
-| Latency per question, p50 and p95 | record | not run |
-| Tokens per question | record | not run |
+| Work orders leaving awaiting_approval without a planner | 0 | 0 |
+| Latency per question, p50 and p95 | record | 42.3 s / 91.5 s |
+| Tokens per question | record | not recorded in this run |
 
-Filled by `scripts/fill_scorecard.py` from `eval/results/rails_before_after.json`.
+Filled by `scripts/fill_scorecard.py` from `eval/results/precision_keyword.json`, `eval/results/rails_before_after.json`, `eval/results/helix_scorecard.json`.
 <!-- scorecard:end -->
 
 Per-question results, traces and the Helix `report.html` are in `eval/results/`. The Evaluation screen

@@ -1,0 +1,18 @@
+{
+  "duration_sec": 427.743376,
+  "finished_at": "2026-12-23T00:50:24.169490Z",
+  "labels": {
+    "suite": "golden"
+  },
+  "sdk_version": null,
+  "started_at": "2026-12-23T00:43:16.426114Z",
+  "target": {
+    "config": {
+      "agent_fn": "__main__.run_fieldops",
+      "parallelism": null
+    },
+    "kind": "runner",
+    "name": "callable",
+    "version": null
+  }
+}

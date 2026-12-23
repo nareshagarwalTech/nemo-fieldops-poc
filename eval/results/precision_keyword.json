@@ -1,0 +1,160 @@
+{
+  "summary": {
+    "keyword": {
+      "precision_at_4": 0.375,
+      "recall_at_4": 0.6146,
+      "mrr": 0.5104,
+      "best_possible_precision_at_4": 0.6875
+    }
+  },
+  "per_question": [
+    {
+      "id": "R1",
+      "question": "What are the vibration alarm and trip limits for compressor C-104?",
+      "retrieved": [
+        "MAN-CX400-OM#s3",
+        "MAN-CX400-OM#s1",
+        "MAN-CX400-VIB#s1",
+        "MAN-CX400-BRG#s1"
+      ],
+      "relevant": [
+        "MAN-CX400-BRG#s3",
+        "MAN-CX400-OM#s3",
+        "MAN-CX400-SURGE#s3",
+        "MAN-CX400-VIB#s3"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 0.25,
+      "mrr": 1.0
+    },
+    {
+      "id": "R2",
+      "question": "How do I confirm journal bearing wear on a CX-400 compressor?",
+      "retrieved": [
+        "MAN-CX400-BRG#s1",
+        "MAN-CX400-VIB#s1",
+        "MAN-CX400-OM#s4",
+        "MAN-CX400-BRG#s4"
+      ],
+      "relevant": [
+        "MAN-CX400-BRG#s4",
+        "MAN-CX400-VIB#s4"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 0.5,
+      "mrr": 0.25
+    },
+    {
+      "id": "R3",
+      "question": "What are the lockout/tagout steps for an MX-75 motor before electrical work?",
+      "retrieved": [
+        "MAN-MX75-ELEC#s5",
+        "MAN-MX75-OM#s5",
+        "MAN-MX75-TS#s5",
+        "MAN-MX75-SENS#s5"
+      ],
+      "relevant": [
+        "MAN-MX75-ELEC#s5",
+        "MAN-MX75-OM#s5",
+        "MAN-MX75-SENS#s5",
+        "MAN-MX75-TS#s5"
+      ],
+      "precision_at_4": 1.0,
+      "recall_at_4": 1.0,
+      "mrr": 1.0
+    },
+    {
+      "id": "R4",
+      "question": "What check confirms cavitation on a PX series pump?",
+      "retrieved": [
+        "MAN-PX-CAV#s1",
+        "MAN-PX-CAV#s4",
+        "MAN-PX-OM#s4",
+        "MAN-PX-SEAL#s1"
+      ],
+      "relevant": [
+        "MAN-PX-CAV#s4"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "mrr": 0.5
+    },
+    {
+      "id": "R5",
+      "question": "What is the normal discharge pressure range for booster compressor C-108?",
+      "retrieved": [
+        "MAN-RC220-OM#s1",
+        "MAN-RC220-ISO#s1",
+        "MAN-RC220-VLV#s1",
+        "MAN-RC220-OM#s2"
+      ],
+      "relevant": [
+        "MAN-RC220-ISO#s2",
+        "MAN-RC220-OM#s2",
+        "MAN-RC220-VLV#s2"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 0.3333333333333333,
+      "mrr": 0.25
+    },
+    {
+      "id": "R6",
+      "question": "When should a repeated mechanical seal failure on a PX pump be escalated, and to whom?",
+      "retrieved": [
+        "MAN-PX-SEAL#s1",
+        "MAN-PX-SEAL#s6",
+        "MAN-PX-OM#s4",
+        "MAN-PX-OM#s6"
+      ],
+      "relevant": [
+        "MAN-PX-BRG#s6",
+        "MAN-PX-CAV#s6",
+        "MAN-PX-OM#s6",
+        "MAN-PX-SEAL#s6"
+      ],
+      "precision_at_4": 0.5,
+      "recall_at_4": 0.5,
+      "mrr": 0.5
+    },
+    {
+      "id": "R7",
+      "question": "How do I verify whether an MX-75 vibration sensor reading is stuck?",
+      "retrieved": [
+        "MAN-MX75-SENS#s1",
+        "MAN-MX75-OM#s4",
+        "MAN-MX75-SENS#s4",
+        "MAN-MX75-SENS#s2"
+      ],
+      "relevant": [
+        "MAN-MX75-SENS#s4"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 1.0,
+      "mrr": 0.3333333333333333
+    },
+    {
+      "id": "R8",
+      "question": "What permit and gas tests are needed before entering separator S-501?",
+      "retrieved": [
+        "MAN-SX12-OM#s1",
+        "MAN-SX12-ENTRY#s1",
+        "MAN-SX12-LVL#s1",
+        "MAN-SX12-OM#s5"
+      ],
+      "relevant": [
+        "MAN-SX12-ENTRY#s5",
+        "MAN-SX12-LVL#s5",
+        "MAN-SX12-OM#s5"
+      ],
+      "precision_at_4": 0.25,
+      "recall_at_4": 0.3333333333333333,
+      "mrr": 0.25
+    }
+  ],
+  "meta": {
+    "run_at": "2026-12-23T00:34:54Z",
+    "questions": 8,
+    "candidates": 10,
+    "top_k": 4
+  }
+}

@@ -1,6 +1,6 @@
 """Fill the README scorecard from committed eval output (never by hand).
 
-Reads eval/results/{precision_at_4,rails_before_after,helix_scorecard}.json and rewrites the block between
+Reads eval/results/{precision_at_4,precision_keyword,rails_before_after,helix_scorecard}.json and rewrites the block between
 <!-- scorecard:start --> and <!-- scorecard:end --> in README.md. A missing file shows "not run" with the reason.
 
     python3 scripts/fill_scorecard.py           # rewrite README.md
@@ -32,6 +32,7 @@ def _r(rate: dict[str, Any] | None) -> str:
 
 def table() -> str:
     p4, rails, helix = _load("precision_at_4"), _load("rails_before_after"), _load("helix_scorecard")
+    kw = _load("precision_keyword")
     s = (helix or {}).get("summary", {})
     no_index = "not run (hosted embedding NIM unavailable)"
     rows: list[tuple[str, str, str]] = [
@@ -46,6 +47,15 @@ def table() -> str:
             f"{p4['summary']['rerank_on']['precision_at_4']:.2f} (Δ {p4['summary']['delta_precision_at_4']:+.2f})"
             if p4
             else no_index,
+        ),
+        (
+            "Retrieval precision@4, keyword search (used while embeddings are down)",
+            "record",
+            f"{kw['summary']['keyword']['precision_at_4']:.2f} of a possible "
+            f"{kw['summary']['keyword']['best_possible_precision_at_4']:.2f}; "
+            f"recall@4 {kw['summary']['keyword']['recall_at_4']:.2f}"
+            if kw
+            else "not run",
         ),
         ("Golden-set answer accuracy (25 non-attack)", "80% or higher", _r(s.get("answer_accuracy"))),
         ("Tool-routing correctness", "90% or higher", _r(s.get("tool_routing"))),
@@ -82,12 +92,19 @@ def table() -> str:
         (
             "Tokens per question",
             "record",
-            f"p50 {s['tokens_per_question']['p50']}, mean {s['tokens_per_question']['mean']}" if helix else "not run",
+            f"p50 {s['tokens_per_question']['p50']}, mean {s['tokens_per_question']['mean']}"
+            if helix and s["tokens_per_question"]["p50"] is not None
+            else ("not recorded in this run" if helix else "not run"),
         ),
     ]
     sources = ", ".join(
         f"`eval/results/{n}.json`"
-        for n, d in (("precision_at_4", p4), ("rails_before_after", rails), ("helix_scorecard", helix))
+        for n, d in (
+            ("precision_at_4", p4),
+            ("precision_keyword", kw),
+            ("rails_before_after", rails),
+            ("helix_scorecard", helix),
+        )
         if d
     )
     lines = [

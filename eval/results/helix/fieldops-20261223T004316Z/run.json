@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "metadata": "metadata.json",
+    "scores": "scores.jsonl",
+    "summary": "summary.json",
+    "tasks": "tasks.jsonl",
+    "trials": "trials.jsonl"
+  },
+  "dashboard_path": "<repo>/eval/results/helix/fieldops-20261223T004316Z/report.html",
+  "output_dir": "<repo>/eval/results/helix/fieldops-20261223T004316Z",
+  "run_id": "fieldops-20261223T004316Z"
+}

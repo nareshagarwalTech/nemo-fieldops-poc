@@ -275,3 +275,17 @@ CI now runs the store tests on Postgres 17.
 the `Role` type (`shell/lib/api.ts`) still name FieldOps things. They need a second real domain to be shaped well.
 
 **Open:** no deployment. The live site still runs the image from before the topic check fix.
+
+## Keyword search for FieldOps (between Stage 1 and Stage 2)
+
+- Manual search uses vectors when the index exists and the embedding model answers. Otherwise it uses keyword search
+  over the same passages and says so in the tool result, the trace and `/api/health`. If only the reranker fails, the
+  vector order is kept.
+- **Measured** on the 8 golden retrieval questions: precision@4 0.38 of a possible 0.69, recall@4 0.61. Search was not
+  tuned on these questions. The vector rows stay "not run".
+- **Golden set, first full run** (2026-12-22, keyword search): 20 of 25 correct (target 80%), routing 22 of 24, attacks
+  blocked 5 of 5. The five failures are model mistakes: R1 and B1 left out the citation, I1 ranked the wrong cause, W1
+  cited a passage it had not retrieved and the evidence check stopped it (counted as the one false block), and W3 drafted
+  nothing. Tokens were not recorded because the eval read the wrong field name; that is fixed for the next run.
+- All six seeded alerts ended in a draft with no failed manual search. ALT-1003 and ALT-1005 gave no citation in that run.
+- Demo scenes 1 and 3 were recorded again, because the old recordings showed failed manual searches.
