@@ -243,3 +243,35 @@ manual fact) are not caught without it, which is why typed questions keep it.
 because the index does not exist (hosted embeddings are down). Keyword search, already in the plan, would remove this.
 
 **Not deployed:** the live site still runs the old image.
+
+## Stage 1: Platform core and domain packs (done 2026-12-22)
+
+**Built:** `backend/core/` (tracing, events, access, store, rails engine, run loop, tool-server base, app factory, pack
+interface), `backend/packs/fieldops/` (everything maintenance-specific), `frontend/src/shell/` and
+`frontend/src/domains/fieldops/`, and a domain switcher that lists what the API has loaded (FieldOps only for now).
+`tests/hello_pack.py` is a second domain in tests only.
+
+**Rules a test enforces:** core never imports a pack, packs never import each other (`tests/test_layers.py`), and
+FieldOps keeps every URL and event field it had (`tests/test_contract.py`, snapshot taken before the move).
+
+**Store:** runs, audit and approvals on SQLite or Postgres behind one class (`core/store.py`). FieldOps stays on SQLite.
+CI now runs the store tests on Postgres 17.
+
+**Checked:**
+
+- 129 backend tests with Postgres (98 at the baseline), 20 frontend tests, mypy, ruff and tsc clean. Existing assertions
+  are unchanged; imports, patch targets and the file named in the "only one place changes a status" test moved.
+- Browser scenes: 6 passed, 1 skipped (needs the manual index), the same as the baseline.
+- Live ALT-1001 run: finished with a draft and no rail block.
+- Image: builds; 6 of 7 smoke checks pass. The failing one is "index has chunks", because there is no index. Two live
+  ALT-1001 runs inside the image both ended with a draft awaiting approval.
+- Rails eval, compared with the committed one: attacks 5 of 5 stopped both times. Normal questions answered 4 of 5, was
+  5 of 5. The changed one (B1) was not blocked: the agent wrote the brief, but opened with "I cannot cite" because the
+  manual index is missing, and the script's word match counts that as a refusal. The committed file was not replaced.
+
+**Not run:** the 3 live backend tests, and the golden-set eval (needs the index).
+
+**Left for Stage 3, on purpose:** the trace view's wording for tool names (`shell/lib/describe.ts`, `step-tech.ts`) and
+the `Role` type (`shell/lib/api.ts`) still name FieldOps things. They need a second real domain to be shaped well.
+
+**Open:** no deployment. The live site still runs the image from before the topic check fix.

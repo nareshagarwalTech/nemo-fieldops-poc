@@ -308,3 +308,11 @@ calls on 2026-12-20. Nothing here is written from memory.
 - **AWS GPU quotas, us-east-2:** all zero (On-Demand G and VT `L-DB2E81BA`, Spot `L-3819A6DF`). On-demand hourly list
   prices: g6.xlarge $0.8048, g6.2xlarge $0.9776, g5.xlarge $1.006, g5.2xlarge $1.212, g6e.xlarge $1.861, g6e.2xlarge
   $2.24208.
+
+## Stage 1 notes (2026-12-22)
+
+- `psycopg[binary]` 3.3.10 and `psycopg-pool` 3.3.4 were added for the Postgres store. No existing pin moved.
+- FastAPI's OpenTelemetry instrumentation is per app, but the httpx one is per process. `create_app` therefore checks
+  `is_instrumented_by_opentelemetry` before instrumenting httpx, so tests can build several apps.
+- Docker on this Mac is shared with other projects and its disk was full on 2026-12-22. A run in a container then fails
+  with `FabricRuntimeError: failed to write /app/artifacts/runs: No space left on device`. That is the disk, not the app.
