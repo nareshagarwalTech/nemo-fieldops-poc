@@ -6,6 +6,7 @@ import { API, BASE, describe, stepTech, summary } from "./lib";
 import { CasePage } from "./screens/Case";
 import { Evaluation } from "./screens/Evaluation";
 import { Inbox } from "./screens/Inbox";
+import { Scale } from "./screens/Scale";
 
 const traces = (
   <Traces
@@ -26,6 +27,7 @@ export const supplychain: Domain = {
     [`${BASE}/traces`, "Traces"],
     [`${BASE}/guardrails`, "Guardrails"],
     [`${BASE}/evaluation`, "Evaluation"],
+    [`${BASE}/scale`, "Scale"],
   ],
   routes: [
     { path: BASE, element: <Inbox /> },
@@ -34,6 +36,7 @@ export const supplychain: Domain = {
     { path: `${BASE}/traces/:id`, element: traces },
     { path: `${BASE}/guardrails`, element: <Guardrails api={API} /> },
     { path: `${BASE}/evaluation`, element: <Evaluation /> },
+    { path: `${BASE}/scale`, element: <Scale /> },
   ],
   SwitchBar,
   describe,

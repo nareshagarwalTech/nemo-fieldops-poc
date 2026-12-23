@@ -85,7 +85,7 @@ export const STATE: Record<string, { label: string; tone: "slate" | "green" | "a
   rejected: { label: "Rejected", tone: "red" },
   failed: { label: "Failed", tone: "red" },
 };
-export const ROLE: Record<string, string> = { analyst: "Analyst", operations_manager: "Operations manager", finance_lead: "Finance lead" };
+export const ROLE: Record<string, string> = { analyst: "Analyst", operations_manager: "Operations manager", finance_lead: "Finance lead", platform_admin: "Platform admin" };
 export const words = (s: string): string => s.replaceAll("_", " ");
 export const money = (v: unknown): string => (typeof v === "number" ? v.toLocaleString("en-US", { style: "currency", currency: "USD" }) : "–");
 

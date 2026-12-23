@@ -2,7 +2,7 @@ import type { FieldOpsEvent } from "../../types/events";
 import { newTraceparent } from "./trace";
 
 export type FieldOpsRole = "technician" | "planner";
-export type DeskRole = "analyst" | "operations_manager" | "finance_lead";
+export type DeskRole = "analyst" | "operations_manager" | "finance_lead" | "platform_admin";
 export type Role = FieldOpsRole | DeskRole;
 
 export interface RunOptions {
