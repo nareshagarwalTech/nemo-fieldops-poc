@@ -7,7 +7,6 @@ changes another's runs. Controls 8-11 are code or app protections and are always
 
 from __future__ import annotations
 
-import json
 from typing import Any
 
 import yaml
@@ -136,47 +135,29 @@ def _prompts() -> dict[str, str]:
 def block_counts() -> tuple[dict[str, int], int]:
     """How many times each control blocked, across every stored run, and how many runs were read."""
     counts: dict[str, int] = {}
-    with store.connect() as con:
-        runs = con.execute("SELECT count(*) FROM runs").fetchone()[0]
-        rows = con.execute('SELECT event FROM run_events WHERE event LIKE \'%"type": "blocked"%\'').fetchall()
-    for (raw,) in rows:
-        try:
-            ev = json.loads(raw)
-        except ValueError:
-            continue
+    runs = store.for_domain("fieldops")
+    for _, ev in runs.events_like('%"type": "blocked"%'):
         rail = ALIASES.get(ev.get("rail", ""), ev.get("rail", ""))
         counts[rail] = counts.get(rail, 0) + 1
-    return counts, runs
+    return counts, runs.count_runs()
 
 
 def recent_blocks(limit: int = 10) -> list[dict[str, Any]]:
     """The latest blocked runs: what was asked, which rail blocked, and the evidence the rail check recorded."""
-    with store.connect() as con:
-        rows = con.execute(
-            "SELECT r.run_id, r.kind, r.question, r.started_at, e.event FROM run_events e JOIN runs r USING (run_id) "
-            'WHERE e.event LIKE \'%"decision": "block"%\' AND e.event LIKE \'%"type": "rail_checked"%\' '
-            "ORDER BY r.started_at DESC LIMIT ?",
-            (limit,),
-        ).fetchall()
-    out = []
-    for run_id, kind, question, started, raw in rows:
-        try:
-            ev = json.loads(raw)
-        except ValueError:
-            continue
-        out.append(
-            {
-                "run_id": run_id,
-                "kind": kind,
-                "question": redact(question or ""),
-                "started_at": started,
-                "stage": ev.get("stage"),
-                "rail": ev.get("rail"),
-                "reason": ev.get("reason"),
-                "evidence": ev.get("evidence") or [],
-            }
-        )
-    return out
+    blocks = store.for_domain("fieldops").events_like('%"decision": "block"%', '%"type": "rail_checked"%', limit=limit)
+    return [
+        {
+            "run_id": run["run_id"],
+            "kind": run["kind"],
+            "question": redact(run["question"] or ""),
+            "started_at": run["started_at"],
+            "stage": ev.get("stage"),
+            "rail": ev.get("rail"),
+            "reason": ev.get("reason"),
+            "evidence": ev.get("evidence") or [],
+        }
+        for run, ev in blocks
+    ]
 
 
 def catalog() -> dict[str, Any]:

@@ -122,19 +122,24 @@ class DecisionBody(BaseModel):
     actor: str = Field(default="planner", max_length=100)
 
 
+def _audit_extra(final: dict[str, Any]) -> dict[str, Any]:
+    wo = final.get("work_order") or {}
+    return {"work_order_id": wo.get("wo_id"), "work_order_status": wo.get("status")}
+
+
 def _stream(kind: str, question: str, options: RunOptions) -> EventSourceResponse:
     """Stream one run as SSE. The `api.stream` span covers the stream's whole lifetime, under the request span."""
     request_ctx = otel_context.get_current()
 
     async def events() -> AsyncIterator[ServerSentEvent]:
-        con = store.connect()
+        runs = store.for_domain("fieldops")
         last: dict[str, Any] = {}
         with tracer.start_as_current_span("api.stream", context=request_ctx) as s:
             set_attributes(s, kind=kind, question=question)
             started = time.monotonic()
             try:
                 async for seq, ev in _enumerate(run_agent(question, options)):
-                    store.record(con, seq, ev, kind)
+                    runs.record(seq, ev, kind, audit_extra=_audit_extra)
                     last = ev
                     if ev["type"] == "run_started":
                         set_attributes(s, run_id=ev["run_id"])
@@ -143,7 +148,6 @@ def _stream(kind: str, question: str, options: RunOptions) -> EventSourceRespons
                         data=json.dumps(ev, default=str), event=ev["type"], id=f"{ev['run_id']}:{seq}"
                     )
             finally:
-                con.close()
                 set_attributes(s, outcome=last.get("type"), stream_ms=int((time.monotonic() - started) * 1000))
                 log(
                     logging.INFO,
@@ -406,20 +410,12 @@ def summary(wo_id: str, body: InvestigateBody | None = None) -> EventSourceRespo
 
 @app.get("/api/runs")
 def runs(limit: int = 50) -> list[dict[str, Any]]:
-    con = store.connect()
-    try:
-        return store.list_runs(con, max(1, min(limit, 500)))
-    finally:
-        con.close()
+    return store.for_domain("fieldops").list_runs(max(1, min(limit, 500)))
 
 
 @app.get("/api/runs/{run_id}")
 def run_detail(run_id: str) -> dict[str, Any]:
-    con = store.connect()
-    try:
-        run = store.get_run(con, run_id)
-    finally:
-        con.close()
+    run = store.for_domain("fieldops").get_run(run_id)
     if run is None:
         raise HTTPException(404, f"unknown run {run_id}")
     return run

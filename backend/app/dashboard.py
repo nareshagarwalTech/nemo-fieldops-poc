@@ -86,12 +86,11 @@ def _focus(rows: list[dict[str, Any]], lim: dict[str, Any]) -> dict[str, Any] | 
 
 def _alerts(now: datetime) -> list[dict[str, Any]]:
     alerts = json.loads((data_dir() / "alerts.json").read_text())
-    with store.connect() as con:
-        runs = [dict(r) for r in con.execute("SELECT run_id, question, status FROM runs WHERE kind = 'investigate'")]
+    runs = store.for_domain("fieldops").list_runs(1_000_000, kind="investigate")  # newest first
     for a in alerts:
         mine = [r for r in runs if a["alert_id"] in (r["question"] or "")]
         a["investigations"] = len(mine)
-        a["last_run_id"] = mine[-1]["run_id"] if mine else None
+        a["last_run_id"] = mine[0]["run_id"] if mine else None
         a["age_hours"] = _hours_since(a["raised_at"], now)
     open_ = [a for a in alerts if a.get("status", "open") == "open"]
     return sorted(open_, key=lambda a: (SEVERITY_ORDER.get(a["severity"], 9), a["raised_at"]))
