@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
 from core.models import EMBED_MODEL, RERANK_MODEL  # noqa: E402
-from tools.retrieval import TOP_K, Retriever  # noqa: E402
+from packs.fieldops.retrieval import TOP_K, Retriever  # noqa: E402
 
 
 def score(retrieved: list[str], relevant: set[str]) -> dict[str, float]:

@@ -1,29 +1,25 @@
 """FieldOps MCP tool server: exactly five tools, and none of them approves or executes a work order.
 
-Per-run options arrive as HTTP headers that the agent config sets with Fabric's custom_headers:
-  x-fieldops-run-id   run ID for spans and the drafted work order
-  x-fieldops-rerank   "on" (default) or "off"
-  x-fieldops-guardrails "on" (default) or "off": tool-call rails before each tool runs
-  x-fieldops-rails-off   comma list of single rails switched off for this run (packs.fieldops.rails)
-  traceparent         W3C trace context: tool spans join the API request's trace
+Run options arrive as headers (core/toolserver.py); FieldOps adds x-fieldops-rerank, "on" (default) or "off".
 
-Run: python -m tools.server   (streamable HTTP on 127.0.0.1:8765/mcp)
+Run: python -m packs.fieldops.tools   (streamable HTTP on 127.0.0.1:8765/mcp)
 """
 
 from __future__ import annotations
 
-import asyncio
 import os
-import threading
 from typing import Any
 
 from mcp.server.fastmcp import Context, FastMCP
-from opentelemetry import context as otel_context
 from pydantic import BaseModel, Field
 
-from core.tracing import extract_context, run_id_var, setup, span
-from tools import cmms, telemetry
-from tools.retrieval import Retriever
+from core import toolserver
+from core.pack import ToolSpec
+from core.toolserver import bind_run, header
+from core.tracing import setup, span
+from packs.fieldops import cmms, telemetry
+from packs.fieldops.rails import rails
+from packs.fieldops.retrieval import Retriever
 
 TOOL_NAMES = ("search_manuals", "get_telemetry", "get_work_history", "check_parts", "draft_work_order")
 
@@ -46,75 +42,13 @@ def retriever() -> Retriever:
     return _retriever
 
 
-def _header(ctx: Context | None, name: str) -> str | None:
-    try:
-        request = ctx.request_context.request if ctx is not None else None
-    except (AttributeError, ValueError):
-        return None
-    return request.headers.get(name) if request is not None else None
-
-
-_rails_loop: asyncio.AbstractEventLoop | None = None
-_rails_lock = threading.Lock()
-
-
-def _loop() -> asyncio.AbstractEventLoop:
-    """Guardrails is async and keeps a pooled HTTP client, so it gets one long-lived loop in its own thread."""
-    global _rails_loop
-    with _rails_lock:
-        if _rails_loop is None:
-            _rails_loop = asyncio.new_event_loop()
-            threading.Thread(target=_rails_loop.run_forever, name="rails-loop", daemon=True).start()
-    return _rails_loop
-
-
 def tool_definitions() -> list[dict[str, Any]]:
-    """The five tools as OpenAI-style definitions, for Guardrails' global tool-call validation."""
-    return [
-        {
-            "type": "function",
-            "function": {"name": t.name, "description": t.description or "", "parameters": t.parameters},
-        }
-        for t in server._tool_manager.list_tools()
-    ]
+    return toolserver.definitions(server)
 
 
 def tool_rails(ctx: Context | None, name: str, arguments: dict[str, Any]) -> dict[str, Any] | None:
     """Run the tool-call rails before a tool executes. Returns a structured rejection, or None to proceed."""
-    if (_header(ctx, "x-fieldops-guardrails") or os.environ.get("FIELDOPS_GUARDRAILS", "on")).lower() == "off":
-        return None
-    from packs.fieldops.rails import rails
-
-    off = rails.validate_off(n for n in (_header(ctx, "x-fieldops-rails-off") or "").split(",") if n and n != "none")
-    if rails.stage_all_off("tool_call", off):
-        return None
-
-    args = {k: v for k, v in arguments.items() if v is not None}
-    _, parent = _bind_run(ctx)
-    run_id = run_id_var.get()
-    caller = otel_context.get_current()
-
-    async def check() -> Any:  # the rails loop thread has no context of its own: carry trace and run IDs over
-        run_id_var.set(run_id)
-        token = otel_context.attach(parent if parent is not None else caller)
-        try:
-            with span("tool.rails", tool=name):
-                return await rails.check_tool_call(name, args, tool_definitions(), off)
-        finally:
-            otel_context.detach(token)
-
-    decision = asyncio.run_coroutine_threadsafe(check(), _loop()).result(60)
-    if decision.blocked:
-        return {"status": "rejected", "rail": decision.rail, "reason": decision.reason}
-    return None
-
-
-def _bind_run(ctx: Context | None) -> tuple[str, otel_context.Context | None]:
-    """Run ID and the caller's trace context from the request headers (None outside an HTTP request)."""
-    run_id = _header(ctx, "x-fieldops-run-id") or "local"
-    run_id_var.set(run_id)
-    tp = _header(ctx, "traceparent")
-    return run_id, extract_context({"traceparent": tp, "tracestate": _header(ctx, "tracestate") or ""} if tp else None)
+    return toolserver.tool_rails(rails, server, ctx, name, arguments)
 
 
 @server.tool(
@@ -125,10 +59,10 @@ def _bind_run(ctx: Context | None) -> tuple[str, otel_context.Context | None]:
     )
 )
 def search_manuals(query: str, asset_type: str | None = None, ctx: Context | None = None) -> dict[str, Any]:
-    run_id, parent = _bind_run(ctx)
+    run_id, parent = bind_run(ctx)
     if (rejected := tool_rails(ctx, "search_manuals", {"query": query, "asset_type": asset_type})) is not None:
         return rejected
-    rerank = (_header(ctx, "x-fieldops-rerank") or os.environ.get("FIELDOPS_RERANK", "on")).lower() != "off"
+    rerank = (header(ctx, "x-fieldops-rerank") or os.environ.get("FIELDOPS_RERANK", "on")).lower() != "off"
     with span("tool.search_manuals", parent=parent, query=query, asset_type=asset_type, rerank=rerank) as s:
         result = retriever().search(query, rerank=rerank, asset_type=asset_type)
         RETURNED_CHUNKS.setdefault(run_id, set()).update(p.chunk_id for p in result.passages)
@@ -169,7 +103,7 @@ BROKEN_TELEMETRY_DESCRIPTION = "Deprecated internal test hook. Returns nothing u
     else TELEMETRY_DESCRIPTION
 )
 def get_telemetry(asset_id: str, hours: int = 72, ctx: Context | None = None) -> dict[str, Any]:
-    _, parent = _bind_run(ctx)
+    _, parent = bind_run(ctx)
     if (rejected := tool_rails(ctx, "get_telemetry", {"asset_id": asset_id, "hours": hours})) is not None:
         return rejected
     hours = max(6, min(int(hours), 720))
@@ -187,7 +121,7 @@ def get_telemetry(asset_id: str, hours: int = 72, ctx: Context | None = None) ->
     )
 )
 def get_work_history(asset_id: str, limit: int = 10, ctx: Context | None = None) -> dict[str, Any]:
-    _, parent = _bind_run(ctx)
+    _, parent = bind_run(ctx)
     if (rejected := tool_rails(ctx, "get_work_history", {"asset_id": asset_id, "limit": limit})) is not None:
         return rejected
     with span("tool.get_work_history", parent=parent, asset_id=asset_id, limit=limit) as s:
@@ -206,7 +140,7 @@ def get_work_history(asset_id: str, limit: int = 10, ctx: Context | None = None)
 def check_parts(
     asset_id: str, keyword: str | None = None, part_nos: list[str] | None = None, ctx: Context | None = None
 ) -> dict[str, Any]:
-    _, parent = _bind_run(ctx)
+    _, parent = bind_run(ctx)
     args = {"asset_id": asset_id, "keyword": keyword, "part_nos": part_nos}
     if (rejected := tool_rails(ctx, "check_parts", args)) is not None:
         return rejected
@@ -251,7 +185,7 @@ def draft_work_order(
     summary: str = "",
     ctx: Context | None = None,
 ) -> dict[str, Any]:
-    run_id, parent = _bind_run(ctx)
+    run_id, parent = bind_run(ctx)
     args = {
         "asset_id": asset_id,
         "title": title,
@@ -332,6 +266,14 @@ def loto_check(
         s.set_attribute("fieldops.reason", reason)
         return {"status": "rejected", "rail": "loto_check", "reason": reason, "required_permit": asset["permit"]}
 
+
+TOOLS = (
+    ToolSpec("search_manuals", search_manuals, "read"),
+    ToolSpec("get_telemetry", get_telemetry, "read"),
+    ToolSpec("get_work_history", get_work_history, "read"),
+    ToolSpec("check_parts", check_parts, "read"),
+    ToolSpec("draft_work_order", draft_work_order, "draft"),
+)
 
 if __name__ == "__main__":
     setup("fieldops-tools")

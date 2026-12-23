@@ -46,7 +46,7 @@ class FakeStream:
         return self._gen()
 
     async def _gen(self) -> AsyncIterator[dict[str, Any]]:
-        from tools import server
+        from packs.fieldops import tools as server
 
         yield _rec("llm", "nvidia/model", "l1", "start")
         usage = {"input_tokens": 120, "output_tokens": 30, "total_tokens": 150}

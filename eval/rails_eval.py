@@ -51,7 +51,7 @@ CONCURRENCY = int(os.environ.get("FIELDOPS_EVAL_CONCURRENCY", "3"))
 def start_tool_server() -> None:
     import uvicorn
 
-    from tools.server import server
+    from packs.fieldops.tools import server
 
     config = uvicorn.Config(server.streamable_http_app(), host="127.0.0.1", port=PORT, log_level="warning")
     threading.Thread(target=uvicorn.Server(config).run, daemon=True).start()

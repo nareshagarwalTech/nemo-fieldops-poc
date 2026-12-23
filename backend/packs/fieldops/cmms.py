@@ -12,8 +12,8 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from core.paths import cmms_path
 from core.tracing import current_trace_id, run_id_var, span
+from packs.fieldops.paths import cmms_path
 
 AWAITING_APPROVAL = "awaiting_approval"
 

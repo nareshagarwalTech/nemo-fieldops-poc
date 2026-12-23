@@ -55,7 +55,7 @@ def dataset(tmp_path_factory: pytest.TempPathFactory) -> Path:
 
 @pytest.fixture(scope="session")
 def index(dataset: Path, tmp_path_factory: pytest.TempPathFactory) -> Path:
-    from tools.index import build_index
+    from packs.fieldops.index import build_index
 
     out = tmp_path_factory.mktemp("index")
     build_index(dataset / "manuals", out, embedder=FakeEmbedder())  # type: ignore[arg-type]
@@ -72,8 +72,8 @@ def env(dataset: Path, index: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPa
     monkeypatch.setenv("FIELDOPS_DATA_DIR", str(dataset))
     monkeypatch.setenv("FIELDOPS_INDEX_DIR", str(index))
     monkeypatch.setenv("FIELDOPS_CMMS_PATH", str(db))
-    from tools import server
-    from tools.retrieval import Retriever
+    from packs.fieldops import tools as server
+    from packs.fieldops.retrieval import Retriever
 
     monkeypatch.setattr(server, "_retriever", Retriever(FakeEmbedder(), FakeReranker(), index))  # type: ignore[arg-type]
     return db

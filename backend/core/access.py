@@ -25,11 +25,12 @@ from typing import Any
 from fastapi import HTTPException, Request
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.responses import JSONResponse, Response
+from starlette.types import ASGIApp
 
 TOKEN_TTL_S = 8 * 3600
 OPEN_PATHS = {"/api/health", "/api/session", "/api/session/status"}
 SESSION_ATTEMPTS = (10, 600.0)  # access-code attempts per IP per 10 minutes
-RUNS_PER_IP = (60, 600.0)  # agent runs per IP per 10 minutes (per session is in main.rate_limited)
+RUNS_PER_IP = (60, 600.0)  # agent runs per IP per 10 minutes (per session is in core.serving)
 
 CSP = (
     "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
@@ -140,18 +141,22 @@ class DailyCap:
 daily_cap = DailyCap()
 
 
-def check_code(code: str, request: Request) -> str:
+def check_code(code: str, request: Request, roles: list[str]) -> str:
     """Exchange the access code for a token, with a per-IP attempt limit."""
     if not session_attempts.hit(client_ip(request)):
         raise HTTPException(429, "too many attempts; try again in a few minutes")
     expected = os.environ.get("FIELDOPS_ACCESS_CODE", "")
     if required() and (not expected or not hmac.compare_digest(code.encode(), expected.encode())):
         raise HTTPException(401, "that access code is not right")
-    return issue(["technician", "planner"])
+    return issue(roles)
 
 
 class AccessMiddleware(BaseHTTPMiddleware):
     """Security headers on every response; when required, a valid token on every /api call but the open ones."""
+
+    def __init__(self, app: ASGIApp, default_role: str) -> None:
+        super().__init__(app)
+        self.default_role = default_role
 
     async def dispatch(self, request: Request, call_next: RequestResponseEndpoint) -> Response:
         path = request.url.path
@@ -160,7 +165,7 @@ class AccessMiddleware(BaseHTTPMiddleware):
             payload = verify(auth[7:]) if auth.lower().startswith("bearer ") else None
             if payload is None:
                 return self._headers(JSONResponse({"detail": "access code required"}, status_code=401))
-            wanted = (request.headers.get("x-fieldops-role") or "technician").lower()
+            wanted = (request.headers.get("x-fieldops-role") or self.default_role).lower()
             if wanted not in payload.get("roles", []):
                 return self._headers(JSONResponse({"detail": "role not allowed for this session"}, status_code=403))
             request.state.session_id = payload["sid"]

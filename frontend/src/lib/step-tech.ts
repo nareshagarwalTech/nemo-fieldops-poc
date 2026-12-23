@@ -57,11 +57,11 @@ export function runFacts(events: FieldOpsEvent[]): RunFacts {
 }
 
 const TOOL_CODE: Record<string, string> = {
-  search_manuals: "backend/tools/retrieval.py (vector search, then rerank)",
-  get_telemetry: "backend/tools/telemetry.py",
-  get_work_history: "backend/tools/cmms.py",
-  check_parts: "backend/tools/cmms.py",
-  draft_work_order: "backend/tools/server.py draft_work_order, loto_check; backend/tools/cmms.py insert_draft",
+  search_manuals: "backend/packs/fieldops/retrieval.py (vector search, then rerank)",
+  get_telemetry: "backend/packs/fieldops/telemetry.py",
+  get_work_history: "backend/packs/fieldops/cmms.py",
+  check_parts: "backend/packs/fieldops/cmms.py",
+  draft_work_order: "backend/packs/fieldops/tools.py draft_work_order, loto_check; backend/packs/fieldops/cmms.py insert_draft",
 };
 
 const TOOL_WHAT: Record<string, string> = {
@@ -175,7 +175,7 @@ export function stepTech(row: TraceRow, facts: RunFacts, isLastLlm: boolean): St
         result: "info",
       });
     }
-    return { what: TOOL_WHAT[row.name] ?? "A FieldOps tool on the MCP tool server.", code: ["backend/tools/server.py (MCP tool, tool rails)", TOOL_CODE[row.name] ?? ""].filter(Boolean), checks, passages };
+    return { what: TOOL_WHAT[row.name] ?? "A FieldOps tool on the MCP tool server.", code: ["backend/packs/fieldops/tools.py (MCP tool, tool rails)", TOOL_CODE[row.name] ?? ""].filter(Boolean), checks, passages };
   }
 
   if (row.kind === "rail") {
@@ -196,5 +196,5 @@ export function stepTech(row: TraceRow, facts: RunFacts, isLastLlm: boolean): St
       ],
     };
   }
-  return { what: "A planner decision on a draft work order.", code: ["backend/app/main.py approve/reject (planner role only)"], checks: [] };
+  return { what: "A planner decision on a draft work order.", code: ["backend/packs/fieldops/router.py approve/reject (planner role only)"], checks: [] };
 }

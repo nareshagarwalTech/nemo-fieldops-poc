@@ -12,9 +12,9 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 
 from core import store
-from core.paths import data_dir
 from core.tracing import span
-from tools import cmms, telemetry
+from packs.fieldops import cmms, telemetry
+from packs.fieldops.paths import data_dir
 
 Role = Literal["technician", "planner"]
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2}
@@ -86,7 +86,7 @@ def _focus(rows: list[dict[str, Any]], lim: dict[str, Any]) -> dict[str, Any] | 
 
 def _alerts(now: datetime) -> list[dict[str, Any]]:
     alerts = json.loads((data_dir() / "alerts.json").read_text())
-    runs = store.for_domain("fieldops").list_runs(1_000_000, kind="investigate")  # newest first
+    runs = store.for_domain("fieldops").list_runs(1_000_000, "fieldops", kind="investigate")  # newest first
     for a in alerts:
         mine = [r for r in runs if a["alert_id"] in (r["question"] or "")]
         a["investigations"] = len(mine)

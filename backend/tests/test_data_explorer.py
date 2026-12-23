@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from app import data_explorer
+from packs.fieldops import data_explorer
 
 
 @pytest.fixture()

@@ -8,9 +8,9 @@ from pathlib import Path
 import lancedb
 
 from core.nim import Embedder, Reranker
-from core.paths import index_dir
 from core.tracing import span
-from tools.index import TABLE
+from packs.fieldops.index import TABLE
+from packs.fieldops.paths import index_dir
 
 CANDIDATES, TOP_K = 10, 4
 

@@ -11,8 +11,8 @@ import httpx
 import pytest
 
 from core.nim import Embedder, NimUnavailableError, Reranker
-from tools import server
-from tools.server import PartLine, ProcedureStep
+from packs.fieldops import tools as server
+from packs.fieldops.tools import PartLine, ProcedureStep
 
 
 def test_server_exposes_exactly_the_five_tools() -> None:
@@ -42,8 +42,8 @@ def test_query_and_passage_use_their_input_types(tmp_path: Path, monkeypatch: py
 
 
 def test_index_uses_passage_and_search_uses_query(env: Path) -> None:
+    from packs.fieldops.retrieval import Retriever
     from tests.conftest import FakeEmbedder, FakeReranker
-    from tools.retrieval import Retriever
 
     fake = FakeEmbedder()
     r = Retriever(fake, FakeReranker(), Path(__import__("os").environ["FIELDOPS_INDEX_DIR"]))  # type: ignore[arg-type]
@@ -167,8 +167,8 @@ def test_precision_script_scores_with_fakes(env: Path) -> None:
     sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "eval"))
     import precision_at_4
 
+    from packs.fieldops.retrieval import Retriever
     from tests.conftest import FakeEmbedder, FakeReranker
-    from tools.retrieval import Retriever
 
     golden = json.loads((Path(__file__).resolve().parents[2] / "data" / "golden_set.json").read_text())["questions"]
     qs = [q for q in golden if q["category"] == "retrieval"]

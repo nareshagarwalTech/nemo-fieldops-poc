@@ -31,7 +31,7 @@ jobs:
           version: "0.14.0"
       - run: uv sync --frozen --python 3.12
       - run: .venv/bin/ruff check . && .venv/bin/ruff format --check .
-      - run: .venv/bin/mypy core packs app tools demo.py serve.py
+      - run: .venv/bin/mypy core packs app demo.py serve.py
       - run: .venv/bin/pytest -q
       - name: pip-audit (fails on a fixable finding; see docs/SECURITY_SCANS.md for accepted ones)
         run: |
@@ -89,5 +89,5 @@ jobs:
         working-directory: backend
         run: |
           uv sync --frozen --python 3.12
-          .venv/bin/python -m tools.index
+          .venv/bin/python -m packs.fieldops.index
           VIRTUAL_ENV=$PWD/.venv .venv/bin/python ../eval/helix_eval.py --smoke

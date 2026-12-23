@@ -44,7 +44,7 @@ os.environ.setdefault("FIELDOPS_MCP_URL", f"http://127.0.0.1:{TOOL_PORT}/mcp")
 
 from packs.fieldops.config import RunOptions  # noqa: E402
 from packs.fieldops.agent import run_agent  # noqa: E402
-from tools import cmms  # noqa: E402
+from packs.fieldops import cmms  # noqa: E402
 from core.tracing import setup  # noqa: E402
 
 RESULTS = REPO / "eval" / "results"
@@ -328,7 +328,7 @@ async def run_fieldops(task: AgentEvalTask) -> TrialDraft:
 def start_tool_server() -> None:
     import uvicorn
 
-    from tools.server import server
+    from packs.fieldops.tools import server
 
     cfg = uvicorn.Config(server.streamable_http_app(), host="127.0.0.1", port=TOOL_PORT, log_level="warning")
     srv = uvicorn.Server(cfg)

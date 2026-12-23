@@ -10,8 +10,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from core.paths import data_dir
 from core.tracing import span
+from packs.fieldops.paths import data_dir
 
 SIGNALS = ("pressure", "temperature", "vibration", "flow")
 UNITS = {"pressure": "bar", "temperature": "degC", "vibration": "mm/s RMS", "flow": "m3/h"}

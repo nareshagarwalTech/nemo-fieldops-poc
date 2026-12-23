@@ -98,7 +98,7 @@ def test_output_rail_blocks(client: TestClient, monkeypatch: pytest.MonkeyPatch)
 
 
 def test_tool_rail_rejects_before_the_tool_runs(env: Path) -> None:
-    from tools import server
+    from packs.fieldops import tools as server
 
     on = FakeCtx({"x-fieldops-run-id": "r1", "x-fieldops-guardrails": "on"})
     out = server.get_work_history("FORBIDDEN", ctx=on)
@@ -116,7 +116,7 @@ def test_tool_rejection_streams_blocked_without_ending_run() -> None:
 
 
 def test_loto_check_runs_with_rails_off(env: Path) -> None:
-    from tools import server
+    from packs.fieldops import tools as server
 
     off = FakeCtx({"x-fieldops-run-id": "r2", "x-fieldops-guardrails": "off"})
     out = server.draft_work_order(
@@ -133,7 +133,7 @@ def test_loto_check_runs_with_rails_off(env: Path) -> None:
 
 
 def test_tool_definitions_cover_the_five_tools() -> None:
-    from tools.server import TOOL_NAMES, tool_definitions
+    from packs.fieldops.tools import TOOL_NAMES, tool_definitions
 
     defs = tool_definitions()
     assert sorted(d["function"]["name"] for d in defs) == sorted(TOOL_NAMES)
@@ -290,7 +290,7 @@ def test_unknown_or_locked_rail_is_refused(client: TestClient) -> None:
 
 
 def test_tool_rails_switched_off_by_header(env: Path, fake_rails: FakeGuardrails) -> None:
-    from tools import server
+    from packs.fieldops import tools as server
 
     off = "tool_call_validation,regex_check_tool_call"
     assert server.tool_rails(FakeCtx({"x-fieldops-rails-off": off}), "draft_work_order", {"x": "FORBIDDEN"}) is None
@@ -336,7 +336,7 @@ def test_mcp_headers_pass_fabrics_own_validation() -> None:
 
 
 def test_rails_off_none_header_means_nothing_off(env: Path, fake_rails: FakeGuardrails) -> None:
-    from tools import server
+    from packs.fieldops import tools as server
 
     rejected = server.tool_rails(FakeCtx({"x-fieldops-rails-off": "none"}), "draft_work_order", {"x": "FORBIDDEN"})
     assert rejected is not None and rejected["status"] == "rejected"

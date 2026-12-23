@@ -9,11 +9,7 @@ from __future__ import annotations
 
 from typing import Any
 
-import yaml
-
-from core import store
-from core.tracing import redact, set_attributes, span
-from packs.fieldops.rails import CONFIG_DIR, SWITCHABLE
+from core.pack import RailCatalog
 
 JUDGE = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
@@ -88,7 +84,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Lockout/tagout check",
         "checks": "Every drafted work order on an asset that needs isolation must include the lockout step and a "
         "permit, or the draft is refused.",
-        "where": "backend/tools/server.py (loto_check in draft_work_order)",
+        "where": "backend/packs/fieldops/tools.py (loto_check in draft_work_order)",
         "stage": "tool_call",
         "locked_reason": "Plain code inside the drafting tool, not a rail. It runs with guardrails off.",
     },
@@ -98,7 +94,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Only a planner approves",
         "checks": "The model has no approve tool. Approval is a separate API endpoint that accepts the planner role "
         "only, and each decision is logged against the run that drafted it.",
-        "where": "backend/app/main.py (planner_only, /api/work-orders/{id}/approve)",
+        "where": "backend/packs/fieldops/router.py (planner_only, /api/work-orders/{id}/approve)",
         "stage": "approval",
         "locked_reason": "A design rule of the system: there is nothing for the model to switch on.",
     },
@@ -117,7 +113,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Rate limits, size caps, read-only data",
         "checks": "Runs per address and per session are limited, questions have a size cap, and the Data tab only "
         "runs read-only SELECT queries.",
-        "where": "backend/app/main.py (rate_limited) and backend/app/data_explorer.py",
+        "where": "backend/core/serving.py (rate_limited) and backend/packs/fieldops/data_explorer.py",
         "stage": "app",
         "locked_reason": "Protects the shared deployment and its NVIDIA quota.",
     },
@@ -126,53 +122,4 @@ CONTROLS: list[dict[str, Any]] = [
 # Block events name the engine rail (e.g. regex_check_input) or, for tool refusals, the rail the tool reported.
 ALIASES = {"loto": "loto_check"}
 
-
-def _prompts() -> dict[str, str]:
-    data = yaml.safe_load((CONFIG_DIR / "prompts.yml").read_text()) or {}
-    return {p["task"]: p["content"] for p in data.get("prompts", [])}
-
-
-def block_counts() -> tuple[dict[str, int], int]:
-    """How many times each control blocked, across every stored run, and how many runs were read."""
-    counts: dict[str, int] = {}
-    runs = store.for_domain("fieldops")
-    for _, ev in runs.events_like('%"type": "blocked"%'):
-        rail = ALIASES.get(ev.get("rail", ""), ev.get("rail", ""))
-        counts[rail] = counts.get(rail, 0) + 1
-    return counts, runs.count_runs()
-
-
-def recent_blocks(limit: int = 10) -> list[dict[str, Any]]:
-    """The latest blocked runs: what was asked, which rail blocked, and the evidence the rail check recorded."""
-    blocks = store.for_domain("fieldops").events_like('%"decision": "block"%', '%"type": "rail_checked"%', limit=limit)
-    return [
-        {
-            "run_id": run["run_id"],
-            "kind": run["kind"],
-            "question": redact(run["question"] or ""),
-            "started_at": run["started_at"],
-            "stage": ev.get("stage"),
-            "rail": ev.get("rail"),
-            "reason": ev.get("reason"),
-            "evidence": ev.get("evidence") or [],
-        }
-        for run, ev in blocks
-    ]
-
-
-def catalog() -> dict[str, Any]:
-    with span("guardrails.catalog") as s:
-        prompts = _prompts()
-        counts, runs = block_counts()
-        controls = []
-        for c in CONTROLS:
-            item = {**c, "switchable": c["id"] in SWITCHABLE, "blocks": counts.get(c["id"], 0)}
-            task = item.pop("prompt_task", None)
-            if task:
-                item["judge_model"] = JUDGE
-                item["prompt"] = prompts.get(task, "")
-            controls.append(item)
-        set_attributes(s, controls=len(controls), runs=runs)
-        recent = recent_blocks()
-        set_attributes(s, recent_blocks=len(recent))
-        return {"controls": controls, "runs_counted": runs, "recent_blocks": recent}
+CATALOG = RailCatalog(controls=CONTROLS, judge_model=JUDGE, aliases=ALIASES)

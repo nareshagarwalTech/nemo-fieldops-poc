@@ -16,8 +16,9 @@ import time
 from pathlib import Path
 from typing import Any
 
-from core.paths import REPO, cmms_path, data_dir
+from core.paths import REPO
 from core.tracing import span
+from packs.fieldops.paths import cmms_path, data_dir
 
 MAX_ROWS = 1000
 TIME_BUDGET_S = 2.0

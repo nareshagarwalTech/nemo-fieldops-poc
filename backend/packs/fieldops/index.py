@@ -1,4 +1,4 @@
-"""Build the LanceDB index of manual chunks. Run: python -m tools.index (from backend/)."""
+"""Build the LanceDB index of manual chunks. Run: python -m packs.fieldops.index (from backend/)."""
 
 from __future__ import annotations
 
@@ -9,9 +9,9 @@ from pathlib import Path
 import lancedb
 
 from core.nim import Embedder
-from core.paths import data_dir, index_dir
 from core.tracing import span
-from tools.chunking import chunk_all, embedding_text
+from packs.fieldops.chunking import chunk_all, embedding_text
+from packs.fieldops.paths import data_dir, index_dir
 
 TABLE = "manual_chunks"
 
