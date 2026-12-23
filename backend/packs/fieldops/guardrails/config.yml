@@ -66,5 +66,5 @@ rails:
 tracing:
   enabled: true
   # Puts each judge call's prompt and raw reply on its span, so the app can show why a rail decided
-  # (agent/rail_evidence.py). Synthetic data only; the app redacts before showing anything.
+  # (core/rail_evidence.py). Synthetic data only; the app redacts before showing anything.
   enable_content_capture: true

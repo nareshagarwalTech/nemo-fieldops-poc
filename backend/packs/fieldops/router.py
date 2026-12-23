@@ -21,6 +21,7 @@ from sse_starlette import EventSourceResponse
 from core.serving import rate_limited, stream_run
 from core.tracing import current_trace_id, log, set_attributes, span
 from packs.fieldops import audit_extra, cmms, dashboard, data_explorer, telemetry
+from packs.fieldops import health as seed
 from packs.fieldops.agent import run_agent
 from packs.fieldops.config import CHAT_MODEL, RunOptions
 
@@ -92,14 +93,8 @@ def _cmms(fn: Callable[..., Any], *args: Any, **kwargs: Any) -> Any:
 @router.post("/admin/reset-cmms")
 def reset_cmms(r: Role = Depends(planner_only)) -> dict[str, Any]:
     """Planner only: restore the mock CMMS to its seeded state (drafts and approvals are discarded)."""
-    import shutil
-
-    from packs.fieldops.paths import cmms_path, data_dir
-
     with span("api.reset_cmms", role=r):
-        path = cmms_path()
-        shutil.copyfile(data_dir() / "cmms.sqlite", path)
-        count = _cmms(lambda c: c.execute("SELECT COUNT(*) FROM work_orders").fetchone()[0])
+        count = seed.reset_cmms()
         log(logging.WARNING, "cmms reset to seed", work_orders=count)
         return {"status": "reset", "work_orders": count}
 

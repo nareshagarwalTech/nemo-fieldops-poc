@@ -140,3 +140,79 @@ The run failed. Last event of a failed run.
 | `ts` | `number` | Unix time in seconds when the server emitted the event. |
 | `type` | `"error"` |  |
 | `message` | `string` |  |
+
+## `node_started`
+
+One node of an agent graph began (domains whose agent is a graph of roles).
+
+| field | type | notes |
+|---|---|---|
+| `run_id` | `string` | ID of the run; every event of one run shares it. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
+| `ts` | `number` | Unix time in seconds when the server emitted the event. |
+| `type` | `"node_started"` |  |
+| `step_id` | `string` |  |
+| `node` | `string` | Node name in the graph, e.g. planner. |
+| `attempt` | `number` | Above 1 when the graph came back to this node. |
+| `span_id` | `string \| null` |  |
+
+## `node_finished`
+
+A node ended. Its model and tool calls stream as step events between the two.
+
+| field | type | notes |
+|---|---|---|
+| `run_id` | `string` | ID of the run; every event of one run shares it. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
+| `ts` | `number` | Unix time in seconds when the server emitted the event. |
+| `type` | `"node_finished"` |  |
+| `step_id` | `string` |  |
+| `node` | `string` |  |
+| `duration_ms` | `number` |  |
+| `is_error` | `boolean` |  |
+| `output` | `unknown` | What the node added to the shared state. Redacted. |
+| `span_id` | `string \| null` |  |
+
+## `awaiting_approval`
+
+The run saved its state and stopped to wait for a person. Last event of the stream until someone decides.
+
+| field | type | notes |
+|---|---|---|
+| `run_id` | `string` | ID of the run; every event of one run shares it. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
+| `ts` | `number` | Unix time in seconds when the server emitted the event. |
+| `type` | `"awaiting_approval"` |  |
+| `approval_id` | `string` |  |
+| `action` | `string` | What would be done, by type, e.g. expedite_po. |
+| `payload` | `Record<string, unknown>` | The exact action the person approves or rejects. |
+| `roles` | `string[]` | Roles that may decide. |
+
+## `action_applied`
+
+An approved action was sent to the target system by the platform, never by a model.
+
+| field | type | notes |
+|---|---|---|
+| `run_id` | `string` | ID of the run; every event of one run shares it. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
+| `ts` | `number` | Unix time in seconds when the server emitted the event. |
+| `type` | `"action_applied"` |  |
+| `approval_id` | `string` |  |
+| `action_id` | `string` | Idempotency key: the same approval can never apply twice. |
+| `action` | `string` |  |
+| `result` | `Record<string, unknown>` |  |
+
+## `action_confirmed`
+
+The target system was read back after the action.
+
+| field | type | notes |
+|---|---|---|
+| `run_id` | `string` | ID of the run; every event of one run shares it. |
+| `trace_id` | `string \| null` | OpenTelemetry trace ID (32 hex chars) shared by the API, agent and tool spans. |
+| `ts` | `number` | Unix time in seconds when the server emitted the event. |
+| `type` | `"action_confirmed"` |  |
+| `action_id` | `string` |  |
+| `confirmed` | `boolean` |  |
+| `evidence` | `Record<string, unknown>` | What the read-back returned. |

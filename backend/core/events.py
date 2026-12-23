@@ -1,4 +1,4 @@
-"""The FieldOps event schema: the single source for docs/EVENTS.md and frontend/src/types/events.ts.
+"""The event schema every domain streams: the single source for docs/EVENTS.md and frontend/src/types/events.ts.
 
 Run `make events` after changing it. tests/test_events.py checks that the runner's events match these models
 and that the generated files are up to date.
@@ -126,6 +126,57 @@ class Error(_Base):
     message: str
 
 
+class NodeStarted(_Base):
+    """One node of an agent graph began (domains whose agent is a graph of roles)."""
+
+    type: Literal["node_started"]
+    step_id: str
+    node: str = Field(description="Node name in the graph, e.g. planner.")
+    attempt: int = Field(default=1, description="Above 1 when the graph came back to this node.")
+    span_id: str | None = None
+
+
+class NodeFinished(_Base):
+    """A node ended. Its model and tool calls stream as step events between the two."""
+
+    type: Literal["node_finished"]
+    step_id: str
+    node: str
+    duration_ms: int
+    is_error: bool = False
+    output: Any = Field(default=None, description="What the node added to the shared state. Redacted.")
+    span_id: str | None = None
+
+
+class AwaitingApproval(_Base):
+    """The run saved its state and stopped to wait for a person. Last event of the stream until someone decides."""
+
+    type: Literal["awaiting_approval"]
+    approval_id: str
+    action: str = Field(description="What would be done, by type, e.g. expedite_po.")
+    payload: dict[str, Any] = Field(description="The exact action the person approves or rejects.")
+    roles: list[str] = Field(description="Roles that may decide.")
+
+
+class ActionApplied(_Base):
+    """An approved action was sent to the target system by the platform, never by a model."""
+
+    type: Literal["action_applied"]
+    approval_id: str
+    action_id: str = Field(description="Idempotency key: the same approval can never apply twice.")
+    action: str
+    result: dict[str, Any]
+
+
+class ActionConfirmed(_Base):
+    """The target system was read back after the action."""
+
+    type: Literal["action_confirmed"]
+    action_id: str
+    confirmed: bool
+    evidence: dict[str, Any] = Field(description="What the read-back returned.")
+
+
 EVENT_MODELS: list[type[_Base]] = [
     RunStarted,
     StepStarted,
@@ -136,5 +187,10 @@ EVENT_MODELS: list[type[_Base]] = [
     Blocked,
     Heartbeat,
     Error,
+    NodeStarted,
+    NodeFinished,
+    AwaitingApproval,
+    ActionApplied,
+    ActionConfirmed,
 ]
 BY_TYPE = {m.model_fields["type"].annotation.__args__[0]: m for m in EVENT_MODELS}  # type: ignore[union-attr]

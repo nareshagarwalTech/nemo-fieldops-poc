@@ -22,7 +22,7 @@ from pydantic import BaseModel, Field
 from core import access, rails_catalog, store
 from core.pack import Pack
 from core.serving import rate_limited
-from core.tracing import current_trace_id, log, memory, span
+from core.tracing import current_trace_id, log, memory, setup, span
 
 
 class SessionBody(BaseModel):
@@ -36,14 +36,16 @@ class RecheckBody(BaseModel):
     times: int = Field(default=3, ge=1, le=5)
 
 
-def create_app(packs: Sequence[Pack], title: str, version: str) -> FastAPI:
+def create_app(packs: Sequence[Pack], title: str, version: str, service: str = "fieldops-api") -> FastAPI:
     ids = [p.id for p in packs]
     if not packs or len(set(ids)) != len(ids):
         raise ValueError(f"packs must be a non-empty list with unique ids, got {ids}")
+    setup(service)
     app = FastAPI(title=title, version=version)
     # One span per request, not per SSE chunk.
     FastAPIInstrumentor.instrument_app(app, exclude_spans=["send", "receive"])
-    HTTPXClientInstrumentor().instrument()
+    if not HTTPXClientInstrumentor().is_instrumented_by_opentelemetry:
+        HTTPXClientInstrumentor().instrument()
     # Security headers; an access-code token when required. No CORS: one origin.
     app.add_middleware(access.AccessMiddleware, default_role=packs[0].default_role)
     _platform_routes(app, packs)

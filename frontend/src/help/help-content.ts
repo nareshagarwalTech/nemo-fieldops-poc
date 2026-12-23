@@ -77,7 +77,7 @@ export const HELP = {
     title: "Citation check",
     what: "Every cited manual section must have come back from the search in this run.",
     why: "Switch it off to let invented citations through.",
-    behind: "FieldOps code in agent/rails.py.",
+    behind: "FieldOps code in packs/fieldops/rails.py.",
   },
   "switch.rerank": {
     title: "Rerank",

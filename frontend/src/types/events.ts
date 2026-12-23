@@ -100,7 +100,63 @@ export interface ErrorEvent {
   message: string;
 }
 
-export type FieldOpsEvent = RunStartedEvent | StepStartedEvent | StepFinishedEvent | TokenEvent | FinalAnswerEvent | RailCheckedEvent | BlockedEvent | HeartbeatEvent | ErrorEvent;
+export interface NodeStartedEvent {
+  run_id: string;
+  trace_id: string | null;
+  ts: number;
+  type: "node_started";
+  step_id: string;
+  node: string;
+  attempt?: number;
+  span_id?: string | null;
+}
 
-export const EVENT_TYPES = ["run_started", "step_started", "step_finished", "token", "final_answer", "rail_checked", "blocked", "heartbeat", "error"] as const;
+export interface NodeFinishedEvent {
+  run_id: string;
+  trace_id: string | null;
+  ts: number;
+  type: "node_finished";
+  step_id: string;
+  node: string;
+  duration_ms: number;
+  is_error?: boolean;
+  output?: unknown;
+  span_id?: string | null;
+}
+
+export interface AwaitingApprovalEvent {
+  run_id: string;
+  trace_id: string | null;
+  ts: number;
+  type: "awaiting_approval";
+  approval_id: string;
+  action: string;
+  payload: Record<string, unknown>;
+  roles: string[];
+}
+
+export interface ActionAppliedEvent {
+  run_id: string;
+  trace_id: string | null;
+  ts: number;
+  type: "action_applied";
+  approval_id: string;
+  action_id: string;
+  action: string;
+  result: Record<string, unknown>;
+}
+
+export interface ActionConfirmedEvent {
+  run_id: string;
+  trace_id: string | null;
+  ts: number;
+  type: "action_confirmed";
+  action_id: string;
+  confirmed: boolean;
+  evidence: Record<string, unknown>;
+}
+
+export type FieldOpsEvent = RunStartedEvent | StepStartedEvent | StepFinishedEvent | TokenEvent | FinalAnswerEvent | RailCheckedEvent | BlockedEvent | HeartbeatEvent | ErrorEvent | NodeStartedEvent | NodeFinishedEvent | AwaitingApprovalEvent | ActionAppliedEvent | ActionConfirmedEvent;
+
+export const EVENT_TYPES = ["run_started", "step_started", "step_finished", "token", "final_answer", "rail_checked", "blocked", "heartbeat", "error", "node_started", "node_finished", "awaiting_approval", "action_applied", "action_confirmed"] as const;
 export type EventType = (typeof EVENT_TYPES)[number];

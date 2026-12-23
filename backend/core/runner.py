@@ -109,16 +109,17 @@ async def run(question: str, plan: RunPlan, run_id: str | None = None) -> AsyncI
         state = RunState(run_id, question, root, trace.set_span_in_context(root), inject_headers())
         session: AgentSession | None = None
         try:
-            guarded = plan.guardrails and rails is not None
-            if guarded and rails is not None:
+            # A pack may have an evidence check and no engine rails, so the two are asked separately.
+            engine = rails if plan.guardrails else None
+            if engine is not None:
                 for name in sorted(off):
-                    yield _skip_event(run_id, rails, name, "switched off for this run")
+                    yield _skip_event(run_id, engine, name, "switched off for this run")
                 if plan.app_written:
-                    for name in sorted(rails.spec.app_written_skips - off):
-                        yield _skip_event(run_id, rails, name, APP_WRITTEN_REASON)
-                    off = off | rails.spec.app_written_skips
-                if not rails.stage_all_off("input", off):
-                    decision = await rails.check_input(question, off)
+                    for name in sorted(engine.spec.app_written_skips - off):
+                        yield _skip_event(run_id, engine, name, APP_WRITTEN_REASON)
+                    off = off | engine.spec.app_written_skips
+                if not engine.stage_all_off("input", off):
+                    decision = await engine.check_input(question, off)
                     yield _rail_event(run_id, decision, "input_rails")
                     if decision.blocked:
                         yield _blocked(root, run_id, decision, started)
@@ -135,18 +136,16 @@ async def run(question: str, plan: RunPlan, run_id: str | None = None) -> AsyncI
             if paused:
                 return
             result = await session.result()
-            if guarded and rails is not None:
-                decision = Decision("output", "allow")
-                checked = plan.evidence_check(result.text, state)
-                if checked is not None:
-                    label, decision = checked
-                    yield _rail_event(run_id, decision, label)
-                if not decision.blocked and not rails.stage_all_off("output", off):
-                    decision = await rails.check_output(question, result.text, off)
-                    yield _rail_event(run_id, decision, "output_rails")
-                if decision.blocked:
-                    yield _blocked(root, run_id, decision, started)
-                    return
+            decision = Decision("output", "allow")
+            if plan.guardrails and (checked := plan.evidence_check(result.text, state)) is not None:
+                label, decision = checked
+                yield _rail_event(run_id, decision, label)
+            if engine is not None and not decision.blocked and not engine.stage_all_off("output", off):
+                decision = await engine.check_output(question, result.text, off)
+                yield _rail_event(run_id, decision, "output_rails")
+            if decision.blocked:
+                yield _blocked(root, run_id, decision, started)
+                return
             usage = result.usage if isinstance(result.usage, dict) else None
             set_attributes(
                 root,

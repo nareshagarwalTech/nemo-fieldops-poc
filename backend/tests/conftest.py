@@ -79,6 +79,14 @@ def env(dataset: Path, index: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPa
     return db
 
 
+@pytest.fixture(autouse=True)
+def fresh_rate_limit() -> None:
+    """The API's 30-runs-per-10-minutes window is per process; without this, late tests would be refused."""
+    from core import serving
+
+    serving._rate.clear()
+
+
 class FakeGuardrails:
     """Offline stand-in for nemoguardrails.Guardrails.check_async: blocks on marker words, records calls."""
 
