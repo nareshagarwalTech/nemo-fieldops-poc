@@ -7,10 +7,10 @@ from pathlib import Path
 
 import lancedb
 
+from core.nim import Embedder, Reranker
+from core.paths import index_dir
+from core.tracing import span
 from tools.index import TABLE
-from tools.nim import Embedder, Reranker
-from tools.paths import index_dir
-from tools.tracing import span
 
 CANDIDATES, TOP_K = 10, 4
 

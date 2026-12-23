@@ -21,9 +21,9 @@ from mcp.server.fastmcp import Context, FastMCP
 from opentelemetry import context as otel_context
 from pydantic import BaseModel, Field
 
+from core.tracing import extract_context, run_id_var, setup, span
 from tools import cmms, telemetry
 from tools.retrieval import Retriever
-from tools.tracing import extract_context, run_id_var, setup, span
 
 TOOL_NAMES = ("search_manuals", "get_telemetry", "get_work_history", "check_parts", "draft_work_order")
 

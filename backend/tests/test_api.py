@@ -89,7 +89,11 @@ def _status_writers(path: Path) -> list[str]:
 
 
 def test_no_run_code_path_changes_work_order_status() -> None:
-    run_side = [*sorted((BACKEND / "agent").glob("*.py")), *sorted((BACKEND / "tools").glob("*.py"))]
+    run_side = [
+        *sorted((BACKEND / "agent").glob("*.py")),
+        *sorted((BACKEND / "tools").glob("*.py")),
+        *sorted((BACKEND / "core").rglob("*.py")),
+    ]
     offenders = {str(p.relative_to(BACKEND)): _status_writers(p) for p in run_side}
     assert {k: v for k, v in offenders.items() if v} == {}
     # The API's only status writer is _decide, reached from the two planner-only routes.

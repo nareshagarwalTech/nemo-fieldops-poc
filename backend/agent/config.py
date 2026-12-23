@@ -21,7 +21,7 @@ from nemo_fabric import (
     ToolsConfig,
 )
 
-from agent.models import CHAT_MODEL, CHAT_MODEL_FAST, NIM_BASE_URL
+from core.models import CHAT_MODEL, CHAT_MODEL_FAST, NIM_BASE_URL
 
 REPO = Path(__file__).resolve().parents[2]
 ARTIFACTS = REPO / "artifacts"

@@ -29,8 +29,8 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 from agent.config import CHAT_MODEL, RunOptions
 from agent.runner import run_agent
 from app import access, dashboard, data_explorer, guardrails_catalog, store
+from core.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 from tools import cmms, telemetry
-from tools.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 
 setup("fieldops-api")
 Role = Literal["technician", "planner"]
@@ -191,7 +191,7 @@ def reset_cmms(r: Role = Depends(planner_only)) -> dict[str, Any]:
     """Planner only: restore the mock CMMS to its seeded state (drafts and approvals are discarded)."""
     import shutil
 
-    from tools.paths import cmms_path, data_dir
+    from core.paths import cmms_path, data_dir
 
     with span("api.reset_cmms", role=r):
         path = cmms_path()
@@ -212,8 +212,8 @@ def health() -> dict[str, Any]:
         try:
             import lancedb
 
+            from core.paths import index_dir
             from tools.index import TABLE
-            from tools.paths import index_dir
 
             checks["index_chunks"] = lancedb.connect(str(index_dir())).open_table(TABLE).count_rows()
         except Exception as exc:
@@ -228,7 +228,7 @@ def ask(body: AskBody) -> EventSourceResponse:
 
 
 def _alert(alert_id: str) -> dict[str, Any]:
-    from tools.paths import data_dir
+    from core.paths import data_dir
 
     alerts = json.loads((data_dir() / "alerts.json").read_text())
     alert = next((a for a in alerts if a["alert_id"].lower() == alert_id.lower()), None)
@@ -239,7 +239,7 @@ def _alert(alert_id: str) -> dict[str, Any]:
 
 @app.get("/api/alerts")
 def alerts() -> list[dict[str, Any]]:
-    from tools.paths import data_dir
+    from core.paths import data_dir
 
     with span("api.alerts"):
         return list(json.loads((data_dir() / "alerts.json").read_text()))
@@ -448,8 +448,8 @@ def run_trace(run_id: str) -> dict[str, Any]:
 @app.get("/api/chunks/{chunk_id:path}")
 def chunk(chunk_id: str) -> dict[str, Any]:
     """One manual passage by chunk_id, for the citation drawer (read from the synthetic manuals, no index)."""
+    from core.paths import data_dir
     from tools.chunking import chunk_manual
-    from tools.paths import data_dir
 
     with span("api.chunk", chunk_id=chunk_id):
         doc_id = chunk_id.split("#", 1)[0]

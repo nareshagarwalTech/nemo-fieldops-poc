@@ -9,7 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from agent.config import ARTIFACTS
-from tools.tracing import span
+from core.tracing import span
 
 
 def runs_path() -> Path:

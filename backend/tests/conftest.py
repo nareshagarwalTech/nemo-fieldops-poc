@@ -111,7 +111,7 @@ class FakeGuardrails:
     }
 
     def _emit_spans(self, stage: str, messages: list[dict], text: str) -> None:
-        from tools.tracing import tracer as t
+        from core.tracing import tracer as t
 
         user = next((m["content"] for m in messages if m["role"] == "user"), "")
         bot = next((m["content"] for m in messages if m["role"] == "assistant"), None)

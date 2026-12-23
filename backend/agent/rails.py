@@ -24,7 +24,7 @@ from dataclasses import replace as dataclass_replace
 from pathlib import Path
 from typing import Any, Literal
 
-from tools.tracing import set_attributes, span
+from core.tracing import set_attributes, span
 
 CONFIG_DIR = Path(os.environ.get("FIELDOPS_RAILS_CONFIG", Path(__file__).resolve().parents[1] / "guardrails"))
 Stage = Literal["input", "tool_call", "tool_result", "output"]

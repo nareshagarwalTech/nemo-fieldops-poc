@@ -8,10 +8,10 @@ from pathlib import Path
 
 import lancedb
 
+from core.nim import Embedder
+from core.paths import data_dir, index_dir
+from core.tracing import span
 from tools.chunking import chunk_all, embedding_text
-from tools.nim import Embedder
-from tools.paths import data_dir, index_dir
-from tools.tracing import span
 
 TABLE = "manual_chunks"
 

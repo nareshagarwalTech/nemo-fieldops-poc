@@ -14,9 +14,9 @@ from typing import Literal
 
 import httpx
 
-from agent.models import EMBED_MODEL, NIM_BASE_URL, NIM_RETRIEVAL_BASE_URL, RERANK_MODEL
-from tools.paths import cache_dir
-from tools.tracing import span
+from core.models import EMBED_MODEL, NIM_BASE_URL, NIM_RETRIEVAL_BASE_URL, RERANK_MODEL
+from core.paths import cache_dir
+from core.tracing import span
 
 InputType = Literal["query", "passage"]
 

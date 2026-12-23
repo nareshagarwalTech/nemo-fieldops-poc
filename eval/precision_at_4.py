@@ -17,7 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "backend"))
 
-from agent.models import EMBED_MODEL, RERANK_MODEL  # noqa: E402
+from core.models import EMBED_MODEL, RERANK_MODEL  # noqa: E402
 from tools.retrieval import TOP_K, Retriever  # noqa: E402
 
 

@@ -10,8 +10,8 @@ from pathlib import Path
 import httpx
 import pytest
 
+from core.nim import Embedder, NimUnavailableError, Reranker
 from tools import server
-from tools.nim import Embedder, NimUnavailableError, Reranker
 from tools.server import PartLine, ProcedureStep
 
 

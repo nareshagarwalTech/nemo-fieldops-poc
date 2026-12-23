@@ -14,7 +14,7 @@ import yaml
 
 from agent.rails import CONFIG_DIR, SWITCHABLE
 from app import store
-from tools.tracing import redact, set_attributes, span
+from core.tracing import redact, set_attributes, span
 
 JUDGE = "nvidia/nemotron-3.5-lightning-30b-a3b"
 

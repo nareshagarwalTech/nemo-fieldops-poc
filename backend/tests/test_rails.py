@@ -349,7 +349,7 @@ def _mcp_headers(cfg: Any) -> dict[str, str]:
 
 @pytest.fixture()
 def traced() -> None:
-    from tools import tracing
+    from core import tracing
 
     tracing.setup("test")
 

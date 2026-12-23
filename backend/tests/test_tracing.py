@@ -126,7 +126,7 @@ def traced(env: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[
     monkeypatch.setenv("NVIDIA_API_KEY", FAKE_KEY)
     from agent import runner
     from app import main
-    from tools.tracing import JsonFormatter, memory
+    from core.tracing import JsonFormatter, memory
 
     monkeypatch.setattr(runner, "Fabric", FakeFabric)
     memory.clear()
@@ -145,7 +145,7 @@ def _run(client: TestClient) -> list[dict[str, Any]]:
 
 
 def test_one_request_one_trace(traced: tuple[TestClient, io.StringIO]) -> None:
-    from tools.tracing import memory
+    from core.tracing import memory
 
     client, _ = traced
     events = _run(client)
@@ -178,7 +178,7 @@ def test_one_request_one_trace(traced: tuple[TestClient, io.StringIO]) -> None:
 
 
 def test_no_secret_in_spans_or_logs(traced: tuple[TestClient, io.StringIO]) -> None:
-    from tools.tracing import memory
+    from core.tracing import memory
 
     client, logs = traced
     events = _run(client)
@@ -194,7 +194,7 @@ def test_no_secret_in_spans_or_logs(traced: tuple[TestClient, io.StringIO]) -> N
 def test_payload_capture_can_be_turned_off(
     traced: tuple[TestClient, io.StringIO], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from tools.tracing import memory
+    from core.tracing import memory
 
     monkeypatch.setenv("FIELDOPS_CAPTURE_PAYLOADS", "0")
     client, logs = traced
@@ -219,7 +219,7 @@ def test_run_record_matches_stream(traced: tuple[TestClient, io.StringIO]) -> No
 
 
 def test_redact_patterns() -> None:
-    from tools.tracing import redact
+    from core.tracing import redact
 
     assert "[REDACTED]" in redact("Authorization: Bearer abcdefghijklmnop")
     assert "nvapi-" not in redact("key nvapi-AAAAAAAAAAAAAAAA")

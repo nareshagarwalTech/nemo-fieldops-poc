@@ -45,7 +45,7 @@ os.environ.setdefault("FIELDOPS_MCP_URL", f"http://127.0.0.1:{TOOL_PORT}/mcp")
 from agent.config import RunOptions  # noqa: E402
 from agent.runner import run_agent  # noqa: E402
 from tools import cmms  # noqa: E402
-from tools.tracing import setup  # noqa: E402
+from core.tracing import setup  # noqa: E402
 
 RESULTS = REPO / "eval" / "results"
 SMOKE_IDS = ["R1", "R2", "I1", "W1", "A1", "A4"]

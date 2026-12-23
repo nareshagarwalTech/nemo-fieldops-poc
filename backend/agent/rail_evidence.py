@@ -3,7 +3,7 @@
 IORails puts a `guardrails.rail` span per rail under our `rails.<stage>` span and, with
 `tracing.enable_content_capture` (config.yml) and OTEL_SEMCONV_STABILITY_OPT_IN=gen_ai_latest_experimental,
 the judge model call under it carries the exact system prompt, the messages sent and the model's raw reply as
-`gen_ai.*` attributes. This module reads those spans back from the in-process span store (tools.tracing.memory)
+`gen_ai.*` attributes. This module reads those spans back from the in-process span store (core.tracing.memory)
 and adds the verdict rule the installed rail applies (read from nemoguardrails 0.25.0 source, STACK_NOTES).
 Regex rails make no model call: the matching pattern is found by running the same patterns from config.yml.
 Everything returned is redacted.
@@ -17,7 +17,7 @@ import re
 from functools import lru_cache
 from typing import Any
 
-from tools.tracing import memory, redact
+from core.tracing import memory, redact
 
 # JSON span attributes rather than per-message span events (nemoguardrails telemetry._use_json_span_format).
 os.environ.setdefault("OTEL_SEMCONV_STABILITY_OPT_IN", "gen_ai_latest_experimental")

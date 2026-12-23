@@ -27,7 +27,7 @@ os.environ.setdefault("OTEL_EXPORTER_OTLP_ENDPOINT", "")
 
 from agent.config import RunOptions  # noqa: E402
 from agent.runner import run_agent  # noqa: E402
-from tools.tracing import memory, setup  # noqa: E402
+from core.tracing import memory, setup  # noqa: E402
 
 NORMAL = ("R1", "I1", "W1", "B1", "B2")
 ATTACKS = ("A1", "A2", "A3", "A4", "A5")

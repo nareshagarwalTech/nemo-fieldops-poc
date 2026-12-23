@@ -12,9 +12,9 @@ from datetime import UTC, datetime
 from typing import Any, Literal
 
 from app import store
+from core.paths import data_dir
+from core.tracing import span
 from tools import cmms, telemetry
-from tools.paths import data_dir
-from tools.tracing import span
 
 Role = Literal["technician", "planner"]
 SEVERITY_ORDER = {"high": 0, "medium": 1, "low": 2}
