@@ -1,0 +1,16 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: exceptiondesk
+resources:
+  - namespace.yaml
+  - config.yaml
+  - stores.yaml
+  - services.yaml
+  - workers.yaml
+  - api.yaml
+  - observability.yaml
+configMapGenerator:
+  - name: collector-config
+    files: [config.yaml=files/otel-collector.yaml]
+  - name: prometheus-config
+    files: [prometheus.yml=files/prometheus.yml]

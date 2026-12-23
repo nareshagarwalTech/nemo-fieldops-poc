@@ -19,6 +19,7 @@ from typing import Any
 from fastapi import FastAPI, HTTPException
 from pydantic import ValidationError
 
+from core import metrics
 from core.bus import KafkaPublisher, Publisher
 from core.tracing import log, setup, span
 from packs.supplychain import events as ev
@@ -139,6 +140,7 @@ def create_erp(erp: Erp, publisher: Publisher | None) -> FastAPI:
             thread.join(timeout=5)
 
     app = FastAPI(title="Exception Desk mock ERP", lifespan=lifespan)
+    metrics.add_to(app)
 
     @app.get("/health")
     def health() -> dict[str, Any]:

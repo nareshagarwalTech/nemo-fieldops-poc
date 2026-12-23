@@ -26,6 +26,7 @@ import httpx
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 
+from core import metrics
 from core.models import NIM_BASE_URL
 from core.paths import REPO
 from core.tracing import extract_context, setup, span
@@ -74,6 +75,7 @@ def error(status: int, message: str) -> JSONResponse:
 def create(mode: str, recordings: Recordings, speed: float = 1.0, http: httpx.AsyncClient | None = None) -> FastAPI:
     """`speed` 2 waits half the recorded time. Results measured at any speed but 1 must say so."""
     app = FastAPI(title="replay model", docs_url=None, redoc_url=None)
+    metrics.add_to(app)
     app.state.counts = counts = {"answered": 0, "unrecorded": 0}
     upstream = http or httpx.AsyncClient(timeout=120)
 

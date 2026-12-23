@@ -1,0 +1,59 @@
+# The Scale screen lists worker pods and deletes one. This account can do that in this namespace and nothing else; the
+# code also refuses a pod without the worker label.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: worker-killer
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: worker-killer
+rules:
+  - {apiGroups: [""], resources: [pods], verbs: [list, delete]}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: worker-killer
+subjects: [{kind: ServiceAccount, name: worker-killer}]
+roleRef: {apiGroup: rbac.authorization.k8s.io, kind: Role, name: worker-killer}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: api
+spec:
+  selector: {app: api}
+  ports: [{port: 8080}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: api
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: api}}
+  template:
+    metadata:
+      labels: {app: api}
+      annotations: {prometheus.io/port: "8080"}
+    spec:
+      serviceAccountName: worker-killer
+      containers:
+        - name: api
+          image: exceptiondesk:local
+          imagePullPolicy: Never
+          command: [python, serve.py]
+          envFrom: [{configMapRef: {name: desk}}]
+          env:
+            - {name: DESK_SCALE, value: local}
+            - name: PGPASSWORD
+              valueFrom: {secretKeyRef: {name: desk, key: postgres-password}}
+            - name: FIELDOPS_SESSION_KEY
+              valueFrom: {secretKeyRef: {name: desk, key: session-key}}
+            - {name: STORE_URL_SUPPLYCHAIN, value: "postgresql://desk:$(PGPASSWORD)@postgres:5432/desk"}
+            - {name: DESK_CHECKPOINT_URL, value: "postgresql://desk:$(PGPASSWORD)@postgres:5432/desk"}
+          ports: [{containerPort: 8080}]
+          readinessProbe: {httpGet: {path: /api/health, port: 8080}, periodSeconds: 5}
+          resources: {requests: {cpu: 100m, memory: 500Mi}, limits: {memory: 1200Mi}}

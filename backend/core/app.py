@@ -19,7 +19,7 @@ from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from pydantic import BaseModel, Field
 
-from core import access, rails_catalog, store
+from core import access, metrics, rails_catalog, store
 from core.pack import Pack
 from core.serving import rate_limited
 from core.tracing import current_trace_id, log, memory, setup, span
@@ -54,6 +54,7 @@ def create_app(packs: Sequence[Pack], title: str, version: str, service: str = "
         app.include_router(_pack_routes(pack), prefix=prefix)
         if pack.router is not None:
             app.include_router(pack.router(), prefix=prefix)
+    metrics.add_to(app)
     _static_ui(app)
     return app
 

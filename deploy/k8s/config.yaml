@@ -1,0 +1,20 @@
+# Settings every Python service reads. The secret "desk" (made by `make k8s-up`, never stored in a file) holds the
+# database password and the key that signs run tokens. There is no NVIDIA key here: the model is the replay model.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: desk
+data:
+  DESK_KAFKA: redpanda:9092
+  DESK_ERP_URL: http://erp:8790
+  DESK_MCP_URL: http://tools:8767/mcp
+  DESK_MCP_HOST: 0.0.0.0
+  DESK_MIRROR: /app/desk/mirror.duckdb
+  CORE_ENDPOINTS: replay=http://replay-model:8791/v1
+  CORE_ENDPOINT_KEY_REPLAY: unused
+  WORKER_ENDPOINT: replay
+  METRICS: "on"
+  OTEL_EXPORTER_OTLP_ENDPOINT: http://collector:4318
+  # Every step makes a span, but only one trace in ten is kept: at 100x the trace store would be the first to fall over.
+  OTEL_TRACES_SAMPLER: parentbased_traceidratio
+  OTEL_TRACES_SAMPLER_ARG: "0.1"

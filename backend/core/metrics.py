@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from collections.abc import Awaitable, Callable
 
@@ -13,8 +14,17 @@ SECONDS = Histogram("http_request_seconds", "Time to answer an HTTP request", ["
 EVENTS = Counter("events_total", "Messages a service has read from the event log", ["service", "result"])
 
 
+def page() -> Response:
+    return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+
+
 def add_to(app: FastAPI) -> None:
-    """Count requests and serve them at /metrics. Only numbers and route names, never a path with an ID in it."""
+    """Count requests and serve them at /metrics. Only numbers and route names, never a path with an ID in it.
+
+    Off unless METRICS=on: a public deployment has nobody to scrape it and should not show its traffic to visitors.
+    """
+    if os.environ.get("METRICS") != "on":
+        return
 
     @app.middleware("http")
     async def count(request: Request, call_next: Callable[[Request], Awaitable[Response]]) -> Response:
@@ -27,7 +37,7 @@ def add_to(app: FastAPI) -> None:
 
     @app.get("/metrics", include_in_schema=False)
     def metrics() -> Response:
-        return Response(generate_latest(), media_type=CONTENT_TYPE_LATEST)
+        return page()
 
 
 def serve(port: int) -> None:

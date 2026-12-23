@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay desk-tools desk-eval desk-eval-smoke desk-eval-smoke-broken desk-demo-runs lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay desk-tools desk-eval desk-eval-smoke desk-eval-smoke-broken desk-demo-runs k8s-up k8s-image k8s-open k8s-status k8s-down lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -136,6 +136,33 @@ desk-demo-runs:  ## Exception Desk: record the replay runs (needs make desk-tool
 	$(PY) scripts/record_desk_runs.py
 
 BUNDLE := cd infra/databricks && databricks bundle
+# Scale runtime: a Kubernetes cluster in a small VM of its own, so nothing else on this Mac is touched.
+VM := desk-k8s
+K8S := kubectl --context colima-$(VM)
+KEDA := 2.21.2
+k8s-image:  ## Exception Desk: build the image inside the cluster's VM
+	docker --context colima-$(VM) build -t exceptiondesk:local .
+
+k8s-up:  ## Exception Desk: start the local cluster with every service (the first time takes several minutes)
+	colima status -p $(VM) 2>/dev/null || colima start -p $(VM) --activate=false --kubernetes --cpu 6 --memory 9 --disk 40
+	$(MAKE) k8s-image
+	$(K8S) apply --server-side -f https://github.com/kedacore/keda/releases/download/v$(KEDA)/keda-$(KEDA).yaml
+	$(K8S) -n keda rollout status deploy --timeout=300s
+	$(K8S) apply -f deploy/k8s/namespace.yaml
+	@$(K8S) -n exceptiondesk get secret desk >/dev/null 2>&1 || $(PY) scripts/k8s_secret.py | $(K8S) create -f -
+	$(K8S) apply -k deploy/k8s
+	$(K8S) -n exceptiondesk rollout status deploy,statefulset --timeout=600s
+
+k8s-open:  ## Exception Desk: the cluster's app on http://127.0.0.1:8090 (stop with Ctrl-C)
+	$(K8S) -n exceptiondesk port-forward svc/api 8090:8080
+
+k8s-status:  ## Exception Desk: pods, scaling and memory of the local cluster
+	$(K8S) -n exceptiondesk get pods,hpa,scaledobject
+	$(K8S) -n exceptiondesk top pods || true
+
+k8s-down:  ## Exception Desk: delete the cluster and its VM, after asking (it holds only made-up data)
+	colima delete -p $(VM)
+
 PROFILE ?= exceptiondesk
 lake-sql:  ## Databricks: regenerate the pipeline SQL from the shared model
 	cd $(BACKEND) && .venv/bin/python -m packs.supplychain.lake.model > ../infra/databricks/pipeline.sql
