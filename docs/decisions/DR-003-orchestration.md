@@ -51,7 +51,18 @@ Measured 2026-12-23, 3 runs of each variant. Source: `eval/results/lab/orchestra
 Both Fabric failures are the same case, DESK-24. It ran out of the five minutes that every version gets, and the third try
 passed. The loop's one failure handed a case to a person without need. No version put a wrong action in front of a person.
 
-LOAD
+**The same eight cases under load, with recorded model answers**
+
+| Approach | 6 a minute, median | 95% within | 60 a minute, median | 95% within | Workers at 60 |
+|---|---|---|---|---|---|
+| LangGraph graph | 43.0 s | 49.0 s | 78.7 s | 123.0 s | 8 |
+| plain Python loop | 46.9 s | 53.3 s | 81.0 s | 117.5 s | 8 |
+| Fabric with Deep Agents | 130.1 s | 237.4 s | not run | not run | |
+
+Source: `eval/results/scale/compare_*.json`, copied by hand and checked by a test. The graph and the loop behave the same under
+load, so saving every step costs nothing we can see. Fabric starts a process of about 180 MB for each case. Eight cases at once
+stopped a worker at its normal limit of 900 MB, so its workers got 1,600 MB. We did not run it at 60 a minute, because eight such
+workers do not fit in the 9 GB machine.
 
 ## Decision
 

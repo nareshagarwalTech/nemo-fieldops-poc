@@ -124,6 +124,19 @@ A plain program that knows the playbooks solves all 60 seeded cases from the sam
 (`backend/tests/test_desk_lake.py`). The seeded cases follow written rules, so the agents add no accuracy here. What they
 add is reading the contracts and notes, explaining the case with evidence, and handling wording no rule was written for.
 
+## What the comparisons found
+
+| Question | Result | Decision |
+|---|---|---|
+| [Which model?](docs/decisions/DR-001-models.md) | Small model for triage and large for the rest: 24 of 24. Large alone 23, small alone 16. | Keep the mix |
+| [What do guardrails buy?](docs/decisions/DR-002-guardrails.md) | A prompt stopped 74 of 75 attacks. NeMo Guardrails with an untuned topic judge stopped 75, and also 22 of 75 good requests. | Code checks first, AI judges only for open text |
+| [Which orchestration?](docs/decisions/DR-003-orchestration.md) | Graph 24, plain loop 23, Fabric 22 of 24. After a crash only the graph carried on. | LangGraph |
+| Which model server? | Not run. Prepared in `docs/GPU_SESSION.md`. | Open |
+
+On the local cluster, with recorded model answers, up to 8 workers kept up with 60 cases a minute and fell behind at 80. Killing
+three workers in the middle of 24 cases lost none, and every approved action reached the ERP once. The free model key would be
+full much earlier, at about 145 cases an hour ([capacity](docs/CAPACITY.md)).
+
 ## FieldOps evaluation results
 
 <!-- scorecard:start -->
@@ -196,5 +209,6 @@ Teardown: `terraform -chdir=infra plan -destroy`, then `destroy`. Details: `docs
 - `docs/EVENTS.md`: the event stream schema. `docs/RUNBOOK.md`: deploy, roll back, rotate, scale, destroy.
 - `docs/DEMO_RUNBOOK.md`: the ten-minute, five-scene FieldOps demo. `docs/DEMO_ARCHITECT.md` and `docs/DEMO_RUNTIME.md`:
   ten minutes each on Exception Desk, for an architect and for a runtime engineer.
+- `docs/DEPLOYMENT.md`: where each part is shown, and why.
 - `docs/decisions/`: what the bake-offs found, and how to choose a model. `docs/CAPACITY.md`: how much for how many cases.
 - `docs/explain/`: each stage explained. `docs/INTERVIEW_QA.md`: likely questions, with the gaps first.

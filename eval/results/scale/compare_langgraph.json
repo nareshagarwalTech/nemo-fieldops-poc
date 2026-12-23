@@ -1,0 +1,5187 @@
+{
+ "title": "1x, 10x, 100x",
+ "question": "What happens when the load grows a hundred times?",
+ "answer": "At 6 cases a minute the median was 43.0 s and 95% were within 49.0 s, with up to 1 workers. At 60 cases a minute the median was 78.7 s and 95% were within 123.0 s, with up to 8 workers.",
+ "run_at": "2026-12-23T15:15:52Z",
+ "setup": "Local Kubernetes in a virtual machine with 6 processors and 9 GB on one Mac. 1 to 8 workers with 8 slots each, scaled by KEDA on queue length. Copies of 8 seeded cases. The model answers are recorded ones at 1x their recorded pace, so NVIDIA's service is not measured. Team version: langgraph.",
+ "marks": [
+  {
+   "t": 0.0,
+   "label": "1x"
+  },
+  {
+   "t": 121.0,
+   "label": "1x sent"
+  },
+  {
+   "t": 154.5,
+   "label": "10x"
+  },
+  {
+   "t": 335.7,
+   "label": "10x sent"
+  }
+ ],
+ "samples": [
+  {
+   "at": 1798038475.59,
+   "lag": 1,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 1,
+   "p50_seconds": 311.1,
+   "p95_seconds": 311.1,
+   "tokens_per_minute": 42228,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 311.1,
+     "p95_seconds": 311.1,
+     "tokens_per_minute": 42228,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038477.63,
+   "lag": 1,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038479.67,
+   "lag": 1,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038481.71,
+   "lag": 1,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038483.75,
+   "lag": 1,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038485.78,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038487.82,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038489.85,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038491.88,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038493.91,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038495.94,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038497.97,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038500.01,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038502.04,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038504.07,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038506.16,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038508.2,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038510.25,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038512.3,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038514.33,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038516.37,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038518.4,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038520.43,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038522.46,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038524.48,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.6,
+   "p95_seconds": 34.6,
+   "tokens_per_minute": 45793,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.6,
+     "p95_seconds": 34.6,
+     "tokens_per_minute": 45793,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038526.52,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 2,
+   "per_minute": 2,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 87044,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 87044,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038528.56,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 2,
+   "per_minute": 2,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 87044,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 87044,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038530.61,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 2,
+   "per_minute": 2,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 87044,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 87044,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038532.67,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 2,
+   "per_minute": 2,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 87044,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 87044,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038534.72,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 2,
+   "per_minute": 2,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 87044,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 87044,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038536.76,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 2,
+   "per_minute": 2,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 87044,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 87044,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038538.79,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 3,
+   "per_minute": 3,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 123618,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 3,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 123618,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038540.83,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 3,
+   "per_minute": 3,
+   "p50_seconds": 34.6,
+   "p95_seconds": 40.6,
+   "tokens_per_minute": 123618,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 3,
+     "p50_seconds": 34.6,
+     "p95_seconds": 40.6,
+     "tokens_per_minute": 123618,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038542.87,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 4,
+   "per_minute": 4,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 154050,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 154050,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038544.91,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 4,
+   "per_minute": 4,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 154050,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 154050,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038546.94,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 4,
+   "per_minute": 4,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 154050,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 154050,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038548.99,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038551.04,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038553.08,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038555.16,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038557.21,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038559.26,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038561.29,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038563.33,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038565.39,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038567.44,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 208642,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 208642,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038569.48,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 4,
+   "p50_seconds": 43.4,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 162849,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 43.4,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 162849,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038571.51,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 5,
+   "per_minute": 4,
+   "p50_seconds": 43.4,
+   "p95_seconds": 47.5,
+   "tokens_per_minute": 162849,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 43.4,
+     "p95_seconds": 47.5,
+     "tokens_per_minute": 162849,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038573.53,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 6,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 239167,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 239167,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038575.59,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 6,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 239167,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 239167,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038577.63,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 6,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 239167,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 239167,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038579.66,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 6,
+   "p50_seconds": 40.6,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 281997,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 40.6,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 281997,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038581.71,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 6,
+   "p50_seconds": 40.6,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 281997,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 40.6,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 281997,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038583.75,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 6,
+   "p50_seconds": 40.6,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 281997,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 40.6,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 281997,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038585.79,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 240746,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 240746,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038587.84,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 240746,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 240746,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038589.88,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 240746,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 240746,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038591.91,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 8,
+   "per_minute": 6,
+   "p50_seconds": 37.1,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 286539,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 37.1,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 286539,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038593.94,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 8,
+   "per_minute": 6,
+   "p50_seconds": 37.1,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 286539,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 37.1,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 286539,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038595.97,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 8,
+   "per_minute": 6,
+   "p50_seconds": 37.1,
+   "p95_seconds": 49.0,
+   "tokens_per_minute": 286539,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 37.1,
+     "p95_seconds": 49.0,
+     "tokens_per_minute": 286539,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038597.99,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 9,
+   "per_minute": 6,
+   "p50_seconds": 43.4,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 366032,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 43.4,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 366032,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038600.04,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 9,
+   "per_minute": 6,
+   "p50_seconds": 43.4,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 366032,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 43.4,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 366032,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038602.07,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 9,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 335600,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 335600,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038604.1,
+   "lag": 3,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 9,
+   "per_minute": 5,
+   "p50_seconds": 43.4,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 335600,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.4,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 335600,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038606.14,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 6,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 376851,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 376851,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038608.18,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 322259,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 322259,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038610.21,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 322259,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 322259,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038612.23,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 322259,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 322259,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038614.26,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 322259,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 322259,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038616.29,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 322259,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 322259,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038618.33,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 322259,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 322259,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038620.36,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 322259,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 322259,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038622.39,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 11,
+   "per_minute": 6,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 352691,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 352691,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038624.43,
+   "lag": 1,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 11,
+   "per_minute": 6,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 352691,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 352691,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038626.49,
+   "lag": 1,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 11,
+   "per_minute": 6,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 352691,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 352691,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038628.53,
+   "lag": 0,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 7,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 407283,
+   "running": 0,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 407283,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798038630.57,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 7,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 407283,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 407283,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038632.61,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 7,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 407283,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 407283,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038634.65,
+   "lag": 6,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 6,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 330965,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 330965,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038636.69,
+   "lag": 8,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 6,
+   "p50_seconds": 41.5,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 330965,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 41.5,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 330965,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038638.72,
+   "lag": 10,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 5,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 288135,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 288135,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038640.76,
+   "lag": 12,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 5,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 288135,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 288135,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038642.86,
+   "lag": 14,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 5,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 288135,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 288135,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038644.9,
+   "lag": 16,
+   "workers": 2,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 5,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 288135,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 288135,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038646.93,
+   "lag": 19,
+   "workers": 2,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 5,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 288135,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 288135,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038648.96,
+   "lag": 21,
+   "workers": 2,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 5,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 288135,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 288135,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038651.01,
+   "lag": 23,
+   "workers": 2,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 5,
+   "p50_seconds": 43.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 288135,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 43.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 288135,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038653.03,
+   "lag": 25,
+   "workers": 2,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 4,
+   "p50_seconds": 48.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 242342,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 48.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 242342,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038655.07,
+   "lag": 27,
+   "workers": 2,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 4,
+   "p50_seconds": 48.0,
+   "p95_seconds": 62.3,
+   "tokens_per_minute": 242342,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 48.0,
+     "p95_seconds": 62.3,
+     "tokens_per_minute": 242342,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038657.13,
+   "lag": 29,
+   "workers": 2,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 13,
+   "per_minute": 4,
+   "p50_seconds": 43.0,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 162849,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 43.0,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 162849,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038659.18,
+   "lag": 31,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 13,
+   "per_minute": 4,
+   "p50_seconds": 43.0,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 162849,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 43.0,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 162849,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038661.23,
+   "lag": 33,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 13,
+   "per_minute": 4,
+   "p50_seconds": 43.0,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 162849,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 43.0,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 162849,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038663.28,
+   "lag": 35,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 14,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 208642,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 208642,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038665.33,
+   "lag": 37,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 14,
+   "per_minute": 5,
+   "p50_seconds": 41.5,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 208642,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 41.5,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 208642,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038667.47,
+   "lag": 39,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 14,
+   "per_minute": 4,
+   "p50_seconds": 43.0,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 167391,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 43.0,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 167391,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038669.56,
+   "lag": 40,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 14,
+   "per_minute": 4,
+   "p50_seconds": 43.0,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 167391,
+   "running": 18,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 43.0,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 167391,
+     "running": 18
+    }
+   }
+  },
+  {
+   "at": 1798038671.59,
+   "lag": 42,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 15,
+   "per_minute": 5,
+   "p50_seconds": 40.6,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 208642,
+   "running": 18,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 40.6,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 208642,
+     "running": 18
+    }
+   }
+  },
+  {
+   "at": 1798038673.69,
+   "lag": 44,
+   "workers": 4,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 16,
+   "per_minute": 6,
+   "p50_seconds": 33.8,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 245216,
+   "running": 17,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 33.8,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 245216,
+     "running": 17
+    }
+   }
+  },
+  {
+   "at": 1798038675.81,
+   "lag": 44,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 17,
+   "per_minute": 7,
+   "p50_seconds": 40.6,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 299808,
+   "running": 18,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 40.6,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 299808,
+     "running": 18
+    }
+   }
+  },
+  {
+   "at": 1798038677.88,
+   "lag": 46,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 18,
+   "per_minute": 8,
+   "p50_seconds": 42.7,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 330240,
+   "running": 18,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 42.7,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 330240,
+     "running": 18
+    }
+   }
+  },
+  {
+   "at": 1798038679.92,
+   "lag": 48,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 18,
+   "per_minute": 8,
+   "p50_seconds": 42.7,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 330240,
+   "running": 18,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 42.7,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 330240,
+     "running": 18
+    }
+   }
+  },
+  {
+   "at": 1798038681.96,
+   "lag": 51,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 18,
+   "per_minute": 8,
+   "p50_seconds": 42.7,
+   "p95_seconds": 48.0,
+   "tokens_per_minute": 330240,
+   "running": 18,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 42.7,
+     "p95_seconds": 48.0,
+     "tokens_per_minute": 330240,
+     "running": 18
+    }
+   }
+  },
+  {
+   "at": 1798038684.0,
+   "lag": 50,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 19,
+   "per_minute": 8,
+   "p50_seconds": 42.7,
+   "p95_seconds": 47.6,
+   "tokens_per_minute": 342638,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 42.7,
+     "p95_seconds": 47.6,
+     "tokens_per_minute": 342638,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038686.07,
+   "lag": 52,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 19,
+   "per_minute": 8,
+   "p50_seconds": 42.7,
+   "p95_seconds": 47.6,
+   "tokens_per_minute": 342638,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 42.7,
+     "p95_seconds": 47.6,
+     "tokens_per_minute": 342638,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038688.11,
+   "lag": 54,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 20,
+   "per_minute": 8,
+   "p50_seconds": 42.7,
+   "p95_seconds": 47.6,
+   "tokens_per_minute": 324620,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 42.7,
+     "p95_seconds": 47.6,
+     "tokens_per_minute": 324620,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038690.15,
+   "lag": 56,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 20,
+   "per_minute": 8,
+   "p50_seconds": 42.7,
+   "p95_seconds": 47.6,
+   "tokens_per_minute": 324620,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 42.7,
+     "p95_seconds": 47.6,
+     "tokens_per_minute": 324620,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038692.18,
+   "lag": 57,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 21,
+   "per_minute": 9,
+   "p50_seconds": 42.7,
+   "p95_seconds": 53.2,
+   "tokens_per_minute": 365871,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 9,
+     "p50_seconds": 42.7,
+     "p95_seconds": 53.2,
+     "tokens_per_minute": 365871,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038694.22,
+   "lag": 59,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 10,
+   "p50_seconds": 42.7,
+   "p95_seconds": 58.5,
+   "tokens_per_minute": 442189,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 42.7,
+     "p95_seconds": 58.5,
+     "tokens_per_minute": 442189,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038696.27,
+   "lag": 60,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 24,
+   "per_minute": 12,
+   "p50_seconds": 46.7,
+   "p95_seconds": 54.6,
+   "tokens_per_minute": 527213,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 46.7,
+     "p95_seconds": 54.6,
+     "tokens_per_minute": 527213,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038698.33,
+   "lag": 61,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 25,
+   "per_minute": 13,
+   "p50_seconds": 46.7,
+   "p95_seconds": 57.6,
+   "tokens_per_minute": 557645,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 46.7,
+     "p95_seconds": 57.6,
+     "tokens_per_minute": 557645,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038700.36,
+   "lag": 63,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 25,
+   "per_minute": 13,
+   "p50_seconds": 46.7,
+   "p95_seconds": 57.6,
+   "tokens_per_minute": 557645,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 46.7,
+     "p95_seconds": 57.6,
+     "tokens_per_minute": 557645,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038702.38,
+   "lag": 64,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 26,
+   "per_minute": 14,
+   "p50_seconds": 45.8,
+   "p95_seconds": 57.6,
+   "tokens_per_minute": 600475,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 14,
+     "p50_seconds": 45.8,
+     "p95_seconds": 57.6,
+     "tokens_per_minute": 600475,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038704.5,
+   "lag": 65,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 27,
+   "per_minute": 15,
+   "p50_seconds": 46.7,
+   "p95_seconds": 58.5,
+   "tokens_per_minute": 646268,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 15,
+     "p50_seconds": 46.7,
+     "p95_seconds": 58.5,
+     "tokens_per_minute": 646268,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038706.7,
+   "lag": 65,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 30,
+   "per_minute": 18,
+   "p50_seconds": 45.8,
+   "p95_seconds": 58.5,
+   "tokens_per_minute": 755990,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 18,
+     "p50_seconds": 45.8,
+     "p95_seconds": 58.5,
+     "tokens_per_minute": 755990,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038708.81,
+   "lag": 64,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 31,
+   "per_minute": 19,
+   "p50_seconds": 45.8,
+   "p95_seconds": 58.5,
+   "tokens_per_minute": 792564,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 19,
+     "p50_seconds": 45.8,
+     "p95_seconds": 58.5,
+     "tokens_per_minute": 792564,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038710.85,
+   "lag": 66,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 31,
+   "per_minute": 19,
+   "p50_seconds": 45.8,
+   "p95_seconds": 58.5,
+   "tokens_per_minute": 792564,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 19,
+     "p50_seconds": 45.8,
+     "p95_seconds": 58.5,
+     "tokens_per_minute": 792564,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038712.9,
+   "lag": 68,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 32,
+   "per_minute": 20,
+   "p50_seconds": 46.7,
+   "p95_seconds": 58.5,
+   "tokens_per_minute": 847156,
+   "running": 30,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 20,
+     "p50_seconds": 46.7,
+     "p95_seconds": 58.5,
+     "tokens_per_minute": 847156,
+     "running": 30
+    }
+   }
+  },
+  {
+   "at": 1798038715.03,
+   "lag": 68,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 33,
+   "per_minute": 21,
+   "p50_seconds": 46.7,
+   "p95_seconds": 66.8,
+   "tokens_per_minute": 892949,
+   "running": 38,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 21,
+     "p50_seconds": 46.7,
+     "p95_seconds": 66.8,
+     "tokens_per_minute": 892949,
+     "running": 38
+    }
+   }
+  },
+  {
+   "at": 1798038717.07,
+   "lag": 70,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 33,
+   "per_minute": 20,
+   "p50_seconds": 47.6,
+   "p95_seconds": 66.8,
+   "tokens_per_minute": 856375,
+   "running": 40,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 20,
+     "p50_seconds": 47.6,
+     "p95_seconds": 66.8,
+     "tokens_per_minute": 856375,
+     "running": 40
+    }
+   }
+  },
+  {
+   "at": 1798038719.12,
+   "lag": 72,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 37,
+   "per_minute": 24,
+   "p50_seconds": 48.7,
+   "p95_seconds": 72.6,
+   "tokens_per_minute": 1025480,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 24,
+     "p50_seconds": 48.7,
+     "p95_seconds": 72.6,
+     "tokens_per_minute": 1025480,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038721.17,
+   "lag": 74,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 37,
+   "per_minute": 24,
+   "p50_seconds": 48.7,
+   "p95_seconds": 72.6,
+   "tokens_per_minute": 1025480,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 24,
+     "p50_seconds": 48.7,
+     "p95_seconds": 72.6,
+     "tokens_per_minute": 1025480,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038723.21,
+   "lag": 76,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 38,
+   "per_minute": 24,
+   "p50_seconds": 49.4,
+   "p95_seconds": 73.8,
+   "tokens_per_minute": 1095754,
+   "running": 41,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 24,
+     "p50_seconds": 49.4,
+     "p95_seconds": 73.8,
+     "tokens_per_minute": 1095754,
+     "running": 41
+    }
+   }
+  },
+  {
+   "at": 1798038725.3,
+   "lag": 78,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 41,
+   "per_minute": 27,
+   "p50_seconds": 53.2,
+   "p95_seconds": 73.8,
+   "tokens_per_minute": 1259116,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 27,
+     "p50_seconds": 53.2,
+     "p95_seconds": 73.8,
+     "tokens_per_minute": 1259116,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038727.34,
+   "lag": 80,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 42,
+   "per_minute": 28,
+   "p50_seconds": 54.6,
+   "p95_seconds": 73.8,
+   "tokens_per_minute": 1300367,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 28,
+     "p50_seconds": 54.6,
+     "p95_seconds": 73.8,
+     "tokens_per_minute": 1300367,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038729.39,
+   "lag": 82,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 43,
+   "per_minute": 29,
+   "p50_seconds": 54.6,
+   "p95_seconds": 73.8,
+   "tokens_per_minute": 1343197,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 29,
+     "p50_seconds": 54.6,
+     "p95_seconds": 73.8,
+     "tokens_per_minute": 1343197,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038731.45,
+   "lag": 83,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 43,
+   "per_minute": 28,
+   "p50_seconds": 56.1,
+   "p95_seconds": 73.8,
+   "tokens_per_minute": 1301946,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 28,
+     "p50_seconds": 56.1,
+     "p95_seconds": 73.8,
+     "tokens_per_minute": 1301946,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038733.56,
+   "lag": 84,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 44,
+   "per_minute": 28,
+   "p50_seconds": 57.6,
+   "p95_seconds": 78.7,
+   "tokens_per_minute": 1306623,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 28,
+     "p50_seconds": 57.6,
+     "p95_seconds": 78.7,
+     "tokens_per_minute": 1306623,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038735.61,
+   "lag": 86,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 45,
+   "per_minute": 28,
+   "p50_seconds": 58.5,
+   "p95_seconds": 78.7,
+   "tokens_per_minute": 1306623,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 28,
+     "p50_seconds": 58.5,
+     "p95_seconds": 78.7,
+     "tokens_per_minute": 1306623,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038737.67,
+   "lag": 83,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 48,
+   "per_minute": 30,
+   "p50_seconds": 61.4,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1514369,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 30,
+     "p50_seconds": 61.4,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1514369,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038739.73,
+   "lag": 83,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 49,
+   "per_minute": 31,
+   "p50_seconds": 62.4,
+   "p95_seconds": 88.2,
+   "tokens_per_minute": 1557199,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 31,
+     "p50_seconds": 62.4,
+     "p95_seconds": 88.2,
+     "tokens_per_minute": 1557199,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038741.77,
+   "lag": 85,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 49,
+   "per_minute": 31,
+   "p50_seconds": 62.4,
+   "p95_seconds": 88.2,
+   "tokens_per_minute": 1557199,
+   "running": 42,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 31,
+     "p50_seconds": 62.4,
+     "p95_seconds": 88.2,
+     "tokens_per_minute": 1557199,
+     "running": 42
+    }
+   }
+  },
+  {
+   "at": 1798038743.82,
+   "lag": 87,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 51,
+   "per_minute": 32,
+   "p50_seconds": 63.1,
+   "p95_seconds": 88.2,
+   "tokens_per_minute": 1611791,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 32,
+     "p50_seconds": 63.1,
+     "p95_seconds": 88.2,
+     "tokens_per_minute": 1611791,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038745.87,
+   "lag": 84,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 54,
+   "per_minute": 35,
+   "p50_seconds": 63.1,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1816481,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 35,
+     "p50_seconds": 63.1,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1816481,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038747.91,
+   "lag": 82,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 55,
+   "per_minute": 35,
+   "p50_seconds": 66.8,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1822737,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 35,
+     "p50_seconds": 66.8,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1822737,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038749.96,
+   "lag": 83,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 55,
+   "per_minute": 35,
+   "p50_seconds": 66.8,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1822737,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 35,
+     "p50_seconds": 66.8,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1822737,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038752.0,
+   "lag": 85,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 56,
+   "per_minute": 35,
+   "p50_seconds": 68.4,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1836078,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 35,
+     "p50_seconds": 68.4,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1836078,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038754.1,
+   "lag": 87,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 57,
+   "per_minute": 35,
+   "p50_seconds": 68.6,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1836078,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 35,
+     "p50_seconds": 68.6,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1836078,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038756.2,
+   "lag": 87,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 59,
+   "per_minute": 35,
+   "p50_seconds": 68.7,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1822737,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 35,
+     "p50_seconds": 68.7,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1822737,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038758.27,
+   "lag": 89,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 59,
+   "per_minute": 34,
+   "p50_seconds": 68.7,
+   "p95_seconds": 92.9,
+   "tokens_per_minute": 1792305,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 34,
+     "p50_seconds": 68.7,
+     "p95_seconds": 92.9,
+     "tokens_per_minute": 1792305,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038760.31,
+   "lag": 87,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 65,
+   "per_minute": 40,
+   "p50_seconds": 70.1,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2156758,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 40,
+     "p50_seconds": 70.1,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2156758,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038762.34,
+   "lag": 89,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 68,
+   "per_minute": 42,
+   "p50_seconds": 71.0,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2297001,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 42,
+     "p50_seconds": 71.0,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2297001,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038764.37,
+   "lag": 88,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 70,
+   "per_minute": 43,
+   "p50_seconds": 71.0,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2357958,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 43,
+     "p50_seconds": 71.0,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2357958,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038766.49,
+   "lag": 88,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 72,
+   "per_minute": 42,
+   "p50_seconds": 71.0,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2319919,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 42,
+     "p50_seconds": 71.0,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2319919,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038768.59,
+   "lag": 89,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 73,
+   "per_minute": 42,
+   "p50_seconds": 71.0,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2319919,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 42,
+     "p50_seconds": 71.0,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2319919,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038770.64,
+   "lag": 86,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 76,
+   "per_minute": 45,
+   "p50_seconds": 71.0,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2445116,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 45,
+     "p50_seconds": 71.0,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2445116,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038772.73,
+   "lag": 88,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 76,
+   "per_minute": 44,
+   "p50_seconds": 71.2,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2390524,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 44,
+     "p50_seconds": 71.2,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2390524,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038774.76,
+   "lag": 88,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 78,
+   "per_minute": 45,
+   "p50_seconds": 71.2,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2427098,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 45,
+     "p50_seconds": 71.2,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2427098,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038776.79,
+   "lag": 90,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 78,
+   "per_minute": 45,
+   "p50_seconds": 71.2,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2427098,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 45,
+     "p50_seconds": 71.2,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2427098,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038778.83,
+   "lag": 92,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 80,
+   "per_minute": 43,
+   "p50_seconds": 71.0,
+   "p95_seconds": 94.7,
+   "tokens_per_minute": 2342074,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 43,
+     "p50_seconds": 71.0,
+     "p95_seconds": 94.7,
+     "tokens_per_minute": 2342074,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038780.86,
+   "lag": 90,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 84,
+   "per_minute": 46,
+   "p50_seconds": 71.0,
+   "p95_seconds": 96.0,
+   "tokens_per_minute": 2490075,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 46,
+     "p50_seconds": 71.0,
+     "p95_seconds": 96.0,
+     "tokens_per_minute": 2490075,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038782.89,
+   "lag": 92,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 84,
+   "per_minute": 47,
+   "p50_seconds": 71.2,
+   "p95_seconds": 96.0,
+   "tokens_per_minute": 2535868,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 47,
+     "p50_seconds": 71.2,
+     "p95_seconds": 96.0,
+     "tokens_per_minute": 2535868,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038784.95,
+   "lag": 95,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 84,
+   "per_minute": 43,
+   "p50_seconds": 71.0,
+   "p95_seconds": 96.0,
+   "tokens_per_minute": 2256439,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 43,
+     "p50_seconds": 71.0,
+     "p95_seconds": 96.0,
+     "tokens_per_minute": 2256439,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038787.0,
+   "lag": 96,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 86,
+   "per_minute": 44,
+   "p50_seconds": 71.9,
+   "p95_seconds": 97.7,
+   "tokens_per_minute": 2291413,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 44,
+     "p50_seconds": 71.9,
+     "p95_seconds": 97.7,
+     "tokens_per_minute": 2291413,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038789.06,
+   "lag": 97,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 87,
+   "per_minute": 45,
+   "p50_seconds": 71.9,
+   "p95_seconds": 98.2,
+   "tokens_per_minute": 2346005,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 45,
+     "p50_seconds": 71.9,
+     "p95_seconds": 98.2,
+     "tokens_per_minute": 2346005,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038791.12,
+   "lag": 97,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 89,
+   "per_minute": 46,
+   "p50_seconds": 72.0,
+   "p95_seconds": 100.8,
+   "tokens_per_minute": 2460493,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 46,
+     "p50_seconds": 72.0,
+     "p95_seconds": 100.8,
+     "tokens_per_minute": 2460493,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038793.16,
+   "lag": 99,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 90,
+   "per_minute": 46,
+   "p50_seconds": 71.9,
+   "p95_seconds": 100.8,
+   "tokens_per_minute": 2473834,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 46,
+     "p50_seconds": 71.9,
+     "p95_seconds": 100.8,
+     "tokens_per_minute": 2473834,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038795.21,
+   "lag": 100,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 91,
+   "per_minute": 46,
+   "p50_seconds": 71.9,
+   "p95_seconds": 100.8,
+   "tokens_per_minute": 2473834,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 46,
+     "p50_seconds": 71.9,
+     "p95_seconds": 100.8,
+     "tokens_per_minute": 2473834,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038797.25,
+   "lag": 101,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 93,
+   "per_minute": 46,
+   "p50_seconds": 71.9,
+   "p95_seconds": 101.3,
+   "tokens_per_minute": 2378871,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 46,
+     "p50_seconds": 71.9,
+     "p95_seconds": 101.3,
+     "tokens_per_minute": 2378871,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038799.29,
+   "lag": 100,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 96,
+   "per_minute": 47,
+   "p50_seconds": 72.0,
+   "p95_seconds": 101.3,
+   "tokens_per_minute": 2479458,
+   "running": 48,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 47,
+     "p50_seconds": 72.0,
+     "p95_seconds": 101.3,
+     "tokens_per_minute": 2479458,
+     "running": 48
+    }
+   }
+  },
+  {
+   "at": 1798038801.33,
+   "lag": 99,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 99,
+   "per_minute": 50,
+   "p50_seconds": 71.3,
+   "p95_seconds": 101.3,
+   "tokens_per_minute": 2593857,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 50,
+     "p50_seconds": 71.3,
+     "p95_seconds": 101.3,
+     "tokens_per_minute": 2593857,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038803.36,
+   "lag": 101,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 99,
+   "per_minute": 49,
+   "p50_seconds": 71.9,
+   "p95_seconds": 101.3,
+   "tokens_per_minute": 2539265,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 49,
+     "p50_seconds": 71.9,
+     "p95_seconds": 101.3,
+     "tokens_per_minute": 2539265,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038805.45,
+   "lag": 96,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 103,
+   "per_minute": 51,
+   "p50_seconds": 75.6,
+   "p95_seconds": 131.1,
+   "tokens_per_minute": 2765138,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 51,
+     "p50_seconds": 75.6,
+     "p95_seconds": 131.1,
+     "tokens_per_minute": 2765138,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038807.49,
+   "lag": 96,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 105,
+   "per_minute": 50,
+   "p50_seconds": 75.6,
+   "p95_seconds": 131.1,
+   "tokens_per_minute": 2679596,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 50,
+     "p50_seconds": 75.6,
+     "p95_seconds": 131.1,
+     "tokens_per_minute": 2679596,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038809.57,
+   "lag": 96,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 107,
+   "per_minute": 52,
+   "p50_seconds": 78.3,
+   "p95_seconds": 113.8,
+   "tokens_per_minute": 2766640,
+   "running": 46,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 78.3,
+     "p95_seconds": 113.8,
+     "tokens_per_minute": 2766640,
+     "running": 46
+    }
+   }
+  },
+  {
+   "at": 1798038811.61,
+   "lag": 86,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 111,
+   "per_minute": 55,
+   "p50_seconds": 77.0,
+   "p95_seconds": 113.8,
+   "tokens_per_minute": 3044567,
+   "running": 46,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 55,
+     "p50_seconds": 77.0,
+     "p95_seconds": 113.8,
+     "tokens_per_minute": 3044567,
+     "running": 46
+    }
+   }
+  },
+  {
+   "at": 1798038813.71,
+   "lag": 82,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 114,
+   "per_minute": 58,
+   "p50_seconds": 75.6,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3244715,
+   "running": 47,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 58,
+     "p50_seconds": 75.6,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3244715,
+     "running": 47
+    }
+   }
+  },
+  {
+   "at": 1798038815.74,
+   "lag": 80,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 118,
+   "per_minute": 60,
+   "p50_seconds": 77.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3308955,
+   "running": 46,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 60,
+     "p50_seconds": 77.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3308955,
+     "running": 46
+    }
+   }
+  },
+  {
+   "at": 1798038817.79,
+   "lag": 74,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 121,
+   "per_minute": 62,
+   "p50_seconds": 77.0,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3467852,
+   "running": 46,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 62,
+     "p50_seconds": 77.0,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3467852,
+     "running": 46
+    }
+   }
+  },
+  {
+   "at": 1798038819.82,
+   "lag": 73,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 122,
+   "per_minute": 58,
+   "p50_seconds": 77.0,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3274058,
+   "running": 46,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 58,
+     "p50_seconds": 77.0,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3274058,
+     "running": 46
+    }
+   }
+  },
+  {
+   "at": 1798038821.89,
+   "lag": 73,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 124,
+   "per_minute": 57,
+   "p50_seconds": 77.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3237484,
+   "running": 44,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 57,
+     "p50_seconds": 77.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3237484,
+     "running": 44
+    }
+   }
+  },
+  {
+   "at": 1798038823.94,
+   "lag": 67,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 127,
+   "per_minute": 58,
+   "p50_seconds": 77.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3227944,
+   "running": 45,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 58,
+     "p50_seconds": 77.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3227944,
+     "running": 45
+    }
+   }
+  },
+  {
+   "at": 1798038825.98,
+   "lag": 66,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 128,
+   "per_minute": 56,
+   "p50_seconds": 83.5,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3110375,
+   "running": 44,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 56,
+     "p50_seconds": 83.5,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3110375,
+     "running": 44
+    }
+   }
+  },
+  {
+   "at": 1798038828.01,
+   "lag": 66,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 129,
+   "per_minute": 56,
+   "p50_seconds": 83.5,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3110375,
+   "running": 44,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 56,
+     "p50_seconds": 83.5,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3110375,
+     "running": 44
+    }
+   }
+  },
+  {
+   "at": 1798038830.05,
+   "lag": 66,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 129,
+   "per_minute": 53,
+   "p50_seconds": 83.9,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 2985178,
+   "running": 44,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 53,
+     "p50_seconds": 83.9,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 2985178,
+     "running": 44
+    }
+   }
+  },
+  {
+   "at": 1798038832.09,
+   "lag": 65,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 130,
+   "per_minute": 54,
+   "p50_seconds": 83.5,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3015610,
+   "running": 43,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 54,
+     "p50_seconds": 83.5,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3015610,
+     "running": 43
+    }
+   }
+  },
+  {
+   "at": 1798038834.12,
+   "lag": 65,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 130,
+   "per_minute": 52,
+   "p50_seconds": 84.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 2933243,
+   "running": 43,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 84.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 2933243,
+     "running": 43
+    }
+   }
+  },
+  {
+   "at": 1798038836.17,
+   "lag": 65,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 130,
+   "per_minute": 52,
+   "p50_seconds": 84.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 2933243,
+   "running": 43,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 84.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 2933243,
+     "running": 43
+    }
+   }
+  },
+  {
+   "at": 1798038838.21,
+   "lag": 61,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 134,
+   "per_minute": 54,
+   "p50_seconds": 84.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3053334,
+   "running": 40,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 54,
+     "p50_seconds": 84.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3053334,
+     "running": 40
+    }
+   }
+  },
+  {
+   "at": 1798038840.24,
+   "lag": 60,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 134,
+   "per_minute": 52,
+   "p50_seconds": 85.3,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 2946584,
+   "running": 41,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 85.3,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 2946584,
+     "running": 41
+    }
+   }
+  },
+  {
+   "at": 1798038842.28,
+   "lag": 59,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 135,
+   "per_minute": 51,
+   "p50_seconds": 85.3,
+   "p95_seconds": 131.1,
+   "tokens_per_minute": 2975607,
+   "running": 41,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 51,
+     "p50_seconds": 85.3,
+     "p95_seconds": 131.1,
+     "tokens_per_minute": 2975607,
+     "running": 41
+    }
+   }
+  },
+  {
+   "at": 1798038844.33,
+   "lag": 58,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 137,
+   "per_minute": 53,
+   "p50_seconds": 88.6,
+   "p95_seconds": 131.1,
+   "tokens_per_minute": 3146266,
+   "running": 41,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 53,
+     "p50_seconds": 88.6,
+     "p95_seconds": 131.1,
+     "tokens_per_minute": 3146266,
+     "running": 41
+    }
+   }
+  },
+  {
+   "at": 1798038846.36,
+   "lag": 57,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 138,
+   "per_minute": 52,
+   "p50_seconds": 85.3,
+   "p95_seconds": 131.1,
+   "tokens_per_minute": 3100473,
+   "running": 41,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 85.3,
+     "p95_seconds": 131.1,
+     "tokens_per_minute": 3100473,
+     "running": 41
+    }
+   }
+  },
+  {
+   "at": 1798038848.39,
+   "lag": 55,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 141,
+   "per_minute": 55,
+   "p50_seconds": 84.7,
+   "p95_seconds": 131.1,
+   "tokens_per_minute": 3272634,
+   "running": 39,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 55,
+     "p50_seconds": 84.7,
+     "p95_seconds": 131.1,
+     "tokens_per_minute": 3272634,
+     "running": 39
+    }
+   }
+  },
+  {
+   "at": 1798038850.45,
+   "lag": 51,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 144,
+   "per_minute": 56,
+   "p50_seconds": 84.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3208632,
+   "running": 38,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 56,
+     "p50_seconds": 84.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3208632,
+     "running": 38
+    }
+   }
+  },
+  {
+   "at": 1798038852.5,
+   "lag": 49,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 146,
+   "per_minute": 56,
+   "p50_seconds": 84.7,
+   "p95_seconds": 129.3,
+   "tokens_per_minute": 3199833,
+   "running": 37,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 56,
+     "p50_seconds": 84.7,
+     "p95_seconds": 129.3,
+     "tokens_per_minute": 3199833,
+     "running": 37
+    }
+   }
+  },
+  {
+   "at": 1798038854.56,
+   "lag": 45,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 150,
+   "per_minute": 59,
+   "p50_seconds": 84.7,
+   "p95_seconds": 135.6,
+   "tokens_per_minute": 3345177,
+   "running": 34,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 59,
+     "p50_seconds": 84.7,
+     "p95_seconds": 135.6,
+     "tokens_per_minute": 3345177,
+     "running": 34
+    }
+   }
+  },
+  {
+   "at": 1798038856.62,
+   "lag": 41,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 152,
+   "per_minute": 59,
+   "p50_seconds": 84.7,
+   "p95_seconds": 135.6,
+   "tokens_per_minute": 3405073,
+   "running": 34,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 59,
+     "p50_seconds": 84.7,
+     "p95_seconds": 135.6,
+     "tokens_per_minute": 3405073,
+     "running": 34
+    }
+   }
+  },
+  {
+   "at": 1798038858.66,
+   "lag": 40,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 153,
+   "per_minute": 58,
+   "p50_seconds": 85.3,
+   "p95_seconds": 135.6,
+   "tokens_per_minute": 3335011,
+   "running": 33,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 58,
+     "p50_seconds": 85.3,
+     "p95_seconds": 135.6,
+     "tokens_per_minute": 3335011,
+     "running": 33
+    }
+   }
+  },
+  {
+   "at": 1798038860.72,
+   "lag": 37,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 155,
+   "per_minute": 56,
+   "p50_seconds": 90.5,
+   "p95_seconds": 135.6,
+   "tokens_per_minute": 3263442,
+   "running": 32,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 56,
+     "p50_seconds": 90.5,
+     "p95_seconds": 135.6,
+     "tokens_per_minute": 3263442,
+     "running": 32
+    }
+   }
+  },
+  {
+   "at": 1798038862.77,
+   "lag": 34,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 159,
+   "per_minute": 60,
+   "p50_seconds": 85.4,
+   "p95_seconds": 135.6,
+   "tokens_per_minute": 3391312,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 60,
+     "p50_seconds": 85.4,
+     "p95_seconds": 135.6,
+     "tokens_per_minute": 3391312,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038864.81,
+   "lag": 34,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 159,
+   "per_minute": 56,
+   "p50_seconds": 84.7,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 3079779,
+   "running": 29,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 56,
+     "p50_seconds": 84.7,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 3079779,
+     "running": 29
+    }
+   }
+  },
+  {
+   "at": 1798038866.93,
+   "lag": 32,
+   "workers": 8,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 161,
+   "per_minute": 57,
+   "p50_seconds": 85.3,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 3159060,
+   "running": 28,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 57,
+     "p50_seconds": 85.3,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 3159060,
+     "running": 28
+    }
+   }
+  },
+  {
+   "at": 1798038868.99,
+   "lag": 31,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 162,
+   "per_minute": 57,
+   "p50_seconds": 85.4,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 3128535,
+   "running": 28,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 57,
+     "p50_seconds": 85.4,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 3128535,
+     "running": 28
+    }
+   }
+  },
+  {
+   "at": 1798038871.01,
+   "lag": 30,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 163,
+   "per_minute": 54,
+   "p50_seconds": 86.4,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 2839789,
+   "running": 27,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 54,
+     "p50_seconds": 86.4,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 2839789,
+     "running": 27
+    }
+   }
+  },
+  {
+   "at": 1798038873.05,
+   "lag": 29,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 166,
+   "per_minute": 52,
+   "p50_seconds": 90.5,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2677929,
+   "running": 25,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 90.5,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2677929,
+     "running": 25
+    }
+   }
+  },
+  {
+   "at": 1798038875.1,
+   "lag": 26,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 168,
+   "per_minute": 52,
+   "p50_seconds": 90.5,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2726472,
+   "running": 23,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 90.5,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2726472,
+     "running": 23
+    }
+   }
+  },
+  {
+   "at": 1798038877.14,
+   "lag": 22,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 171,
+   "per_minute": 51,
+   "p50_seconds": 93.3,
+   "p95_seconds": 128.9,
+   "tokens_per_minute": 2749239,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 51,
+     "p50_seconds": 93.3,
+     "p95_seconds": 128.9,
+     "tokens_per_minute": 2749239,
+     "running": 21
+    }
+   }
+  },
+  {
+   "at": 1798038879.18,
+   "lag": 20,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 173,
+   "per_minute": 52,
+   "p50_seconds": 93.7,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 2828520,
+   "running": 19,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 93.7,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 2828520,
+     "running": 19
+    }
+   }
+  },
+  {
+   "at": 1798038881.23,
+   "lag": 17,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 176,
+   "per_minute": 54,
+   "p50_seconds": 93.7,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 3042631,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 54,
+     "p50_seconds": 93.7,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 3042631,
+     "running": 16
+    }
+   }
+  },
+  {
+   "at": 1798038883.26,
+   "lag": 16,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 178,
+   "per_minute": 51,
+   "p50_seconds": 90.5,
+   "p95_seconds": 128.9,
+   "tokens_per_minute": 2838577,
+   "running": 14,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 51,
+     "p50_seconds": 90.5,
+     "p95_seconds": 128.9,
+     "tokens_per_minute": 2838577,
+     "running": 14
+    }
+   }
+  },
+  {
+   "at": 1798038885.3,
+   "lag": 13,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 180,
+   "per_minute": 53,
+   "p50_seconds": 90.5,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2927200,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 53,
+     "p50_seconds": 90.5,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2927200,
+     "running": 12
+    }
+   }
+  },
+  {
+   "at": 1798038887.33,
+   "lag": 13,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 181,
+   "per_minute": 52,
+   "p50_seconds": 93.7,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2901445,
+   "running": 11,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 93.7,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2901445,
+     "running": 11
+    }
+   }
+  },
+  {
+   "at": 1798038889.37,
+   "lag": 13,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 181,
+   "per_minute": 52,
+   "p50_seconds": 93.7,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2901445,
+   "running": 11,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 93.7,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2901445,
+     "running": 11
+    }
+   }
+  },
+  {
+   "at": 1798038891.43,
+   "lag": 13,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 181,
+   "per_minute": 52,
+   "p50_seconds": 93.7,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2901445,
+   "running": 11,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 52,
+     "p50_seconds": 93.7,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2901445,
+     "running": 11
+    }
+   }
+  },
+  {
+   "at": 1798038893.47,
+   "lag": 11,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 183,
+   "per_minute": 53,
+   "p50_seconds": 93.7,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2948838,
+   "running": 9,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 53,
+     "p50_seconds": 93.7,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2948838,
+     "running": 9
+    }
+   }
+  },
+  {
+   "at": 1798038895.5,
+   "lag": 11,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 183,
+   "per_minute": 53,
+   "p50_seconds": 93.7,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2948838,
+   "running": 9,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 53,
+     "p50_seconds": 93.7,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2948838,
+     "running": 9
+    }
+   }
+  },
+  {
+   "at": 1798038897.54,
+   "lag": 9,
+   "workers": 7,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 184,
+   "per_minute": 51,
+   "p50_seconds": 95.0,
+   "p95_seconds": 128.9,
+   "tokens_per_minute": 2891165,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 51,
+     "p50_seconds": 95.0,
+     "p95_seconds": 128.9,
+     "tokens_per_minute": 2891165,
+     "running": 8
+    }
+   }
+  },
+  {
+   "at": 1798038899.58,
+   "lag": 9,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 184,
+   "per_minute": 50,
+   "p50_seconds": 93.7,
+   "p95_seconds": 128.9,
+   "tokens_per_minute": 2860733,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 50,
+     "p50_seconds": 93.7,
+     "p95_seconds": 128.9,
+     "tokens_per_minute": 2860733,
+     "running": 8
+    }
+   }
+  },
+  {
+   "at": 1798038901.63,
+   "lag": 8,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 185,
+   "per_minute": 50,
+   "p50_seconds": 92.7,
+   "p95_seconds": 128.9,
+   "tokens_per_minute": 2799258,
+   "running": 7,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 50,
+     "p50_seconds": 92.7,
+     "p95_seconds": 128.9,
+     "tokens_per_minute": 2799258,
+     "running": 7
+    }
+   }
+  },
+  {
+   "at": 1798038903.69,
+   "lag": 7,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 186,
+   "per_minute": 50,
+   "p50_seconds": 92.7,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2799258,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 50,
+     "p50_seconds": 92.7,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2799258,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798038905.73,
+   "lag": 5,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 187,
+   "per_minute": 49,
+   "p50_seconds": 93.7,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2830301,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 49,
+     "p50_seconds": 93.7,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2830301,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038907.77,
+   "lag": 5,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 187,
+   "per_minute": 48,
+   "p50_seconds": 95.0,
+   "p95_seconds": 121.8,
+   "tokens_per_minute": 2775709,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 48,
+     "p50_seconds": 95.0,
+     "p95_seconds": 121.8,
+     "tokens_per_minute": 2775709,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798038909.82,
+   "lag": 5,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 188,
+   "per_minute": 44,
+   "p50_seconds": 95.0,
+   "p95_seconds": 122.4,
+   "tokens_per_minute": 2627801,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 44,
+     "p50_seconds": 95.0,
+     "p95_seconds": 122.4,
+     "tokens_per_minute": 2627801,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038911.86,
+   "lag": 5,
+   "workers": 5,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 188,
+   "per_minute": 42,
+   "p50_seconds": 95.0,
+   "p95_seconds": 122.4,
+   "tokens_per_minute": 2540757,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 42,
+     "p50_seconds": 95.0,
+     "p95_seconds": 122.4,
+     "tokens_per_minute": 2540757,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798038913.89,
+   "lag": 4,
+   "workers": 4,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 189,
+   "per_minute": 42,
+   "p50_seconds": 95.0,
+   "p95_seconds": 119.3,
+   "tokens_per_minute": 2534615,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 42,
+     "p50_seconds": 95.0,
+     "p95_seconds": 119.3,
+     "tokens_per_minute": 2534615,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798038915.93,
+   "lag": 4,
+   "workers": 4,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 190,
+   "per_minute": 40,
+   "p50_seconds": 99.2,
+   "p95_seconds": 122.4,
+   "tokens_per_minute": 2425845,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 40,
+     "p50_seconds": 99.2,
+     "p95_seconds": 122.4,
+     "tokens_per_minute": 2425845,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038917.97,
+   "lag": 4,
+   "workers": 4,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 190,
+   "per_minute": 37,
+   "p50_seconds": 99.2,
+   "p95_seconds": 122.4,
+   "tokens_per_minute": 2225697,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 37,
+     "p50_seconds": 99.2,
+     "p95_seconds": 122.4,
+     "tokens_per_minute": 2225697,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038920.01,
+   "lag": 2,
+   "workers": 4,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 190,
+   "per_minute": 35,
+   "p50_seconds": 99.2,
+   "p95_seconds": 122.4,
+   "tokens_per_minute": 2106549,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 35,
+     "p50_seconds": 99.2,
+     "p95_seconds": 122.4,
+     "tokens_per_minute": 2106549,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038922.04,
+   "lag": 2,
+   "workers": 4,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 190,
+   "per_minute": 34,
+   "p50_seconds": 99.2,
+   "p95_seconds": 122.4,
+   "tokens_per_minute": 2076117,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 34,
+     "p50_seconds": 99.2,
+     "p95_seconds": 122.4,
+     "tokens_per_minute": 2076117,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038924.07,
+   "lag": 2,
+   "workers": 4,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 190,
+   "per_minute": 31,
+   "p50_seconds": 99.8,
+   "p95_seconds": 122.4,
+   "tokens_per_minute": 1978679,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 31,
+     "p50_seconds": 99.8,
+     "p95_seconds": 122.4,
+     "tokens_per_minute": 1978679,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798038926.14,
+   "lag": 2,
+   "workers": 4,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 30,
+   "p50_seconds": 99.8,
+   "p95_seconds": 124.6,
+   "tokens_per_minute": 1911160,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 30,
+     "p50_seconds": 99.8,
+     "p95_seconds": 124.6,
+     "tokens_per_minute": 1911160,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038928.17,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 29,
+   "p50_seconds": 103.4,
+   "p95_seconds": 124.6,
+   "tokens_per_minute": 1865367,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 29,
+     "p50_seconds": 103.4,
+     "p95_seconds": 124.6,
+     "tokens_per_minute": 1865367,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038930.22,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 28,
+   "p50_seconds": 104.6,
+   "p95_seconds": 124.6,
+   "tokens_per_minute": 1834935,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 28,
+     "p50_seconds": 104.6,
+     "p95_seconds": 124.6,
+     "tokens_per_minute": 1834935,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038932.27,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 26,
+   "p50_seconds": 99.8,
+   "p95_seconds": 124.6,
+   "tokens_per_minute": 1737513,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 26,
+     "p50_seconds": 99.8,
+     "p95_seconds": 124.6,
+     "tokens_per_minute": 1737513,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038934.3,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 24,
+   "p50_seconds": 108.6,
+   "p95_seconds": 124.6,
+   "tokens_per_minute": 1619944,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 24,
+     "p50_seconds": 108.6,
+     "p95_seconds": 124.6,
+     "tokens_per_minute": 1619944,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038936.33,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 20,
+   "p50_seconds": 108.6,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 1296644,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 20,
+     "p50_seconds": 108.6,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 1296644,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038938.37,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 19,
+   "p50_seconds": 108.6,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 1250851,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 19,
+     "p50_seconds": 108.6,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 1250851,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038940.39,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 18,
+   "p50_seconds": 99.8,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 1174533,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 18,
+     "p50_seconds": 99.8,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 1174533,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038942.43,
+   "lag": 2,
+   "workers": 2,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 14,
+   "p50_seconds": 99.8,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 863000,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 14,
+     "p50_seconds": 99.8,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 863000,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038944.46,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 12,
+   "p50_seconds": 114.0,
+   "p95_seconds": 123.0,
+   "tokens_per_minute": 780633,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 114.0,
+     "p95_seconds": 123.0,
+     "tokens_per_minute": 780633,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038946.49,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 10,
+   "p50_seconds": 114.0,
+   "p95_seconds": 124.6,
+   "tokens_per_minute": 696552,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 114.0,
+     "p95_seconds": 124.6,
+     "tokens_per_minute": 696552,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038948.52,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 191,
+   "per_minute": 10,
+   "p50_seconds": 114.0,
+   "p95_seconds": 124.6,
+   "tokens_per_minute": 696552,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 114.0,
+     "p95_seconds": 124.6,
+     "tokens_per_minute": 696552,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798038950.54,
+   "lag": 0,
+   "workers": 1,
+   "resumes": 2,
+   "dead": 0,
+   "finished": 192,
+   "per_minute": 11,
+   "p50_seconds": 117.9,
+   "p95_seconds": 163.5,
+   "tokens_per_minute": 823497,
+   "running": 0,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 11,
+     "p50_seconds": 117.9,
+     "p95_seconds": 163.5,
+     "tokens_per_minute": 823497,
+     "running": 0
+    }
+   }
+  }
+ ],
+ "result": {
+  "1x": {
+   "cases": 12,
+   "ended": {
+    "proposed": 8,
+    "closed": 4
+   },
+   "p50_seconds": 43.0,
+   "p95_seconds": 49.0,
+   "resumes": 0,
+   "tokens": 615925,
+   "sent_per_minute": 6,
+   "most_workers": 1,
+   "longest_queue": 5,
+   "seconds_until_all_done": 153,
+   "finished_per_minute": 4.7
+  },
+  "10x": {
+   "cases": 180,
+   "ended": {
+    "proposed": 92,
+    "closed": 88
+   },
+   "p50_seconds": 78.7,
+   "p95_seconds": 123.0,
+   "resumes": 2,
+   "tokens": 9947800,
+   "sent_per_minute": 60,
+   "most_workers": 8,
+   "longest_queue": 101,
+   "seconds_until_all_done": 321,
+   "finished_per_minute": 33.6
+  }
+ }
+}

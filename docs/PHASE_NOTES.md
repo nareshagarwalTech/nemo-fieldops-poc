@@ -350,3 +350,19 @@ evaluation in CI, and seven recorded runs.
   and wasted a turn. A replay of all 60 cases at 50 times the speed showed it.
 
 **CI:** the backend job is red for one reason, `pillow` 13.0.0 (CVE-2026-137940), which has no fixed version yet.
+
+## Stage 4: Decision Lab (done 2026-12-23; serving waits for the GPU session)
+
+**Built:** three comparisons with committed results, their decision records, a playbook for choosing a model, and the "Why this
+stack" screen that reads the same files.
+
+**Done when, checked 2026-12-23:**
+- Three records and the playbook are committed. A test holds each table to its results.
+- The product follows the decisions: a small model for triage only, code checks before AI judges, LangGraph for the team.
+
+**Not done:** the fourth framework and the classifier-only guardrails variant were cut (`BACKLOG.md`). DR-004 on serving needs the
+paid GPU session.
+
+**A mistake to remember:** the score of the Fabric version was 0 at first, because our scoring looked in the wrong step. We scored
+the stored runs again and added a test.
+
