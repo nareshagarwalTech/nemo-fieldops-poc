@@ -48,7 +48,7 @@ def bad_calls(events: list[dict[str, Any]]) -> int:
 
 async def whole(out: lab.Results) -> None:
     for name, (small, large) in WHOLE.items():
-        options = team.DeskOptions(small=small, large=large, memory=False)
+        options = team.DeskOptions(small=small, large=large, memory=False, endpoint=lab.ENDPOINT)
         for run in range(1, lab.RUNS + 1):
             for case in dc.pick(lab.CASES):
                 if out.has(test="whole", variant=name, run=run, case_id=case["case_id"]):
@@ -73,7 +73,7 @@ async def one_step(out: lab.Results) -> None:
 
 
 async def _step(test: str, model: str, case: dict[str, Any]) -> dict[str, Any]:
-    options = team.DeskOptions(small=model, large=model, memory=False)
+    options = team.DeskOptions(small=model, large=model, memory=False, endpoint=lab.ENDPOINT)
     chat, events = options.client(), []
     desk = Desk(team.services(options, chat), events.append)
     x = dc.exception_for(case)

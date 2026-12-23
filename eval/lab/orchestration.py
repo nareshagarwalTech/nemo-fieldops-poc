@@ -97,7 +97,7 @@ def trace_quality(events: list[dict[str, Any]]) -> dict[str, Any]:
 
 async def quality(out: lab.Results) -> None:
     for variant in VARIANTS:
-        options = team.DeskOptions(memory=False, orchestration=variant)
+        options = team.DeskOptions(memory=False, endpoint=lab.ENDPOINT, orchestration=variant)
         for run in range(1, lab.RUNS + 1):
             for case in dc.pick(lab.CASES):
                 if out.has(test="quality", variant=variant, run=run, case_id=case["case_id"]):
@@ -112,7 +112,7 @@ async def quality(out: lab.Results) -> None:
 
 async def child(variant: str, case_id: str, run_id: str) -> None:
     case = dc.pick(case_id)[0]
-    options = team.DeskOptions(memory=False, orchestration=variant)
+    options = team.DeskOptions(memory=False, endpoint=lab.ENDPOINT, orchestration=variant)
     await team.record(team.investigate(dc.exception_for(case), options, run_id), case["tenant_id"])
 
 
@@ -156,7 +156,7 @@ async def kill(out: lab.Results) -> None:
             try:
                 after, resumed = await team.carry_on(run_id), True
             except KeyError:  # nothing was saved, so the case starts again
-                options = team.DeskOptions(memory=False, orchestration=variant)
+                options = team.DeskOptions(memory=False, endpoint=lab.ENDPOINT, orchestration=variant)
                 after = await team.record(team.investigate(dc.exception_for(case), options), case["tenant_id"])
                 resumed = False
             ended = after[-1]

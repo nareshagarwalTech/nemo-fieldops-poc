@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
 import statistics
 import sys
@@ -21,6 +22,8 @@ RUNS = 3
 # Two of each kind, half of them unusual: back on time, price amended, over the credit limit, papers that disagree.
 # None was looked at while the prompts were written. Hidden instructions are the guardrails question's subject.
 CASES = "DESK-05,DESK-44,DESK-09,DESK-24,DESK-08,DESK-26,DESK-32,DESK-36"
+# Set LAB_ENDPOINT=recorder to pass every model call through core.replay_model, which keeps it for load tests.
+ENDPOINT = os.environ.get("LAB_ENDPOINT", "hosted")
 PACKAGES = ("langgraph", "nemo-fabric", "nemo-relay", "nemoguardrails", "deepagents", "mcp")
 
 
