@@ -4,8 +4,8 @@ version: "2026-12-22.1"
 roles:
   triage: []  # reads the event it is given, calls nothing
   planner: []
-  data_analyst: [query_data]
-  policy_researcher: [search_documents, find_similar_cases]
+  data_analyst: [query_data, split_stock]
+  policy_researcher: [search_documents]
   logistics: [query_data, compare_rescue_options]
   reviewer: []
   drafter:

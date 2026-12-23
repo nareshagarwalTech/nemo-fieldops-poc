@@ -72,7 +72,8 @@ class SqlStore:
             "role TEXT, reason TEXT, request_trace_id TEXT, decision_trace_id TEXT)",
             f"CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, at {f} NOT NULL, domain TEXT NOT NULL, "
             "tenant TEXT, run_id TEXT, agent_role TEXT, tool TEXT NOT NULL, args_hash TEXT NOT NULL, "
-            f"decision TEXT NOT NULL, rule TEXT, reason TEXT, duration_ms {f}, trace_id TEXT, policy_version TEXT)",
+            f"decision TEXT NOT NULL, rule TEXT, reason TEXT, duration_ms {f}, trace_id TEXT, policy_version TEXT, "
+            "evidence TEXT)",
         ]
 
     # ---- runs ----
@@ -191,6 +192,16 @@ class SqlStore:
         where, args = _where(run_id=run_id, domain=domain)
         rows, _ = self._run((f"SELECT * FROM tool_calls{where} ORDER BY at DESC LIMIT ?", (*args, limit)))  # noqa: S608
         return rows
+
+    def evidence(self, run_id: str) -> set[str]:
+        """Every row and passage ID that allowed tool calls returned in this run. Proposals may cite only these."""
+        rows, _ = self._run(
+            (
+                "SELECT evidence FROM tool_calls WHERE run_id=? AND decision='allowed' AND evidence IS NOT NULL",
+                (run_id,),
+            )
+        )
+        return {e for r in rows for e in json.loads(r["evidence"])}
 
     # ---- approvals ----
 

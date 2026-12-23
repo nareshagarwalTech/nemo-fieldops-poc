@@ -75,6 +75,17 @@ def read_run_token(token: str | None) -> Caller:
     return Caller(payload["tenant"], payload["role"], payload["run"], payload["as_of"])
 
 
+EVIDENCE_KEYS = frozenset({"evidence_id", "promotion_evidence_id", "chunk_id"})
+
+
+def evidence_ids(value: Any) -> set[str]:
+    """IDs of the rows and passages in a tool result. A past case has no such key: it is a hint, not evidence."""
+    if isinstance(value, dict):
+        own = {v for k, v in value.items() if k in EVIDENCE_KEYS and isinstance(v, str)}
+        return own.union(*(evidence_ids(v) for v in value.values()))
+    return set().union(*map(evidence_ids, value)) if isinstance(value, list) else set()
+
+
 @dataclass(frozen=True)
 class Policy:
     version: str
@@ -123,6 +134,7 @@ class Gateway:
         started = time.monotonic()
         caller: Caller | None = None
         decision, rule, reason = "error", None, None
+        found: set[str] = set()
         with span("gateway.call", tool=tool, policy_version=self.policy.version) as s:
             try:
                 caller = read_run_token(token)
@@ -135,13 +147,14 @@ class Gateway:
                 rejected = out.get("status") == "rejected"
                 decision = "rejected" if rejected else "allowed"
                 rule, reason = (out.get("rail"), out.get("reason")) if rejected else (None, None)
+                found = set() if rejected else evidence_ids(out)
                 return out
             except RefusedError as exc:
                 decision, rule, reason = "denied", exc.rule, exc.reason
                 return {"status": "rejected", "rail": f"gateway.{exc.rule}", "reason": exc.reason}
             finally:
                 set_attributes(s, decision=decision, rule=rule, agent_role=caller.agent_role if caller else None)
-                self._audit(caller, tool, arguments, decision, rule, reason, started)
+                self._audit(caller, tool, arguments, decision, rule, reason, found, started)
 
     def _enter(self, tenant: str) -> None:
         if self.policy.calls_per_minute and not self._rate.hit(tenant):
@@ -163,6 +176,7 @@ class Gateway:
         decision: str,
         rule: str | None,
         reason: str | None,
+        found: set[str],
         started: float,
     ) -> None:
         canonical = json.dumps(arguments, sort_keys=True, default=str)
@@ -182,5 +196,6 @@ class Gateway:
                 "duration_ms": round((time.monotonic() - started) * 1000, 1),
                 "trace_id": current_trace_id(),
                 "policy_version": self.policy.version,
+                "evidence": json.dumps(sorted(found)) if found else None,
             }
         )
