@@ -1,8 +1,10 @@
 import type { Domain } from "../../shell/domain";
 import { Guardrails } from "../../shell/screens/Guardrails";
+import { Stack } from "../../shell/screens/Stack";
 import { Traces } from "../../shell/screens/Traces";
 import { SwitchBar } from "./components/SwitchBar";
 import { API, BASE, describe, stepTech, summary } from "./lib";
+import { Architecture } from "./screens/Architecture";
 import { CasePage } from "./screens/Case";
 import { Evaluation } from "./screens/Evaluation";
 import { Inbox } from "./screens/Inbox";
@@ -28,6 +30,8 @@ export const supplychain: Domain = {
     [`${BASE}/guardrails`, "Guardrails"],
     [`${BASE}/evaluation`, "Evaluation"],
     [`${BASE}/scale`, "Scale"],
+    [`${BASE}/why`, "Why this stack"],
+    [`${BASE}/architecture`, "Architecture"],
   ],
   routes: [
     { path: BASE, element: <Inbox /> },
@@ -37,6 +41,8 @@ export const supplychain: Domain = {
     { path: `${BASE}/guardrails`, element: <Guardrails api={API} /> },
     { path: `${BASE}/evaluation`, element: <Evaluation /> },
     { path: `${BASE}/scale`, element: <Scale /> },
+    { path: `${BASE}/why`, element: <Stack /> },
+    { path: `${BASE}/architecture`, element: <Architecture /> },
   ],
   SwitchBar,
   describe,

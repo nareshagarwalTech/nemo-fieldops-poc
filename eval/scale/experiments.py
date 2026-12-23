@@ -110,7 +110,11 @@ class Watch:
     def thin(self) -> list[dict[str, Any]]:
         step = max(1, -(-len(self.samples) // KEEP))
         kept = self.samples[::step]
-        return kept if not self.samples or kept[-1] is self.samples[-1] else [*kept, self.samples[-1]]
+        if kept and kept[-1] is not self.samples[-1]:
+            kept.append(self.samples[-1])
+        # These three count from the start of the cluster; the experiment shows its own share.
+        first = {k: self.samples[0][k] for k in ("resumes", "dead", "finished")} if kept else {}
+        return [s | {k: s[k] - v for k, v in first.items()} for s in kept]
 
 
 def app(pod: str) -> str:
@@ -257,7 +261,8 @@ def kill_answer(r: dict[str, Any]) -> str:
     lost = r["cases"] - sum(v for k, v in r["ended"].items() if k in ("proposed", "closed"))
     return (
         f"{len(r['killed'])} workers were killed with {sum(k['cases_in_work'] for k in r['killed'])} cases in work. "
-        f"{r['resumes']} times another worker carried a case on from its last saved step. Of {r['cases']} cases {lost} "
+        f"{r['resumes']} times another worker carried a case on from its last saved step; a case with no saved step yet "
+        f"began again. Of {r['cases']} cases {lost} "
         f"were lost; {r['proposed_cases']} proposals became {r['proposals']} approvals, and "
         f"{r['approved_and_applied_once']} actions reached the ERP exactly once, {r['applied_more_than_once']} twice."
     )

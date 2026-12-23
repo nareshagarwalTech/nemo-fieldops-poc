@@ -31,8 +31,8 @@ const KEEP = 240;
 
 function Tile({ id, label, value, note }: { id: string; label: string; value: string; note?: string }) {
   return (
-    <HelpTip id={id as HelpId}>
-      <span className="block rounded-xl border border-slate-200 bg-white p-3">
+    <HelpTip id={id as HelpId} full>
+      <span className="block w-full rounded-xl border border-slate-200 bg-white p-3">
         <span className="block text-xs text-slate-500">{label}</span>
         <span className="block font-display text-3xl font-bold text-ink">{value}</span>
         <span className="block min-h-4 text-xs text-slate-500">{note}</span>
@@ -60,6 +60,11 @@ function Board({ samples, marks }: { samples: Sample[]; marks: Mark[] }) {
         <Tile id="desk.scale.dead" label="Set aside as unreadable" value={n(now.dead)} />
         {now.load && <Tile id="desk.scale.load" label="Load sent" value={n(now.load.sent)} note={now.load.running ? `${now.load.per_minute} a minute` : "stopped"} />}
       </div>
+      {marks.length > 0 && (
+        <ol className="flex flex-wrap gap-x-5 gap-y-1 text-sm" data-testid="scale-marks">
+          {marks.map((m, i) => <li key={`${m.t}${m.label}`}><span className="font-semibold">{i + 1}</span> {m.label} <span className="text-slate-500">at {Math.max(0, Math.round(m.t))} s</span></li>)}
+        </ol>
+      )}
       <div className="grid gap-4 md:grid-cols-2">
         <TimeChart title="Waiting in the event log" t={t} marks={marks} series={line("waiting", (s) => s.lag)} testId="chart-lag" />
         <TimeChart title="Agent workers" t={t} marks={marks} series={line("workers", (s) => s.workers)} />
@@ -135,10 +140,9 @@ function Recorded({ runs }: { runs: Record<string, Experiment> }) {
   }, [upTo, run]);
   if (!run) return <Card title="Recorded experiments"><Empty>No experiment has been committed yet.</Empty></Card>;
   return (
-    <Card title="Recorded experiments" right={<Chip>recorded {run.run_at.slice(0, 10)}</Chip>}>
+    <Card title="Recorded experiments" right={<span className="flex items-center gap-2"><HelpTip id="desk.scale.replay"><Button variant="ghost" data-testid="exp-play" onClick={() => setUpTo(1)}>Play it back</Button></HelpTip><Chip>recorded {run.run_at.slice(0, 10)}</Chip></span>}>
       <div className="mb-3 flex flex-wrap gap-2">
         {names.map((k) => <Button key={k} variant={k === name ? "primary" : "ghost"} data-testid={`exp-${k}`} onClick={() => { setName(k); setUpTo(null); }}>{runs[k]!.title}</Button>)}
-        <HelpTip id="desk.scale.replay"><Button variant="ghost" data-testid="exp-play" onClick={() => setUpTo(1)}>Play it back</Button></HelpTip>
       </div>
       <p className="text-sm font-semibold">{run.question}</p>
       <p className="mb-1 text-sm" data-testid="exp-answer">{run.answer}</p>

@@ -18,15 +18,15 @@ function Body({ id }: { id: HelpId }) {
 }
 
 /** Accessible tooltip on hover, focus and long-press, 400 ms delay. `icon` adds a help icon with a popover. */
-export function HelpTip({ id, children, icon = false }: { id: HelpId; children: ReactNode; icon?: boolean }) {
+export function HelpTip({ id, children, icon = false, full = false }: { id: HelpId; children: ReactNode; icon?: boolean; full?: boolean }) {
   const press = useRef<number | null>(null);
   return (
-    <span className="inline-flex items-center gap-1" data-help-id={id}>
+    <span className={full ? "flex w-full" : "inline-flex items-center gap-1"} data-help-id={id}>
       <Tooltip.Root delayDuration={400}>
         <Tooltip.Trigger asChild>
           <span
             tabIndex={0}
-            className="inline-flex outline-none focus-visible:ring-2 focus-visible:ring-nv rounded"
+            className={`${full ? "flex w-full" : "inline-flex"} rounded outline-none focus-visible:ring-2 focus-visible:ring-nv`}
             onTouchStart={() => {
               press.current = window.setTimeout(() => undefined, 500);
             }}

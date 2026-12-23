@@ -33,9 +33,12 @@ from opentelemetry.sdk.trace.export import BatchSpanProcessor, SimpleSpanProcess
 tracer = trace.get_tracer("fieldops")
 run_id_var: contextvars.ContextVar[str | None] = contextvars.ContextVar("fieldops_run_id", default=None)
 
-# Values that must never leave the process: NVIDIA keys, bearer tokens, the demo access code (Phase 7).
+# Values that must never leave the process: NVIDIA and Databricks keys, bearer tokens, the demo access code, and the
+# password inside a database address.
 SECRET_PATTERNS = [
     re.compile(r"nvapi-[A-Za-z0-9_\-]{8,}"),
+    re.compile(r"\bdapi[0-9a-f]{20,}(?:-\d+)?"),
+    re.compile(r"(://[^:/@\s]+:)[^@\s]+(?=@)"),
     re.compile(r"(?i)(bearer\s+)[A-Za-z0-9._\-]{8,}"),
     re.compile(r"(?i)(\"?(?:api[_-]?key|authorization|x-access-code|password|secret)\"?\s*[:=]\s*\"?)[^\s\",}]+"),
 ]
@@ -51,9 +54,10 @@ def capture_payloads() -> bool:
 def redact(text: str) -> str:
     for pattern in SECRET_PATTERNS:
         text = pattern.sub(lambda m: (m.group(1) if m.groups() else "") + "[REDACTED]", text)
-    env_key = os.environ.get("NVIDIA_API_KEY")
-    if env_key and len(env_key) >= 8:
-        text = text.replace(env_key, "[REDACTED]")
+    for name in ("NVIDIA_API_KEY", "FIELDOPS_SESSION_KEY"):
+        value = os.environ.get(name)
+        if value and len(value) >= 8:
+            text = text.replace(value, "[REDACTED]")
     return text
 
 

@@ -49,10 +49,10 @@ export function TimeChart({ title, unit = "", t, series, marks = [], testId }: {
             </g>
           ))}
           {[0, 0.5, 1].map((f) => <text key={f} x={x(t0 + f * span)} y={H - 6} textAnchor={f === 0 ? "start" : f === 1 ? "end" : "middle"} className="fill-slate-500 text-[11px]">{Math.round(t0 + f * span)} s</text>)}
-          {marks.filter((m) => m.t >= t0 && m.t <= t0 + span).map((m) => (
+          {marks.map((m, i) => m.t >= t0 - 5 && m.t <= t0 + span && (
             <g key={`${m.t}${m.label}`}>
               <line x1={x(m.t)} x2={x(m.t)} y1={T} y2={H - B} stroke="#94a3b8" strokeDasharray="3 3" />
-              <text x={x(m.t) + 3} y={T - 4} className="fill-slate-600 text-[11px]">{m.label}</text>
+              <text x={x(m.t) + 3} y={T - 4} className="fill-slate-600 text-[11px]">{i + 1}</text>
             </g>
           ))}
           {series.map((s) => <path key={s.name} d={path(s.values)} fill="none" stroke={s.color} strokeWidth="2" strokeLinejoin="round" />)}

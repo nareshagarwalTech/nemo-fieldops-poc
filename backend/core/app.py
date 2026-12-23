@@ -19,7 +19,7 @@ from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from pydantic import BaseModel, Field
 
-from core import access, metrics, rails_catalog, store
+from core import access, decisions, metrics, rails_catalog, store
 from core.pack import Pack
 from core.serving import rate_limited
 from core.tracing import current_trace_id, log, memory, setup, span
@@ -89,6 +89,12 @@ def _platform_routes(app: FastAPI, packs: Sequence[Pack]) -> None:
             }
             for i, p in enumerate(packs)
         ]
+
+    @app.get("/api/decisions")
+    def decision_cards() -> list[dict[str, Any]]:
+        """The Decision Lab: each question, its measured tables and what its record says."""
+        with span("api.decisions"):
+            return decisions.cards()
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:

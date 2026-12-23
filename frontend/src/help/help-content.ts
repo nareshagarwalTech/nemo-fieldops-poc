@@ -337,6 +337,18 @@ export const HELP = {
     why: "The page shows only committed results.",
     behind: "eval/desk_eval.py on NeMo Helix, stored in eval/results/desk.",
   },
+  "decision.status": {
+    title: "Where this choice stands",
+    what: "The date its options were last measured, or that they have not been.",
+    why: "A choice without a test is an opinion, and this page says which is which.",
+    behind: "eval/results/lab, and the decision records in docs/decisions.",
+  },
+  "architecture.later": {
+    title: "Designed, not built",
+    what: "Parts a real deployment would need that this demo does not have.",
+    why: "It keeps a plan from being taken for a result.",
+    behind: "README, section Known limitations.",
+  },
   "desk.scale.lag": {
     title: "Waiting in the event log",
     what: "Exceptions found but not yet finished by a worker.",
