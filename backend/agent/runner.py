@@ -30,7 +30,8 @@ from nemo_fabric import Fabric, RunRequest
 from opentelemetry import trace
 
 from agent import rails
-from agent.config import ARTIFACTS, RunOptions, build_config
+from agent.config import RunOptions, build_config
+from core.paths import ARTIFACTS
 from core.tracing import current_trace_id, inject_headers, redact, run_id_var, set_attributes, span, tracer
 
 TRAJECTORIES = ARTIFACTS / "trajectories"

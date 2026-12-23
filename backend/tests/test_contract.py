@@ -16,8 +16,8 @@ REPO = Path(__file__).resolve().parents[2]
 
 
 def _contract() -> dict[str, Any]:
-    from app.events import EVENT_MODELS
     from app.main import app
+    from core.events import EVENT_MODELS
 
     spec = app.openapi()
     return {
@@ -46,7 +46,7 @@ def test_fieldops_contract_is_unchanged() -> None:
 
 
 def test_recorded_runs_still_parse() -> None:
-    from app.events import BY_TYPE
+    from core.events import BY_TYPE
 
     checked = 0
     for path in sorted((REPO / "data" / "demo_runs").glob("*.json")):

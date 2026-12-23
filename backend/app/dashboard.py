@@ -11,7 +11,7 @@ from collections import Counter
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from app import store
+from core import store
 from core.paths import data_dir
 from core.tracing import span
 from tools import cmms, telemetry

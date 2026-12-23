@@ -8,7 +8,7 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-from agent.config import ARTIFACTS
+from core.paths import ARTIFACTS
 from core.tracing import span
 
 

@@ -1,4 +1,4 @@
-// Generated from backend/app/events.py by `make events`. Do not edit by hand.
+// Generated from backend/core/events.py by `make events`. Do not edit by hand.
 
 export interface RunStartedEvent {
   run_id: string;

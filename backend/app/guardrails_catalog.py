@@ -13,7 +13,7 @@ from typing import Any
 import yaml
 
 from agent.rails import CONFIG_DIR, SWITCHABLE
-from app import store
+from core import store
 from core.tracing import redact, set_attributes, span
 
 JUDGE = "nvidia/nemotron-3.5-lightning-30b-a3b"
@@ -108,7 +108,7 @@ CONTROLS: list[dict[str, Any]] = [
         "layer": "app",
         "title": "Access code and signed sessions",
         "checks": "The site needs the access code; the API accepts only signed, expiring session tokens.",
-        "where": "backend/app/access.py",
+        "where": "backend/core/access.py",
         "stage": "app",
         "locked_reason": "Protects the shared deployment.",
     },

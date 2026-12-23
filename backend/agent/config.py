@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import os
 from dataclasses import dataclass, field
-from pathlib import Path
 
 from nemo_fabric import (
     FabricConfig,
@@ -22,9 +21,8 @@ from nemo_fabric import (
 )
 
 from core.models import CHAT_MODEL, CHAT_MODEL_FAST, NIM_BASE_URL
+from core.paths import ARTIFACTS
 
-REPO = Path(__file__).resolve().parents[2]
-ARTIFACTS = REPO / "artifacts"
 TOOL_NAMES = ["search_manuals", "get_telemetry", "get_work_history", "check_parts", "draft_work_order"]
 ALLOWED_MODELS = {CHAT_MODEL, CHAT_MODEL_FAST}
 

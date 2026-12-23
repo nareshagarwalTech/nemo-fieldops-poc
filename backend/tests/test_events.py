@@ -1,4 +1,4 @@
-"""Event schema: runner events validate against app/events.py; generated docs and TS types are current."""
+"""Event schema: runner events validate against core/events.py; generated docs and TS types are current."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 import pytest
 
 from agent import runner
-from app.events import BY_TYPE
+from core.events import BY_TYPE
 
 ROOT = Path(__file__).resolve().parents[2]
 

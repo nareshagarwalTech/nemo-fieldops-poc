@@ -49,7 +49,7 @@ traces-up:  ## Start the local OTel collector and Jaeger (UI on http://localhost
 traces-stop:  ## Stop the local trace stack
 	docker compose stop
 
-events:  ## Regenerate docs/EVENTS.md and frontend/src/types/events.ts from backend/app/events.py
+events:  ## Regenerate docs/EVENTS.md and frontend/src/types/events.ts from backend/core/events.py
 	backend/.venv/bin/python scripts/gen_events.py
 
 live:  ## Live tests (NVIDIA_API_KEY and a running tools-server)

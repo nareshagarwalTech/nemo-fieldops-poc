@@ -28,7 +28,8 @@ from sse_starlette import EventSourceResponse, ServerSentEvent
 
 from agent.config import CHAT_MODEL, RunOptions
 from agent.runner import run_agent
-from app import access, dashboard, data_explorer, guardrails_catalog, store
+from app import dashboard, data_explorer, guardrails_catalog
+from core import access, store
 from core.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
 from tools import cmms, telemetry
 

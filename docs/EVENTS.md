@@ -1,6 +1,6 @@
 # FieldOps event schema
 
-Generated from `backend/app/events.py` by `make events`. Do not edit by hand.
+Generated from `backend/core/events.py` by `make events`. Do not edit by hand.
 
 Streaming endpoints (`POST /api/ask`, `/api/alerts/{id}/investigate`, `/api/work-orders/{id}/brief`, `/summary`) send server-sent events. Each SSE message has `event: <type>`, `id: <run_id>:<seq>` and a JSON `data` payload below. A run ends with exactly one of `final_answer`, `blocked` or `error`.
 
