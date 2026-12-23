@@ -290,7 +290,7 @@ the `Role` type (`shell/lib/api.ts`) still name FieldOps things. They need a sec
 - All six seeded alerts ended in a draft with no failed manual search. ALT-1003 and ALT-1005 gave no citation in that run.
 - Demo scenes 1 and 3 were recorded again, because the old recordings showed failed manual searches.
 
-## Stage 2: supply chain data, events and lakehouse (local part done, Databricks open)
+## Stage 2: supply chain data, events and lakehouse (done 2026-12-22)
 
 **Built:** seed generators, 25 documents, 60 labelled cases, mock ERP with an outbox, replayer, detector with dead
 letters, lake writer, one SQL model with 10 data expectations, 12 named queries, local DuckDB mirror, document search.
@@ -299,9 +299,14 @@ letters, lake writer, one SQL model with 10 data expectations, 12 named queries,
 **Done when, checked 2026-12-22:**
 - Same seed gives identical bytes: yes, tested, and the committed files are checked against the generator.
 - `make desk-replay` at 1x yields the seeded exceptions with no dead letters: yes, 60 of 60, none extra, 90 seconds.
-- The two data planes agree: **not done.** Only the local plane exists.
-- Databricks expectations pass: **not done.** The workspace looks like a paid trial. Nothing is created there until Naresh
-  has checked its end date and billing. The 10 expectations pass on the local mirror.
+- The two data planes agree: yes. All 12 named queries, 240 calls and 477 rows, no difference
+  (`eval/results/desk_planes.json`).
+- Databricks expectations pass: yes, all 10, with no failed rows. They pass on the local mirror too.
+
+**Databricks:** `make lake-deploy` creates one schema, one volume, one 2X-Small warehouse that stops after 5 idle minutes,
+and one pipeline that runs only when asked. `make lake-build` loads and compares. `make lake-destroy` removes all of it.
+The workspace is a trial that Naresh chose to use; the end date is not known. It also holds another of his demos, which
+these commands do not touch. If the trial ends, the local mirror answers the same queries.
 
 **Choices worth knowing**
 - Every case has an "as of" time and every query applies it, so an agent cannot see what happened later.
@@ -314,4 +319,4 @@ letters, lake writer, one SQL model with 10 data expectations, 12 named queries,
 - Company names are invented; web searches on 2026-12-22 found no company with any of them.
 - Exception Desk is not in the running API or the UI yet. That is Stage 3.
 
-**Tests:** 161 backend tests pass (4 Postgres tests skipped locally, 3 live tests not run).
+**Tests:** 168 backend tests pass (4 Postgres tests skipped locally, 3 live tests not run).

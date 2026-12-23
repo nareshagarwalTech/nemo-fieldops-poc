@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -116,3 +116,17 @@ desk-down:  ## Exception Desk: stop those containers and drop their data
 SPEED ?= 1
 desk-replay:  ## Exception Desk: replay the events and check the exceptions (SPEED=1 is one day a second)
 	$(PY) eval/desk_replay.py --speed $(SPEED)
+
+BUNDLE := cd infra/databricks && databricks bundle
+PROFILE ?= exceptiondesk
+lake-sql:  ## Databricks: regenerate the pipeline SQL from the shared model
+	cd $(BACKEND) && .venv/bin/python -m packs.supplychain.lake.model > ../infra/databricks/pipeline.sql
+
+lake-deploy: lake-sql  ## Databricks: create or update the schema, volume, small warehouse and pipeline (uses credits)
+	$(BUNDLE) validate -p $(PROFILE) && databricks bundle deploy -p $(PROFILE)
+
+lake-build:  ## Databricks: load the events, run the pipeline and compare with the local tables (uses credits)
+	$(PY) eval/desk_planes.py
+
+lake-destroy:  ## Databricks: remove everything lake-deploy created, tables included (asks first)
+	$(BUNDLE) destroy -p $(PROFILE)

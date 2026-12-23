@@ -134,3 +134,9 @@ CREATE OR REPLACE TABLE gold_carriers AS
 SELECT concat('carriers:', carrier_id) AS evidence_id, carrier_id, name,
   CAST(expedite_per_case AS DECIMAL(8, 2)) AS expedite_per_case
 FROM ref_carriers;
+
+-- One row per payment, with the invoice it should point at. Lets a data expectation check the link without a subquery.
+CREATE OR REPLACE TABLE gold_payment_links AS
+SELECT p.payment_id, i.invoice_id AS found_invoice_id
+FROM gold_payments p
+LEFT JOIN gold_invoices i ON i.invoice_id = p.invoice_id AND i.kind = 'invoice';

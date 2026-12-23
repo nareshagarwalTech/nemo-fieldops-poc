@@ -1,7 +1,5 @@
 # Stage 2 explained: events, rules and governed data
 
-Status: built and tested locally. The Databricks half is not built yet, so this stage is not closed.
-
 ## What we built
 
 Ninety days of an invented distributor's business, played through an event log, with a rules service that spots four kinds
@@ -25,6 +23,8 @@ of problem and a set of tables the agents will read.
    exceptions topic   dead letters        bronze files -> silver -> gold
                                                    |
                                       named queries (tenant + "as of")
+                                       /                        \
+                              local DuckDB              Databricks pipeline
 ```
 
 To redraw it: one seed at the top, one log in the middle, two readers below it. The detector finds problems. The lake
@@ -47,6 +47,7 @@ keeps the facts.
 - **Named queries, not SQL written by a model.** The model picks a name and fills in IDs. The tenant and the time come from
   the run, so it cannot read another tenant or the future. Free SQL wins for exploring data with a trusted person.
 - **One SQL file for DuckDB and Databricks.** Two versions would drift apart. The cost is using only SQL both understand.
+  The Databricks pipeline is generated from that file, and a check compares the rows from both.
 
 ## Numbers to remember
 
@@ -55,7 +56,7 @@ keeps the facts.
 | 2,334 events, 60 exceptions found of 60, none extra, no dead letters | `eval/results/desk_replay.json` |
 | 90 seconds to replay 90 days at speed 1 | `eval/results/desk_replay.json` |
 | 60 of 60 answers reachable from the named queries alone | `backend/tests/test_desk_lake.py` |
-| 12 cases per type, plus 12 that try to mislead | `eval/golden/desk_answers.json` |
+| 240 queries on both data planes, 477 rows, no difference | `eval/results/desk_planes.json` |
 
 ## What broke and how we found it
 
@@ -65,6 +66,9 @@ keeps the facts.
 - **Topics are not ordered against each other.** A payment can arrive before its invoice. Each rule runs again when the
   missing record arrives. A test shuffles all the events and expects the same 60 IDs.
 
+- **The first Databricks build failed.** Its error said that times without a time zone need a table setting. We declared
+  it in the generated SQL. Databricks had also started a retry by itself, so automatic retries are now off.
+
 ## Live-change exercise
 
 Add a named query, `customer_open_orders`, that lists a customer's orders not yet shipped. Look at
@@ -73,4 +77,4 @@ from the model?
 
 ## Quiz
 
-Five questions, one at a time, when the stage closes. Questions and model answers are added here afterwards.
+Five questions, one at a time. Questions and model answers are added here afterwards.

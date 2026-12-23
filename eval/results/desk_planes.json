@@ -1,0 +1,68 @@
+{
+  "run_at": "2026-12-23T02:27:59Z",
+  "files_uploaded": 18,
+  "pipeline_state": "COMPLETED",
+  "expectations": {
+    "every payment points at an invoice": {
+      "passed": 276,
+      "failed": 0
+    },
+    "received quantities are not negative": {
+      "passed": 1112,
+      "failed": 0
+    },
+    "orders ship before they are due": {
+      "passed": 1251,
+      "failed": 0
+    },
+    "order lines have a positive quantity and price": {
+      "passed": 1251,
+      "failed": 0
+    },
+    "shipped quantities are not negative": {
+      "passed": 1164,
+      "failed": 0
+    },
+    "stock is not negative": {
+      "passed": 888,
+      "failed": 0
+    },
+    "invoices and credits have a positive amount": {
+      "passed": 374,
+      "failed": 0
+    },
+    "carrier updates name a shipment and a date": {
+      "passed": 777,
+      "failed": 0
+    },
+    "contract terms are in range": {
+      "passed": 11,
+      "failed": 0
+    },
+    "events have an ID, a tenant and a time": {
+      "passed": 2334,
+      "failed": 0
+    }
+  },
+  "pipeline_seconds": 77,
+  "queries_compared": 240,
+  "rows_compared": 477,
+  "by_query": {
+    "carrier_updates": 14,
+    "contract_price": 14,
+    "contract_terms": 34,
+    "expedite_rate": 13,
+    "invoices_and_credits": 20,
+    "open_demand": 12,
+    "order_lines": 48,
+    "payments": 20,
+    "proof_of_delivery": 20,
+    "rescue_sources": 13,
+    "shipment_lines": 20,
+    "stock_position": 12
+  },
+  "never_asked": [],
+  "different": 0,
+  "examples": [],
+  "expectations_not_reported": []
+}

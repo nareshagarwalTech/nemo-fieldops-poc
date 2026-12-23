@@ -1,0 +1,46 @@
+# Exception Desk on Databricks: one schema, one landing volume, one small warehouse and one pipeline.
+# Deploy with `make lake-deploy`, remove everything with `make lake-destroy`. Nothing here runs on a schedule.
+bundle:
+  name: exceptiondesk
+
+variables:
+  catalog:
+    default: workspace
+  schema:
+    default: exceptiondesk
+
+resources:
+  schemas:
+    desk_schema:
+      catalog_name: ${var.catalog}
+      name: ${var.schema}
+      comment: Exception Desk demo tables. Synthetic data only.
+  volumes:
+    desk_landing:
+      catalog_name: ${var.catalog}
+      schema_name: ${resources.schemas.desk_schema.name}
+      name: landing
+      volume_type: MANAGED
+  sql_warehouses:
+    desk_warehouse:
+      name: exceptiondesk
+      cluster_size: 2X-Small
+      min_num_clusters: 1
+      max_num_clusters: 1
+      auto_stop_mins: 5
+      enable_serverless_compute: true
+      warehouse_type: PRO
+  pipelines:
+    desk_pipeline:
+      name: exceptiondesk
+      catalog: ${var.catalog}
+      schema: ${resources.schemas.desk_schema.name}
+      serverless: true
+      continuous: false
+      development: true # a failed update stops instead of retrying, so a mistake cannot keep using credits
+      channel: CURRENT
+      configuration:
+        landing: /Volumes/${var.catalog}/${var.schema}/landing
+      libraries:
+        - file:
+            path: ./pipeline.sql

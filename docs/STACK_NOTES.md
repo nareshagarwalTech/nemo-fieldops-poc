@@ -335,9 +335,14 @@ calls on 2026-12-20. Nothing here is written from memory.
 - **Redpanda v26.2.1** runs as one broker with `--mode=dev-container --smp=1 --memory=512M` (about 185 MB used). It needs
   separate internal and external listeners, because clients connect to the address the broker advertises.
 - **DuckDB 2.0.1:** `get_json_object` does not exist, but a macro over `json_extract_string` gives the same result, so one
-  SQL text serves both engines. `QUALIFY`, `date_trunc('week', ...)` (Monday) and `CAST(x AS STRING)` work. The SQL has
-  **not** been run on Databricks yet.
-- **Databricks, from the docs only, not run:** statements go to `POST /api/2.0/sql/statements` with `:name` markers and a
+  SQL text serves both engines. `QUALIFY`, `date_trunc('week', ...)` (Monday) and `CAST(x AS STRING)` work. The same
+  SQL has since run on Databricks with equal results.
+- **Databricks, confirmed by running it:** statements go to `POST /api/2.0/sql/statements` with `:name` markers and a
   `parameters` list (name, value, optional type); `wait_timeout` is 0 or 5 to 50 seconds. Pipelines take
   `CREATE OR REFRESH MATERIALIZED VIEW ... CONSTRAINT ... EXPECT (...) ON VIOLATION FAIL UPDATE`, and `read_files` reads
   Parquet from a volume.
+- **Databricks, found while running it:** a Parquet timestamp without a time zone becomes `TIMESTAMP_NTZ`, and the table
+  must declare `delta.feature.timestampNtz`. An expectation cannot hold a subquery on another table, so
+  `gold_payment_links` does that join first. A pipeline that is not in development mode retries a failed update by itself.
+  Expectation counts are in the pipeline events API under `details.flow_progress.data_quality.expectations`.
+- **Databricks CLI** 1.31.0 deploys the bundle in `infra/databricks`. Resource keys must be unique across types.
