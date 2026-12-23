@@ -38,6 +38,7 @@ KINDS = tuple(checks.DRAFTS)
 MAX_TOOL_TURNS = 5
 MAX_TOOL_CALLS = 10  # for one specialist in one round; without it, one short-stock case made 66 data calls
 WORKED_OUT = ("split_stock", "compare_rescue_options")  # sums done by code; the reviewer gets these results as they are
+ESCALATE_BELOW = 0.7  # a triage answer less sure than this is asked again of the large model
 MAX_REVIEWS = 2  # the first look and one more after sending work back
 
 
@@ -97,14 +98,15 @@ class State(TypedDict, total=False):
 class Desk:
     """One run's nodes. Each node returns only what it adds to the state."""
 
-    def __init__(self, services: Services) -> None:
-        self.s = services
+    def __init__(self, services: Services, write: Callable[[Any], None] | None = None) -> None:
+        """`write` receives each event. Inside LangGraph it is the graph's own stream writer."""
+        self.s, self.write = services, write
 
     # ---- what every node shares: events, spans, usage ----
 
-    def _node(self, name: str, work: Callable[[dict[str, Any], _Step], Any]) -> Callable[[State], Any]:
+    def node(self, name: str, work: Callable[[dict[str, Any], _Step], Any]) -> Callable[[State], Any]:
         async def node(state: State) -> dict[str, Any]:
-            step = _Step(str(state["run_id"]), get_stream_writer())
+            step = _Step(str(state["run_id"]), self.write or get_stream_writer())
             label = str(state.get("specialist") or name)
             started = time.monotonic()
             with span(f"desk.{name}", node=label, run_id=step.run_id) as s:
@@ -135,7 +137,12 @@ class Desk:
                 raise ValueError(f"kind must be one of {', '.join(KINDS)}")
             return {"kind": v["kind"], "confidence": float(v.get("confidence", 0)), "reason": str(v.get("reason", ""))}
 
-        got = await self._json(step, "triage", prompts.TRIAGE, f"Event record: {json.dumps(facts)}", valid)
+        record = f"Event record: {json.dumps(facts)}"
+        got = await self._json(step, "triage", prompts.TRIAGE, record, valid)
+        # The routing rule: the small model first, and the large one only when the small one is not sure.
+        unsure = got is None or got["confidence"] < ESCALATE_BELOW
+        if unsure and self.s.model("triage") != self.s.large:
+            got = await self._json(step, "triage_again", prompts.TRIAGE, record, valid) or got
         got = got or {"kind": None, "confidence": 0.0, "reason": "no valid reply"}
         return {"triage": got | {"severity": x["severity"], "agrees_with_rule": got["kind"] == x["kind"]}}
 
@@ -317,12 +324,12 @@ class Desk:
     async def _complete(self, step: _Step, role: str, talk: list[Message], tools: list[dict[str, Any]]) -> Reply:
         model, step_id, started = self.s.model(role), uuid.uuid4().hex, time.monotonic()
         new = [_shown(m) for m in talk[-6:] if len(talk) == 2 or m["role"] != "system"][-3:]
-        sid = format(
-            trace.get_current_span().get_span_context().span_id, "016x"
-        )  # the node's, so the UI can group steps
-        step.emit("step_started", step_id=step_id, kind="llm", name=model, span_id=sid, input={"message_count": len(talk),
-                  "new_messages": new, "tools_offered": [t["function"]["name"] for t in tools]})  # fmt: skip
+        # The node's span, so the UI can put each step under its agent.
+        sid = format(trace.get_current_span().get_span_context().span_id, "016x")
         done = {"step_id": step_id, "kind": "llm", "name": model, "span_id": sid}
+        offered = [t["function"]["name"] for t in tools]
+        asked = {"message_count": len(talk), "new_messages": new, "tools_offered": offered}
+        step.emit("step_started", **done, input=asked)
         try:
             reply = await self.s.chat.complete(model, talk, tools, budget=self.s.budget)
         except Exception as exc:
@@ -350,20 +357,20 @@ class Desk:
 
     def build(self) -> StateGraph[State]:
         g: Any = StateGraph(State)  # its overloads do not accept nodes built by a function
-        g.add_node("triage", self._node("triage", self.triage))
-        g.add_node("planner", self._node("planner", self.planner))
-        g.add_node("specialist", self._node("specialist", self.specialist), input_schema=dict)
-        g.add_node("reviewer", self._node("reviewer", self.reviewer))
-        g.add_node("draft", self._node("draft", self.draft))
+        g.add_node("triage", self.node("triage", self.triage))
+        g.add_node("planner", self.node("planner", self.planner))
+        g.add_node("specialist", self.node("specialist", self.specialist), input_schema=dict)
+        g.add_node("reviewer", self.node("reviewer", self.reviewer))
+        g.add_node("draft", self.node("draft", self.draft))
         g.add_node("approval", self.approval)
-        g.add_node("apply", self._node("apply", self.apply))
-        g.add_node("confirm", self._node("confirm", self.confirm))
-        g.add_node("close", self._node("close", self.close))
+        g.add_node("apply", self.node("apply", self.apply))
+        g.add_node("confirm", self.node("confirm", self.confirm))
+        g.add_node("close", self.node("close", self.close))
         g.add_edge(START, "triage")
         g.add_edge("triage", "planner")
-        g.add_conditional_edges("planner", _send_out, ["specialist"])
+        g.add_conditional_edges("planner", send_out, ["specialist"])
         g.add_edge("specialist", "reviewer")
-        g.add_conditional_edges("reviewer", _after_review, ["specialist", "reviewer", "draft", "close"])
+        g.add_conditional_edges("reviewer", after_review, ["specialist", "reviewer", "draft", "close"])
         g.add_edge("draft", "approval")
         g.add_conditional_edges("approval", _after_decision, ["apply", "close"])
         g.add_edge("apply", "confirm")
@@ -424,7 +431,7 @@ def _single(exc: Exception) -> Exception:
     return exc
 
 
-def _send_out(state: State) -> list[Send]:
+def send_out(state: State) -> list[Send]:
     """One parallel branch per specialist. On a second round each one is told what the checks found."""
     problems = state.get("problems") or []
     again = f" The first round left these problems, so look again: {' '.join(problems)}" if problems else ""
@@ -435,10 +442,10 @@ def _send_out(state: State) -> list[Send]:
     ]
 
 
-def _after_review(state: State) -> list[Send] | str:
+def after_review(state: State) -> list[Send] | str:
     proposal = state["proposal"]
     if state.get("problems") and not proposal.get("forced"):
-        return _send_out(state) if proposal else "reviewer"  # an unreadable reply needs no new investigation
+        return send_out(state) if proposal else "reviewer"  # an unreadable reply needs no new investigation
     return "close" if proposal["action"] in checks.NO_DRAFT else "draft"
 
 

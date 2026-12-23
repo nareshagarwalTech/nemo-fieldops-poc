@@ -36,10 +36,10 @@ def run(
     monkeypatch.setattr(tools.lake_access, "plane", lambda *_: desk.mirror)
     monkeypatch.setattr(team, "_link", approvals.embedded_link())
 
-    async def go(case: dict[str, Any], spoil: Any = None) -> tuple[list[dict[str, Any]], FakeChat]:
+    async def go(case: dict[str, Any], spoil: Any = None, **options: Any) -> tuple[list[dict[str, Any]], FakeChat]:
         chat = FakeChat(desk, case, spoil)
         x = team.prepare(exceptions[case["exception_id"]], case["as_of"])
-        return await team.record(team.investigate(x, chat=chat), case["tenant_id"]), chat  # type: ignore[arg-type]
+        return await team.record(team.investigate(x, team.DeskOptions(**options), chat=chat), case["tenant_id"]), chat  # type: ignore[arg-type]
 
     return go
 
@@ -198,3 +198,44 @@ async def test_a_claim_without_evidence_is_dropped_and_recorded(run: Any, desk: 
     (look,) = [e["output"] for e in events if e["type"] == "node_finished" and e["node"] == "reviewer"]
     assert [c["text"] for c in look["proposal"]["dropped_claims"]] == ["Nobody paid yet.", "x"]
     assert "Nobody paid yet." not in str(look["proposal"]["claims"]) and events[-1]["type"] == "awaiting_approval"
+
+
+async def test_an_unsure_triage_is_asked_again_of_the_large_model(run: Any, desk: Desk) -> None:
+    def unsure(role: str, turn: int, said: Any) -> Any:
+        return said | {"confidence": 0.4, "kind": "short_pay"} if role == "triage" and turn == 1 else None
+
+    events, chat = await run(pick(desk, "late_shipment"), unsure)
+    assert chat.asked.count("triage") == 2
+    models = [e["name"] for e in events if e["type"] == "step_started" and e["kind"] == "llm"][:2]
+    assert models == [team.DeskOptions().small, team.DeskOptions().large]
+    triage = next(e for e in events if e["type"] == "node_finished" and e["node"] == "triage")
+    assert triage["output"]["triage"]["kind"] == "late_shipment"
+
+
+@pytest.mark.parametrize("kind", ["late_shipment", "short_pay"])
+async def test_the_plain_loop_gives_the_same_result_as_the_graph(run: Any, desk: Desk, kind: str) -> None:
+    case = pick(desk, kind)
+    graph, _ = await run(case)
+    loop, _ = await run(case, orchestration="loop")
+    assert sorted(nodes(loop)) == sorted(nodes(graph))
+    own = ("action_id", "evidence_ids")
+    want, got = ({k: v for k, v in e[-1]["payload"].items() if k not in own} for e in (graph, loop))
+    assert got == want
+    run_id, action_id = loop[-1]["run_id"], loop[-1]["approval_id"]
+    assert await team.carry_on(run_id, chat=FakeChat(desk, case)) == []  # type: ignore[arg-type]
+    row = approvals.decide(action_id, "approved", "Test manager", "operations_manager")
+    if row["status"] == "awaiting_second":
+        approvals.decide(action_id, "approved", "Test finance", "finance_lead")
+    after = await team.carry_on(run_id, chat=FakeChat(desk, case))  # type: ignore[arg-type]
+    assert after[-1]["status"] == "confirmed"
+
+
+async def test_the_plain_loop_cannot_continue_a_run_that_stopped_half_way(run: Any, desk: Desk) -> None:
+    def fail(role: str, turn: int, said: Any) -> Any:
+        if role == "reviewer":
+            raise RuntimeError("stopped")
+
+    events, _ = await run(pick(desk, "late_shipment"), fail, orchestration="loop")
+    assert events[-1]["type"] == "error"
+    with pytest.raises(KeyError):
+        await team.carry_on(events[-1]["run_id"])

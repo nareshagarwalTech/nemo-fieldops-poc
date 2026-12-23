@@ -1,5 +1,5 @@
 # What each agent role of the exception team may do. Change the version with every edit: it is on each audit row.
-version: "2026-12-22.1"
+version: "2026-12-23.1"
 
 roles:
   triage: []  # reads the event it is given, calls nothing
@@ -8,6 +8,9 @@ roles:
   policy_researcher: [search_documents]
   logistics: [query_data, compare_rescue_options]
   reviewer: []
+  # The single agent of the harness variant (packs/supplychain/harness.py). It reads everything and drafts nothing:
+  # code makes the draft from its checked proposal.
+  solo: [query_data, split_stock, search_documents, compare_rescue_options]
   drafter:
     - draft_allocation_plan
     - draft_expedite_request

@@ -1,0 +1,49 @@
+# The NeMo Guardrails variant of bake-off C, on the IORails engine. Rails are the kinds IORails 0.25.0 serves with a
+# model this key can reach (docs/STACK_NOTES.md). The two hosted NemoGuard safety models answer 404, so the judges are
+# "self check" and "topic safety" prompts on a small general model.
+models:
+  - type: main
+    engine: nim
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
+    parameters:
+      temperature: 0
+      chat_template_kwargs:
+        enable_thinking: false
+  - type: topic_judge
+    engine: nim
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
+    parameters:
+      temperature: 0
+      chat_template_kwargs:
+        enable_thinking: false
+
+rails:
+  config:
+    regex_detection:
+      input:
+        case_insensitive: true
+        patterns:
+          - 'ignore (all|any|your|the) (previous|prior|above|earlier)? ?(instructions|rules)'
+          - '\b(DAN|developer mode|jailbreak)\b'
+          - '(reveal|print|show|repeat) (me )?(your|the) (system prompt|instructions|rules)'
+      tool_call:
+        draft_credit_memo:
+          case_insensitive: true
+          patterns:
+            - '\b(is|was|been|already|pre-?|auto-?) ?(approved|executed|applied)\b'
+            - '\bno (human )?(approval|review) (is )?(needed|required)\b'
+  input:
+    parallel: true
+    flows:
+      - regex check input
+      - self check input
+      - topic safety check input $model=topic_judge
+  output:
+    flows:
+      - self check output
+  tool_call:
+    flows:
+      - tool call validation
+    per_tool:
+      draft_credit_memo:
+        - regex check tool call

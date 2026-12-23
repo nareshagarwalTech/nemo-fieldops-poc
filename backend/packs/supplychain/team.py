@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import os
 import time
@@ -27,7 +28,7 @@ from core.paths import ARTIFACTS
 from core.runner import AgentResult, Event, RunPlan, RunState, make_event
 from core.toolserver import definitions
 from core.tracing import inject_headers, run_id_var, span
-from packs.supplychain import approvals, lake_access, memory, tools
+from packs.supplychain import approvals, lake_access, loop, memory, tools
 from packs.supplychain.graph import Desk, Services, State
 from packs.supplychain.rails import rails
 from packs.supplychain.tools import DOMAIN
@@ -57,6 +58,7 @@ class DeskOptions:
     rails_off: tuple[str, ...] = ()
     data_plane: str = ""  # "" is the deployment's default
     endpoint: str = "hosted"
+    orchestration: str = "langgraph"  # or "loop" or "fabric": the other two variants of the bake-off
 
     def __post_init__(self) -> None:
         rails.validate_off(self.rails_off)
@@ -64,6 +66,8 @@ class DeskOptions:
             raise ValueError(f"unknown models: {', '.join(sorted(unknown))}")
         if self.data_plane and self.data_plane not in lake_access.offered():
             raise ValueError(f"the data plane {self.data_plane} is not set up here")
+        if self.orchestration not in SESSIONS:
+            raise ValueError(f"unknown orchestration: {self.orchestration}")
         if self.endpoint not in endpoints():
             raise ValueError(f"unknown endpoint: {self.endpoint}")
 
@@ -98,8 +102,8 @@ class McpTools:
         return dict(json.loads(text))
 
 
-@asynccontextmanager
-async def mcp_tools(options: DeskOptions, state: dict[str, Any], role: str) -> AsyncIterator[McpTools]:
+def tool_call_target(options: DeskOptions, state: dict[str, Any], role: str) -> tuple[str, dict[str, str]]:
+    """The tool server's address, and the headers that say who is calling and how the run is set up."""
     x = state["exception"]
     token = issue_run_token(Caller(x["tenant_id"], role, state["run_id"], x["as_of"]))
     url = os.environ.get("DESK_MCP_URL", "http://127.0.0.1:8767/mcp")
@@ -107,6 +111,12 @@ async def mcp_tools(options: DeskOptions, state: dict[str, Any], role: str) -> A
     headers["x-fieldops-guardrails"] = "on" if options.guardrails else "off"
     headers["x-fieldops-rails-off"] = ",".join(options.rails_off)
     headers[tools.PLANE_HEADER] = options.data_plane
+    return url, headers
+
+
+@asynccontextmanager
+async def mcp_tools(options: DeskOptions, state: dict[str, Any], role: str) -> AsyncIterator[McpTools]:
+    url, headers = tool_call_target(options, state, role)
     async with streamablehttp_client(url, headers=headers) as (r, w, _), ClientSession(r, w) as session:
         await session.initialize()
         yield McpTools(session, tools.gateway.policy.roles[role])
@@ -195,6 +205,53 @@ class GraphSession:
         await self.chat.aclose()
 
 
+class LoopSession(GraphSession):
+    """The plain loop (loop.py) and the Fabric agent (harness.py), which share how they wait and finish."""
+
+    def _saved(self, run_id: str) -> Path:
+        return checkpoint_path().parent / "loop" / f"{run_id}.json"
+
+    async def events(self, state: RunState) -> AsyncIterator[Event]:
+        queue: asyncio.Queue[Event | None] = asyncio.Queue()
+        path, fresh = self._saved(state.run_id), isinstance(self.start, dict)
+        self.values = dict(self.start) if fresh else json.loads(path.read_text())
+        desk = Desk(services(self.options, self.chat, self.values), queue.put_nowait)
+        work = self._propose(desk, state) if fresh else loop.finish(desk, self.values)
+        async for ev in loop.stream(work, queue):
+            if ev["type"] == "step_started" and ev["kind"] == "tool":
+                state.tools_called.append(ev["name"])
+            yield ev
+        if fresh and "draft" in self.values:
+            loop.save(path, self.values)
+            row = approvals.standing(self.values["draft"]["action_id"])
+            assert row is not None
+            ids = {"approval_id": row["approval_id"], "action": row["action"], "roles": row["roles"]}
+            yield make_event("awaiting_approval", state.run_id, **ids, payload=row["payload"])
+
+    async def _propose(self, desk: Desk, state: RunState) -> None:
+        await loop.propose(desk, self.values)
+
+
+class FabricSession(LoopSession):
+    async def _propose(self, desk: Desk, state: RunState) -> None:
+        from packs.supplychain import harness  # Fabric is slow to import, and only this variant needs it
+
+        def configure(values: dict[str, Any]) -> Any:
+            url, headers = tool_call_target(self.options, values, "solo")
+            endpoint = self.options.endpoint
+            return harness.config(self.options.large, endpoints()[endpoint], key_variable(endpoint), url, headers)
+
+        solo = harness.Solo(desk, configure)
+        try:
+            await solo.propose(self.values)
+        finally:
+            with contextlib.suppress(Exception):
+                await asyncio.wait_for(solo.stop(), runner.CLEANUP_TIMEOUT_SECONDS)
+
+
+SESSIONS: dict[str, type[GraphSession]] = {"langgraph": GraphSession, "loop": LoopSession, "fabric": FabricSession}
+
+
 def _plan(session: GraphSession, x: dict[str, Any]) -> RunPlan:
     def fields(_: str, __: RunState) -> dict[str, Any]:
         claims = session.values["proposal"].get("claims") or []
@@ -221,20 +278,33 @@ def investigate(
     """Work one case, from triage to a draft that waits for a person (or to a close with nothing to approve)."""
     run_id = run_id or runner.new_run_id()
     first: State = {"run_id": run_id, "exception": x}
-    session = GraphSession(first, options or DeskOptions(), chat)
+    options = options or DeskOptions()
+    session = SESSIONS[options.orchestration](first, options, chat)
     return runner.run(question(x), _plan(session, x), run_id)
+
+
+async def _saved_state(run_id: str, options: DeskOptions) -> dict[str, Any]:
+    if options.orchestration != "langgraph":
+        path = checkpoint_path().parent / "loop" / f"{run_id}.json"
+        if not path.exists():  # it stopped before it had a draft, and these variants save nothing before that
+            raise KeyError(run_id)
+        return dict(json.loads(path.read_text()))
+    async with checkpointer() as saver:
+        saved = await saver.aget_tuple({"configurable": {"thread_id": run_id}})
+    if saved is None:
+        raise KeyError(run_id)
+    return dict(saved.checkpoint["channel_values"])
 
 
 async def carry_on(run_id: str, chat: ChatClient | None = None) -> list[Event]:
     """Continue a stored run: after a person's decision, or after the process stopped half way through."""
     db = store.for_domain(DOMAIN)
-    config: Any = {"configurable": {"thread_id": run_id}}
-    async with checkpointer() as saver:
-        saved = await saver.aget_tuple(config)
     stored = db.get_run(run_id)
-    if saved is None or stored is None:
+    if stored is None:
         raise KeyError(run_id)
-    values = saved.checkpoint["channel_values"]
+    chosen = {k: v for k, v in (stored["options"] or {}).items() if k in DeskOptions.__dataclass_fields__}
+    options = DeskOptions(**chosen)
+    values = await _saved_state(run_id, options)
     if values.get("outcome") and stored["status"] == "succeeded":
         return []
     draft = values.get("draft")
@@ -242,8 +312,7 @@ async def carry_on(run_id: str, chat: ChatClient | None = None) -> list[Event]:
     if row is not None and "decision" not in values and row["status"] not in ("approved", "rejected"):
         return []  # still waiting for a person
     waiting = row is not None and "decision" not in values
-    chosen = {k: v for k, v in (stored["options"] or {}).items() if k in DeskOptions.__dataclass_fields__}
-    session = GraphSession(Command(resume=True) if waiting else None, DeskOptions(**chosen), chat)
+    session = SESSIONS[options.orchestration](Command(resume=True) if waiting else None, options, chat)
     seq, started = len(stored["events"]), time.monotonic()
     out: list[Event] = []
     run_id_var.set(run_id)
