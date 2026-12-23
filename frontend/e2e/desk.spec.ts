@@ -56,3 +56,18 @@ test("a payment that was already credited is closed without a draft", async ({ p
   await expect(page.getByTestId("no-draft")).toContainText("no action needed");
   await expect(page.getByTestId("decision")).toHaveCount(0);
 });
+
+test("the scale screen plays a recorded experiment without a cluster", async ({ page }) => {
+  await page.goto("/supplychain/scale");
+  await page.getByTestId("exp-kill").click();
+  await expect(page.getByTestId("exp-answer")).toContainText("exactly once");
+  await page.getByTestId("exp-play").click();
+  await expect(page.getByTestId("scale-tiles")).toBeVisible();
+});
+
+test("the choices say what was measured, and the architecture says what was not built", async ({ page }) => {
+  await page.goto("/supplychain/why");
+  for (const id of ["models", "guardrails", "orchestration", "serving"]) await expect(page.getByTestId(`decision-${id}`)).toBeVisible();
+  await page.goto("/supplychain/architecture");
+  await expect(page.getByTestId("not-built")).toContainText("NIM");
+});
