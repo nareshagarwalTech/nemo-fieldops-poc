@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay desk-tools desk-eval desk-eval-smoke desk-eval-smoke-broken desk-demo-runs k8s-up k8s-image k8s-open k8s-status k8s-down lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay desk-tools desk-eval desk-eval-smoke desk-eval-smoke-broken desk-demo-runs k8s-up k8s-image k8s-open k8s-status k8s-down lab-models lab-guardrails lab-orchestration lab-records scale-experiments capacity lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -134,6 +134,25 @@ desk-eval-smoke-broken:  ## Check that smoke eval has teeth: a broken tool must 
 
 desk-demo-runs:  ## Exception Desk: record the replay runs (needs make desk-tools and make api)
 	$(PY) scripts/record_desk_runs.py
+
+LAB := cd $(BACKEND) && .venv/bin/python ../eval/lab
+lab-models:  ## Decision Lab: which model for which step (hours on the free key; continues where it stopped)
+	$(LAB)/models.py
+
+lab-guardrails:  ## Decision Lab: what guardrails buy
+	$(LAB)/guardrails.py
+
+lab-orchestration:  ## Decision Lab: graph, plain loop or harness, with a kill and a ten-minute wait
+	$(LAB)/orchestration.py
+
+lab-records:  ## Decision Lab: write the result tables of docs/decisions from the committed JSON
+	$(LAB)/records.py
+
+scale-experiments:  ## Exception Desk: the five scale experiments (about an hour; needs make k8s-up and make k8s-open)
+	cd $(BACKEND) && .venv/bin/python ../eval/scale/experiments.py
+
+capacity:  ## Exception Desk: fill docs/CAPACITY.md from the committed results
+	cd $(BACKEND) && .venv/bin/python ../eval/capacity.py --write
 
 BUNDLE := cd infra/databricks && databricks bundle
 # Scale runtime: a Kubernetes cluster in a small VM of its own, so nothing else on this Mac is touched.

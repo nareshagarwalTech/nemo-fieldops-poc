@@ -12,6 +12,7 @@ for name, (_, file) in QUESTIONS.items():
     path = RECORDS / file
     if path.exists():
         text = path.read_text(encoding="utf-8")
-        new = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _, n=name: f"{START}\n{generated(n)}\n{END}", text, flags=re.S)
+        block = f"{START}\n{generated(name)}\n{END}"
+        new = re.sub(re.escape(START) + ".*?" + re.escape(END), lambda _, b=block: b, text, flags=re.S)
         path.write_text(new, encoding="utf-8")
         print(path.name, "changed" if new != text else "already right")
