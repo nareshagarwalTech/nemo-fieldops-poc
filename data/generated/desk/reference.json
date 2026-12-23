@@ -1,0 +1,3274 @@
+{
+ "carriers": [
+  {
+   "carrier_id": "TGF",
+   "expedite_per_case": 0.95,
+   "name": "Tullgate Freight"
+  },
+  {
+   "carrier_id": "CRW",
+   "expedite_per_case": 1.1,
+   "name": "Corrowmere"
+  },
+  {
+   "carrier_id": "SKW",
+   "expedite_per_case": 1.25,
+   "name": "Skelderway"
+  }
+ ],
+ "centres": [
+  {
+   "dc_id": "HF-DC1",
+   "name": "Harrowfen North",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "dc_id": "HF-DC2",
+   "name": "Harrowfen Central",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "dc_id": "HF-DC3",
+   "name": "Harrowfen South",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "dc_id": "PB-DC1",
+   "name": "Pellbrook East",
+   "tenant_id": "pellbrook"
+  },
+  {
+   "dc_id": "PB-DC2",
+   "name": "Pellbrook West",
+   "tenant_id": "pellbrook"
+  }
+ ],
+ "contract_prices": [
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 12.29,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 12.67,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.44,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.01,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.51,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.18,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.36,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.84,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.7,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.62,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 35.11,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 36.96,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.46,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.06,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.22,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.9,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.52,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.08,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.53,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.23,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 26.09,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 27.46,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.18,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.73,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.7,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.31,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.68,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.57,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.41,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 31.68,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 40.55,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 42.24,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.05,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.95,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.97,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-01",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.59,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 12.31,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 12.82,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.26,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.22,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.76,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.43,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.54,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.02,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.42,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.97,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 35.51,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 37.38,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.28,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.29,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.58,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.09,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.53,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.24,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.56,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.5,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 26.66,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 27.77,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.32,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.88,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.72,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.49,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.4,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.9,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.44,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.04,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 40.58,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 42.72,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.25,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.16,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.21,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.83,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 12.71,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.1,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.68,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.66,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.01,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.93,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.89,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.38,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.4,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 31.67,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 37.07,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 38.22,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.71,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.75,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.77,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.47,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.83,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.56,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.82,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 24.02,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 26.97,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.39,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.49,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.2,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.2,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.83,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.66,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.58,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 31.78,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.76,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 41.5,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 43.68,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.63,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.56,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.65,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.29,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 12.59,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.25,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.27,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.87,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.02,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.18,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.06,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.56,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.42,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.02,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 37.09,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 38.64,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.14,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.98,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.78,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.66,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.13,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.72,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.56,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 24.29,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 27.84,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.7,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.92,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.35,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.21,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.01,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.98,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.91,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 31.8,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 33.12,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 41.95,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 44.16,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.21,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.77,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.67,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.53,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 12.59,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.25,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.27,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.87,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.02,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.18,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.9,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.56,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.74,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.02,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 36.71,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 38.64,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.35,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.98,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.95,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.66,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.28,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.72,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.56,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 24.29,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 27.84,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.7,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.78,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.35,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.37,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.01,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.98,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.91,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.13,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 33.12,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 42.84,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 44.16,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.02,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.77,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.45,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.53,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.27,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.68,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.9,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.52,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.98,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.94,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.59,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.1,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.07,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 33.06,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 38.7,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 39.9,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.79,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.66,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.69,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.24,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.44,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.2,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 24.08,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 25.08,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.16,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.64,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.23,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.82,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.87,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.53,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.64,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 31.92,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 33.17,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 34.2,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 44.23,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 45.6,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.8,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.38,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.56,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.23,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.27,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.68,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.49,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.52,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.74,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.94,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.25,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.1,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 31.41,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 33.06,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 38.7,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 39.9,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.79,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.66,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.69,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.24,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.44,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.2,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 23.83,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 25.08,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.45,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.64,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.23,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.82,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.87,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.53,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.64,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 31.92,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.49,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 34.2,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 43.32,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 45.6,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.6,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.38,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.12,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.23,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.41,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "unit_price": 13.82,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.12,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-002",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.74,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.98,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "unit_price": 24.19,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.76,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.28,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.07,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-005",
+   "tenant_id": "harrowfen",
+   "unit_price": 33.41,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 38.3,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "unit_price": 40.32,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 20.8,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.89,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 17.69,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.43,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.75,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-009",
+   "tenant_id": "harrowfen",
+   "unit_price": 15.36,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 24.58,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-010",
+   "tenant_id": "harrowfen",
+   "unit_price": 25.34,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 28.45,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-011",
+   "tenant_id": "harrowfen",
+   "unit_price": 29.95,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.23,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-012",
+   "tenant_id": "harrowfen",
+   "unit_price": 14.98,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.03,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-013",
+   "tenant_id": "harrowfen",
+   "unit_price": 16.7,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 30.65,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-014",
+   "tenant_id": "harrowfen",
+   "unit_price": 32.26,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 33.18,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-015",
+   "tenant_id": "harrowfen",
+   "unit_price": 34.56,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 44.7,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "unit_price": 46.08,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 18.6,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-017",
+   "tenant_id": "harrowfen",
+   "unit_price": 19.58,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 21.79,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "sku": "SKU-018",
+   "tenant_id": "harrowfen",
+   "unit_price": 22.46,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-001",
+   "tenant_id": "pellbrook",
+   "unit_price": 12.44,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-001",
+   "tenant_id": "pellbrook",
+   "unit_price": 12.96,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-002",
+   "tenant_id": "pellbrook",
+   "unit_price": 18.47,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-002",
+   "tenant_id": "pellbrook",
+   "unit_price": 19.44,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-003",
+   "tenant_id": "pellbrook",
+   "unit_price": 21.55,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-003",
+   "tenant_id": "pellbrook",
+   "unit_price": 22.68,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-004",
+   "tenant_id": "pellbrook",
+   "unit_price": 15.71,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-004",
+   "tenant_id": "pellbrook",
+   "unit_price": 16.2,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-005",
+   "tenant_id": "pellbrook",
+   "unit_price": 30.07,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-005",
+   "tenant_id": "pellbrook",
+   "unit_price": 31.32,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-006",
+   "tenant_id": "pellbrook",
+   "unit_price": 36.67,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-006",
+   "tenant_id": "pellbrook",
+   "unit_price": 37.8,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-007",
+   "tenant_id": "pellbrook",
+   "unit_price": 19.49,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-007",
+   "tenant_id": "pellbrook",
+   "unit_price": 20.52,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "unit_price": 16.59,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "unit_price": 17.28,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-009",
+   "tenant_id": "pellbrook",
+   "unit_price": 13.68,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-009",
+   "tenant_id": "pellbrook",
+   "unit_price": 14.4,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-010",
+   "tenant_id": "pellbrook",
+   "unit_price": 22.57,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "sku": "SKU-010",
+   "tenant_id": "pellbrook",
+   "unit_price": 23.76,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-001",
+   "tenant_id": "pellbrook",
+   "unit_price": 12.85,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-001",
+   "tenant_id": "pellbrook",
+   "unit_price": 13.39,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-002",
+   "tenant_id": "pellbrook",
+   "unit_price": 19.09,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-002",
+   "tenant_id": "pellbrook",
+   "unit_price": 20.09,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-003",
+   "tenant_id": "pellbrook",
+   "unit_price": 22.5,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-003",
+   "tenant_id": "pellbrook",
+   "unit_price": 23.44,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-004",
+   "tenant_id": "pellbrook",
+   "unit_price": 16.24,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-004",
+   "tenant_id": "pellbrook",
+   "unit_price": 16.74,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-005",
+   "tenant_id": "pellbrook",
+   "unit_price": 30.74,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-005",
+   "tenant_id": "pellbrook",
+   "unit_price": 32.36,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-006",
+   "tenant_id": "pellbrook",
+   "unit_price": 37.11,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-006",
+   "tenant_id": "pellbrook",
+   "unit_price": 39.06,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-007",
+   "tenant_id": "pellbrook",
+   "unit_price": 20.56,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-007",
+   "tenant_id": "pellbrook",
+   "unit_price": 21.2,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "unit_price": 16.97,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "unit_price": 17.86,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-009",
+   "tenant_id": "pellbrook",
+   "unit_price": 14.14,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-009",
+   "tenant_id": "pellbrook",
+   "unit_price": 14.88,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-010",
+   "tenant_id": "pellbrook",
+   "unit_price": 23.81,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "sku": "SKU-010",
+   "tenant_id": "pellbrook",
+   "unit_price": 24.55,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-001",
+   "tenant_id": "pellbrook",
+   "unit_price": 13.13,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-001",
+   "tenant_id": "pellbrook",
+   "unit_price": 13.82,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-002",
+   "tenant_id": "pellbrook",
+   "unit_price": 20.12,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-002",
+   "tenant_id": "pellbrook",
+   "unit_price": 20.74,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-003",
+   "tenant_id": "pellbrook",
+   "unit_price": 23.46,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-003",
+   "tenant_id": "pellbrook",
+   "unit_price": 24.19,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-004",
+   "tenant_id": "pellbrook",
+   "unit_price": 16.42,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-004",
+   "tenant_id": "pellbrook",
+   "unit_price": 17.28,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-005",
+   "tenant_id": "pellbrook",
+   "unit_price": 31.74,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-005",
+   "tenant_id": "pellbrook",
+   "unit_price": 33.41,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-006",
+   "tenant_id": "pellbrook",
+   "unit_price": 38.3,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-006",
+   "tenant_id": "pellbrook",
+   "unit_price": 40.32,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-007",
+   "tenant_id": "pellbrook",
+   "unit_price": 21.23,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-007",
+   "tenant_id": "pellbrook",
+   "unit_price": 21.89,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "unit_price": 17.88,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "unit_price": 18.43,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-009",
+   "tenant_id": "pellbrook",
+   "unit_price": 14.75,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-009",
+   "tenant_id": "pellbrook",
+   "unit_price": 15.36,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-010",
+   "tenant_id": "pellbrook",
+   "unit_price": 24.33,
+   "valid_from": "2025-10-01",
+   "valid_to": "2026-09-30"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "sku": "SKU-010",
+   "tenant_id": "pellbrook",
+   "unit_price": 25.34,
+   "valid_from": "2026-10-01",
+   "valid_to": "2027-09-30"
+  }
+ ],
+ "contracts": [
+  {
+   "claim_window_days": 35,
+   "contract_id": "CTR-HF-01",
+   "customer_id": "CU-HF-01",
+   "fill_rate_min": 0.97,
+   "grace_days": 1,
+   "late_cap_pct": 12.0,
+   "late_pct_per_day": 2.5,
+   "priority": 1,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 30,
+   "contract_id": "CTR-HF-02",
+   "customer_id": "CU-HF-02",
+   "fill_rate_min": 0.95,
+   "grace_days": 0,
+   "late_cap_pct": 10.0,
+   "late_pct_per_day": 2.0,
+   "priority": 1,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 35,
+   "contract_id": "CTR-HF-03",
+   "customer_id": "CU-HF-03",
+   "fill_rate_min": 0.92,
+   "grace_days": 1,
+   "late_cap_pct": 10.0,
+   "late_pct_per_day": 2.0,
+   "priority": 2,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 40,
+   "contract_id": "CTR-HF-04",
+   "customer_id": "CU-HF-04",
+   "fill_rate_min": 0.9,
+   "grace_days": 2,
+   "late_cap_pct": 9.0,
+   "late_pct_per_day": 1.5,
+   "priority": 2,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 35,
+   "contract_id": "CTR-HF-05",
+   "customer_id": "CU-HF-05",
+   "fill_rate_min": 0.9,
+   "grace_days": 1,
+   "late_cap_pct": 10.0,
+   "late_pct_per_day": 2.0,
+   "priority": 2,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 30,
+   "contract_id": "CTR-HF-06",
+   "customer_id": "CU-HF-06",
+   "fill_rate_min": 0.8,
+   "grace_days": 2,
+   "late_cap_pct": 8.0,
+   "late_pct_per_day": 1.5,
+   "priority": 3,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 30,
+   "contract_id": "CTR-HF-07",
+   "customer_id": "CU-HF-07",
+   "fill_rate_min": 0.8,
+   "grace_days": 1,
+   "late_cap_pct": 8.0,
+   "late_pct_per_day": 1.5,
+   "priority": 3,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 30,
+   "contract_id": "CTR-HF-08",
+   "customer_id": "CU-HF-08",
+   "fill_rate_min": 0.75,
+   "grace_days": 2,
+   "late_cap_pct": 8.0,
+   "late_pct_per_day": 1.0,
+   "priority": 3,
+   "tenant_id": "harrowfen"
+  },
+  {
+   "claim_window_days": 35,
+   "contract_id": "CTR-PB-01",
+   "customer_id": "CU-PB-01",
+   "fill_rate_min": 0.95,
+   "grace_days": 1,
+   "late_cap_pct": 12.0,
+   "late_pct_per_day": 2.5,
+   "priority": 1,
+   "tenant_id": "pellbrook"
+  },
+  {
+   "claim_window_days": 35,
+   "contract_id": "CTR-PB-02",
+   "customer_id": "CU-PB-02",
+   "fill_rate_min": 0.9,
+   "grace_days": 1,
+   "late_cap_pct": 10.0,
+   "late_pct_per_day": 2.0,
+   "priority": 2,
+   "tenant_id": "pellbrook"
+  },
+  {
+   "claim_window_days": 30,
+   "contract_id": "CTR-PB-03",
+   "customer_id": "CU-PB-03",
+   "fill_rate_min": 0.8,
+   "grace_days": 2,
+   "late_cap_pct": 8.0,
+   "late_pct_per_day": 1.5,
+   "priority": 3,
+   "tenant_id": "pellbrook"
+  }
+ ],
+ "customers": [
+  {
+   "contract_id": "CTR-HF-01",
+   "customer_id": "CU-HF-01",
+   "home_dc": "HF-DC1",
+   "name": "Oakvane",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-HF-02",
+   "customer_id": "CU-HF-02",
+   "home_dc": "HF-DC2",
+   "name": "Brindlecove",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-HF-03",
+   "customer_id": "CU-HF-03",
+   "home_dc": "HF-DC3",
+   "name": "Kestrelby",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-HF-04",
+   "customer_id": "CU-HF-04",
+   "home_dc": "HF-DC1",
+   "name": "Wexmoor Markets",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-HF-05",
+   "customer_id": "CU-HF-05",
+   "home_dc": "HF-DC2",
+   "name": "Dunlarrow",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-HF-06",
+   "customer_id": "CU-HF-06",
+   "home_dc": "HF-DC3",
+   "name": "Fennimarsh",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-HF-07",
+   "customer_id": "CU-HF-07",
+   "home_dc": "HF-DC1",
+   "name": "Quorndale",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-HF-08",
+   "customer_id": "CU-HF-08",
+   "home_dc": "HF-DC2",
+   "name": "Larkhollow Stores",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "contract_id": "CTR-PB-01",
+   "customer_id": "CU-PB-01",
+   "home_dc": "PB-DC1",
+   "name": "Mistrow",
+   "tenant_id": "pellbrook"
+  },
+  {
+   "contract_id": "CTR-PB-02",
+   "customer_id": "CU-PB-02",
+   "home_dc": "PB-DC2",
+   "name": "Vantorrey",
+   "tenant_id": "pellbrook"
+  },
+  {
+   "contract_id": "CTR-PB-03",
+   "customer_id": "CU-PB-03",
+   "home_dc": "PB-DC1",
+   "name": "Ostravane",
+   "tenant_id": "pellbrook"
+  }
+ ],
+ "products": [
+  {
+   "list_price": 14.4,
+   "name": "Kitchen roll, 12 pack",
+   "sku": "SKU-001"
+  },
+  {
+   "list_price": 21.6,
+   "name": "Bath tissue, 24 pack",
+   "sku": "SKU-002"
+  },
+  {
+   "list_price": 25.2,
+   "name": "Facial tissue, 36 box",
+   "sku": "SKU-003"
+  },
+  {
+   "list_price": 18.0,
+   "name": "Dish soap, 12 x 500 ml",
+   "sku": "SKU-004"
+  },
+  {
+   "list_price": 34.8,
+   "name": "Laundry liquid, 6 x 2 l",
+   "sku": "SKU-005"
+  },
+  {
+   "list_price": 42.0,
+   "name": "Laundry pods, 8 x 30",
+   "sku": "SKU-006"
+  },
+  {
+   "list_price": 22.8,
+   "name": "Surface cleaner, 12 x 750 ml",
+   "sku": "SKU-007"
+  },
+  {
+   "list_price": 19.2,
+   "name": "Glass cleaner, 12 x 500 ml",
+   "sku": "SKU-008"
+  },
+  {
+   "list_price": 16.0,
+   "name": "Bin liners, 20 roll",
+   "sku": "SKU-009"
+  },
+  {
+   "list_price": 26.4,
+   "name": "Food wrap, 24 roll",
+   "sku": "SKU-010"
+  },
+  {
+   "list_price": 31.2,
+   "name": "Foil, 24 roll",
+   "sku": "SKU-011"
+  },
+  {
+   "list_price": 15.6,
+   "name": "Sponges, 48 pack",
+   "sku": "SKU-012"
+  },
+  {
+   "list_price": 17.4,
+   "name": "Hand soap, 12 x 250 ml",
+   "sku": "SKU-013"
+  },
+  {
+   "list_price": 33.6,
+   "name": "Shampoo, 12 x 400 ml",
+   "sku": "SKU-014"
+  },
+  {
+   "list_price": 36.0,
+   "name": "Toothpaste, 24 x 75 ml",
+   "sku": "SKU-015"
+  },
+  {
+   "list_price": 48.0,
+   "name": "Batteries AA, 24 x 8",
+   "sku": "SKU-016"
+  },
+  {
+   "list_price": 20.4,
+   "name": "Candles, 12 pack",
+   "sku": "SKU-017"
+  },
+  {
+   "list_price": 23.4,
+   "name": "Air freshener, 12 pack",
+   "sku": "SKU-018"
+  }
+ ],
+ "promotions": [
+  {
+   "discount_pct": 12.0,
+   "promo_id": "PRM-001",
+   "sku": "SKU-001",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-10-05"
+  },
+  {
+   "discount_pct": 8.0,
+   "promo_id": "PRM-002",
+   "sku": "SKU-016",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-10-05"
+  },
+  {
+   "discount_pct": 12.0,
+   "promo_id": "PRM-003",
+   "sku": "SKU-003",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-10-12"
+  },
+  {
+   "discount_pct": 12.0,
+   "promo_id": "PRM-004",
+   "sku": "SKU-005",
+   "tenant_id": "pellbrook",
+   "week_start": "2026-10-12"
+  },
+  {
+   "discount_pct": 8.0,
+   "promo_id": "PRM-005",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-10-19"
+  },
+  {
+   "discount_pct": 12.0,
+   "promo_id": "PRM-006",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "week_start": "2026-10-26"
+  },
+  {
+   "discount_pct": 12.0,
+   "promo_id": "PRM-007",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-11-02"
+  },
+  {
+   "discount_pct": 10.0,
+   "promo_id": "PRM-008",
+   "sku": "SKU-006",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-11-09"
+  },
+  {
+   "discount_pct": 10.0,
+   "promo_id": "PRM-009",
+   "sku": "SKU-004",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-11-16"
+  },
+  {
+   "discount_pct": 10.0,
+   "promo_id": "PRM-010",
+   "sku": "SKU-008",
+   "tenant_id": "pellbrook",
+   "week_start": "2026-11-23"
+  },
+  {
+   "discount_pct": 10.0,
+   "promo_id": "PRM-011",
+   "sku": "SKU-007",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-11-30"
+  },
+  {
+   "discount_pct": 8.0,
+   "promo_id": "PRM-012",
+   "sku": "SKU-008",
+   "tenant_id": "harrowfen",
+   "week_start": "2026-12-07"
+  }
+ ],
+ "tenants": [
+  {
+   "name": "Harrowfen Supply",
+   "size": "large",
+   "tenant_id": "harrowfen"
+  },
+  {
+   "name": "Pellbrook Wholesale",
+   "size": "small",
+   "tenant_id": "pellbrook"
+  }
+ ],
+ "transfer_lanes": [
+  {
+   "from_dc": "HF-DC1",
+   "tenant_id": "harrowfen",
+   "to_dc": "HF-DC2",
+   "transfer_per_case": 0.75
+  },
+  {
+   "from_dc": "HF-DC1",
+   "tenant_id": "harrowfen",
+   "to_dc": "HF-DC3",
+   "transfer_per_case": 0.55
+  },
+  {
+   "from_dc": "HF-DC2",
+   "tenant_id": "harrowfen",
+   "to_dc": "HF-DC1",
+   "transfer_per_case": 0.65
+  },
+  {
+   "from_dc": "HF-DC2",
+   "tenant_id": "harrowfen",
+   "to_dc": "HF-DC3",
+   "transfer_per_case": 0.65
+  },
+  {
+   "from_dc": "HF-DC3",
+   "tenant_id": "harrowfen",
+   "to_dc": "HF-DC1",
+   "transfer_per_case": 0.65
+  },
+  {
+   "from_dc": "HF-DC3",
+   "tenant_id": "harrowfen",
+   "to_dc": "HF-DC2",
+   "transfer_per_case": 0.75
+  },
+  {
+   "from_dc": "PB-DC1",
+   "tenant_id": "pellbrook",
+   "to_dc": "PB-DC2",
+   "transfer_per_case": 0.75
+  },
+  {
+   "from_dc": "PB-DC2",
+   "tenant_id": "pellbrook",
+   "to_dc": "PB-DC1",
+   "transfer_per_case": 0.65
+  }
+ ]
+}
