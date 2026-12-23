@@ -18,7 +18,7 @@ export interface StepTech {
   code: string[];
   checks: QualityCheck[];
   /** Retrieval steps: each passage with its scores. */
-  passages?: { chunk_id: string; section?: string; vector_score?: number | null; rerank_score?: number | null }[];
+  passages?: { chunk_id: string; section?: string; vector_score?: number | null; keyword_score?: number | null; rerank_score?: number | null }[];
 }
 
 /** Run-level facts a step's checks depend on. */
@@ -57,7 +57,7 @@ export function runFacts(events: FieldOpsEvent[]): RunFacts {
 }
 
 const TOOL_CODE: Record<string, string> = {
-  search_manuals: "backend/packs/fieldops/retrieval.py (vector search, then rerank)",
+  search_manuals: "backend/packs/fieldops/retrieval.py (vector search then rerank, or keyword search)",
   get_telemetry: "backend/packs/fieldops/telemetry.py",
   get_work_history: "backend/packs/fieldops/cmms.py",
   check_parts: "backend/packs/fieldops/cmms.py",
@@ -65,7 +65,7 @@ const TOOL_CODE: Record<string, string> = {
 };
 
 const TOOL_WHAT: Record<string, string> = {
-  search_manuals: "Embeds the query, finds the nearest manual passages in the LanceDB index, reranks them and returns the top 4.",
+  search_manuals: "Finds the manual passages closest to the query in LanceDB and returns the top 4. It uses vector search with reranking, or keyword search when the embedding model or its index is missing.",
   get_telemetry: "Reads the asset's sensor readings for the window from the synthetic telemetry store.",
   get_work_history: "Reads the asset's past work orders from the synthetic CMMS (SQLite).",
   check_parts: "Looks up stock for the listed parts in the synthetic CMMS.",
@@ -158,14 +158,15 @@ export function stepTech(row: TraceRow, facts: RunFacts, isLastLlm: boolean): St
         chunk_id: String(p.chunk_id ?? ""),
         section: p.section as string | undefined,
         vector_score: p.vector_score as number | null | undefined,
+        keyword_score: p.keyword_score as number | null | undefined,
         rerank_score: p.rerank_score as number | null | undefined,
       }));
       checks.push({
         name: "Retrieval relevance",
         kind: passages.length ? "deterministic" : "none",
-        how: "Each passage's vector similarity and reranker score show how well it matches the query. Offline, precision@4 scores retrieval over the eval set.",
+        how: "Each passage's vector or keyword score, and its reranker score if it has one, show how well it matches the query. Offline, precision@4 scores retrieval over the eval set.",
         result: passages.length ? "info" : "not run",
-        detail: passages.length ? undefined : "No passages: the manual index is not built yet (it waits on the NVIDIA embeddings service).",
+        detail: passages.length ? undefined : "No passages matched, or the search failed.",
       });
     } else if (row.name !== "draft_work_order") {
       checks.push({

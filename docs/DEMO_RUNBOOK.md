@@ -7,7 +7,8 @@ All data is synthetic. It is not production experience with these tools."*
 
 - [ ] Open the live URL in a fresh window and enter the access code. Or run locally:
       `make traces-up`, `make tools-server`, `make api`, `make ui`, then open http://127.0.0.1:5173.
-- [ ] `/api/health` shows `"status": "ok"` and an integer `index_chunks`.
+- [ ] `/api/health` shows `"status": "ok"` and `manual_search` says `vector`
+      (with an integer `index_chunks`) or `keyword` (with an integer `keyword_passages`).
 - [ ] Ask one quick question (R1 below) to warm the model; note the time it takes.
 - [ ] Switch bar: Rerank on, Guardrails on, Model Super, Role Technician, Replay off, Large type on.
 - [ ] Work orders screen, Planner role: press **Reset demo data**, then switch back to Technician.

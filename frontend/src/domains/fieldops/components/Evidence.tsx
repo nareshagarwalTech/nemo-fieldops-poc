@@ -8,8 +8,9 @@ interface Passage {
   chunk_id: string;
   title: string;
   section: string;
-  vector_rank: number;
-  vector_score: number;
+  vector_rank: number | null;
+  vector_score: number | null;
+  keyword_score?: number | null;
   rerank_score: number | null;
 }
 interface History {
@@ -21,10 +22,11 @@ interface Parts {
 }
 
 export function PassagesCard({ events }: { events: FieldOpsEvent[] }) {
-  const out = toolOutput<{ rerank: boolean; passages: Passage[] }>(events, "search_manuals");
+  const out = toolOutput<{ search?: "vector" | "keyword"; rerank: boolean; note?: string; passages: Passage[] }>(events, "search_manuals");
   if (!out) return null;
   return (
-    <Card title={`Top 4 passages (rerank ${out.rerank ? "on" : "off"})`} className="text-sm">
+    <Card title={out.search === "keyword" ? "Top passages (keyword search)" : `Top 4 passages (rerank ${out.rerank ? "on" : "off"})`} className="text-sm">
+      {out.note && <p className="mb-1 text-slate-600" data-testid="search-note">Used {out.note}.</p>}
       <ol className="space-y-1" data-testid="passages">
         {out.passages.map((p, i) => (
           <li key={p.chunk_id} className="flex justify-between gap-2">
@@ -32,7 +34,8 @@ export function PassagesCard({ events }: { events: FieldOpsEvent[] }) {
               {i + 1}. <span className="font-mono">{p.chunk_id}</span> {p.title}: {p.section}
             </span>
             <span className="whitespace-nowrap tabular-nums text-slate-500">
-              vec #{p.vector_rank} {p.vector_score.toFixed(3)}
+              {p.vector_score != null && `vec #${p.vector_rank} ${p.vector_score.toFixed(3)}`}
+              {p.keyword_score != null && `match ${p.keyword_score.toFixed(2)}`}
               {p.rerank_score != null && ` · rr ${p.rerank_score.toFixed(2)}`}
             </span>
           </li>

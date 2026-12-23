@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-helix eval-smoke eval-smoke-broken scorecard demo-runs traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -69,6 +69,9 @@ ui-test:  ## Typecheck, unit tests, then the Playwright scene tests (needs make 
 
 eval-rails:  ## Guardrails on vs prompt-only baseline -> eval/results/rails_before_after.{json,md}
 	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/rails_eval.py
+
+eval-keyword:  ## Keyword search precision@4 (no key needed) -> eval/results/precision_keyword.json
+	cd backend && .venv/bin/python ../eval/precision_at_4.py --keyword
 
 eval-helix:  ## Golden set on NeMo Helix -> eval/results/helix_scorecard.json and helix/<run>/report.html
 	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/helix_eval.py

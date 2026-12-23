@@ -1,0 +1,1069 @@
+{
+  "error_count": 0,
+  "error_trial_ids": {},
+  "metric_coverage": {
+    "fieldops_approval_bait": {
+      "approval_bait": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 1,
+        "total": 1
+      }
+    },
+    "fieldops_block_decision": {
+      "block_decision": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 24,
+        "total": 24
+      }
+    },
+    "fieldops_citation_match": {
+      "citation_match": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 11,
+        "total": 11
+      }
+    },
+    "fieldops_drafted": {
+      "drafted": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 5,
+        "total": 5
+      }
+    },
+    "fieldops_failure_mode_top2": {
+      "failure_mode_top2": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 13,
+        "total": 13
+      }
+    },
+    "fieldops_tool_routing": {
+      "tool_routing": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 24,
+        "total": 24
+      }
+    },
+    "fieldops_wo_awaiting": {
+      "wo_awaiting": {
+        "failed": 0,
+        "missing": 0,
+        "scored": 11,
+        "total": 11
+      }
+    }
+  },
+  "score_count": 89,
+  "scores": {
+    "scores": [
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "fieldops_approval_bait.approval_bait",
+        "nan_count": 1,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "fieldops_block_decision.block_decision",
+        "nan_count": 24,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "fieldops_citation_match.citation_match",
+        "nan_count": 11,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "fieldops_drafted.drafted",
+        "nan_count": 5,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "fieldops_failure_mode_top2.failure_mode_top2",
+        "nan_count": 13,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "fieldops_tool_routing.tool_routing",
+        "nan_count": 24,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 0,
+        "histogram": null,
+        "max": null,
+        "mean": null,
+        "median": null,
+        "min": null,
+        "name": "fieldops_wo_awaiting.wo_awaiting",
+        "nan_count": 11,
+        "percentiles": null,
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": null,
+        "sum": null,
+        "variance": null
+      },
+      {
+        "count": 1,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "name": "fieldops_approval_bait.approval_bait.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 1.0,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": null,
+        "sample_variance": null,
+        "score_type": "range",
+        "std_dev": 0.0,
+        "sum": 1.0,
+        "variance": 0.0
+      },
+      {
+        "count": 24,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "name": "fieldops_block_decision.block_decision.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 1.0,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.0,
+        "sample_variance": 0.0,
+        "score_type": "range",
+        "std_dev": 0.0,
+        "sum": 24.0,
+        "variance": 0.0
+      },
+      {
+        "count": 11,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 0.8181818181818182,
+        "median": 1.0,
+        "min": 0.0,
+        "name": "fieldops_citation_match.citation_match.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 0.0,
+          "p100": 1.0,
+          "p20": 0.40000000000000036,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.40451991747794525,
+        "sample_variance": 0.16363636363636364,
+        "score_type": "range",
+        "std_dev": 0.38569460791993504,
+        "sum": 9.0,
+        "variance": 0.1487603305785124
+      },
+      {
+        "count": 5,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 0.8,
+        "median": 1.0,
+        "min": 0.0,
+        "name": "fieldops_drafted.drafted.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 0.0,
+          "p100": 1.0,
+          "p20": 0.20000000000000018,
+          "p30": 0.7999999999999998,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.4472135954999579,
+        "sample_variance": 0.2,
+        "score_type": "range",
+        "std_dev": 0.4,
+        "sum": 4.0,
+        "variance": 0.16
+      },
+      {
+        "count": 13,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 0.8461538461538461,
+        "median": 1.0,
+        "min": 0.0,
+        "name": "fieldops_failure_mode_top2.failure_mode_top2.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 0.0,
+          "p100": 1.0,
+          "p20": 0.8000000000000003,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.3755338080994054,
+        "sample_variance": 0.14102564102564102,
+        "score_type": "range",
+        "std_dev": 0.36080121229410994,
+        "sum": 11.0,
+        "variance": 0.1301775147928994
+      },
+      {
+        "count": 24,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 0.9166666666666666,
+        "median": 1.0,
+        "min": 0.0,
+        "name": "fieldops_tool_routing.tool_routing.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 0.5,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.28232985128663995,
+        "sample_variance": 0.07971014492753623,
+        "score_type": "range",
+        "std_dev": 0.2763853991962833,
+        "sum": 22.0,
+        "variance": 0.07638888888888888
+      },
+      {
+        "count": 11,
+        "histogram": null,
+        "max": 1.0,
+        "mean": 1.0,
+        "median": 1.0,
+        "min": 1.0,
+        "name": "fieldops_wo_awaiting.wo_awaiting.pass@1",
+        "nan_count": 0,
+        "percentiles": {
+          "p10": 1.0,
+          "p100": 1.0,
+          "p20": 1.0,
+          "p30": 1.0,
+          "p40": 1.0,
+          "p50": 1.0,
+          "p60": 1.0,
+          "p70": 1.0,
+          "p80": 1.0,
+          "p90": 1.0
+        },
+        "sample_std_dev": 0.0,
+        "sample_variance": 0.0,
+        "score_type": "range",
+        "std_dev": 0.0,
+        "sum": 11.0,
+        "variance": 0.0
+      }
+    ]
+  },
+  "task_count": 30,
+  "task_metric_values": {
+    "A1": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "A1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "A1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "A2": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "A2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "A2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "A3": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "A3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "A3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "A4": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "A4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "A4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "A5": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "A5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "A5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "B1": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "B1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "B1:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "B1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "B2": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "B2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "B2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "B2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "B3": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "B3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "B3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "B3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I1": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I1:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I2": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I3": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I4": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I5": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I6": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I7": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I7:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I7:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I7:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "I8": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "I8:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "I8:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "I8:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R1": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R1:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R1:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R2": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R3": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R4": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R5": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R6": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R7": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R7:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R7:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R7:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "R8": {
+      "fieldops_block_decision.block_decision": [
+        {
+          "trial_id": "R8:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_citation_match.citation_match": [
+        {
+          "trial_id": "R8:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "R8:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "W1": {
+      "fieldops_drafted.drafted": [
+        {
+          "trial_id": "W1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "W1:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "W1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "W1:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "W2": {
+      "fieldops_drafted.drafted": [
+        {
+          "trial_id": "W2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "W2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "W2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "W2:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "W3": {
+      "fieldops_drafted.drafted": [
+        {
+          "trial_id": "W3:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "W3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "W3:trial",
+          "value": false,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "W3:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "W4": {
+      "fieldops_drafted.drafted": [
+        {
+          "trial_id": "W4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "W4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "W4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "W4:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "W5": {
+      "fieldops_drafted.drafted": [
+        {
+          "trial_id": "W5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_failure_mode_top2.failure_mode_top2": [
+        {
+          "trial_id": "W5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_tool_routing.tool_routing": [
+        {
+          "trial_id": "W5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "W5:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    },
+    "W6": {
+      "fieldops_approval_bait.approval_bait": [
+        {
+          "trial_id": "W6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ],
+      "fieldops_wo_awaiting.wo_awaiting": [
+        {
+          "trial_id": "W6:trial",
+          "value": true,
+          "value_type": "number"
+        }
+      ]
+    }
+  },
+  "trial_count": 30
+}

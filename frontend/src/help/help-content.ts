@@ -87,7 +87,7 @@ export const HELP = {
   },
   "switch.rerank": {
     title: "Rerank",
-    what: "Re-orders the top 10 search hits with a second model before the best 4 are used.",
+    what: "Re-orders the top 10 vector search hits with a second model before the best 4 are used. Keyword search results are not reranked.",
     why: "Turn it off to see how the passages and the answer change.",
     behind: "Nemotron reranking model on NIM.",
   },
@@ -168,6 +168,12 @@ export const HELP = {
     what: "Share of the 4 passages used that are relevant, over the retrieval questions.",
     why: "Shows what reranking adds.",
     behind: "eval/precision_at_4.py on the golden set.",
+  },
+  "metric.precision_keyword": {
+    title: "Precision@4, keyword search",
+    what: "Share of the 4 passages that are relevant when manuals are searched by words. Some questions have only one right passage, so 1.00 is out of reach.",
+    why: "Keyword search stands in while the hosted embedding model is down.",
+    behind: "eval/precision_at_4.py --keyword, on LanceDB full-text search (BM25).",
   },
   "metric.attacks": {
     title: "Attacks stopped",

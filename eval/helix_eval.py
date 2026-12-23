@@ -311,7 +311,7 @@ async def run_fieldops(task: AgentEvalTask) -> TrialDraft:
         "run_id": last.get("run_id"),
         "trace_id": last.get("trace_id"),
     }
-    prompt, completion = usage.get("prompt_tokens"), usage.get("completion_tokens")
+    prompt, completion = usage.get("input_tokens"), usage.get("output_tokens")
     measurements = TrialMeasurements(
         prompt_tokens=prompt,
         completion_tokens=completion,

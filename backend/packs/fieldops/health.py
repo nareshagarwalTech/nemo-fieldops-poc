@@ -28,6 +28,13 @@ def health() -> tuple[bool, dict[str, Any]]:
         checks["index_chunks"] = lancedb.connect(str(index_dir())).open_table(TABLE).count_rows()
     except Exception as exc:
         checks["index_chunks"] = f"missing: {type(exc).__name__}"
+    checks["manual_search"] = "vector" if isinstance(checks["index_chunks"], int) else "keyword"
+    try:
+        from packs.fieldops.keyword import keyword_table
+
+        checks["keyword_passages"] = keyword_table(data_dir() / "manuals").count_rows()
+    except Exception as exc:
+        checks["keyword_passages"] = f"error: {type(exc).__name__}"
     return isinstance(checks["cmms"], int), checks
 
 

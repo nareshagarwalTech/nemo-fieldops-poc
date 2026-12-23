@@ -316,3 +316,12 @@ calls on 2026-12-20. Nothing here is written from memory.
   `is_instrumented_by_opentelemetry` before instrumenting httpx, so tests can build several apps.
 - Docker on this Mac is shared with other projects and its disk was full on 2026-12-22. A run in a container then fails
   with `FabricRuntimeError: failed to write /app/artifacts/runs: No space left on device`. That is the disk, not the app.
+
+## Keyword search for FieldOps (2026-12-22)
+
+- **LanceDB 0.42.1 full-text search:** `table.create_index("search_text", config=FTS())` from `lancedb.index`, then
+  `table.search(MatchQuery(text, "search_text"), query_type="fts")`. Rows carry a BM25 `_score`. `where(...,
+  prefilter=True)` works with it. `MatchQuery` takes plain words, so special characters cannot break the query.
+  `lancedb.connect("memory://")` keeps the table in the process. 120 passages index in under 0.2 s.
+- **Hosted retrieval models are still down:** embed-1b returns 400 DEGRADED at once; the reranker hangs until the 30 s
+  timeout. That is why keyword search never calls the reranker.

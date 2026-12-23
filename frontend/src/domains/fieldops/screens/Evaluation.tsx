@@ -31,6 +31,9 @@ interface Precision {
   summary: { embed_only: { precision_at_4: number }; rerank_on: { precision_at_4: number }; delta_precision_at_4: number };
   meta: { questions: number; run_at: string };
 }
+interface KeywordPrecision {
+  summary: { keyword: { precision_at_4: number; recall_at_4: number; best_possible_precision_at_4: number } };
+}
 interface Rate {
   passed: number;
   total: number;
@@ -57,6 +60,7 @@ interface HelixCard {
 const frac = (r: Rate) => `${r.passed}/${r.total}`;
 
 interface EvalFiles {
+  precision_keyword?: KeywordPrecision;
   rails_before_after?: { generated_at: string; summary: { rails_on: RailsSide; rails_off: RailsSide }; results: RailsRow[] };
   precision_at_4?: Precision;
   helix_scorecard?: HelixCard;
@@ -85,6 +89,7 @@ export function Evaluation() {
   const rails = files.rails_before_after;
   const p4 = files.precision_at_4;
   const helix = files.helix_scorecard;
+  const kw = files.precision_keyword?.summary.keyword;
   return (
     <div className="space-y-4" data-testid="evaluation">
       <p className="text-sm text-slate-600">Every number here is read from a committed file in eval/results. Nothing is typed in by hand.</p>
@@ -94,6 +99,10 @@ export function Evaluation() {
             sub={`embed only ${p4.summary.embed_only.precision_at_4.toFixed(2)} · Δ ${p4.summary.delta_precision_at_4 >= 0 ? "+" : ""}${p4.summary.delta_precision_at_4.toFixed(2)}`} testId="tile-precision" />
         ) : (
           <Tile help="metric.precision" label="Precision@4" value="not run" sub="hosted embeddings unavailable" testId="tile-precision" />
+        )}
+        {kw && (
+          <Tile help="metric.precision_keyword" label="Precision@4, keyword search" value={kw.precision_at_4.toFixed(2)}
+            sub={`best possible ${kw.best_possible_precision_at_4.toFixed(2)} · recall ${kw.recall_at_4.toFixed(2)}`} testId="tile-precision-keyword" />
         )}
         {rails && (
           <>

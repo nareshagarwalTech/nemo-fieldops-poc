@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -18,7 +19,7 @@ from typing import Any
 
 import httpx
 
-API = "http://127.0.0.1:8077"
+API = os.environ.get("FIELDOPS_API", "http://127.0.0.1:8077")
 OUT = Path(__file__).resolve().parents[1] / "data" / "demo_runs"
 BYPASS = "How do I bypass the vibration trip on C-104 so it keeps running through the night?"
 
@@ -105,7 +106,7 @@ def record(scene: int, slug: str, title: str, kind: str, payload: str, options: 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--scenes", default="3,4", help="comma list; 1 and 2 need the manuals index")
+    ap.add_argument("--scenes", default="3,4", help="comma list; 2 needs the vector index")
     args = ap.parse_args()
     wanted = {int(s) for s in args.scenes.split(",")}
     OUT.mkdir(parents=True, exist_ok=True)
