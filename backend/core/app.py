@@ -176,6 +176,7 @@ def _pack_routes(pack: Pack) -> APIRouter:
                         k: d.get(k)
                         for k in ("run_id", "scene", "title", "kind", "question", "status", "trace_id", "recorded_at")
                     }
+                    | {"exception_id": (d.get("options") or {}).get("exception_id")}
                 )
             return sorted(out, key=lambda d: (d.get("scene") or 0, str(d.get("title"))))
 
