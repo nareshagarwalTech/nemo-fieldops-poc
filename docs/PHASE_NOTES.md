@@ -366,3 +366,40 @@ paid GPU session.
 **A mistake to remember:** the score of the Fabric version was 0 at first, because our scoring looked in the wrong step. We scored
 the stored runs again and added a test.
 
+## Stage 5: Scale runtime (done 2026-12-23)
+
+**Built:** the team as separate services on a local Kubernetes cluster, an event log, workers that KEDA adds and removes, fair slots
+for each customer, a Scale screen with a load dial and a kill button, five recorded experiments, and `docs/CAPACITY.md`.
+
+**Done when, checked 2026-12-23:**
+- Five experiments are committed, and the Scale screen replays them without a cluster.
+- The live kill demo worked three times in a row (`eval/results/scale/kill_repeat_*.json`): each time 3 workers killed, 24 cases,
+  0 lost, 24 actions applied once.
+- The load ramp was repeated with the loop and Fabric as workers, and is in DR-003.
+- The capacity tables are filled, and a test holds them to the results.
+
+**The whole path, once:** 90 days of events went through the mock ERP and the event log, and the rules raised all 60 exceptions. 52
+got a proposal, 7 were closed with no action, and 1 was set aside. That one is a gap in our recordings and not a fault in the case:
+the evaluation looks at it five hours after it was raised, so there is no recorded answer for the earlier moment.
+
+**What the load tests do not say**
+- Load is copies of seeded cases with recorded answers at their real pace. NVIDIA's service is not measured.
+- One in ten traces is kept under load.
+- The table writer runs in the cluster, but the agents there read the prepared tables and not its output.
+
+## Stage 6: GPU session (prepared 2026-12-23, not run)
+
+The infrastructure code, scripts, prompts and cost are ready (`docs/GPU_SESSION.md`). Nothing was created. It needs Naresh's go, a
+GPU quota of 8 and the NVIDIA container terms. DR-004 and the GPU column of the capacity table wait for it.
+
+## Stage 7: explain, demo and harden (done 2026-12-23)
+
+**Done when, checked 2026-12-23:**
+- Both demo scripts were rehearsed twice, once live and once fully recorded, with timings (`docs/REHEARSALS.md`).
+- The README has both scorecards, the comparison results, the limitations and the cost.
+- Every new route refuses a caller without a session. Services do not log secrets. Scans: `docs/SECURITY_SCANS.md`.
+- Deployment: laptop, with recordings as the backup (`docs/DEPLOYMENT.md`).
+
+**Tests at the close:** backend 278 passed and 4 skipped, frontend unit 29 passed, browser 16 passed. Types and style are clean.
+
+**Open:** the quizzes of all stages, the pillow advisory that keeps CI red, and the FieldOps Assets screen, which was never built.

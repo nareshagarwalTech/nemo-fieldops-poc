@@ -208,7 +208,7 @@ Teardown: `terraform -chdir=infra plan -destroy`, then `destroy`. Details: `docs
 - `docs/STACK_NOTES.md`: what was confirmed in the installed NeMo packages, and every surprise.
 - `docs/EVENTS.md`: the event stream schema. `docs/RUNBOOK.md`: deploy, roll back, rotate, scale, destroy.
 - `docs/DEMO_RUNBOOK.md`: the ten-minute, five-scene FieldOps demo. `docs/DEMO_ARCHITECT.md` and `docs/DEMO_RUNTIME.md`:
-  ten minutes each on Exception Desk, for an architect and for a runtime engineer.
+  ten minutes each on Exception Desk, for an architect and for a runtime engineer. `docs/REHEARSALS.md`: their timings.
 - `docs/DEPLOYMENT.md`: where each part is shown, and why.
 - `docs/decisions/`: what the bake-offs found, and how to choose a model. `docs/CAPACITY.md`: how much for how many cases.
 - `docs/explain/`: each stage explained. `docs/INTERVIEW_QA.md`: likely questions, with the gaps first.
