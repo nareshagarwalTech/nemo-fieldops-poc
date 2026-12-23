@@ -1,0 +1,25 @@
+# What each agent role of the exception team may do. Change the version with every edit: it is on each audit row.
+version: "2026-12-22.1"
+
+roles:
+  triage: []  # reads the event it is given, calls nothing
+  planner: []
+  data_analyst: [query_data]
+  policy_researcher: [search_documents, find_similar_cases]
+  logistics: [query_data, compare_rescue_options]
+  reviewer: []
+  drafter:
+    - draft_allocation_plan
+    - draft_expedite_request
+    - draft_credit_memo
+    - draft_dispute_response
+    - draft_order_hold
+
+# Largest value an argument may have. The apply step checks the credit limit again, on its own.
+maximum:
+  draft_credit_memo:
+    credit_amount: 5000
+
+per_tenant:
+  calls_per_minute: 600
+  concurrent_calls: 16

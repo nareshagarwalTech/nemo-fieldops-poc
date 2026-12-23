@@ -70,6 +70,9 @@ class SqlStore:
             "tenant TEXT NOT NULL, run_id TEXT NOT NULL, action TEXT NOT NULL, payload TEXT NOT NULL, "
             f"roles TEXT NOT NULL, status TEXT NOT NULL, requested_at {f} NOT NULL, decided_at {f}, actor TEXT, "
             "role TEXT, reason TEXT, request_trace_id TEXT, decision_trace_id TEXT)",
+            f"CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, at {f} NOT NULL, domain TEXT NOT NULL, "
+            "tenant TEXT, run_id TEXT, agent_role TEXT, tool TEXT NOT NULL, args_hash TEXT NOT NULL, "
+            f"decision TEXT NOT NULL, rule TEXT, reason TEXT, duration_ms {f}, trace_id TEXT, policy_version TEXT)",
         ]
 
     # ---- runs ----
@@ -171,6 +174,23 @@ class SqlStore:
             )
         )
         return [({k: v for k, v in r.items() if k != "event"}, json.loads(r["event"])) for r in rows]
+
+    # ---- tool calls seen by a gateway ----
+
+    def record_tool_call(self, row: Row) -> None:
+        """One audit row per call. Arguments are kept as a hash, so the audit never holds business data."""
+        names = list(row)
+        self._run(
+            (
+                f"INSERT INTO tool_calls ({', '.join(names)}) VALUES ({','.join('?' * len(names))})",  # noqa: S608
+                list(row.values()),
+            )
+        )
+
+    def list_tool_calls(self, run_id: str | None = None, domain: str | None = None, limit: int = 200) -> list[Row]:
+        where, args = _where(run_id=run_id, domain=domain)
+        rows, _ = self._run((f"SELECT * FROM tool_calls{where} ORDER BY at DESC LIMIT ?", (*args, limit)))  # noqa: S608
+        return rows
 
     # ---- approvals ----
 
