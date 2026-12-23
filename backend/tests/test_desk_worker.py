@@ -129,6 +129,7 @@ async def test_a_bad_message_is_buried_at_once_and_does_not_block(bench: Bench) 
     await bench.worker().run(until_idle=True)
     assert len(bench.bus.topics[ev.DEAD_LETTER]) == 1
     assert len(drafts()) == 1 and bench.committed == 2
+    assert work.totals()["by_status"] == {"dead": 1, "proposed": 1}
 
 
 async def test_a_case_that_keeps_failing_is_buried_after_its_attempts(

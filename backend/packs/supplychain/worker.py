@@ -53,6 +53,8 @@ class Limits:
     read_ahead: int = int(os.environ.get("WORKER_READ_AHEAD", "400"))
     attempts: int = int(os.environ.get("WORKER_ATTEMPTS", "3"))
     retry_seconds: float = 2.0
+    # Off is only for the experiment that shows why it is on.
+    fair: bool = os.environ.get("WORKER_FAIR", "on") == "on"
 
 
 @dataclass
@@ -144,6 +146,8 @@ class Worker:
         try:
             item = read(m)
         except (ValidationError, ValueError) as exc:
+            work_id = f"unreadable-{m.topic}-{m.partition}-{m.offset}"
+            work.unreadable(work_id, m.key or "unknown", self.name, str(exc)[:300])
             self._bury(m, exc)
             return
         self.waiting.setdefault(item.tenant, deque()).append(item)
@@ -177,11 +181,12 @@ class Worker:
         now = time.time()
         ready = []
         for tenant, q in self.waiting.items():
-            if tenant in over or self.running[tenant] >= self.limits.tenant_slots:
+            if tenant in over or (self.limits.fair and self.running[tenant] >= self.limits.tenant_slots):
                 continue
             item = next((i for i in q if i.not_before <= now), None)
             if item:
-                ready.append((self.running[tenant], item.queued_at, tenant, item))
+                share = self.running[tenant] if self.limits.fair else 0
+                ready.append((share, item.queued_at, tenant, item))
         if not ready:
             return None
         _, _, tenant, item = min(ready, key=lambda r: r[:3])

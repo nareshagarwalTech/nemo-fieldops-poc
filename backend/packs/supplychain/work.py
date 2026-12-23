@@ -71,6 +71,12 @@ def finish(work_id: str, status: str, tokens: int = 0, problem: str | None = Non
     )
 
 
+def unreadable(work_id: str, tenant: str, worker: str, problem: str) -> None:
+    """A message that is no exception at all still gets a row, so the count of what was set aside is complete."""
+    start(work_id, tenant, "", "", time.time(), worker)
+    finish(work_id, "dead", 0, problem)
+
+
 def tokens_since(tenant: str, since: float) -> int:
     rows, _ = _db()._run(("SELECT sum(tokens) AS n FROM work WHERE tenant=? AND finished_at > ?", (tenant, since)))
     return int(rows[0]["n"] or 0)

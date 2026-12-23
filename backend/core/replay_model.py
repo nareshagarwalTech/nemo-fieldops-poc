@@ -105,6 +105,9 @@ def create(mode: str, recordings: Recordings, speed: float = 1.0, http: httpx.As
         return Response(r.content, r.status_code, kept)
 
     async def _replay(body: dict[str, Any]) -> Response:
+        if keep := os.environ.get("REPLAY_KEEP_BODIES"):  # collects a prompt mix for the serving bake-off
+            with recordings.lock, open(keep, "a", encoding="utf-8") as f:
+                f.write(json.dumps(body) + "\n")
         row = recordings.rows.get(request_key(body))
         if row is None:
             counts["unrecorded"] += 1

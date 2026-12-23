@@ -26,9 +26,9 @@ RECORDED = REPO / "data" / "recordings" / "desk_cases.json"
 ONE_X_PER_MINUTE = 6  # the dial's 1x; 10x and 100x multiply it
 
 
-def recorded_cases(path: Path = RECORDED) -> list[dict[str, Any]]:
-    """[{exception_id, as_of}] of the cases whose model traffic was recorded."""
-    return list(json.loads(path.read_text(encoding="utf-8"))["cases"])
+def recorded_cases(orchestration: str = "langgraph", path: Path = RECORDED) -> list[dict[str, Any]]:
+    """[{exception_id, as_of}] of the cases whose model traffic was recorded with this version of the team."""
+    return list(json.loads(path.read_text(encoding="utf-8"))["cases"][orchestration])
 
 
 def payloads(cases: list[dict[str, Any]], tenant: str | None = None) -> Iterator[tuple[dict[str, Any], str]]:

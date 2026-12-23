@@ -32,10 +32,10 @@ artifacts/
 data/cache/
 
 # Terraform
-infra/.terraform/
-infra/*.tfstate
-infra/*.tfstate.*
-infra/*.tfvars
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfvars
 !infra/*.tfvars.example
 infra/.terraform.lock.hcl.bak
 
