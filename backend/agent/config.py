@@ -61,6 +61,9 @@ class RunOptions:
     endpoint: str = "hosted"  # "hosted" only until Phase 8
     extra_headers: dict[str, str] = field(default_factory=dict)
     rails_off: frozenset[str] = frozenset()  # single rails switched off for this run (agent.rails.SWITCHABLE)
+    # True when the API wrote the question from its own records (an alert, a work order). Set by the server only,
+    # never from the request body: the topic check is then skipped, every other rail still runs (runner.py).
+    app_written: bool = False
 
     def __post_init__(self) -> None:
         if self.model not in ALLOWED_MODELS:

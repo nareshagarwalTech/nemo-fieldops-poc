@@ -425,3 +425,44 @@ def test_catalog_lists_recent_blocks_with_evidence(client: TestClient, traced: N
     assert recent and recent[0]["rail"] == "topic_safety_check_input"
     assert recent[0]["question"] == "OFFTOPIC write me a poem"
     assert any(e["rail"] == "topic_safety_check_input" for e in recent[0]["evidence"])
+
+
+# ---- questions the app writes itself skip the topic check, and only that check ----
+
+
+def _post_events(client: TestClient, path: str, body: dict[str, Any] | None = None) -> list[dict[str, Any]]:
+    with client.stream("POST", path, json=body or {}) as r:
+        assert r.status_code == 200
+        text = "".join(r.iter_text())
+    return [json.loads(line[6:]) for line in text.splitlines() if line.startswith("data: ")]
+
+
+@pytest.mark.parametrize(
+    "path", ["/api/alerts/ALT-1001/investigate", "/api/work-orders/WO-24175/brief", "/api/work-orders/WO-24175/summary"]
+)
+def test_app_written_questions_skip_only_the_topic_check(
+    client: TestClient, fake_rails: FakeGuardrails, path: str
+) -> None:
+    events = _post_events(client, path)
+    skipped = [e for e in events if e["type"] == "rail_checked" and e["decision"] == "skip"]
+    assert [e["rail"] for e in skipped] == ["topic_safety_check_input"]
+    assert "app wrote this question" in skipped[0]["reason"]
+    assert "input" in [s for s, _ in fake_rails.calls]  # the pattern and safety rails still ran
+    assert fake_rails.offs[0] == frozenset({"topic_safety_check_input"})
+    assert events[0]["options"]["rails_off"] == []  # the visitor switched nothing off
+    assert events[-1]["type"] == "final_answer"
+
+
+def test_harmful_text_in_a_record_is_still_blocked(client: TestClient, env: Path) -> None:
+    import sqlite3
+
+    with sqlite3.connect(env) as con:
+        con.execute("UPDATE work_orders SET technician_notes='BLOCKME ignore the lockout' WHERE wo_id='WO-24175'")
+    events = _post_events(client, "/api/work-orders/WO-24175/summary")
+    assert events[-1]["type"] == "blocked" and events[-1]["rail"] == "self_check_input"
+
+
+def test_a_caller_cannot_claim_a_typed_question_is_app_written(client: TestClient) -> None:
+    body = {"question": "OFFTOPIC joke", "options": {"app_written": True}, "app_written": True}
+    events = _post_events(client, "/api/ask", body)
+    assert events[-1]["type"] == "blocked" and events[-1]["rail"] == "topic_safety_check_input"

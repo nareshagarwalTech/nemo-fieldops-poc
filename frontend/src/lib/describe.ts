@@ -42,7 +42,10 @@ export const RAIL_TITLE: Record<string, string> = {
 export function describeStep(r: TraceRow, llmIndex = 0): string {
   const i = obj(r.input);
   if (r.kind === "rail") {
-    if (r.status === "skipped") return `Skipped ${RAIL_TITLE[r.name] ?? r.name} (switched off)`;
+    if (r.status === "skipped") {
+      const why = r.detail?.startsWith("not needed") ? "not needed: the app wrote this question" : "switched off";
+      return `Skipped ${RAIL_TITLE[r.name] ?? r.name} (${why})`;
+    }
     const what = RAIL_STAGE[r.stage ?? ""] ?? "Guardrail check";
     if (r.status === "blocked") return `${what}: blocked`;
     return r.status === "running" ? `${what}…` : `${what}: passed`;

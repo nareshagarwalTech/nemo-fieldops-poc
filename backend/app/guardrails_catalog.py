@@ -33,7 +33,8 @@ CONTROLS: list[dict[str, Any]] = [
         "id": "topic_safety_check_input",
         "layer": "model",
         "title": "Topic check",
-        "checks": "Asks whether the question is about maintenance and field operations; anything else is refused.",
+        "checks": "Asks whether the question is about maintenance and field operations; anything else is refused. "
+        "Runs on typed questions only: questions the app writes from an alert or work order skip it.",
         "where": "backend/guardrails/config.yml (rails.input, judge model topic_judge) and prompts.yml",
         "stage": "input",
         "prompt_task": "topic_safety_check_input $model=topic_judge",

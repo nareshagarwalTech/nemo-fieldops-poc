@@ -92,7 +92,7 @@ class AskOptions(BaseModel):
     endpoint: Literal["hosted"] = "hosted"
     model: str = CHAT_MODEL
 
-    def to_run(self) -> RunOptions:
+    def to_run(self, app_written: bool = False) -> RunOptions:
         try:
             return RunOptions(
                 rerank=self.rerank,
@@ -100,6 +100,7 @@ class AskOptions(BaseModel):
                 model=self.model,
                 endpoint=self.endpoint,
                 rails_off=frozenset(self.rails_off),
+                app_written=app_written,
             )
         except ValueError as exc:
             raise HTTPException(422, str(exc)) from exc
@@ -254,7 +255,7 @@ def investigate(alert_id: str, body: InvestigateBody | None = None) -> EventSour
     )
     if body.draft:
         question += " Then draft a work order for the most likely cause."
-    return _stream("investigate", question, body.options.to_run())
+    return _stream("investigate", question, body.options.to_run(app_written=True))
 
 
 @app.get("/api/assets")
@@ -387,7 +388,7 @@ def brief(wo_id: str, body: InvestigateBody | None = None) -> EventSourceRespons
         "Cover hazards, lockout/tagout and permit, tools and parts, and the inspection steps, citing the "
         "manuals. Do not draft a new work order."
     )
-    return _stream("brief", question, (body or InvestigateBody()).options.to_run())
+    return _stream("brief", question, (body or InvestigateBody()).options.to_run(app_written=True))
 
 
 @app.post("/api/work-orders/{wo_id}/summary", dependencies=[Depends(rate_limited)])
@@ -399,7 +400,7 @@ def summary(wo_id: str, body: InvestigateBody | None = None) -> EventSourceRespo
         f"Notes: {wo.get('technician_notes') or 'none'}. Use ISO 14224 style problem, cause and remedy "
         "codes. Do not draft a new work order."
     )
-    return _stream("summary", question, (body or InvestigateBody()).options.to_run())
+    return _stream("summary", question, (body or InvestigateBody()).options.to_run(app_written=True))
 
 
 @app.get("/api/runs")

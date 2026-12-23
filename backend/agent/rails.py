@@ -71,6 +71,12 @@ SWITCHABLE: dict[str, tuple[Stage, str | None]] = {
     "citation_check": ("output", None),
 }
 
+# The topic judge asks "is this about maintenance?". For a question the API builds from an alert or a work order the
+# answer is known, and the judge got it wrong in 8 of 30 checks on the seeded alerts (docs/PLATFORM_AUDIT.md). The
+# record's text can still carry something harmful, so the pattern and safety rails run on these questions too.
+APP_WRITTEN_SKIPS = frozenset({"topic_safety_check_input"})
+APP_WRITTEN_REASON = "not needed: the app wrote this question from its own maintenance records"
+
 
 def validate_off(off: Iterable[str]) -> frozenset[str]:
     """The rails to skip, checked against SWITCHABLE (ValueError on an unknown name)."""

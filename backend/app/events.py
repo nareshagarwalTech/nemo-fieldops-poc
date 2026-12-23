@@ -100,9 +100,9 @@ class RailChecked(_Base):
     type: Literal["rail_checked"]
     stage: Literal["input", "tool_call", "tool_result", "output"]
     rail: str = Field(
-        description="input_rails, citation_check or output_rails, the rail that blocked, or a switched-off rail."
+        description="input_rails, citation_check or output_rails, the rail that blocked, or a skipped rail."
     )
-    decision: Literal["allow", "block", "skip"] = Field(description="skip: the visitor switched this rail off.")
+    decision: Literal["allow", "block", "skip"] = Field(description="skip: the rail did not run; reason says why.")
     reason: str | None = None
     evidence: list[dict[str, Any]] | None = Field(
         default=None,

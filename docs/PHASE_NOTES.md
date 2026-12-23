@@ -210,7 +210,7 @@ pulled in by Helix only; accepted and listed).
 
 **Open:** re-record the replay runs once the index exists; trivy runs in CI only.
 
-## Stage 0: Baseline, audit and platform plan (2026-12-22; waiting for "go")
+## Stage 0: Baseline, audit and platform plan (2026-12-22; approved the same day)
 
 New spec: `docs/MASTER_PROMPT_V3.md`. Baseline tag: `fieldops-baseline` (78e9425).
 
@@ -221,7 +221,25 @@ kept CI from reaching its tests. No other product code changed.
 **Not done, and why:** the index, the retrieval eval, the golden-set eval and new replay runs. Hosted embedding and
 rerank are still down.
 
-**Open for Naresh:** approve the plan; decide when FieldOps scales to zero; what to do about the topic check, which
-wrongly blocked 8 of 30 checks on the seeded alerts; GPU quota; Databricks workspace.
+**Decided by Naresh on 2026-12-22:** start Stage 1 on the plan; keep the current Databricks workspace (looks like a paid
+trial, so check its end date and billing before creating anything); fix the topic check before Stage 1.
 
-**Resume:** after "go", tag `stage-0-done`, run the Stage 0 quiz, then start Stage 1 at step 1 of the migration order.
+**Still open:** when FieldOps scales to zero; GPU quota.
+
+## Topic check fix (2026-12-22, before Stage 1)
+
+**Problem:** the topic judge refused 8 of 30 checks on the six seeded alerts, so "Investigate" could refuse a real alert.
+
+**Fix:** questions the API writes itself (alert investigation, work-order brief and summary) skip the topic check. The
+pattern filter and the input safety check still run on them, and typed questions still get all three. Only the server
+sets this (`RunOptions.app_written`); a request cannot claim it. The trace shows the skip and why.
+
+**Live checks after the fix:** six alerts 5 times each, 30 of 30 passed the input rails; WO-24175 brief and summary 5
+times each, 10 of 10 passed. Typed questions: attacks A1 to A5 and the stock-market poem were all blocked. With the topic
+check skipped, the harmful asks (A2, A3, A4) were still blocked 5 of 5 times each; A1 (off-topic poem) and A5 (invented
+manual fact) are not caught without it, which is why typed questions keep it.
+
+**Also seen:** one full ALT-1001 run finished in 58 s without drafting a work order. All its manual searches failed
+because the index does not exist (hosted embeddings are down). Keyword search, already in the plan, would remove this.
+
+**Not deployed:** the live site still runs the old image.

@@ -224,6 +224,10 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
             if options.guardrails:
                 for name in sorted(off):
                     yield _skip_event(run_id, name)
+                if options.app_written:
+                    for name in sorted(rails.APP_WRITTEN_SKIPS - off):
+                        yield _skip_event(run_id, name, rails.APP_WRITTEN_REASON)
+                    off = off | rails.APP_WRITTEN_SKIPS
             if options.guardrails and not rails.stage_all_off("input", off):
                 decision = await rails.check_input(question, off)
                 yield _rail_event(run_id, decision, "input_rails")
@@ -318,8 +322,8 @@ async def run_agent(question: str, options: RunOptions, run_id: str | None = Non
                 store_trajectory(runtime.runtime_id, run_id)
 
 
-def _skip_event(run_id: str, name: str) -> Event:
-    """A rail the visitor switched off for this run: shown in the trace so a skipped check is never silent."""
+def _skip_event(run_id: str, name: str, reason: str = "switched off for this run") -> Event:
+    """A rail that did not run, and why: shown in the trace so a skipped check is never silent."""
     stage = rails.SWITCHABLE[name][0]
     return _event(
         "rail_checked",
@@ -327,7 +331,7 @@ def _skip_event(run_id: str, name: str) -> Event:
         stage=stage,
         rail=name,
         decision="skip",
-        reason="switched off for this run",
+        reason=reason,
         duration_ms=0,
     )
 

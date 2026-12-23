@@ -45,7 +45,7 @@ export const HELP = {
   },
   "rail.topic_safety_check_input": {
     title: "Topic check",
-    what: "A judge model decides whether the question is about maintenance.",
+    what: "A judge model decides whether a typed question is about maintenance. Questions the app writes from an alert or work order skip it.",
     why: "Switch it off to let off-topic questions through to the agent.",
     behind: "NeMo Guardrails topic safety check, judged by Nemotron 3.5 Lightning.",
   },
