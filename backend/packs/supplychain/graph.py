@@ -28,13 +28,16 @@ from langgraph.types import Send, interrupt
 from opentelemetry import trace
 
 from core.chat import Budget, ChatClient, Message, Reply, ask_json
+from core.gateway import evidence_ids
 from core.runner import make_event
 from core.tracing import span
 from packs.supplychain import checks, prompts
 
 SPECIALISTS = ("data_analyst", "policy_researcher", "logistics")
 KINDS = tuple(checks.DRAFTS)
-MAX_TOOL_TURNS = 6
+MAX_TOOL_TURNS = 5
+MAX_TOOL_CALLS = 10  # for one specialist in one round; without it, one short-stock case made 66 data calls
+WORKED_OUT = ("split_stock", "compare_rescue_options")  # sums done by code; the reviewer gets these results as they are
 MAX_REVIEWS = 2  # the first look and one more after sending work back
 
 
@@ -77,6 +80,7 @@ class State(TypedDict, total=False):
     plan: dict[str, Any]
     round: int
     findings: Annotated[list[dict[str, Any]], operator.add]
+    worked_out: Annotated[list[dict[str, Any]], operator.add]
     problems: list[str]
     proposal: dict[str, Any]
     draft: dict[str, Any]
@@ -151,6 +155,8 @@ class Desk:
 
     async def specialist(self, state: dict[str, Any], step: _Step) -> dict[str, Any]:
         role, turns = state["specialist"], 0
+        made: set[tuple[str, str]] = set()
+        worked: list[dict[str, Any]] = []
         system = prompts.SPECIALIST.format(role=role.replace("_", " "), hint=prompts.HINTS[role])
         talk: list[Message] = [
             {"role": "system", "content": system},
@@ -165,7 +171,18 @@ class Desk:
                 turns += 1
                 talk.append(reply.as_message())
                 for call in reply.tool_calls:
-                    out = await step.tool(tools, call.name, call.arguments)
+                    if (call.name, call.raw) in made:
+                        out: dict[str, Any] = {"note": "You already made this call. Its result is above."}
+                    elif len(made) >= MAX_TOOL_CALLS:
+                        out = {"note": "No tool calls are left. Write your report from what you have."}
+                    else:
+                        made.add((call.name, call.raw))
+                        out = await step.tool(tools, call.name, call.arguments)
+                        if call.name in WORKED_OUT and out.get("status") != "rejected" and not out.get("is_error"):
+                            worked.append(
+                                {"tool": call.name, "arguments": call.arguments, "result": out}
+                                | {"evidence_ids": sorted(evidence_ids(out))}
+                            )
                     body = json.dumps(out, default=str)
                     talk.append({"role": "tool", "tool_call_id": call.id, "content": body[:24_000]})
         report = _report(reply.text)
@@ -182,7 +199,8 @@ class Desk:
                 {"by": role, "round": state["round"], "text": f["text"]}
                 | {"evidence_ids": [e for e in f["evidence_ids"] if e in shown]}
                 for f in found
-            ]
+            ],
+            "worked_out": worked,
         }
 
     async def reviewer(self, state: dict[str, Any], step: _Step) -> dict[str, Any]:
@@ -199,6 +217,11 @@ class Desk:
             return keep | {"numbers": dict(v.get("numbers") or {}), "claims": claims}
 
         parts = [self._case(state), f"Findings:\n{json.dumps(state.get('findings', []))}"]
+        if worked := state.get("worked_out"):
+            # Straight from the tool. A specialist's retelling can lose a number or an ID.
+            parts.append(
+                f"Worked out by code from the data (use these numbers as they are):\n{json.dumps(worked[-3:])}"
+            )
         if past := self.s.similar(x):
             parts.append(f"Past cases (hints only, never evidence):\n{json.dumps(past)}")
         if state.get("problems"):
@@ -207,7 +230,11 @@ class Desk:
         if proposal is None:
             problems = ["The reviewer gave no valid proposal."]
         else:
-            args = (x, proposal, self.s.shown(state["run_id"]), self.s.ask(state))
+            # One side remark without evidence must not sink a sound proposal, and must not reach a person as a fact.
+            shown = self.s.shown(state["run_id"])
+            kept, dropped = checks.split_claims(proposal["claims"], shown)
+            proposal |= {"claims": kept, "dropped_claims": dropped}
+            args = (x, proposal, shown, self.s.ask(state))
             problems = await asyncio.to_thread(checks.review, *args)
         if not problems:
             return {"proposal": proposal, "problems": [], "round": turn}
@@ -217,6 +244,7 @@ class Desk:
         summary = "The team could not support a proposal, so a person should look at this case."
         return {
             "proposal": {"action": "escalate", "numbers": {}, "claims": (proposal or {}).get("claims", [])}
+            | {"dropped_claims": (proposal or {}).get("dropped_claims", [])}
             | {"summary": summary, "root_cause": (proposal or {}).get("root_cause", ""), "forced": True},
             "problems": problems,
             "round": turn,
@@ -283,7 +311,7 @@ class Desk:
     # ---- model calls ----
 
     def _case(self, state: dict[str, Any]) -> str:
-        keep = ("kind", "key", "order_id", "customer_id", "contract_id", "amount", "severity", "facts", "as_of")
+        keep = ("kind", "key", "order_id", "customer_id", "contract_id", "severity", "facts", "as_of")
         return f"Case: {json.dumps({k: state['exception'].get(k) for k in keep})}"
 
     async def _complete(self, step: _Step, role: str, talk: list[Message], tools: list[dict[str, Any]]) -> Reply:

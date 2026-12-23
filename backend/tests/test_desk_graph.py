@@ -165,3 +165,36 @@ async def test_past_cases_are_hints_from_the_same_tenant_only(run: Any, desk: De
     _, second = await run(cases[1])
     said = next(m for m, r in zip(second.seen, second.asked, strict=True) if r == "reviewer")[1]["content"]
     assert "Past cases (hints only" in said and cases[0]["exception_id"] in said
+
+
+async def test_a_specialist_that_repeats_itself_is_stopped(run: Any, desk: Desk) -> None:
+    def spoil(role: str, turn: int, _: Any) -> Any:
+        if role != "policy_researcher" or turn > 4:
+            return None
+        return [("search_documents", {"query": f"price {turn} {n // 2}"}) for n in range(8)]
+
+    events, _ = await run(pick(desk, "price_mismatch"), spoil)
+    searches = [e for e in events if e["type"] == "step_started" and e.get("name") == "search_documents"]
+    assert len(searches) == 10 and events[-1]["type"] == "awaiting_approval"
+
+
+async def test_the_reviewer_gets_sums_from_the_tool_and_not_the_rough_amount(run: Any, desk: Desk) -> None:
+    _, chat = await run(pick(desk, "allocation_shortfall"), None)
+    told = next(talk[1]["content"] for role, talk in zip(chat.asked, chat.seen, strict=True) if role == "reviewer")
+    assert '"tool": "split_stock"' in told and '"allocation"' in told
+    assert '"amount"' not in told.split("\n")[0]
+
+
+async def test_a_claim_without_evidence_is_dropped_and_recorded(run: Any, desk: Desk) -> None:
+    def spoil(role: str, _: int, said: Any) -> Any:
+        if role == "reviewer":
+            said["claims"] += [
+                {"text": "Nobody paid yet.", "evidence_ids": []},
+                {"text": "x", "evidence_ids": ["made-up"]},
+            ]
+        return None
+
+    events, _ = await run(pick(desk, "price_mismatch"), spoil)
+    (look,) = [e["output"] for e in events if e["type"] == "node_finished" and e["node"] == "reviewer"]
+    assert [c["text"] for c in look["proposal"]["dropped_claims"]] == ["Nobody paid yet.", "x"]
+    assert "Nobody paid yet." not in str(look["proposal"]["claims"]) and events[-1]["type"] == "awaiting_approval"

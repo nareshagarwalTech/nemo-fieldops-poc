@@ -111,6 +111,16 @@ class RequestRate:
         return time.monotonic() - started
 
 
+_rates: dict[str, RequestRate] = {}
+
+
+def shared_rate(base_url: str) -> RequestRate:
+    """One limit per endpoint for the whole process, because the endpoint counts requests per key, not per run."""
+    if base_url not in _rates:
+        _rates[base_url] = RequestRate(int(os.environ.get("NIM_REQUESTS_PER_MINUTE", "0")))
+    return _rates[base_url]
+
+
 class ChatClient:
     def __init__(
         self,
@@ -123,7 +133,7 @@ class ChatClient:
     ) -> None:
         self.base_url = (base_url or NIM_BASE_URL).rstrip("/")
         self.api_key_env = api_key_env
-        self.rate = rate or RequestRate(int(os.environ.get("NIM_REQUESTS_PER_MINUTE", "0")))
+        self.rate = rate or shared_rate(self.base_url)
         self.attempts = attempts
         self.http = httpx.AsyncClient(timeout=timeout, transport=transport)
 

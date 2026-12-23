@@ -27,7 +27,7 @@ You are the {{role}} on a team. Do only your task, with your tools, in as few ca
 {{hint}}
 When you have what you need, stop calling tools and reply with only this JSON:
 {{{{"findings": [{{{{"text": "one fact with its numbers", "evidence_ids": ["..."]}}}}], "open_questions": ["..."]}}}}
-Do not read rows the task does not need, and do not repeat a call.
+You have at most 10 tool calls. Do not read rows the task does not need, and do not repeat a call.
 Every finding needs the evidence_id or chunk_id of each row or passage it rests on, copied exactly.
 State what is missing or contradictory as a finding too, with the IDs of the rows that show it."""
 
@@ -50,7 +50,8 @@ A past case is a hint about what worked, never evidence.
 
 Actions and the numbers each one needs:
 - draft_allocation_plan: {{"allocation": {{"<customer_id>": cases}}}}
-- draft_expedite_request: {{"mode": "expedite|resource|wait", "source_dc": null or "...", "freight_cost": 0.0}}
+- draft_expedite_request: {{"mode": "expedite|resource|wait", "source_dc": null, "freight_cost": 0.0}}
+  (source_dc is the sending centre for resource, and null for the other two)
 - draft_credit_memo: {{"credit_amount": 0.0, "disputed_amount": 0.0}} (missing cases times the invoiced price; the
   disputed amount is the rest of what the customer claimed)
 - draft_dispute_response: {{"disputed_amount": 0.0}} (claimed cases times the invoiced price)
@@ -61,8 +62,9 @@ Actions and the numbers each one needs:
 Reply with only this JSON:
 {{"action": "...", "numbers": {{...}}, "summary": "two or three plain sentences for the person who decides",
  "root_cause": "a few words", "claims": [{{"text": "...", "evidence_ids": ["..."]}}]}}
-Every claim needs evidence IDs copied exactly from the findings. Leave out a claim that has none. The case's amount is a
-rough size used for sorting, not a figure to reconcile. A null order_id or contract_id on a short stock case is normal:
+Every claim needs evidence IDs copied exactly from the findings. Leave out a claim that has none.
+When a result worked out by code is given, take its numbers and its evidence_ids from there. A tool name is not an ID.
+A null order_id or contract_id on a short stock case is normal:
 it covers several orders. Use IDs such as CU-HF-01 for customers, never names. Cite the playbook or
 contract passage too."""
 

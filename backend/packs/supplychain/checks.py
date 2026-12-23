@@ -37,6 +37,18 @@ def unsupported(claims: list[dict[str, Any]], shown: set[str]) -> list[str]:
     return out
 
 
+def split_claims(claims: list[dict[str, Any]], shown: set[str]) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Claims that rest on a row or passage this run was shown, and those that do not. IDs never shown are removed."""
+    kept, dropped = [], []
+    for c in claims:
+        known = [e for e in c.get("evidence_ids") or [] if e in shown]
+        if known:
+            kept.append(c | {"evidence_ids": known})
+        else:
+            dropped.append(c)
+    return kept, dropped
+
+
 def review(exception: dict[str, Any], proposal: dict[str, Any], shown: set[str], ask: Ask) -> list[str]:
     """Every problem with a proposal. An empty list means it may be drafted."""
     action, numbers, kind = proposal["action"], proposal.get("numbers") or {}, exception["kind"]
@@ -86,7 +98,9 @@ def _late(x: dict[str, Any], action: str, n: dict[str, Any], ask: Ask) -> list[s
         return ["The latest carrier estimate is still after the delivery window."]
     best = out["options"][0]
     if (n.get("mode"), n.get("source_dc")) != (best["mode"], best["source_dc"]):
-        return [f"The cheapest option is {best['mode']} at {best['total']:.2f} dollars in total, not {n.get('mode')}."]
+        want = f"mode {best['mode']} with source_dc {best['source_dc'] or 'null'}"
+        got = f"mode {n.get('mode')} with source_dc {n.get('source_dc') or 'null'}"
+        return [f"The cheapest option is {want}, {best['total']:.2f} dollars in total. The proposal has {got}."]
     if not _near(n.get("freight_cost"), best["freight_cost"]):
         return [f"The freight cost of that option is {best['freight_cost']:.2f} dollars."]
     return []
