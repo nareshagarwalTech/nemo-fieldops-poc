@@ -92,6 +92,15 @@ make desk-eval          # all 60 cases, about an hour; make desk-eval-smoke for 
 The agents read local tables or the same tables in Databricks (`DESK_DATABRICKS=on` offers the switch). How it works:
 [Stage 2](docs/explain/STAGE-2.md) for the data, [Stage 3](docs/explain/STAGE-3.md) for the agents.
 
+The same parts also run as separate services on a local Kubernetes cluster, where workers are added as cases wait and a
+killed worker's cases continue elsewhere:
+
+```bash
+make k8s-up             # a virtual machine of its own (6 processors, 9 GB), with Redpanda, Postgres, KEDA and Prometheus
+make k8s-open           # then http://127.0.0.1:8090/supplychain/scale
+make k8s-down           # deletes it, after asking
+```
+
 <!-- desk-scorecard:start -->
 <!-- desk-scorecard:end -->
 
@@ -125,6 +134,24 @@ in the app reads the same files.
 
 ## Limitations
 
+**Both domains**
+
+- Never used in production. No real company, customer or vendor data.
+- No model server of our own has run. One GPU session is prepared (`docs/GPU_SESSION.md`), and every mention of
+  self-hosted serving is "designed, not built".
+- What was cut, and what would bring it back: `docs/BACKLOG.md`.
+
+**Exception Desk**
+
+- The ERP is a mock. There is no SAP or other real connection.
+- Kubernetes runs in one virtual machine on a laptop, with one copy of the database and of the event log. It says nothing
+  about failed machines or cloud cost. Load tests copy seeded cases and use recorded model answers.
+- Inside that cluster the services trust each other: the mock ERP takes an approved action from any of them.
+- Roles are chosen in a menu, not taken from a company sign-in.
+- Each bake-off uses a small set of cases, so a difference of one or two cases proves nothing.
+
+**FieldOps**
+
 - Synthetic everything: seven assets, twenty manuals written for this demo, seeded telemetry and work
   orders. Numbers here say how the pipeline behaves on this data, not on a real plant.
 - Hosted models only; no self-hosted NIM. Latency depends on NVIDIA's hosted endpoints, and their
@@ -139,13 +166,19 @@ in the app reads the same files.
 
 ## Cost and teardown
 
-About $44 a month always on in us-east-2 at list prices (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, three
+Exception Desk and FieldOps both run on a laptop for $0, with NVIDIA's free developer key. FieldOps on AWS is switched off
+at the moment. The prepared GPU session would cost about $5 (`docs/GPU_SESSION.md`).
+
+FieldOps on AWS: about $44 a month always on in us-east-2 at list prices (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, three
 public IPv4 addresses; breakdown in `docs/COST_LOG.md`), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.
 Teardown: `terraform -chdir=infra plan -destroy`, then `destroy`. Details: `docs/RUNBOOK.md`.
 
 ## Docs
 
-- `docs/MASTER_PROMPT.md`: the build spec. `docs/PHASE_NOTES.md`: what each phase delivered.
+- `docs/MASTER_PROMPT_V3.md`: the build spec (`docs/MASTER_PROMPT.md` is the first one, for FieldOps). `docs/PHASE_NOTES.md`: what each phase delivered.
 - `docs/STACK_NOTES.md`: what was confirmed in the installed NeMo packages, and every surprise.
 - `docs/EVENTS.md`: the event stream schema. `docs/RUNBOOK.md`: deploy, roll back, rotate, scale, destroy.
-- `docs/DEMO_RUNBOOK.md`: the ten-minute, five-scene demo script.
+- `docs/DEMO_RUNBOOK.md`: the ten-minute, five-scene FieldOps demo. `docs/DEMO_ARCHITECT.md` and `docs/DEMO_RUNTIME.md`:
+  ten minutes each on Exception Desk, for an architect and for a runtime engineer.
+- `docs/decisions/`: what the bake-offs found, and how to choose a model. `docs/CAPACITY.md`: how much for how many cases.
+- `docs/explain/`: each stage explained. `docs/INTERVIEW_QA.md`: likely questions, with the gaps first.

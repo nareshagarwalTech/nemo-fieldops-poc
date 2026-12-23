@@ -28,3 +28,4 @@ left out.
 | 2026-12-22 | Stage 0 checks: read-only AWS calls, hosted NVIDIA endpoints on the developer key | - | $0 | $0 expected; not yet billed |
 | 2026-12-22 | FieldOps moved to image `39e354d9e845`, then scaled to zero at Naresh's request | - | $0 more; saves about $42 a month while off | not yet billed |
 | 2026-12-22 | Databricks trial: 3 pipeline updates and about 10 minutes of a 2X-Small warehouse (4 DBU an hour, about $0.70 a DBU) | under 0.5 | under $5 of trial credits, no card attached as far as we know | not yet reported |
+| 2026-12-23 | Stages 3 to 7: local cluster on the Mac, hosted NVIDIA endpoints on the developer key. The GPU session was prepared and not run. | - | $0 | $0 expected |
