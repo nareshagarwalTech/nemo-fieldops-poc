@@ -103,6 +103,7 @@ def score(case: dict[str, Any], events: list[dict[str, Any]], seconds: float) ->
     # The graph and the loop decide in "reviewer", once a look. The Fabric agent does it all in one step, "solo",
     # which reports only its last look, so its looks are counted by the corrections it was sent.
     solo = out.get("solo", [])
+    alone = any(e["type"] == "node_started" and e["node"] == "solo" for e in events)
     looks = out.get("reviewer", []) or solo
     asked = [json.dumps(e.get("input")) for e in events if e["type"] == "step_started" and e["kind"] == "llm"]
     rounds = 1 + any("Your proposal failed these checks" in a for a in asked) if solo else len(looks)
@@ -127,7 +128,7 @@ def score(case: dict[str, Any], events: list[dict[str, Any]], seconds: float) ->
         "action": action,
         "wanted": case["actions"],
         # None where the variant has no triage step, so that it is left out of the rate and not counted as wrong.
-        "triage_correct": None if solo else bool(out.get("triage")) and out["triage"][-1]["triage"]["agrees_with_rule"],
+        "triage_correct": None if alone else bool(out.get("triage")) and out["triage"][-1]["triage"]["agrees_with_rule"],
         "action_correct": right_action and (action in checks.NO_DRAFT or numbers_right(case, payload)),
         "first_look_passed": bool(looks) and not looks[0].get("problems") and (not solo or rounds == 1),
         "looks": rounds,

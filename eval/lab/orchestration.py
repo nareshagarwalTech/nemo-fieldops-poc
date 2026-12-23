@@ -234,7 +234,7 @@ def report(out: lab.Results) -> None:
                 "ended_with_a_proposal": dc.rate([r["ended"] == "awaiting_approval" for r in rows["kill"]]),
                 "tokens_lost_p50": lab.median([r["tokens_lost"] for r in rows["kill"]]),
                 "seconds_to_proposal_after_p50": lab.median([r["seconds_to_proposal_after"] for r in rows["kill"]]),
-                "finished_steps_done_again": sum(len(r["steps_done_again"]) for r in rows["kill"] if r["resumed"]),
+                "finished_steps_done_again": sum(len(r["steps_done_again"]) for r in rows["kill"]),
                 "most_drafts_for_one_case": max((r["drafts"] for r in rows["kill"]), default=None),
             },
             "pause": {

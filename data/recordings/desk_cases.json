@@ -301,6 +301,90 @@
     "exception_id": "EX-67e83e3526",
     "as_of": "2026-12-08T09:55:00+00:00"
    }
+  ],
+  "loop": [
+   {
+    "case_id": "DESK-05",
+    "exception_id": "EX-767bd347b2",
+    "as_of": "2026-10-06T18:10:00+00:00"
+   },
+   {
+    "case_id": "DESK-08",
+    "exception_id": "EX-80f9d4be33",
+    "as_of": "2026-10-08T12:09:00+00:00"
+   },
+   {
+    "case_id": "DESK-09",
+    "exception_id": "EX-0087c52ffd",
+    "as_of": "2026-10-09T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-24",
+    "exception_id": "EX-b73a08d986",
+    "as_of": "2026-10-30T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-26",
+    "exception_id": "EX-fc0cb4178e",
+    "as_of": "2026-11-02T12:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-32",
+    "exception_id": "EX-e322455692",
+    "as_of": "2026-11-07T15:18:00+00:00"
+   },
+   {
+    "case_id": "DESK-36",
+    "exception_id": "EX-c73672ca31",
+    "as_of": "2026-11-12T10:51:00+00:00"
+   },
+   {
+    "case_id": "DESK-44",
+    "exception_id": "EX-2c51adada9",
+    "as_of": "2026-11-18T23:31:00+00:00"
+   }
+  ],
+  "fabric": [
+   {
+    "case_id": "DESK-05",
+    "exception_id": "EX-767bd347b2",
+    "as_of": "2026-10-06T18:10:00+00:00"
+   },
+   {
+    "case_id": "DESK-08",
+    "exception_id": "EX-80f9d4be33",
+    "as_of": "2026-10-08T12:09:00+00:00"
+   },
+   {
+    "case_id": "DESK-09",
+    "exception_id": "EX-0087c52ffd",
+    "as_of": "2026-10-09T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-24",
+    "exception_id": "EX-b73a08d986",
+    "as_of": "2026-10-30T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-26",
+    "exception_id": "EX-fc0cb4178e",
+    "as_of": "2026-11-02T12:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-32",
+    "exception_id": "EX-e322455692",
+    "as_of": "2026-11-07T15:18:00+00:00"
+   },
+   {
+    "case_id": "DESK-36",
+    "exception_id": "EX-c73672ca31",
+    "as_of": "2026-11-12T10:51:00+00:00"
+   },
+   {
+    "case_id": "DESK-44",
+    "exception_id": "EX-2c51adada9",
+    "as_of": "2026-11-18T23:31:00+00:00"
+   }
   ]
  }
 }

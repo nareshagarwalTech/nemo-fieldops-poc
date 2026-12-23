@@ -88,7 +88,7 @@ def text(m: dict[str, Any]) -> str:
         )
     first = HOSTED_PER_MINUTE / m["calls_per_case"] * 60
     lines += ["", f"**What gives first:** the model's request limit. At about {HOSTED_PER_MINUTE} requests a minute, the free "
-              f"key is full at {first:,.0f} exceptions an hour, which {plan(first, m)['workers']} workers can carry."]  # fmt: skip
+              f"key is full at {first:,.0f} exceptions an hour, which {plan(first, m)['workers']} worker(s) can carry."]  # fmt: skip
     return "\n".join(lines)
 
 

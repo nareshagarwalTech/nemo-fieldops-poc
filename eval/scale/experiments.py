@@ -32,6 +32,9 @@ API = os.environ.get("SCALE_API", "http://127.0.0.1:8090") + "/api/supplychain"
 KUBECTL = ["kubectl", "--context", os.environ.get("SCALE_CONTEXT", "colima-desk-k8s"), "-n", "exceptiondesk"]
 BIG, SMALL = "harrowfen", "pellbrook"
 ORCHESTRATION = os.environ.get("SCALE_ORCHESTRATION", "langgraph")
+# To compare versions of the team, all of them get the cases the smaller recordings hold, and no 100x.
+IDS = {i for i in os.environ.get("SCALE_IDS", "").split(",") if i}
+FACTORS = [int(f) for f in os.environ.get("SCALE_FACTORS", "1,10,100").split(",")]
 KEEP = 240  # samples kept in a file; more adds size, not shape
 http = httpx.Client(timeout=30)
 
@@ -128,7 +131,7 @@ def send(per_minute: float, seconds: float, tenant: str | None, batch: str) -> t
     code = (
         "import os\nfrom core.bus import KafkaPublisher\nfrom packs.supplychain.loadgen import Load, recorded_cases\n"
         f"Load(KafkaPublisher(os.environ['DESK_KAFKA']), {per_minute}, {seconds}, {tenant!r}, "
-        f"recorded_cases({ORCHESTRATION!r}), {batch!r}).send()\n"
+        f"[c for c in recorded_cases({ORCHESTRATION!r}) if not {IDS!r} or c['case_id'] in {IDS!r}], {batch!r}).send()\n"
     )
     t = threading.Thread(target=in_pod, args=(code,), daemon=True)
     t.start()
@@ -176,6 +179,8 @@ def stamp(prefix: str) -> str:
 def ramp(w: Watch) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for factor, seconds in ((1, 120), (10, 180), (100, 60)):
+        if factor not in FACTORS:
+            continue
         batch = stamp(f"r{factor}x")
         w.mark(f"{factor}x")
         sent = send(6 * factor, seconds, None, batch)
@@ -196,6 +201,12 @@ def ramp(w: Watch) -> dict[str, Any]:
 
 
 def ramp_answer(r: dict[str, Any]) -> str:
+    if "100x" not in r:
+        return " ".join(
+            f"At {v['sent_per_minute']} cases a minute the median was {v['p50_seconds']} s and 95% were within "
+            f"{v['p95_seconds']} s, with up to {v['most_workers']} workers."
+            for v in r.values()
+        )
     a, b, c = r["1x"], r["10x"], r["100x"]
     return (
         f"At 6 cases a minute 95% had a proposal within {a['p95_seconds']} s, at 60 a minute within "
@@ -372,12 +383,18 @@ def limit(w: Watch) -> dict[str, Any]:
             f"AND at BETWEEN {ended - 120} AND {ended}"
         )
         step["calls_told_to_wait_per_minute"] = round(told[0]["n"] / 2)
-        step["kept_up"] = step["p95_seconds"] <= 2 * (steps[0]["p95_seconds"] if steps else step["p95_seconds"])
+        step["kept_up"] = kept_up(step, steps[0] if steps else step)
         steps.append(step)
         print("   ", json.dumps(step), flush=True)
         if not step["kept_up"]:
             break
     return {"steps": steps, "slots": 8, "most_workers": 8, "vm_cpu_millis": 6000}
+
+
+def kept_up(step: dict[str, Any], first: dict[str, Any]) -> bool:
+    """Finished at least nine of every ten cases that arrived, and nobody waited twice as long as at the lowest load."""
+    enough = step["finished_per_minute"] >= 0.9 * step["sent_per_minute"]
+    return enough and step["p95_seconds"] <= 2 * first["p95_seconds"]
 
 
 def limit_answer(r: dict[str, Any]) -> str:
@@ -409,6 +426,7 @@ EXPERIMENTS: dict[str, tuple[str, str, Callable[[Watch], dict[str, Any]], Callab
 def setup_line() -> str:
     model = json.loads(in_pod("import httpx\nprint(httpx.get('http://replay-model:8791/health').text)"))
     cases = json.loads((REPO / "data" / "recordings" / "desk_cases.json").read_text())["cases"][ORCHESTRATION]
+    cases = [c for c in cases if not IDS or c["case_id"] in IDS]
     return (
         f"Local Kubernetes in a virtual machine with 6 processors and 9 GB on one Mac. 1 to 8 workers with 8 slots each, "
         f"scaled by KEDA on queue length. Copies of {len(cases)} seeded cases. The model answers are recorded ones at "

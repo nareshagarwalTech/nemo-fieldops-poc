@@ -26,9 +26,10 @@ def dc(monkeypatch: pytest.MonkeyPatch, tmp_path: Any) -> Any:
 def events(node: str, *, corrected: bool = False) -> list[dict[str, Any]]:
     said = "Your proposal failed these checks. Look again" if corrected else "The case"
     proposal = {"action": "close_no_action", "claims": [], "dropped_claims": []}
+    began = {"type": "node_started", "node": node}
     ask = {"type": "step_started", "kind": "llm", "input": {"new_messages": [{"role": "user", "content": said}]}}
     done = {"type": "node_finished", "node": node, "is_error": False, "output": {"proposal": proposal, "problems": []}}
-    return [ask, done, {"type": "final_answer", "run_id": "run-1"}]
+    return [began, ask, done, {"type": "final_answer", "run_id": "run-1"}]
 
 
 def test_an_answer_counts_whichever_step_gave_it(dc: Any) -> None:

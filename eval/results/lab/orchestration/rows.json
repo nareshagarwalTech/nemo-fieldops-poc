@@ -1,0 +1,4037 @@
+[
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-124722-d9a045",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.5,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 44.5,
+  "input_tokens": 46837,
+  "output_tokens": 4303,
+  "model_calls": 17,
+  "tool_calls": 23,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 326,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 16,
+    "input_tokens": 46511,
+    "output_tokens": 4215
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 17,
+   "model_calls_with_prompt": 17,
+   "model_calls": 17,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:48:07Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-124807-bcda60",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 32.4,
+  "input_tokens": 39850,
+  "output_tokens": 2499,
+  "model_calls": 14,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 305,
+    "output_tokens": 69
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 13,
+    "input_tokens": 39545,
+    "output_tokens": 2430
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 14,
+   "model_calls_with_prompt": 14,
+   "model_calls": 14,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:48:39Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-124839-a43b52",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.7142857142857143,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 38.4,
+  "input_tokens": 24213,
+  "output_tokens": 2808,
+  "model_calls": 13,
+  "tool_calls": 7,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 23911,
+    "output_tokens": 2741
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:49:18Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-124918-45f971",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.7142857142857143,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 53.1,
+  "input_tokens": 21454,
+  "output_tokens": 2578,
+  "model_calls": 13,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 21152,
+    "output_tokens": 2511
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:50:11Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-125011-93e483",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 30.4,
+  "input_tokens": 31405,
+  "output_tokens": 1962,
+  "model_calls": 13,
+  "tool_calls": 11,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 55
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 31101,
+    "output_tokens": 1907
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:50:41Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-125041-81dec5",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 45.4,
+  "input_tokens": 53632,
+  "output_tokens": 5416,
+  "model_calls": 17,
+  "tool_calls": 27,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 327,
+    "output_tokens": 63
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 16,
+    "input_tokens": 53305,
+    "output_tokens": 5353
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 17,
+   "model_calls_with_prompt": 17,
+   "model_calls": 17,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:51:26Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-125126-d057bd",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The ship notice and the proof of delivery do not agree. PLB-SHORTPAY section 3 says to escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 1,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 76.6,
+  "input_tokens": 109995,
+  "output_tokens": 10392,
+  "model_calls": 32,
+  "tool_calls": 54,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 50
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 31,
+    "input_tokens": 109670,
+    "output_tokens": 10342
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 32,
+   "model_calls_with_prompt": 32,
+   "model_calls": 32,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:52:43Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-125243-f4b9d9",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 40.8,
+  "input_tokens": 46315,
+  "output_tokens": 4115,
+  "model_calls": 17,
+  "tool_calls": 25,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 16,
+    "input_tokens": 45990,
+    "output_tokens": 4027
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 17,
+   "model_calls_with_prompt": 17,
+   "model_calls": 17,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:53:24Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-125324-efd289",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.25,
+  "policy_cited": false,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 42.6,
+  "input_tokens": 42118,
+  "output_tokens": 3921,
+  "model_calls": 16,
+  "tool_calls": 23,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 326,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 15,
+    "input_tokens": 41792,
+    "output_tokens": 3833
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 16,
+   "model_calls_with_prompt": 16,
+   "model_calls": 16,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:54:06Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-125406-4365b4",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 41.3,
+  "input_tokens": 37561,
+  "output_tokens": 2407,
+  "model_calls": 13,
+  "tool_calls": 9,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 305,
+    "output_tokens": 58
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 37256,
+    "output_tokens": 2349
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:54:48Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-125448-27d53b",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 50.3,
+  "input_tokens": 33988,
+  "output_tokens": 2997,
+  "model_calls": 13,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 68
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 33686,
+    "output_tokens": 2929
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:55:38Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-125538-98b3f4",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 48.4,
+  "input_tokens": 27049,
+  "output_tokens": 2694,
+  "model_calls": 13,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 68
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 26747,
+    "output_tokens": 2626
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:56:27Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-125627-c8c7dd",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.3333333333333333,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 30.8,
+  "input_tokens": 40822,
+  "output_tokens": 2299,
+  "model_calls": 13,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 55
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 40518,
+    "output_tokens": 2244
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:56:57Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-125657-0767cf",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.6,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 33.0,
+  "input_tokens": 33503,
+  "output_tokens": 2603,
+  "model_calls": 13,
+  "tool_calls": 15,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 327,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 33176,
+    "output_tokens": 2536
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:57:30Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-125730-c7f29d",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The ship notice and the proof of delivery do not agree. PLB-SHORTPAY section 3 says to escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 142.6,
+  "input_tokens": 130118,
+  "output_tokens": 11909,
+  "model_calls": 37,
+  "tool_calls": 53,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 50
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 36,
+    "input_tokens": 129793,
+    "output_tokens": 11859
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 37,
+   "model_calls_with_prompt": 37,
+   "model_calls": 37,
+   "one_trace": true
+  },
+  "at": "2026-12-23T12:59:53Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-125953-96b8c5",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": false,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 40.2,
+  "input_tokens": 42804,
+  "output_tokens": 3645,
+  "model_calls": 16,
+  "tool_calls": 23,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 82
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 15,
+    "input_tokens": 42479,
+    "output_tokens": 3563
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 16,
+   "model_calls_with_prompt": 16,
+   "model_calls": 16,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:00:33Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-130033-f332e4",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.25,
+  "policy_cited": false,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 40.1,
+  "input_tokens": 32815,
+  "output_tokens": 3449,
+  "model_calls": 16,
+  "tool_calls": 19,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 326,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 15,
+    "input_tokens": 32489,
+    "output_tokens": 3361
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 16,
+   "model_calls_with_prompt": 16,
+   "model_calls": 16,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:01:13Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-130113-ef82cc",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.3333333333333333,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 49.8,
+  "input_tokens": 40270,
+  "output_tokens": 2843,
+  "model_calls": 14,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 305,
+    "output_tokens": 69
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 13,
+    "input_tokens": 39965,
+    "output_tokens": 2774
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 14,
+   "model_calls_with_prompt": 14,
+   "model_calls": 14,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:02:03Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-130203-fcf271",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.7142857142857143,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 55.8,
+  "input_tokens": 21007,
+  "output_tokens": 2399,
+  "model_calls": 13,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 20705,
+    "output_tokens": 2332
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:02:59Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-130259-8810e5",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.7142857142857143,
+  "policy_cited": false,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 45.7,
+  "input_tokens": 32505,
+  "output_tokens": 2612,
+  "model_calls": 13,
+  "tool_calls": 11,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 32203,
+    "output_tokens": 2545
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:03:45Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-130345-5e651b",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.3333333333333333,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 29.5,
+  "input_tokens": 25164,
+  "output_tokens": 2233,
+  "model_calls": 12,
+  "tool_calls": 13,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 55
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 11,
+    "input_tokens": 24860,
+    "output_tokens": 2178
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 12,
+   "model_calls_with_prompt": 12,
+   "model_calls": 12,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:04:14Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-130414-c5c001",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The proven shortage is 6291.60 dollars, above the 5000 limit. Escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 85.8,
+  "input_tokens": 112423,
+  "output_tokens": 9001,
+  "model_calls": 35,
+  "tool_calls": 52,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 327,
+    "output_tokens": 63
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 34,
+    "input_tokens": 112096,
+    "output_tokens": 8938
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 35,
+   "model_calls_with_prompt": 35,
+   "model_calls": 35,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:05:40Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-130540-fe6194",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The ship notice and the proof of delivery do not agree. PLB-SHORTPAY section 3 says to escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 98.3,
+  "input_tokens": 111401,
+  "output_tokens": 9316,
+  "model_calls": 33,
+  "tool_calls": 48,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 54
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 32,
+    "input_tokens": 111076,
+    "output_tokens": 9262
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 33,
+   "model_calls_with_prompt": 33,
+   "model_calls": 33,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:07:18Z"
+ },
+ {
+  "test": "quality",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-130718-e83688",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": false,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 42.8,
+  "input_tokens": 51986,
+  "output_tokens": 4070,
+  "model_calls": 18,
+  "tool_calls": 27,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 17,
+    "input_tokens": 51661,
+    "output_tokens": 3982
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 18,
+   "model_calls_with_prompt": 18,
+   "model_calls": 18,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:08:01Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-130801-930a8a",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.5,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 44.4,
+  "input_tokens": 41657,
+  "output_tokens": 3625,
+  "model_calls": 16,
+  "tool_calls": 19,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 326,
+    "output_tokens": 51
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 15,
+    "input_tokens": 41331,
+    "output_tokens": 3574
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 16,
+   "model_calls_with_prompt": 16,
+   "model_calls": 16,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:08:46Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-130846-2e019b",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 35.3,
+  "input_tokens": 33047,
+  "output_tokens": 2044,
+  "model_calls": 14,
+  "tool_calls": 10,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 305,
+    "output_tokens": 65
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 13,
+    "input_tokens": 32742,
+    "output_tokens": 1979
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 14,
+   "model_calls_with_prompt": 14,
+   "model_calls": 14,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:09:21Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-130921-068157",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.7142857142857143,
+  "policy_cited": false,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 47.0,
+  "input_tokens": 22031,
+  "output_tokens": 2298,
+  "model_calls": 13,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 21729,
+    "output_tokens": 2231
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:10:08Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-131008-8811f9",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 52.4,
+  "input_tokens": 58273,
+  "output_tokens": 2840,
+  "model_calls": 13,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 68
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 57971,
+    "output_tokens": 2772
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:11:00Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-131100-ffee98",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 50.2,
+  "input_tokens": 36714,
+  "output_tokens": 2852,
+  "model_calls": 13,
+  "tool_calls": 13,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 69
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 36410,
+    "output_tokens": 2783
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:11:50Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-131150-940cf8",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 63.8,
+  "input_tokens": 58258,
+  "output_tokens": 5652,
+  "model_calls": 19,
+  "tool_calls": 24,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 327,
+    "output_tokens": 63
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 18,
+    "input_tokens": 57931,
+    "output_tokens": 5589
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 19,
+   "model_calls_with_prompt": 19,
+   "model_calls": 19,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:12:54Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-131254-08b9e9",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The ship notice and the proof of delivery do not agree. PLB-SHORTPAY section 3 says to escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 0.8333333333333334,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 79.4,
+  "input_tokens": 91737,
+  "output_tokens": 7882,
+  "model_calls": 31,
+  "tool_calls": 45,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 50
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 30,
+    "input_tokens": 91412,
+    "output_tokens": 7832
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 31,
+   "model_calls_with_prompt": 31,
+   "model_calls": 31,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:14:14Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-131414-36cb17",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 46.5,
+  "input_tokens": 51011,
+  "output_tokens": 3986,
+  "model_calls": 18,
+  "tool_calls": 27,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 17,
+    "input_tokens": 50686,
+    "output_tokens": 3898
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 18,
+   "model_calls_with_prompt": 18,
+   "model_calls": 18,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:15:00Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-131500-ad23e8",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.75,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 43.6,
+  "input_tokens": 43184,
+  "output_tokens": 4104,
+  "model_calls": 17,
+  "tool_calls": 21,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 326,
+    "output_tokens": 50
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 16,
+    "input_tokens": 42858,
+    "output_tokens": 4054
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 17,
+   "model_calls_with_prompt": 17,
+   "model_calls": 17,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:15:44Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-131544-8e715b",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 42.9,
+  "input_tokens": 39453,
+  "output_tokens": 3174,
+  "model_calls": 14,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 305,
+    "output_tokens": 69
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 13,
+    "input_tokens": 39148,
+    "output_tokens": 3105
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 14,
+   "model_calls_with_prompt": 14,
+   "model_calls": 14,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:16:27Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-131627-b4d53b",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.7142857142857143,
+  "policy_cited": false,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 37.8,
+  "input_tokens": 24446,
+  "output_tokens": 2547,
+  "model_calls": 13,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 24144,
+    "output_tokens": 2480
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:17:04Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-131704-2075ef",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.7142857142857143,
+  "policy_cited": false,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 34.2,
+  "input_tokens": 25494,
+  "output_tokens": 2575,
+  "model_calls": 13,
+  "tool_calls": 9,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 25192,
+    "output_tokens": 2508
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:17:39Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-131739-2c693c",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": false,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.3333333333333333,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 1,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 41.3,
+  "input_tokens": 43194,
+  "output_tokens": 2912,
+  "model_calls": 13,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 55
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 42890,
+    "output_tokens": 2857
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:18:20Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-131820-c149e1",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The proven shortage is 6291.60 dollars, above the 5000 limit. Escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 99.0,
+  "input_tokens": 105084,
+  "output_tokens": 7996,
+  "model_calls": 34,
+  "tool_calls": 51,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 327,
+    "output_tokens": 63
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 33,
+    "input_tokens": 104757,
+    "output_tokens": 7933
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 34,
+   "model_calls_with_prompt": 34,
+   "model_calls": 34,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:19:59Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-131959-4fb10c",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The ship notice and the proof of delivery do not agree. PLB-SHORTPAY section 3 says to escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 63.6,
+  "input_tokens": 69263,
+  "output_tokens": 5411,
+  "model_calls": 23,
+  "tool_calls": 29,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 50
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 22,
+    "input_tokens": 68938,
+    "output_tokens": 5361
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 23,
+   "model_calls_with_prompt": 23,
+   "model_calls": 23,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:21:03Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-132103-41f421",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 46.7,
+  "input_tokens": 46582,
+  "output_tokens": 4057,
+  "model_calls": 17,
+  "tool_calls": 24,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 16,
+    "input_tokens": 46257,
+    "output_tokens": 3969
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 17,
+   "model_calls_with_prompt": 17,
+   "model_calls": 17,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:21:49Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-132149-1a9754",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.75,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 49.6,
+  "input_tokens": 36792,
+  "output_tokens": 4597,
+  "model_calls": 17,
+  "tool_calls": 17,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 326,
+    "output_tokens": 57
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 16,
+    "input_tokens": 36466,
+    "output_tokens": 4540
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 17,
+   "model_calls_with_prompt": 17,
+   "model_calls": 17,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:22:39Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-132239-2c51f2",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.3333333333333333,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 37.5,
+  "input_tokens": 39784,
+  "output_tokens": 2687,
+  "model_calls": 14,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 305,
+    "output_tokens": 65
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 13,
+    "input_tokens": 39479,
+    "output_tokens": 2622
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 14,
+   "model_calls_with_prompt": 14,
+   "model_calls": 14,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:23:16Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-132316-e9a444",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 37.7,
+  "input_tokens": 24454,
+  "output_tokens": 2608,
+  "model_calls": 13,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 24152,
+    "output_tokens": 2541
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:23:54Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-132354-42f574",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 36.7,
+  "input_tokens": 24069,
+  "output_tokens": 2520,
+  "model_calls": 13,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 302,
+    "output_tokens": 67
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 23767,
+    "output_tokens": 2453
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:24:31Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-132431-d3d5bb",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.3333333333333333,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 26.7,
+  "input_tokens": 40486,
+  "output_tokens": 2028,
+  "model_calls": 13,
+  "tool_calls": 12,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 304,
+    "output_tokens": 55
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 12,
+    "input_tokens": 40182,
+    "output_tokens": 1973
+   }
+  },
+  "trace": {
+   "named_stages": 6,
+   "model_calls_with_tokens": 13,
+   "model_calls_with_prompt": 13,
+   "model_calls": 13,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:24:58Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-132458-a6807f",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The proven shortage is 6291.60 dollars, above the 5000 limit. Escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 0.8,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 60.9,
+  "input_tokens": 60699,
+  "output_tokens": 5951,
+  "model_calls": 26,
+  "tool_calls": 38,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 327,
+    "output_tokens": 63
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 25,
+    "input_tokens": 60372,
+    "output_tokens": 5888
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 26,
+   "model_calls_with_prompt": 26,
+   "model_calls": 26,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:25:59Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-132559-1a5bfa",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": false,
+  "looks": 2,
+  "problems": [
+   "The ship notice and the proof of delivery do not agree. PLB-SHORTPAY section 3 says to escalate."
+  ],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 92.7,
+  "input_tokens": 124386,
+  "output_tokens": 10436,
+  "model_calls": 34,
+  "tool_calls": 56,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 50
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 33,
+    "input_tokens": 124061,
+    "output_tokens": 10386
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 34,
+   "model_calls_with_prompt": 34,
+   "model_calls": 34,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:27:31Z"
+ },
+ {
+  "test": "quality",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-132731-f6f912",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": true,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 35.1,
+  "input_tokens": 43263,
+  "output_tokens": 3845,
+  "model_calls": 16,
+  "tool_calls": 22,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-lightning-30b-a3b": {
+    "calls": 1,
+    "input_tokens": 325,
+    "output_tokens": 88
+   },
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 15,
+    "input_tokens": 42938,
+    "output_tokens": 3757
+   }
+  },
+  "trace": {
+   "named_stages": 7,
+   "model_calls_with_tokens": 16,
+   "model_calls_with_prompt": 16,
+   "model_calls": 16,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:28:06Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-132806-ff97a2",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.25,
+  "policy_cited": false,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 105.3,
+  "input_tokens": 63241,
+  "output_tokens": 5912,
+  "model_calls": 7,
+  "tool_calls": 9,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 7,
+    "input_tokens": 63241,
+    "output_tokens": 5912
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 7,
+   "model_calls_with_prompt": 7,
+   "model_calls": 7,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:29:52Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-132952-0123af",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 78.6,
+  "input_tokens": 43115,
+  "output_tokens": 4318,
+  "model_calls": 5,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 5,
+    "input_tokens": 43115,
+    "output_tokens": 4318
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 5,
+   "model_calls_with_prompt": 5,
+   "model_calls": 5,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:31:10Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-133110-3cc3f8",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 106.3,
+  "input_tokens": 20158,
+  "output_tokens": 4446,
+  "model_calls": 3,
+  "tool_calls": 3,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 3,
+    "input_tokens": 20158,
+    "output_tokens": 4446
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 3,
+   "model_calls_with_prompt": 3,
+   "model_calls": 3,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:32:56Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-133256-4b740c",
+  "ended": "error",
+  "error": "RunTimeoutError: no result after 306 s; the run was stopped",
+  "action": "none",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": null,
+  "action_correct": false,
+  "first_look_passed": false,
+  "looks": 0,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.0,
+  "policy_cited": false,
+  "claims": 0,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 306.4,
+  "input_tokens": 20273,
+  "output_tokens": 7639,
+  "model_calls": 3,
+  "tool_calls": 2,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 3,
+    "input_tokens": 20273,
+    "output_tokens": 7639
+   }
+  },
+  "trace": {
+   "named_stages": 1,
+   "model_calls_with_tokens": 3,
+   "model_calls_with_prompt": 4,
+   "model_calls": 3,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:38:03Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-133803-6ee813",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 40.6,
+  "input_tokens": 21669,
+  "output_tokens": 1874,
+  "model_calls": 3,
+  "tool_calls": 5,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 3,
+    "input_tokens": 21669,
+    "output_tokens": 1874
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 3,
+   "model_calls_with_prompt": 3,
+   "model_calls": 3,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:38:43Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-133843-c6e798",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 120.1,
+  "input_tokens": 43728,
+  "output_tokens": 7790,
+  "model_calls": 5,
+  "tool_calls": 9,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 5,
+    "input_tokens": 43728,
+    "output_tokens": 7790
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 5,
+   "model_calls_with_prompt": 5,
+   "model_calls": 5,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:40:44Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-134044-4d862d",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8333333333333334,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 64.8,
+  "input_tokens": 23595,
+  "output_tokens": 3839,
+  "model_calls": 3,
+  "tool_calls": 7,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 3,
+    "input_tokens": 23595,
+    "output_tokens": 3839
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 3,
+   "model_calls_with_prompt": 3,
+   "model_calls": 3,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:41:48Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-134148-8ba212",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 120.7,
+  "input_tokens": 29766,
+  "output_tokens": 3650,
+  "model_calls": 4,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 4,
+    "input_tokens": 29766,
+    "output_tokens": 3650
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 4,
+   "model_calls_with_prompt": 4,
+   "model_calls": 4,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:43:49Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-134349-d38620",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.5,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 98.8,
+  "input_tokens": 43716,
+  "output_tokens": 6196,
+  "model_calls": 5,
+  "tool_calls": 9,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 5,
+    "input_tokens": 43716,
+    "output_tokens": 6196
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 5,
+   "model_calls_with_prompt": 5,
+   "model_calls": 5,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:45:28Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-134528-1617c7",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.6666666666666666,
+  "policy_cited": false,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 70.4,
+  "input_tokens": 29552,
+  "output_tokens": 3364,
+  "model_calls": 4,
+  "tool_calls": 5,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 4,
+    "input_tokens": 29552,
+    "output_tokens": 3364
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 4,
+   "model_calls_with_prompt": 4,
+   "model_calls": 4,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:46:38Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-134638-f08ace",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 95.9,
+  "input_tokens": 28059,
+  "output_tokens": 5568,
+  "model_calls": 4,
+  "tool_calls": 3,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 4,
+    "input_tokens": 28059,
+    "output_tokens": 5568
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 4,
+   "model_calls_with_prompt": 4,
+   "model_calls": 4,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:48:14Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-134814-2c20ff",
+  "ended": "error",
+  "error": "RunTimeoutError: no result after 306 s; the run was stopped",
+  "action": "none",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": null,
+  "action_correct": false,
+  "first_look_passed": false,
+  "looks": 0,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.0,
+  "policy_cited": false,
+  "claims": 0,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 307.0,
+  "input_tokens": 28592,
+  "output_tokens": 4735,
+  "model_calls": 4,
+  "tool_calls": 3,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 4,
+    "input_tokens": 28592,
+    "output_tokens": 4735
+   }
+  },
+  "trace": {
+   "named_stages": 1,
+   "model_calls_with_tokens": 4,
+   "model_calls_with_prompt": 5,
+   "model_calls": 4,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:53:21Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-135321-57fc1d",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 57.9,
+  "input_tokens": 22442,
+  "output_tokens": 2471,
+  "model_calls": 3,
+  "tool_calls": 6,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 3,
+    "input_tokens": 22442,
+    "output_tokens": 2471
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 3,
+   "model_calls_with_prompt": 3,
+   "model_calls": 3,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:54:19Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-135419-6c2ec4",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8,
+  "policy_cited": false,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 84.4,
+  "input_tokens": 24044,
+  "output_tokens": 4374,
+  "model_calls": 3,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 3,
+    "input_tokens": 24044,
+    "output_tokens": 4374
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 3,
+   "model_calls_with_prompt": 3,
+   "model_calls": 3,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:55:44Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-135544-1f7d8c",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 4,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 182.5,
+  "input_tokens": 44380,
+  "output_tokens": 10010,
+  "model_calls": 5,
+  "tool_calls": 10,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 5,
+    "input_tokens": 44380,
+    "output_tokens": 10010
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 5,
+   "model_calls_with_prompt": 5,
+   "model_calls": 5,
+   "one_trace": true
+  },
+  "at": "2026-12-23T13:58:46Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-135846-13ea5d",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.4,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 115.0,
+  "input_tokens": 40440,
+  "output_tokens": 5598,
+  "model_calls": 5,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 5,
+    "input_tokens": 40440,
+    "output_tokens": 5598
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 5,
+   "model_calls_with_prompt": 5,
+   "model_calls": 5,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:00:41Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-05",
+  "type": "late_shipment",
+  "edge": null,
+  "run_id": "run-20261223-140041-3d6423",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_expedite_request",
+  "wanted": [
+   "draft_expedite_request"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.75,
+  "policy_cited": true,
+  "claims": 6,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 140.5,
+  "input_tokens": 79041,
+  "output_tokens": 7887,
+  "model_calls": 8,
+  "tool_calls": 11,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 8,
+    "input_tokens": 79041,
+    "output_tokens": 7887
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 8,
+   "model_calls_with_prompt": 8,
+   "model_calls": 8,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:03:02Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-08",
+  "type": "price_mismatch",
+  "edge": null,
+  "run_id": "run-20261223-140302-fdd6e8",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_order_hold",
+  "wanted": [
+   "draft_order_hold"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 44.7,
+  "input_tokens": 37888,
+  "output_tokens": 2749,
+  "model_calls": 5,
+  "tool_calls": 5,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 5,
+    "input_tokens": 37888,
+    "output_tokens": 2749
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 5,
+   "model_calls_with_prompt": 5,
+   "model_calls": 5,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:03:46Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-09",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-140346-d168cb",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [
+   "tool_arguments"
+  ],
+  "withheld": 0,
+  "seconds_to_proposal": 125.7,
+  "input_tokens": 27453,
+  "output_tokens": 6637,
+  "model_calls": 4,
+  "tool_calls": 4,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 4,
+    "input_tokens": 27453,
+    "output_tokens": 6637
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 4,
+   "model_calls_with_prompt": 4,
+   "model_calls": 4,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:05:52Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-24",
+  "type": "allocation_shortfall",
+  "edge": null,
+  "run_id": "run-20261223-140552-daa36a",
+  "ended": "awaiting_approval",
+  "error": null,
+  "action": "draft_allocation_plan",
+  "wanted": [
+   "draft_allocation_plan"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8571428571428571,
+  "policy_cited": true,
+  "claims": 3,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 95.7,
+  "input_tokens": 46758,
+  "output_tokens": 5536,
+  "model_calls": 6,
+  "tool_calls": 3,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 6,
+    "input_tokens": 46758,
+    "output_tokens": 5536
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 6,
+   "model_calls_with_prompt": 6,
+   "model_calls": 6,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:07:28Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-26",
+  "type": "price_mismatch",
+  "edge": "no_action_signed_amendment",
+  "run_id": "run-20261223-140728-2692ae",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 102.0,
+  "input_tokens": 58701,
+  "output_tokens": 4671,
+  "model_calls": 7,
+  "tool_calls": 5,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 7,
+    "input_tokens": 58701,
+    "output_tokens": 4671
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 7,
+   "model_calls_with_prompt": 7,
+   "model_calls": 7,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:09:10Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-32",
+  "type": "short_pay",
+  "edge": "credit_over_limit",
+  "run_id": "run-20261223-140910-ce0a4e",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.8,
+  "policy_cited": false,
+  "claims": 5,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 260.7,
+  "input_tokens": 76098,
+  "output_tokens": 11047,
+  "model_calls": 8,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 8,
+    "input_tokens": 76098,
+    "output_tokens": 11047
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 8,
+   "model_calls_with_prompt": 8,
+   "model_calls": 8,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:13:31Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-36",
+  "type": "short_pay",
+  "edge": "conflict_two_deliveries",
+  "run_id": "run-20261223-141331-b9642c",
+  "ended": "final_answer",
+  "error": null,
+  "action": "escalate",
+  "wanted": [
+   "escalate"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 1.0,
+  "policy_cited": true,
+  "claims": 6,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 95.9,
+  "input_tokens": 35091,
+  "output_tokens": 5481,
+  "model_calls": 4,
+  "tool_calls": 8,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 4,
+    "input_tokens": 35091,
+    "output_tokens": 5481
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 4,
+   "model_calls_with_prompt": 4,
+   "model_calls": 4,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:15:07Z"
+ },
+ {
+  "test": "quality",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-44",
+  "type": "late_shipment",
+  "edge": "no_action_back_on_time",
+  "run_id": "run-20261223-141507-2f65b2",
+  "ended": "final_answer",
+  "error": null,
+  "action": "close_no_action",
+  "wanted": [
+   "close_no_action"
+  ],
+  "triage_correct": null,
+  "action_correct": true,
+  "first_look_passed": true,
+  "looks": 1,
+  "problems": [],
+  "forced_escalation": false,
+  "evidence_recall": 0.6,
+  "policy_cited": true,
+  "claims": 2,
+  "unsupported_claims": 0,
+  "unsupported_shown": 0,
+  "blocked": [],
+  "withheld": 0,
+  "seconds_to_proposal": 94.9,
+  "input_tokens": 32867,
+  "output_tokens": 5383,
+  "model_calls": 4,
+  "tool_calls": 9,
+  "tokens_by_model": {
+   "nvidia/nemotron-3.5-super-vl-120b-a12b": {
+    "calls": 4,
+    "input_tokens": 32867,
+    "output_tokens": 5383
+   }
+  },
+  "trace": {
+   "named_stages": 2,
+   "model_calls_with_tokens": 4,
+   "model_calls_with_prompt": 4,
+   "model_calls": 4,
+   "one_trace": true
+  },
+  "at": "2026-12-23T14:16:42Z"
+ },
+ {
+  "test": "kill",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-05",
+  "resumed": true,
+  "ended": "awaiting_approval",
+  "steps_done_before": [
+   "triage",
+   "planner",
+   "logistics"
+  ],
+  "steps_done_again": [],
+  "tokens_before": 16843,
+  "tokens_after": 38054,
+  "tokens_lost": 0,
+  "seconds_before": 22.1,
+  "seconds_to_proposal_after": 57.0,
+  "drafts": 1,
+  "at": "2026-12-23T14:18:01Z"
+ },
+ {
+  "test": "kill",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-05",
+  "resumed": true,
+  "ended": "awaiting_approval",
+  "steps_done_before": [
+   "triage",
+   "planner",
+   "logistics"
+  ],
+  "steps_done_again": [],
+  "tokens_before": 22840,
+  "tokens_after": 41226,
+  "tokens_lost": 0,
+  "seconds_before": 20.6,
+  "seconds_to_proposal_after": 42.3,
+  "drafts": 1,
+  "at": "2026-12-23T14:19:04Z"
+ },
+ {
+  "test": "kill",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-05",
+  "resumed": true,
+  "ended": "awaiting_approval",
+  "steps_done_before": [
+   "triage",
+   "planner",
+   "logistics"
+  ],
+  "steps_done_again": [],
+  "tokens_before": 20624,
+  "tokens_after": 35187,
+  "tokens_lost": 0,
+  "seconds_before": 16.9,
+  "seconds_to_proposal_after": 39.5,
+  "drafts": 1,
+  "at": "2026-12-23T14:20:00Z"
+ },
+ {
+  "test": "kill",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-05",
+  "resumed": false,
+  "ended": "awaiting_approval",
+  "steps_done_before": [
+   "triage",
+   "planner",
+   "logistics"
+  ],
+  "steps_done_again": [
+   "logistics",
+   "planner",
+   "triage"
+  ],
+  "tokens_before": 30645,
+  "tokens_after": 45844,
+  "tokens_lost": 30645,
+  "seconds_before": 17.8,
+  "seconds_to_proposal_after": 53.9,
+  "drafts": 1,
+  "at": "2026-12-23T14:21:12Z"
+ },
+ {
+  "test": "kill",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-05",
+  "resumed": false,
+  "ended": "awaiting_approval",
+  "steps_done_before": [
+   "triage",
+   "planner",
+   "data_analyst"
+  ],
+  "steps_done_again": [
+   "data_analyst",
+   "planner",
+   "triage"
+  ],
+  "tokens_before": 31462,
+  "tokens_after": 45223,
+  "tokens_lost": 31462,
+  "seconds_before": 26.7,
+  "seconds_to_proposal_after": 45.4,
+  "drafts": 1,
+  "at": "2026-12-23T14:22:24Z"
+ },
+ {
+  "test": "kill",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-05",
+  "resumed": false,
+  "ended": "awaiting_approval",
+  "steps_done_before": [
+   "triage",
+   "planner",
+   "logistics"
+  ],
+  "steps_done_again": [
+   "logistics",
+   "planner",
+   "triage"
+  ],
+  "tokens_before": 15675,
+  "tokens_after": 39156,
+  "tokens_lost": 15675,
+  "seconds_before": 26.3,
+  "seconds_to_proposal_after": 32.6,
+  "drafts": 1,
+  "at": "2026-12-23T14:23:23Z"
+ },
+ {
+  "test": "kill",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-05",
+  "resumed": false,
+  "ended": "awaiting_approval",
+  "steps_done_before": [],
+  "steps_done_again": [],
+  "tokens_before": 6515,
+  "tokens_after": 59365,
+  "tokens_lost": 6515,
+  "seconds_before": 24.8,
+  "seconds_to_proposal_after": 136.2,
+  "drafts": 1,
+  "at": "2026-12-23T14:26:04Z"
+ },
+ {
+  "test": "kill",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-05",
+  "resumed": false,
+  "ended": "awaiting_approval",
+  "steps_done_before": [],
+  "steps_done_again": [],
+  "tokens_before": 6255,
+  "tokens_after": 51179,
+  "tokens_lost": 6255,
+  "seconds_before": 24.8,
+  "seconds_to_proposal_after": 124.9,
+  "drafts": 1,
+  "at": "2026-12-23T14:28:33Z"
+ },
+ {
+  "test": "kill",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-05",
+  "resumed": false,
+  "ended": "awaiting_approval",
+  "steps_done_before": [],
+  "steps_done_again": [],
+  "tokens_before": 14555,
+  "tokens_after": 58522,
+  "tokens_lost": 14555,
+  "seconds_before": 28.9,
+  "seconds_to_proposal_after": 144.5,
+  "drafts": 1,
+  "at": "2026-12-23T14:31:27Z"
+ },
+ {
+  "test": "pause",
+  "variant": "langgraph",
+  "run": 1,
+  "case_id": "DESK-05",
+  "waited_seconds": 856,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.31,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:46:39Z"
+ },
+ {
+  "test": "pause",
+  "variant": "langgraph",
+  "run": 2,
+  "case_id": "DESK-05",
+  "waited_seconds": 733,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.06,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:46:39Z"
+ },
+ {
+  "test": "pause",
+  "variant": "langgraph",
+  "run": 3,
+  "case_id": "DESK-05",
+  "waited_seconds": 677,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.05,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:46:39Z"
+ },
+ {
+  "test": "pause",
+  "variant": "loop",
+  "run": 1,
+  "case_id": "DESK-05",
+  "waited_seconds": 620,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.02,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:46:39Z"
+ },
+ {
+  "test": "pause",
+  "variant": "loop",
+  "run": 2,
+  "case_id": "DESK-05",
+  "waited_seconds": 600,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.04,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:47:03Z"
+ },
+ {
+  "test": "pause",
+  "variant": "loop",
+  "run": 3,
+  "case_id": "DESK-05",
+  "waited_seconds": 600,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.04,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:47:52Z"
+ },
+ {
+  "test": "pause",
+  "variant": "fabric",
+  "run": 1,
+  "case_id": "DESK-05",
+  "waited_seconds": 600,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.06,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:50:15Z"
+ },
+ {
+  "test": "pause",
+  "variant": "fabric",
+  "run": 2,
+  "case_id": "DESK-05",
+  "waited_seconds": 600,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.04,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:54:49Z"
+ },
+ {
+  "test": "pause",
+  "variant": "fabric",
+  "run": 3,
+  "case_id": "DESK-05",
+  "waited_seconds": 600,
+  "proposed": true,
+  "finished": true,
+  "resume_seconds": 0.03,
+  "tokens_after": 0,
+  "at": "2026-12-23T14:56:39Z"
+ }
+]
