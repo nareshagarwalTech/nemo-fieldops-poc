@@ -1,0 +1,2 @@
+# No rail in config.yml asks a model, so there are no judge prompts.
+prompts: []

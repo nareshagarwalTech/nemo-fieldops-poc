@@ -63,6 +63,13 @@ def definitions(server: FastMCP) -> list[dict[str, Any]]:
     ]
 
 
+def rail_is_on(ctx: Context | None, name: str) -> bool:
+    """Whether a check the pack runs itself is on for this run (the same two headers as the engine's rails)."""
+    if (header(ctx, "x-fieldops-guardrails") or os.environ.get("FIELDOPS_GUARDRAILS", "on")).lower() == "off":
+        return False
+    return name not in (header(ctx, "x-fieldops-rails-off") or "").split(",")
+
+
 def tool_rails(
     rails: Rails, server: FastMCP, ctx: Context | None, name: str, arguments: dict[str, Any]
 ) -> dict[str, Any] | None:

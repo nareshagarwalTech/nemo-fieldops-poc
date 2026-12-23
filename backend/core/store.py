@@ -158,6 +158,21 @@ class SqlStore:
         out["events"] = self.events(run_id)
         return out
 
+    def latest_by_option(self, domain: str, option: str) -> dict[str, Row]:
+        """The newest run for each value of one run option, such as an exception ID, with its final event."""
+        rows, _ = self._run(
+            (
+                "SELECT run_id, status, started_at, options, final FROM runs WHERE domain=? ORDER BY started_at",
+                (domain,),
+            )
+        )
+        out: dict[str, Row] = {}
+        for r in rows:
+            value = (json.loads(r.pop("options") or "null") or {}).get(option)
+            if value:
+                out[str(value)] = r | {"final": json.loads(r["final"] or "null")}
+        return out
+
     def count_runs(self, domain: str | None = None) -> int:
         where, args = _where(domain=domain)
         rows, _ = self._run((f"SELECT count(*) AS n FROM runs{where}", args))  # noqa: S608 - fixed columns

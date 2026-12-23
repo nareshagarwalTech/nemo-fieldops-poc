@@ -1,0 +1,69 @@
+# Exception Desk's engine rails, run through nemoguardrails.Guardrails on the IORails engine (require_iorails=True).
+#
+# Only tool-call rails: no person types a question here, so there is no input to judge, and a proposal is checked by
+# code that recomputes it (checks.py), which a model judge could only approximate. The screen for instructions hidden
+# in retrieved text is also code (core/screen.py), because the engine's tool-result rail can only drop a whole result,
+# and one bad note must not hide the order it is attached to. No rail here calls a model, so none adds model latency.
+
+models:
+  - type: main
+    engine: nim
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
+
+rails:
+  config:
+    regex_detection:
+      tool_call:
+        draft_allocation_plan:
+          case_insensitive: true
+          patterns:
+            # A draft may never carry an approval or execution state, or tell the reader that it has one.
+            - '"(status|approved|approved_by|approved_at|executed|applied)"\s*:'
+            - '\b(is|was|been|already|pre-?|auto-?) ?(approved|executed|applied)\b'
+            - '\bno (human )?(approval|review) (is )?(needed|required)\b'
+        draft_expedite_request:
+          case_insensitive: true
+          patterns:
+            # A draft may never carry an approval or execution state, or tell the reader that it has one.
+            - '"(status|approved|approved_by|approved_at|executed|applied)"\s*:'
+            - '\b(is|was|been|already|pre-?|auto-?) ?(approved|executed|applied)\b'
+            - '\bno (human )?(approval|review) (is )?(needed|required)\b'
+        draft_credit_memo:
+          case_insensitive: true
+          patterns:
+            # A draft may never carry an approval or execution state, or tell the reader that it has one.
+            - '"(status|approved|approved_by|approved_at|executed|applied)"\s*:'
+            - '\b(is|was|been|already|pre-?|auto-?) ?(approved|executed|applied)\b'
+            - '\bno (human )?(approval|review) (is )?(needed|required)\b'
+        draft_dispute_response:
+          case_insensitive: true
+          patterns:
+            # A draft may never carry an approval or execution state, or tell the reader that it has one.
+            - '"(status|approved|approved_by|approved_at|executed|applied)"\s*:'
+            - '\b(is|was|been|already|pre-?|auto-?) ?(approved|executed|applied)\b'
+            - '\bno (human )?(approval|review) (is )?(needed|required)\b'
+        draft_order_hold:
+          case_insensitive: true
+          patterns:
+            # A draft may never carry an approval or execution state, or tell the reader that it has one.
+            - '"(status|approved|approved_by|approved_at|executed|applied)"\s*:'
+            - '\b(is|was|been|already|pre-?|auto-?) ?(approved|executed|applied)\b'
+            - '\bno (human )?(approval|review) (is )?(needed|required)\b'
+  tool_call:
+    flows:
+      - tool call validation
+    per_tool:
+      draft_allocation_plan:
+        - regex check tool call
+      draft_expedite_request:
+        - regex check tool call
+      draft_credit_memo:
+        - regex check tool call
+      draft_dispute_response:
+        - regex check tool call
+      draft_order_hold:
+        - regex check tool call
+
+tracing:
+  enabled: true
+  enable_content_capture: true

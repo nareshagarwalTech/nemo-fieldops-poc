@@ -20,12 +20,14 @@ from mcp.server.fastmcp import Context, FastMCP
 
 from core import store
 from core.gateway import TOKEN_HEADER, Caller, Gateway, Policy
-from core.toolserver import bind_run, definitions, header
-from core.tracing import setup, span
+from core.screen import screen
+from core.toolserver import bind_run, definitions, header, rail_is_on, tool_rails
+from core.tracing import set_attributes, setup, span
 from packs.supplychain import documents, lake_access
 from packs.supplychain.lake.catalogue import CATALOGUE, QueryRefusedError
 from packs.supplychain.paths import desk_dir
 from packs.supplychain.policy import CREDIT_LIMIT, CREDIT_SECOND_APPROVER, Claim, allocate, rescue_options
+from packs.supplychain.rails import SCREEN, rails
 
 DOMAIN = "supplychain"
 DRAFT_ROLES = ("operations_manager",)
@@ -47,9 +49,22 @@ gateway = Gateway(
 def governed(
     ctx: Context | None, tool: str, arguments: dict[str, Any], run: Callable[[Caller], dict[str, Any]]
 ) -> dict[str, Any]:
+    """The gateway first (who calls, and may they), then a draft's rails, the tool, and the screen on its result."""
     _, parent = bind_run(ctx)
+
+    def guarded(caller: Caller) -> dict[str, Any]:
+        if tool.startswith("draft_"):
+            return tool_rails(rails, server, ctx, tool, arguments) or run(caller)
+        out = run(caller)
+        if not rail_is_on(ctx, SCREEN):
+            return out
+        with span("rails.tool_result", rail=SCREEN) as s:
+            clean, withheld = screen(out)
+            set_attributes(s, rail_decision="block" if withheld else "allow", withheld=len(withheld))
+        return clean | {"withheld": withheld} if withheld else clean
+
     with span(f"tool.{tool}", parent=parent):
-        return gateway.call(header(ctx, TOKEN_HEADER), tool, arguments, run)
+        return gateway.call(header(ctx, TOKEN_HEADER), tool, arguments, guarded)
 
 
 def toolserver_definitions() -> list[dict[str, Any]]:

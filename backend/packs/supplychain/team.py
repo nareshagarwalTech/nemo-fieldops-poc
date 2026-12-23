@@ -10,6 +10,7 @@ from collections.abc import AsyncIterator, Callable
 from contextlib import asynccontextmanager
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
+from functools import partial
 from pathlib import Path
 from typing import Any
 
@@ -28,11 +29,21 @@ from core.toolserver import definitions
 from core.tracing import inject_headers, run_id_var, span
 from packs.supplychain import approvals, lake_access, memory, tools
 from packs.supplychain.graph import Desk, Services, State
+from packs.supplychain.rails import rails
 from packs.supplychain.tools import DOMAIN
 
 MAX_CALLS = int(os.environ.get("DESK_MAX_MODEL_CALLS", "40"))
 MAX_TOKENS = int(os.environ.get("DESK_MAX_TOKENS", "250000"))
 MAX_SECONDS = float(os.environ.get("DESK_MAX_SECONDS", "280"))
+# Hosted models a run may use. All answered a tool-call probe on 2026-12-22 (docs/STACK_NOTES.md).
+ALLOWED_MODELS = {
+    CHAT_MODEL,
+    CHAT_MODEL_FAST,
+    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning",
+    "poolside/laguna-xs-2.1",
+    "qwen/qwen4-35b-a3b",
+}
 TOTALS = ("input_tokens", "output_tokens", "tokens", "model_calls", "seconds")
 
 
@@ -42,6 +53,13 @@ class DeskOptions:
     large: str = CHAT_MODEL
     models: dict[str, str] = field(default_factory=dict)
     memory: bool = True
+    guardrails: bool = True
+    rails_off: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        rails.validate_off(self.rails_off)
+        if unknown := {self.small, self.large, *self.models.values()} - ALLOWED_MODELS:
+            raise ValueError(f"unknown models: {', '.join(sorted(unknown))}")
 
 
 def checkpoint_path() -> Path:
@@ -72,11 +90,13 @@ class McpTools:
 
 
 @asynccontextmanager
-async def mcp_tools(state: dict[str, Any], role: str) -> AsyncIterator[McpTools]:
+async def mcp_tools(options: DeskOptions, state: dict[str, Any], role: str) -> AsyncIterator[McpTools]:
     x = state["exception"]
     token = issue_run_token(Caller(x["tenant_id"], role, state["run_id"], x["as_of"]))
     url = os.environ.get("DESK_MCP_URL", "http://127.0.0.1:8767/mcp")
     headers = {TOKEN_HEADER: token, "x-fieldops-run-id": state["run_id"], **inject_headers()}
+    headers["x-fieldops-guardrails"] = "on" if options.guardrails else "off"
+    headers["x-fieldops-rails-off"] = ",".join(options.rails_off)
     async with streamablehttp_client(url, headers=headers) as (r, w, _), ClientSession(r, w) as session:
         await session.initialize()
         yield McpTools(session, tools.gateway.policy.roles[role])
@@ -106,7 +126,7 @@ def services(options: DeskOptions, chat: ChatClient, used: dict[str, Any] | None
     budget = Budget(MAX_CALLS, MAX_TOKENS, MAX_SECONDS, int(used.get("model_calls", 0)), int(used.get("tokens", 0)))
     return Services(
         chat=chat,
-        tools=mcp_tools,
+        tools=partial(mcp_tools, options),
         ask=asker,
         shown=lambda run_id: store.for_domain(DOMAIN).evidence(run_id),
         approval=approvals.standing,
