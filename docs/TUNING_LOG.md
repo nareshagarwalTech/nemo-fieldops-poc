@@ -11,7 +11,7 @@ Runs are named by run ID so they can be replayed (`python demo.py replay <run_id
   during the streaming probe). A filesystem-writing tool is out of scope and a risk.
 - **Effect:** the model's tool list is the five FieldOps tools.
 
-- **Change:** first instructions (backend/agent/config.py): investigate first, rank causes with evidence,
+- **Change:** first instructions (backend/packs/fieldops/config.py): investigate first, rank causes with evidence,
   cite chunk IDs, draft only with LOTO and permit, never claim approval.
 - **Effect (run-20261221-000928-d30…, `demo.py alert C-104`, manuals index not built yet):** called all five
   tools, ranked bearing wear first with telemetry and four prior WO IDs as evidence, drafted WO-24176 with

@@ -119,7 +119,7 @@ export function stepTech(row: TraceRow, facts: RunFacts, isLastLlm: boolean): St
     });
     return {
       what: `One call to ${row.name} through the NeMo Fabric runtime (Deep Agents adapter): the conversation so far goes in, text or tool calls come out.`,
-      code: ["backend/agent/runner.py (event stream)", "backend/agent/config.py (model, tools, headers)"],
+      code: ["backend/packs/fieldops/agent.py (event stream)", "backend/packs/fieldops/config.py (model, tools, headers)"],
       checks,
     };
   }
@@ -181,8 +181,8 @@ export function stepTech(row: TraceRow, facts: RunFacts, isLastLlm: boolean): St
   if (row.kind === "rail") {
     const code =
       row.stage === "output"
-        ? ["backend/agent/rails.py check_output, check_citations", "backend/guardrails/config.yml, prompts.yml"]
-        : ["backend/agent/rails.py check_input", "backend/guardrails/config.yml, prompts.yml", "backend/agent/rail_evidence.py (why it decided)"];
+        ? ["backend/core/rails.py check_output; backend/packs/fieldops/rails.py check_citations", "backend/packs/fieldops/guardrails/config.yml, prompts.yml"]
+        : ["backend/core/rails.py check_input", "backend/packs/fieldops/guardrails/config.yml, prompts.yml", "backend/core/rail_evidence.py (why it decided)"];
     return {
       what: "NeMo Guardrails (IORails engine) runs the configured rails on the text. The evidence above shows what each one judged and why.",
       code,

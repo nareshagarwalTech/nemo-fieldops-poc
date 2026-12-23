@@ -177,10 +177,10 @@ calls on 2026-12-20. Nothing here is written from memory.
   `llama-3.1-nemoguard-8b-topic-control` are listed by `/v1/models` but return 404 ("function not found");
   `nemotron-3.5-content-safety`, which the v0.25.0 tutorial now uses, returns 410 (end of life 2026-12-15); the
   hosted jailbreak detector (`ai.api.nvidia.com/v1/security/nvidia/nemoguard-jailbreak-detect`, the endpoint
-  in the v0.25.0 tutorial) timed out twice at 90 s. So `backend/guardrails/config.yml` uses `self check input`,
+  in the v0.25.0 tutorial) timed out twice at 90 s. So `backend/packs/fieldops/guardrails/config.yml` uses `self check input`,
   `self check output` and `topic safety check input` judged by `nemotron-3.5-lightning-30b-a3b` (thinking off
   via `chat_template_kwargs.enable_thinking: false`), plus `regex check input` for PII and known jailbreak
-  phrasings. `backend/guardrails_nemoguard/` holds the same rails on the NemoGuard models; it compiles on
+  phrasings. `backend/packs/fieldops/guardrails_nemoguard/` holds the same rails on the NemoGuard models; it compiles on
   IORails but has not run end to end.
 
 ## NeMo Helix evals SDK 0.12.1

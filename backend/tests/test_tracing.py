@@ -124,9 +124,9 @@ class FakeFabric:
 def traced(env: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[TestClient, io.StringIO]:
     monkeypatch.setenv("FIELDOPS_RUNS_PATH", str(tmp_path / "runs.sqlite"))
     monkeypatch.setenv("NVIDIA_API_KEY", FAKE_KEY)
-    from agent import runner
     from app import main
     from core.tracing import JsonFormatter, memory
+    from packs.fieldops import agent as runner
 
     monkeypatch.setattr(runner, "Fabric", FakeFabric)
     memory.clear()

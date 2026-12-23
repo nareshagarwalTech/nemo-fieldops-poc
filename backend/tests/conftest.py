@@ -145,7 +145,7 @@ class FakeGuardrails:
 @pytest.fixture(autouse=True)
 def fake_rails(monkeypatch: pytest.MonkeyPatch) -> FakeGuardrails:
     """Every test runs the rail wiring against FakeGuardrails; live rails are in the `live` tests."""
-    from agent import rails
+    from packs.fieldops.rails import rails
 
     fake = FakeGuardrails()
 

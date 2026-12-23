@@ -58,7 +58,7 @@ class RunOptions:
     model: str = CHAT_MODEL
     endpoint: str = "hosted"  # "hosted" only until Phase 8
     extra_headers: dict[str, str] = field(default_factory=dict)
-    rails_off: frozenset[str] = frozenset()  # single rails switched off for this run (agent.rails.SWITCHABLE)
+    rails_off: frozenset[str] = frozenset()  # single rails switched off for this run (packs.fieldops.rails)
     # True when the API wrote the question from its own records (an alert, a work order). Set by the server only,
     # never from the request body: the topic check is then skipped, every other rail still runs (runner.py).
     app_written: bool = False
@@ -68,9 +68,9 @@ class RunOptions:
             raise ValueError(f"model must be one of {sorted(ALLOWED_MODELS)}")
         if self.endpoint != "hosted":
             raise ValueError("only the hosted endpoint is available")
-        from agent.rails import validate_off
+        from packs.fieldops.rails import rails
 
-        object.__setattr__(self, "rails_off", validate_off(self.rails_off))
+        object.__setattr__(self, "rails_off", rails.validate_off(self.rails_off))
 
 
 def mcp_url() -> str:

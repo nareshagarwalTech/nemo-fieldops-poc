@@ -26,11 +26,12 @@ from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from pydantic import BaseModel, Field
 from sse_starlette import EventSourceResponse, ServerSentEvent
 
-from agent.config import CHAT_MODEL, RunOptions
-from agent.runner import run_agent
-from app import dashboard, data_explorer, guardrails_catalog
+from app import dashboard, data_explorer
 from core import access, store
 from core.tracing import current_trace_id, log, memory, set_attributes, setup, span, tracer
+from packs.fieldops import guardrails_catalog
+from packs.fieldops.agent import run_agent
+from packs.fieldops.config import CHAT_MODEL, RunOptions
 from tools import cmms, telemetry
 
 setup("fieldops-api")
@@ -490,7 +491,7 @@ async def guardrails_recheck(body: RecheckBody) -> dict[str, Any]:
 
     Counts as one run against the rate limit. Changes nothing and stores nothing.
     """
-    from agent import rails
+    from packs.fieldops.rails import rails
 
     try:
         tries = await rails.recheck(body.rail, body.text, body.answer, body.times)

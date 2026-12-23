@@ -101,7 +101,7 @@ in the app reads the same files.
 - NVIDIA's hosted safety models (content safety, topic control) returned 404 or end-of-life for this key
   and the hosted jailbreak detector timed out, so the input rails use IORails self-check and topic flows
   judged by Nemotron Lightning plus regex rails. The NemoGuard configuration is kept in
-  `backend/guardrails_nemoguard/` but has not run end to end. See `docs/STACK_NOTES.md`.
+  `backend/packs/fieldops/guardrails_nemoguard/` but has not run end to end. See `docs/STACK_NOTES.md`.
 - Token text streams once per model turn, not word by word (the Fabric adapter cannot stream tokens).
 - One task, SQLite in the container: a deploy resets drafts and the run store to the seed.
 - A tool-call rail refusal does not end the run; the agent sees the refusal and can retry correctly.

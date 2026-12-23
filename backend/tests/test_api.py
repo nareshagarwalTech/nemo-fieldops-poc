@@ -90,7 +90,7 @@ def _status_writers(path: Path) -> list[str]:
 
 def test_no_run_code_path_changes_work_order_status() -> None:
     run_side = [
-        *sorted((BACKEND / "agent").glob("*.py")),
+        *sorted((BACKEND / "packs").rglob("*.py")),
         *sorted((BACKEND / "tools").glob("*.py")),
         *sorted((BACKEND / "core").rglob("*.py")),
     ]

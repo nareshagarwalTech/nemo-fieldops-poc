@@ -1,5 +1,5 @@
 # The same FieldOps rail set on NVIDIA's NemoGuard safety models, for when they are reachable (a self-hosted NIM
-# or a key that serves them). Select it with FIELDOPS_RAILS_CONFIG=backend/guardrails_nemoguard (a separate folder: RailsConfig.from_path reads subfolders too).
+# or a key that serves them). Select it with FIELDOPS_RAILS_CONFIG=backend/packs/fieldops/guardrails_nemoguard (a separate folder: RailsConfig.from_path reads subfolders too).
 # On 2026-12-21 the hosted endpoints were not usable from this key (see docs/STACK_NOTES.md), so this config is
 # untested end to end; it is kept to show the intended production rails. Prompts: see prompts.yml.
 

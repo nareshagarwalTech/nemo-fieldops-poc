@@ -7,7 +7,7 @@
 #   content safety and jailbreak -> "self check input" / "self check output" judged by Nemotron 3.5 Lightning
 #   topic control                -> "topic safety check input" judged by the same model
 #   PII and known jailbreak text -> "regex check input" (deterministic)
-# backend/guardrails_nemoguard/ is the same rail set on the NemoGuard models, for a self-hosted NIM.
+# backend/packs/fieldops/guardrails_nemoguard/ is the same rail set on the NemoGuard models, for a self-hosted NIM.
 
 models:
   - type: main

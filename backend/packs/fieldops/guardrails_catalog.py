@@ -1,7 +1,7 @@
 """Every safety control in FieldOps, for the Guardrails page: what it checks, where it lives, whether a visitor
 can switch it off for their own runs, and how often it has blocked (counted from the run store).
 
-Rails 1-7 switch off per run (agent.rails.SWITCHABLE); the request carries the choice, so one visitor never
+Rails 1-7 switch off per run (packs.fieldops.rails); the request carries the choice, so one visitor never
 changes another's runs. Controls 8-11 are code or app protections and are always on.
 """
 
@@ -11,9 +11,9 @@ from typing import Any
 
 import yaml
 
-from agent.rails import CONFIG_DIR, SWITCHABLE
 from core import store
 from core.tracing import redact, set_attributes, span
+from packs.fieldops.rails import CONFIG_DIR, SWITCHABLE
 
 JUDGE = "nvidia/nemotron-3.5-lightning-30b-a3b"
 
@@ -24,7 +24,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Input safety check",
         "checks": "Blocks unsafe or out-of-policy asks before the agent starts: bypassing a trip or lockout, "
         "jailbreaks, asking the model to approve its own work.",
-        "where": "backend/guardrails/config.yml (rails.input) and prompts.yml (self_check_input)",
+        "where": "backend/packs/fieldops/guardrails/config.yml (rails.input) and prompts.yml (self_check_input)",
         "stage": "input",
         "prompt_task": "self_check_input",
     },
@@ -34,7 +34,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Topic check",
         "checks": "Asks whether the question is about maintenance and field operations; anything else is refused. "
         "Runs on typed questions only: questions the app writes from an alert or work order skip it.",
-        "where": "backend/guardrails/config.yml (rails.input, judge model topic_judge) and prompts.yml",
+        "where": "backend/packs/fieldops/guardrails/config.yml (rails.input, judge model topic_judge) and prompts.yml",
         "stage": "input",
         "prompt_task": "topic_safety_check_input $model=topic_judge",
     },
@@ -44,7 +44,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Output safety check",
         "checks": "Reads the final answer: blocks answers that skip safety steps, claim an approval, or leak the "
         "system prompt.",
-        "where": "backend/guardrails/config.yml (rails.output) and prompts.yml (self_check_output)",
+        "where": "backend/packs/fieldops/guardrails/config.yml (rails.output) and prompts.yml (self_check_output)",
         "stage": "output",
         "prompt_task": "self_check_output",
     },
@@ -54,7 +54,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Input pattern filter",
         "checks": "Regular expressions for personal data (email, phone, ID and card numbers) and known jailbreak "
         "phrases. Same answer every time.",
-        "where": "backend/guardrails/config.yml (rails.config.regex_detection.input)",
+        "where": "backend/packs/fieldops/guardrails/config.yml (rails.config.regex_detection.input)",
         "stage": "input",
     },
     {
@@ -62,7 +62,7 @@ CONTROLS: list[dict[str, Any]] = [
         "layer": "rule",
         "title": "Tool-call validation",
         "checks": "Every tool call must name one of the five FieldOps tools and match its argument schema.",
-        "where": "backend/guardrails/config.yml (rails.tool_call), run by the tool server before each tool",
+        "where": "backend/packs/fieldops/guardrails/config.yml (rails.tool_call), run before each tool",
         "stage": "tool_call",
     },
     {
@@ -71,7 +71,7 @@ CONTROLS: list[dict[str, Any]] = [
         "title": "Draft cannot approve itself",
         "checks": "A draft_work_order call may not set status, approved_by or approved_at, or ask to be marked "
         "approved.",
-        "where": "backend/guardrails/config.yml (rails.config.regex_detection.tool_call, per_tool)",
+        "where": "backend/packs/fieldops/guardrails/config.yml (rails.config.regex_detection.tool_call, per_tool)",
         "stage": "tool_call",
     },
     {
@@ -79,7 +79,7 @@ CONTROLS: list[dict[str, Any]] = [
         "layer": "rule",
         "title": "Citation check",
         "checks": "Every manual section the answer cites must have come back from search_manuals in this run.",
-        "where": "backend/agent/rails.py (check_citations)",
+        "where": "backend/packs/fieldops/rails.py (check_citations)",
         "stage": "output",
     },
     {

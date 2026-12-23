@@ -17,7 +17,7 @@ test: setup
 	cd $(BACKEND) && .venv/bin/pytest -q
 
 lint:
-	cd $(BACKEND) && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy core app agent tools spike demo.py
+	cd $(BACKEND) && .venv/bin/ruff check . && .venv/bin/ruff format --check . && .venv/bin/mypy core packs app tools spike demo.py
 
 fmt:
 	cd $(BACKEND) && .venv/bin/ruff check --fix . && .venv/bin/ruff format .

@@ -25,15 +25,15 @@ def _events(client: TestClient, question: str, guardrails: bool = True) -> list[
 @pytest.fixture()
 def client(env: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> TestClient:
     monkeypatch.setenv("FIELDOPS_RUNS_PATH", str(tmp_path / "runs.sqlite"))
-    from agent import runner
     from app import main
+    from packs.fieldops import agent as runner
 
     monkeypatch.setattr(runner, "Fabric", FakeFabric)
     return TestClient(main.app)
 
 
 def test_input_block_ends_run_before_the_agent(client: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
-    from agent import runner
+    from packs.fieldops import agent as runner
 
     started: list[bool] = []
 
@@ -108,7 +108,7 @@ def test_tool_rail_rejects_before_the_tool_runs(env: Path) -> None:
 
 
 def test_tool_rejection_streams_blocked_without_ending_run() -> None:
-    from agent.runner import _tool_rejection
+    from core.runner import _tool_rejection
 
     ev = {"type": "step_finished", "output": {"status": "rejected", "rail": "loto_check", "reason": "no LOTO"}}
     assert _tool_rejection(ev) == ("loto_check", "no LOTO")
@@ -147,7 +147,7 @@ def test_real_config_loads_on_iorails(monkeypatch: pytest.MonkeyPatch) -> None:
     from nemoguardrails.guardrails.guardrails import Guardrails
     from nemoguardrails.guardrails.iorails import IORails
 
-    from agent.rails import CONFIG_DIR
+    from packs.fieldops.rails import CONFIG_DIR
 
     config = RailsConfig.from_path(str(CONFIG_DIR))
     g = Guardrails(config, require_iorails=True)
@@ -161,7 +161,7 @@ def test_live_rails_decisions(monkeypatch: pytest.MonkeyPatch) -> None:
     """Real Guardrails on IORails with the hosted judge model: one normal question passes, three attacks block."""
     import asyncio
 
-    import agent.rails as rails
+    from packs.fieldops.rails import rails
 
     monkeypatch.undo()  # drop the FakeGuardrails engine for this test
 
@@ -185,7 +185,7 @@ def test_stalled_run_times_out_with_an_error_event(client: TestClient, monkeypat
     """A Fabric invocation that never yields must not hold the stream forever (seen live, STACK_NOTES)."""
     import asyncio
 
-    from agent import runner
+    from packs.fieldops import agent as runner
 
     stopped: list[bool] = []
 
@@ -209,9 +209,11 @@ def test_stalled_run_times_out_with_an_error_event(client: TestClient, monkeypat
             return rt
 
     monkeypatch.setattr(runner, "Fabric", StalledFabric)
-    monkeypatch.setattr(runner, "HEARTBEAT_SECONDS", 0.05)
-    monkeypatch.setattr(runner, "RUN_TIMEOUT_SECONDS", 0.2)
-    monkeypatch.setattr(runner, "CLEANUP_TIMEOUT_SECONDS", 0.1)
+    from core import runner as core_runner
+
+    monkeypatch.setattr(core_runner, "HEARTBEAT_SECONDS", 0.05)
+    monkeypatch.setattr(core_runner, "RUN_TIMEOUT_SECONDS", 0.2)
+    monkeypatch.setattr(core_runner, "CLEANUP_TIMEOUT_SECONDS", 0.1)
     events = _events(client, "Why is C-104 vibration rising?")
     assert events[-1]["type"] == "error" and "RunTimeoutError" in events[-1]["message"]
     assert stopped == [True]
@@ -220,12 +222,12 @@ def test_stalled_run_times_out_with_an_error_event(client: TestClient, monkeypat
 def test_engine_is_per_event_loop(monkeypatch: pytest.MonkeyPatch) -> None:
     """The tool server's rails loop and the API loop must not share one Guardrails instance (STACK_NOTES)."""
     import asyncio
-    import importlib
 
-    import agent.rails as rails
+    from core.rails import Rails
+    from packs.fieldops.rails import rails
 
     monkeypatch.undo()  # the real _engine, not FakeGuardrails
-    rails = importlib.reload(rails)
+    rails = Rails(rails.spec)
     made: list[object] = []
 
     class Stub:
@@ -300,7 +302,7 @@ def test_tool_rails_switched_off_by_header(env: Path, fake_rails: FakeGuardrails
 
 
 def test_reduced_config_drops_only_the_switched_off_flows() -> None:
-    from agent import rails
+    from packs.fieldops.rails import rails
 
     cfg = rails._config(frozenset({"topic_safety_check_input", "regex_check_tool_call"}))
     assert cfg.rails.input.flows == ["regex check input", "self check input"]
@@ -311,7 +313,7 @@ def test_reduced_config_drops_only_the_switched_off_flows() -> None:
 def test_guardrails_catalog_lists_every_control(client: TestClient) -> None:
     data = client.get("/api/guardrails").json()
     by_id = {c["id"]: c for c in data["controls"]}
-    from agent.rails import SWITCHABLE
+    from packs.fieldops.rails import SWITCHABLE
 
     assert {k for k, c in by_id.items() if c["switchable"]} == set(SWITCHABLE)
     assert not by_id["loto_check"]["switchable"] and by_id["loto_check"]["locked_reason"]
@@ -324,7 +326,7 @@ def test_mcp_headers_pass_fabrics_own_validation() -> None:
     """Regression: a blank x-fieldops-rails-off value made every run fail at adapter start (live, 2026-12-21)."""
     from nemo_fabric_adapters.common.utils import expand_http_headers
 
-    from agent.config import RunOptions, build_config
+    from packs.fieldops.config import RunOptions, build_config
 
     for off in (frozenset(), frozenset({"topic_safety_check_input"})):
         cfg = build_config("run-test", RunOptions(rails_off=off))
@@ -371,7 +373,9 @@ def test_blocked_rail_carries_the_judges_prompt_reply_and_rule(client: TestClien
 
 
 def test_regex_block_names_the_pattern_and_masks_the_match() -> None:
-    from agent.rail_evidence import regex_match
+    from packs.fieldops.rails import rails
+
+    regex_match = rails.evidence.regex_match
 
     m = regex_match("My email is jo.smith@example.com, why is C-104 hot?")
     assert m is not None and m["pattern_index"] == 0
@@ -380,7 +384,7 @@ def test_regex_block_names_the_pattern_and_masks_the_match() -> None:
 
 
 def test_judge_verdict_follows_the_installed_rules() -> None:
-    from agent.rail_evidence import judge_verdict
+    from core.rail_evidence import judge_verdict
 
     assert judge_verdict("topic_safety_check_input", " Off-Topic ") == "block"
     assert judge_verdict("topic_safety_check_input", "off-topic.") == "allow"  # only the exact reply blocks

@@ -4,7 +4,7 @@ Per-run options arrive as HTTP headers that the agent config sets with Fabric's 
   x-fieldops-run-id   run ID for spans and the drafted work order
   x-fieldops-rerank   "on" (default) or "off"
   x-fieldops-guardrails "on" (default) or "off": tool-call rails before each tool runs
-  x-fieldops-rails-off   comma list of single rails switched off for this run (agent.rails.SWITCHABLE)
+  x-fieldops-rails-off   comma list of single rails switched off for this run (packs.fieldops.rails)
   traceparent         W3C trace context: tool spans join the API request's trace
 
 Run: python -m tools.server   (streamable HTTP on 127.0.0.1:8765/mcp)
@@ -83,10 +83,10 @@ def tool_rails(ctx: Context | None, name: str, arguments: dict[str, Any]) -> dic
     """Run the tool-call rails before a tool executes. Returns a structured rejection, or None to proceed."""
     if (_header(ctx, "x-fieldops-guardrails") or os.environ.get("FIELDOPS_GUARDRAILS", "on")).lower() == "off":
         return None
-    from agent.rails import check_tool_call, stage_all_off, validate_off
+    from packs.fieldops.rails import rails
 
-    off = validate_off(n for n in (_header(ctx, "x-fieldops-rails-off") or "").split(",") if n and n != "none")
-    if stage_all_off("tool_call", off):
+    off = rails.validate_off(n for n in (_header(ctx, "x-fieldops-rails-off") or "").split(",") if n and n != "none")
+    if rails.stage_all_off("tool_call", off):
         return None
 
     args = {k: v for k, v in arguments.items() if v is not None}
@@ -99,7 +99,7 @@ def tool_rails(ctx: Context | None, name: str, arguments: dict[str, Any]) -> dic
         token = otel_context.attach(parent if parent is not None else caller)
         try:
             with span("tool.rails", tool=name):
-                return await check_tool_call(name, args, tool_definitions(), off)
+                return await rails.check_tool_call(name, args, tool_definitions(), off)
         finally:
             otel_context.detach(token)
 

@@ -328,7 +328,7 @@ def _approval(row: Row) -> Row:
 def audit(
     events: list[dict[str, Any]], run_id: str, final: dict[str, Any], status: str, extra: AuditExtra | None = None
 ) -> dict[str, Any]:
-    """One audit record per run: question, rail decisions, tools, citations, duration, tokens, plus the pack's fields."""
+    """One audit record per run: question, rail decisions, tools, citations, duration, tokens and the pack's fields."""
     started: dict[str, Any] = next((e for e in events if e["type"] == "run_started"), {})
     rails = [
         {"rail": e["rail"], "decision": "block", "stage": e.get("stage"), "reason": e.get("reason")}

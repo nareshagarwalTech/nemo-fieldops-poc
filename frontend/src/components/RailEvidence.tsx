@@ -7,7 +7,7 @@ import { cn } from "../lib/utils";
 import { HelpTip } from "./HelpTip";
 import { Chip } from "./ui";
 
-/** One rail's evidence, as the backend records it (backend/agent/rail_evidence.py). Every text is redacted. */
+/** One rail's evidence, as the backend records it (backend/core/rail_evidence.py). Every text is redacted. */
 export interface RailEvidenceItem {
   rail: string;
   flow?: string;
