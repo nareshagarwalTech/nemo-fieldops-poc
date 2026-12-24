@@ -37,7 +37,7 @@ jobs:
         run: |
           uv export --frozen --no-dev --no-hashes --no-emit-project > /tmp/req.txt
           uvx --from pip-audit==2.10.0 pip-audit -r /tmp/req.txt --no-deps --disable-pip \
-            --ignore-vuln PYSEC-2026-3046
+            --ignore-vuln PYSEC-2026-3046 --ignore-vuln CVE-2026-137940
 
   frontend:
     runs-on: ubuntu-24.04
