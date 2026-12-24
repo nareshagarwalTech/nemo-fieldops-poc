@@ -1,5 +1,6 @@
 import type { Domain } from "../../shell/domain";
 import { SwitchBar } from "./components/SwitchBar";
+import { Assets } from "./screens/Assets";
 import { Copilot } from "./screens/Copilot";
 import { Dashboard } from "./screens/Dashboard";
 import { Data } from "./screens/Data";
@@ -17,6 +18,7 @@ export const fieldops: Domain = {
     ["/dashboard", "Dashboard"],
     ["/", "Copilot"],
     ["/work-orders", "Work orders"],
+    ["/assets", "Assets"],
     ["/traces", "Traces"],
     ["/guardrails", "Guardrails"],
     ["/data", "Data"],
@@ -27,6 +29,8 @@ export const fieldops: Domain = {
     { path: "/", element: <Copilot /> },
     { path: "/work-orders", element: <WorkOrders /> },
     { path: "/work-orders/:id", element: <WorkOrders /> },
+    { path: "/assets", element: <Assets /> },
+    { path: "/assets/:id", element: <Assets /> },
     { path: "/traces", element: <Traces playAt={() => "/"} /> },
     { path: "/traces/:id", element: <Traces playAt={() => "/"} /> },
     { path: "/dashboard", element: <Dashboard /> },

@@ -402,4 +402,8 @@ GPU quota of 8 and the NVIDIA container terms. DR-004 and the GPU column of the 
 
 **Tests at the close:** backend 278 passed and 4 skipped, frontend unit 29 passed, browser 16 passed. Types and style are clean.
 
-**Open:** the quizzes of all stages, the pillow advisory that keeps CI red, and the FieldOps Assets screen, which was never built.
+**Open:** the quizzes of all stages, the pillow advisory that keeps CI red (checked again on 2026-12-24: still no fixed version), and the paid GPU session.
+
+**Added 2026-12-24:** the FieldOps Assets screen (`/assets`), the last screen of the original spec. It shows the asset register, four
+charts per asset against their limits, and the finished work orders as a timeline that can be filtered by failure mode. V-402 and S-501
+have no sensors, and the screen says so. It needed no new API. Tests now: backend 278 passed and 4 skipped, frontend unit 33, browser 17.

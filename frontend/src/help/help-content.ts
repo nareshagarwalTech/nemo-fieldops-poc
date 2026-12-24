@@ -211,6 +211,24 @@ export const HELP = {
     why: "Queries can only read: writes, PRAGMA and ATTACH are refused, so nothing here changes the demo.",
     behind: "SQLite opened read-only, with an authorizer that allows SELECT only.",
   },
+  "asset.criticality": {
+    title: "Criticality",
+    what: "How much the site depends on this asset. A is the highest.",
+    why: "It helps a planner decide what to repair first.",
+    behind: "The criticality column of the mock CMMS asset register.",
+  },
+  "asset.window": {
+    title: "Time window",
+    what: "How many days of hourly readings the charts show. Shaded bands are labelled anomalies.",
+    why: "A slow drift is easier to see over 30 days than over 3.",
+    behind: "GET /api/assets/{id}/telemetry over the synthetic telemetry.csv.",
+  },
+  "asset.failure-mode": {
+    title: "Repeat failures",
+    what: "Closed repairs on this asset, counted by failure mode. Pick one to filter the timeline.",
+    why: "The same failure coming back suggests the root cause was never fixed.",
+    behind: "CMMS work_orders with status closed, counted in the browser.",
+  },
   "kpi.open_alerts": {
     title: "Open alerts",
     what: "Alerts raised from the telemetry that nobody has closed yet.",

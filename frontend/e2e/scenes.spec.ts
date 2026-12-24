@@ -85,3 +85,19 @@ test("scene 5: traces list, waterfall and evaluation tiles from committed files"
   await expect(page.getByTestId("evaluation")).toBeVisible();
   await expect(page.getByTestId("tile-precision")).toBeVisible();
 });
+
+test("assets: register, four charts, repair history filter, and an asset without sensors", async ({ page }) => {
+  await page.goto("/assets/C-104");
+  await expect(page.getByTestId("asset-list").getByRole("link")).toHaveCount(7);
+  await expect(page.locator('[data-testid="telemetry-chart"] .recharts-line-curve')).toHaveCount(4);
+  await expect(page.getByTestId("repair").first()).toBeVisible();
+  const all = await page.getByTestId("repair").count();
+  await page.getByTestId("asset-mode").selectOption("bearing_wear");
+  expect(await page.getByTestId("repair").count()).toBeLessThan(all);
+  await expect(page.getByTestId("repair").first()).toContainText("bearing wear");
+  await expect(page.getByTestId("asset-history")).not.toContainText("undefined");
+  await page.getByTestId("asset-list").getByRole("link", { name: /V-402/ }).click();
+  await expect(page.getByTestId("no-telemetry")).toBeVisible();
+  await expect(page.getByTestId("telemetry-chart")).toHaveCount(0);
+  await expect(page.getByTestId("repair").first()).toBeVisible();
+});

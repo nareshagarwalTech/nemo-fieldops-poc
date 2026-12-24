@@ -12,40 +12,68 @@ interface Signal {
   alarm_low?: number;
   trend_per_day: number;
 }
-interface Telemetry {
+export interface Telemetry {
   asset_id: string;
   signals: Record<string, Signal>;
   series: Array<Record<string, number | string>>;
   anomalies: Array<{ anomaly_id: string; signal: string; start: string; end: string; type: string }>;
+  /** Set instead of signals when the asset has no sensors. */
+  error?: string;
 }
 
-export function TelemetryChart({ assetId, signal = "vibration" }: { assetId: string; signal?: string }) {
+export function useTelemetry(assetId: string, hours: number): { data: Telemetry | null; error: string | null } {
   const [data, setData] = useState<Telemetry | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
+    let current = true;
     setData(null);
-    getJson<Telemetry>(`/api/assets/${assetId}/telemetry?hours=168`).then(setData, (e: Error) => setError(e.message));
-  }, [assetId]);
-  const s = data?.signals[signal];
+    setError(null);
+    getJson<Telemetry>(`/api/assets/${encodeURIComponent(assetId)}/telemetry?hours=${hours}`).then(
+      (d) => current && setData(d),
+      (e: Error) => current && setError(e.message),
+    );
+    return () => {
+      current = false;
+    };
+  }, [assetId, hours]);
+  return { data, error };
+}
+
+export function TelemetryChart({ assetId, signal = "vibration" }: { assetId: string; signal?: string }) {
+  const { data, error } = useTelemetry(assetId, 168);
+  return <SignalChart assetId={assetId} signal={signal} data={data} error={error} />;
+}
+
+/** One signal against its limits, with labelled anomaly windows as bands. */
+export function SignalChart({ assetId, signal, data, error }: { assetId: string; signal: string; data: Telemetry | null; error: string | null }) {
+  const problem = error ?? data?.error ?? null;
+  const s = data?.signals?.[signal];
   const high = s?.alarm ?? s?.alarm_high;
+  const low = s?.alarm_low;
+  const first = String(data?.series[0]?.timestamp ?? "");
   return (
     <Card title={`${assetId} ${signal}${s ? ` (${s.unit})` : ""}`} right={s && <span className="text-sm">now {s.latest}, {s.trend_per_day > 0 ? "+" : ""}{s.trend_per_day}/day</span>}>
       <div className="h-48" data-testid="telemetry-chart">
-        {error && <Empty>Telemetry unavailable: {error}</Empty>}
-        {!data && !error && <div className="h-full animate-pulse rounded bg-slate-100" />}
-        {data && (
+        {problem && <Empty>Telemetry unavailable: {problem}</Empty>}
+        {!data && !problem && <div className="h-full animate-pulse rounded bg-slate-100" />}
+        {data && !problem && (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data.series} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
               <CartesianGrid stroke="#e2e8f0" />
               <XAxis dataKey="timestamp" tickFormatter={(t: string) => t.slice(5, 10)} minTickGap={40} />
-              <YAxis width={40} domain={["auto", (max: number) => Math.max(max, (s?.trip ?? high ?? max) * 1.05)]} />
+              <YAxis
+                width={52}
+                domain={[low != null ? (min: number) => Math.floor(Math.min(min, low * 0.95)) : "auto", (max: number) => Math.max(max, (s?.trip ?? high ?? max) * 1.05)]}
+                tickFormatter={(v: number) => String(Math.round(v * 10) / 10)}
+              />
               <Tooltip />
               {data.anomalies
-                .filter((a) => a.signal === signal)
+                .filter((a) => a.signal === signal && Date.parse(a.end) >= Date.parse(first))
                 .map((a) => (
                   <ReferenceArea key={a.anomaly_id} x1={nearest(data.series, a.start)} x2={nearest(data.series, a.end)} fill="#fde68a" fillOpacity={0.4} />
                 ))}
-              {high != null && <ReferenceLine y={high} stroke="#d97706" strokeDasharray="4 3" label={{ value: "alarm", position: "insideTopLeft" }} />}
+              {high != null && <ReferenceLine y={high} stroke="#d97706" strokeDasharray="4 3" label={{ value: low != null ? "high alarm" : "alarm", position: "insideTopLeft" }} />}
+              {low != null && <ReferenceLine y={low} stroke="#d97706" strokeDasharray="4 3" label={{ value: "low alarm", position: "insideBottomLeft" }} />}
               {s?.trip != null && <ReferenceLine y={s.trip} stroke="#dc2626" strokeDasharray="4 3" label={{ value: "trip", position: "insideTopLeft" }} />}
               <Line type="monotone" dataKey={signal} stroke="#4f7c00" dot={false} strokeWidth={2} isAnimationActive={false} />
             </LineChart>
