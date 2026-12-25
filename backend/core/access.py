@@ -14,11 +14,13 @@ import base64
 import hashlib
 import hmac
 import json
+import logging
 import os
 import secrets
 import threading
 import time
 from collections import defaultdict, deque
+from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
 
@@ -26,6 +28,8 @@ from fastapi import HTTPException, Request
 from starlette.middleware.base import BaseHTTPMiddleware, RequestResponseEndpoint
 from starlette.responses import JSONResponse, Response
 from starlette.types import ASGIApp
+
+from core.tracing import log
 
 TOKEN_TTL_S = 8 * 3600
 OPEN_PATHS = {"/api/health", "/api/session", "/api/session/status"}
@@ -43,6 +47,22 @@ SECURITY_HEADERS = {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Content-Security-Policy": CSP,
 }
+
+
+def recorded_only(domain: str) -> bool:
+    """Whether this deployment shows only recorded runs of a domain (REPLAY_ONLY lists the domain IDs)."""
+    return domain in [d.strip() for d in os.environ.get("REPLAY_ONLY", "").split(",")]
+
+
+def refuse_changes(domain: str) -> Callable[[Request], None]:
+    """A dependency for a domain's routes: on a recorded-only deployment, they can be read and nothing else."""
+
+    def check(request: Request) -> None:
+        if request.method not in ("GET", "HEAD") and recorded_only(domain):
+            log(logging.INFO, "refused on a recorded-only deployment", domain=domain)
+            raise HTTPException(403, "This copy shows recorded runs only. Nothing can be started or decided here.")
+
+    return check
 
 
 def required() -> bool:

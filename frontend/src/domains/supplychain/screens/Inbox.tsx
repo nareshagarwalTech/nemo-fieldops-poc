@@ -56,7 +56,7 @@ export function Inbox() {
         </div>
       </section>
 
-      {switches.replay && (
+      {(switches.replay || switches.recordedOnly) && (
         <Card title="Recorded cases">
           {demo.length === 0 && <Empty>No recorded cases yet.</Empty>}
           <div className="flex flex-wrap gap-2">

@@ -209,6 +209,7 @@ resource "aws_ecs_task_definition" "app" {
       { name = "FIELDOPS_LOG_LEVEL", value = "INFO" },
       { name = "FIELDOPS_REQUIRE_ACCESS_CODE", value = "1" },
       { name = "FIELDOPS_DAILY_RUN_CAP", value = "300" },
+      { name = "REPLAY_ONLY", value = "supplychain" }, # Exception Desk: recorded runs only on the public copy
     ]
     secrets = [
       { name = "NVIDIA_API_KEY", valueFrom = aws_secretsmanager_secret.nvidia_api_key.arn },

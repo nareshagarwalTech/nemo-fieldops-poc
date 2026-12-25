@@ -319,6 +319,12 @@ export const HELP = {
     why: "The agents do not change when the serving does.",
     behind: "CORE_ENDPOINTS. NVIDIA's key is only sent to NVIDIA.",
   },
+  "desk.recorded-only": {
+    title: "Recorded runs only",
+    what: "This copy plays recorded cases. Nothing can be started, approved or sent from here.",
+    why: "A public copy should not spend the model key, and the recordings show the same steps as a live run.",
+    behind: "REPLAY_ONLY on the server. Every request that would change something in this domain gets a 403.",
+  },
   "desk.switch.role": {
     title: "Role",
     what: "Analysts investigate. The operations manager approves or rejects. A credit above $2,000 also needs the finance lead.",

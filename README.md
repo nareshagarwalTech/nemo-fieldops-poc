@@ -195,8 +195,8 @@ in the app reads the same files.
 
 ## Cost and teardown
 
-Exception Desk and FieldOps both run on a laptop for $0, with NVIDIA's free developer key. FieldOps on AWS is switched off
-at the moment. The prepared GPU session would cost about $5 (`docs/GPU_SESSION.md`).
+Exception Desk and FieldOps both run on a laptop for $0, with NVIDIA's free developer key. Whether FieldOps
+is on in AWS right now is in `docs/COST_LOG.md`. The prepared GPU session would cost about $5 (`docs/GPU_SESSION.md`).
 
 FieldOps on AWS: about $44 a month always on in us-east-2 at list prices (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, three
 public IPv4 addresses; breakdown in `docs/COST_LOG.md`), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.

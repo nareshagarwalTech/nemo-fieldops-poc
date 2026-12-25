@@ -110,3 +110,26 @@ def test_passages_and_guardrails(client: TestClient) -> None:
         "tool_call_validation",
         "regex_check_tool_call",
     }
+
+
+def test_a_recorded_only_copy_can_be_read_and_changes_nothing(
+    client: TestClient, desk: Desk, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("REPLAY_ONLY", "supplychain")
+    x = client.get("/api/supplychain/exceptions").json()["exceptions"][0]["exception_id"]
+    assert client.get("/api/supplychain/settings").json()["recorded_only"] is True
+    assert client.get("/api/supplychain/demo-runs").json()
+    for path in (
+        f"exceptions/{x}/investigate",
+        "approvals/A-1/approve",
+        "approvals/A-1/reject",
+        "runs/run-1/resume",
+        "guardrails/recheck",
+    ):
+        r = client.post(f"/api/supplychain/{path}", json={"actor": "a"}, headers=as_role("operations_manager"))
+        assert r.status_code == 403 and "recorded runs only" in r.json()["detail"], path
+    # FieldOps is not on the list, so it is not refused (404 comes from its own route).
+    other = client.post("/api/work-orders/none/approve", json={"actor": "a"}, headers=as_role("planner"))
+    assert other.status_code != 403
+    monkeypatch.delenv("REPLAY_ONLY")
+    assert client.get("/api/supplychain/settings").json()["recorded_only"] is False

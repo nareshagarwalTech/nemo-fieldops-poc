@@ -39,7 +39,7 @@ export function Assets() {
           {assets?.map((a) => (
             <li key={a.asset_id}>
               <Link
-                to={`/assets/${a.asset_id}`}
+                to={`/equipment/${a.asset_id}`}
                 aria-current={a === asset ? "true" : undefined}
                 className={cn("block rounded-lg border px-3 py-2 text-sm", a === asset ? "border-nv bg-slate-50" : "border-transparent hover:bg-slate-50")}
               >

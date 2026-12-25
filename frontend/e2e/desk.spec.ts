@@ -71,3 +71,17 @@ test("the choices say what was measured, and the architecture says what was not 
   await page.goto("/supplychain/architecture");
   await expect(page.getByTestId("not-built")).toContainText("NIM");
 });
+
+test("a recorded-only copy offers the recordings and no way to start a case", async ({ page }) => {
+  await page.route("**/api/supplychain/settings", async (route) => {
+    const r = await route.fetch();
+    await route.fulfill({ response: r, json: { ...(await r.json()), recorded_only: true } });
+  });
+  await page.goto("/supplychain");
+  await expect(page.getByTestId("recorded-only")).toBeVisible();
+  await expect(page.getByTestId("switch-replay")).toHaveCount(0);
+  await expect(page.locator('a[href*="replay="]').first()).toBeVisible();
+  await page.getByTestId("inbox").getByRole("link").first().click();
+  await expect(page.getByTestId("no-live-runs")).toBeVisible();
+  await expect(page.getByTestId("investigate")).toHaveCount(0);
+});

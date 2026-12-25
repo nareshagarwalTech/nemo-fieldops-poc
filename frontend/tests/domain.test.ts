@@ -9,11 +9,16 @@ const both = [first, other];
 describe("domains", () => {
   it("keeps FieldOps at the root and adds Exception Desk under its own path", () => {
     expect(DOMAINS.map((d) => [d.id, d.base])).toEqual([["fieldops", ""], ["supplychain", "/supplychain"]]);
-    expect(first.nav.map(([to]) => to)).toEqual(["/dashboard", "/", "/work-orders", "/assets", "/traces", "/guardrails", "/data", "/evaluation", "/how-it-works"]);
+    expect(first.nav.map(([to]) => to)).toEqual(["/dashboard", "/", "/work-orders", "/equipment", "/traces", "/guardrails", "/data", "/evaluation", "/how-it-works"]);
   });
 
   it("gives every tab a route", () => {
     for (const d of DOMAINS) for (const [to] of d.nav) expect(d.routes.map((r) => r.path)).toContain(to);
+  });
+
+  it("keeps clear of the paths the deployed server uses for files and data", () => {
+    // The image serves the built scripts from /assets, so a page there works in development and is a 404 when deployed.
+    for (const r of DOMAINS.flatMap((d) => d.routes)) expect(r.path).not.toMatch(/^\/(assets|api)(\/|$)/);
   });
 
   it("finds the domain from the path", () => {
