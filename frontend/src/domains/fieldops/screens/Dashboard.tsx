@@ -157,7 +157,7 @@ function AssetCard({ a }: { a: AssetState }) {
     <div className="flex flex-col rounded-xl border border-slate-200 bg-gradient-to-b from-white to-slate-50 p-4" data-testid={`asset-card-${a.asset_id}`}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <Link to={`/assets/${a.asset_id}`} className="font-display text-lg font-bold leading-tight text-ink hover:underline">{a.asset_id}</Link>
+          <Link to={`/equipment/${a.asset_id}`} className="font-display text-lg font-bold leading-tight text-ink hover:underline">{a.asset_id}</Link>
           <p className="text-xs text-slate-500">{a.name.replace(a.asset_id, "").trim()}</p>
         </div>
         <span className={cn(

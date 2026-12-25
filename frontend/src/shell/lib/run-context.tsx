@@ -19,6 +19,8 @@ export interface Switches {
   router: boolean;
   dataPlane: string;
   endpoint: string;
+  /** Exception Desk: this deployment shows recorded runs only. Set from the server, never by the visitor. */
+  recordedOnly: boolean;
   replay: boolean;
   present: boolean;
 }
@@ -62,6 +64,7 @@ export function RunProvider({ children }: { children: ReactNode }) {
     router: true,
     dataPlane: "local",
     endpoint: "hosted",
+    recordedOnly: false,
     replay: false,
     present: false,
   });

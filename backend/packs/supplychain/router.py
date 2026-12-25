@@ -11,7 +11,7 @@ from opentelemetry import trace
 from pydantic import BaseModel, Field
 from sse_starlette import EventSourceResponse
 
-from core import store
+from core import access, store
 from core.models import CHAT_MODEL, CHAT_MODEL_FAST, endpoints
 from core.serving import rate_limited, stream_run
 from core.tracing import set_attributes, span
@@ -84,6 +84,7 @@ def settings() -> dict[str, Any]:
         "data_planes": lake_access.offered(),
         "default_data_plane": lake_access.default_plane(),
         "endpoints": list(endpoints()),
+        "recorded_only": access.recorded_only(DOMAIN),
     }
 
 

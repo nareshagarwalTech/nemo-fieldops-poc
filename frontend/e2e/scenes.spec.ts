@@ -87,7 +87,7 @@ test("scene 5: traces list, waterfall and evaluation tiles from committed files"
 });
 
 test("assets: register, four charts, repair history filter, and an asset without sensors", async ({ page }) => {
-  await page.goto("/assets/C-104");
+  await page.goto("/equipment/C-104");
   await expect(page.getByTestId("asset-list").getByRole("link")).toHaveCount(7);
   await expect(page.locator('[data-testid="telemetry-chart"] .recharts-line-curve')).toHaveCount(4);
   await expect(page.getByTestId("repair").first()).toBeVisible();

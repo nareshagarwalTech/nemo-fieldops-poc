@@ -155,7 +155,7 @@ export function CasePage() {
   const { id = "" } = useParams();
   const [params] = useSearchParams();
   const recorded = params.get("replay");
-  const { run, show, replay } = useRun();
+  const { run, show, replay, switches } = useRun();
   const { investigate } = useDesk();
   const [x, setX] = useState<Exception | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -219,13 +219,16 @@ export function CasePage() {
         right={
           <span className="flex items-center gap-2">
             <Link className="text-sm text-sky-700 underline" to={BASE}>Inbox</Link>
-            {!recorded && <Button disabled={running} onClick={() => void investigate(id, id)} data-testid="investigate">{running ? "Working…" : v.runId ? "Investigate again" : "Investigate"}</Button>}
+            {!recorded && !switches.recordedOnly && <Button disabled={running} onClick={() => void investigate(id, id)} data-testid="investigate">{running ? "Working…" : v.runId ? "Investigate again" : "Investigate"}</Button>}
           </span>
         }
       >
         <div className="space-y-4">
           <Progress view={v} running={running} />
           <Facts facts={{ company: x.tenant_id, customer: x.customer_id ?? "several", order: x.order_id, found: x.detected_at.slice(0, 16).replace("T", " "), severity: x.severity, ...x.facts }} />
+          {!recorded && switches.recordedOnly && (
+            <p className="text-sm" data-testid="no-live-runs">This copy shows recorded runs only. <Link className="text-sky-700 underline" to={BASE}>Pick a recorded case in the inbox.</Link></p>
+          )}
           {problem && <p className="rounded bg-red-50 p-2 text-sm text-red-800" data-testid="case-error">{problem}</p>}
         </div>
       </Card>

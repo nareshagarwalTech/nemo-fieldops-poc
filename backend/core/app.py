@@ -51,9 +51,10 @@ def create_app(packs: Sequence[Pack], title: str, version: str, service: str = "
     _platform_routes(app, packs)
     for i, pack in enumerate(packs):
         prefix = "/api" if i == 0 else f"/api/{pack.id}"
-        app.include_router(_pack_routes(pack), prefix=prefix)
+        guard = [Depends(access.refuse_changes(pack.id))]
+        app.include_router(_pack_routes(pack), prefix=prefix, dependencies=guard)
         if pack.router is not None:
-            app.include_router(pack.router(), prefix=prefix)
+            app.include_router(pack.router(), prefix=prefix, dependencies=guard)
     metrics.add_to(app)
     _static_ui(app)
     return app

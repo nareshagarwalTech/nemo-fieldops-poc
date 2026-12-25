@@ -439,3 +439,10 @@ From NVIDIA's support matrix for NIM 2.1.8
   `--tool-call-parser qwen3_coder`, `--enable-auto-tool-choice`. Thinking is switched off for each request with
   `chat_template_kwargs {"enable_thinking": false}`.
 - AWS lists 44 GiB of usable GPU memory for `g6e.2xlarge`.
+
+## Hosted model check (2026-12-24, 21:32 CST)
+
+- **Embeddings:** `nemotron-3.5-embed-1b` still returns 400 DEGRADED. `nemotron-3.5-embed-8b` timed out after 40 s. The other listed
+  embedders return 404 for this account.
+- **Safety classifiers:** `llama-3.1-nemoguard-8b-topic-control` and `llama-3.1-nemotron-safety-guard-8b-v3` are listed and return 404.
+- **Rerankers:** none is in the model list, and none was called.

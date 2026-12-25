@@ -404,6 +404,17 @@ GPU quota of 8 and the NVIDIA container terms. DR-004 and the GPU column of the 
 
 **Open:** the quizzes of all stages, and the paid GPU session. The pillow advisory has no fixed version yet; Naresh accepted it on 2026-12-24.
 
-**Added 2026-12-24:** the FieldOps Assets screen (`/assets`), the last screen of the original spec. It shows the asset register, four
+**Added 2026-12-24:** the FieldOps Assets screen (`/equipment`), the last screen of the original spec. It shows the asset register, four
 charts per asset against their limits, and the finished work orders as a timeline that can be filtered by failure mode. V-402 and S-501
 have no sensors, and the screen says so. It needed no new API. Tests now: backend 278 passed and 4 skipped, frontend unit 33, browser 17.
+
+**Spec checked against main, 2026-12-24.** Everything that needs no money, no account and no person is built. Two gaps were found and
+closed:
+- The Assets page was at `/assets`, the folder the image serves its scripts from. It worked in development and would have been a 404
+  after a refresh on the deployed copy. It is at `/equipment` now, and a test keeps pages off the server's own paths.
+- The spec's default is a public address with FieldOps "plus recorded Exception Desk runs". `REPLAY_ONLY` now makes a domain
+  read-only on the server, and the screens hide what cannot be done (`docs/DEPLOYMENT.md`).
+
+Still open: updating the live site, the GPU session with DR-004, and the quizzes. Vector search, reranking and the safety classifier wait
+for NVIDIA's hosted models, which were still down on 2026-12-24 (`docs/STACK_NOTES.md`). Tests now: backend 279 passed and 4 skipped,
+frontend unit 34, browser 17 passed and 1 skipped, run against the built image.
