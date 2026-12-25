@@ -20,6 +20,7 @@ from nemo_fabric import (
     ToolsConfig,
 )
 
+from core import standin_model
 from core.models import CHAT_MODEL, CHAT_MODEL_FAST, NIM_BASE_URL
 from core.paths import ARTIFACTS
 
@@ -77,15 +78,17 @@ def mcp_url() -> str:
     return os.environ.get("FIELDOPS_MCP_URL", "http://127.0.0.1:8765/mcp")
 
 
-def build_config(run_id: str, options: RunOptions) -> FabricConfig:
+def build_config(run_id: str, options: RunOptions, standin_url: str | None = None) -> FabricConfig:
+    """The agent's config. With `standin_url`, a scripted model answers instead, and it never gets the NVIDIA key."""
+    model = ModelConfig(provider="nvidia", model=options.model, base_url=NIM_BASE_URL, api_key_env="NVIDIA_API_KEY")
+    if standin_url:
+        model = ModelConfig(
+            provider="nvidia", model=standin_model.MODEL, base_url=standin_url, api_key_env=standin_model.KEY_ENV
+        )
     config = FabricConfig(
         metadata=MetadataConfig(name="fieldops-copilot"),
         harness=HarnessConfig(adapter_id="nvidia.fabric.langchain.deepagents"),
-        models={
-            "default": ModelConfig(
-                provider="nvidia", model=options.model, base_url=NIM_BASE_URL, api_key_env="NVIDIA_API_KEY"
-            )
-        },
+        models={"default": model},
         instructions=InstructionsConfig(system=InstructionConfig(content=INSTRUCTIONS, mode="replace")),
         runtime=RuntimeConfig(artifacts=str(ARTIFACTS / "runs"), max_turns=25),
         # Only the five MCP tools: Deep Agents' built-in filesystem, shell and subagent tools are not exposed.

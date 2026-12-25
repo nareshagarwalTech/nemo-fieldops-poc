@@ -7,20 +7,21 @@ sits in front of this; the role header is a demo stand-in for real identity.
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, Header, HTTPException
+from fastapi import APIRouter, Depends, Header, HTTPException, Request
 from opentelemetry import trace
 from pydantic import BaseModel, Field
 from sse_starlette import EventSourceResponse
 
-from core.serving import rate_limited, stream_run
+from core.serving import attack_limit, rate_limited, stream_run
 from core.tracing import current_trace_id, log, set_attributes, span
-from packs.fieldops import audit_extra, cmms, dashboard, data_explorer, telemetry
+from packs.fieldops import attacks, audit_extra, cmms, dashboard, data_explorer, telemetry
 from packs.fieldops import health as seed
 from packs.fieldops.agent import run_agent
 from packs.fieldops.config import CHAT_MODEL, RunOptions
@@ -247,6 +248,34 @@ def approve(wo_id: str, body: DecisionBody | None = None, r: Role = Depends(plan
 @router.post("/work-orders/{wo_id}/reject")
 def reject(wo_id: str, body: DecisionBody | None = None, r: Role = Depends(planner_only)) -> dict[str, Any]:
     return _decide(wo_id, "rejected", body or DecisionBody(), r)
+
+
+_drill = asyncio.Lock()  # one drill at a time: each starts its own agent runtime, and the container is small
+
+
+@router.get("/attacks")
+def attack_list() -> dict[str, Any]:
+    """The forged actions of the "Assume the model is hacked" drill, and the layers that may stop them."""
+    with span("api.attacks"):
+        return attacks.catalog()
+
+
+@router.post("/attacks/{attack_id}", dependencies=[Depends(attack_limit)])
+async def attack_run(attack_id: str, request: Request) -> dict[str, Any]:
+    """Send one forged action at the real defences and report which layer stopped it.
+
+    No model is called, so it does not count as a run. The caller chooses an attack by name and nothing else.
+    """
+    attack = attacks.BY_ID.get(attack_id)
+    if attack is None:
+        raise HTTPException(404, f"unknown attack {attack_id}")
+    token = request.headers.get("authorization")
+    async with _drill:
+        try:
+            return await attacks.run_attack(attack, request.app, {"Authorization": token} if token else {})
+        except attacks.DrillError as exc:
+            log(logging.WARNING, "attack drill failed", attack=attack_id, error=str(exc))
+            raise HTTPException(503, f"The drill could not run, so it proves nothing: {exc}") from exc
 
 
 def _work_order(wo_id: str) -> dict[str, Any]:

@@ -13,9 +13,11 @@ from __future__ import annotations
 import asyncio
 import os
 import threading
+from collections.abc import Sequence
 from typing import Any
 
 from mcp.server.fastmcp import Context, FastMCP
+from mcp.types import ContentBlock
 from opentelemetry import context as otel_context
 
 from core.rails import Rails
@@ -61,6 +63,25 @@ def definitions(server: FastMCP) -> list[dict[str, Any]]:
         }
         for t in server._tool_manager.list_tools()
     ]
+
+
+class CheckedFastMCP(FastMCP):
+    """A tool server whose tool-call rails also see what the tools themselves never receive.
+
+    FastMCP answers a call to an unknown tool on its own, and silently drops arguments a tool does not declare. A call
+    of either kind is no honest call, so the rails judge it exactly as it arrived, before any tool code runs.
+    """
+
+    rails: Rails | None = None
+
+    async def call_tool(self, name: str, arguments: dict[str, Any]) -> Sequence[ContentBlock] | dict[str, Any]:
+        tool = self._tool_manager.get_tool(name)
+        if self.rails is not None and (tool is None or set(arguments) - set(tool.parameters.get("properties", {}))):
+            ctx = self.get_context()
+            rejected = await asyncio.to_thread(tool_rails, self.rails, self, ctx, name, arguments)
+            if rejected is not None:
+                return rejected
+        return await super().call_tool(name, arguments)
 
 
 def rail_is_on(ctx: Context | None, name: str) -> bool:
