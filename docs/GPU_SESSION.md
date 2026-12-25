@@ -12,8 +12,8 @@ Until then every mention of self-hosted serving in this repo is "designed, not b
 | Price | $2.24208 an hour on demand (AWS price list, 2026-12-22), plus a 200 GB disk and one public address for the session |
 | Time | about 2 hours, 3 at most |
 | Cost | about $5, at most $7.50 |
-| Month so far | see `docs/COST_LOG.md`; FieldOps is off |
-| Needs first | the quota "Running On-Demand G and VT instances" (`L-DB2E81BA`) raised from 0 to 8 in us-east-2 |
+| Month so far | see `docs/COST_LOG.md`, which also says whether FieldOps is on |
+| Needs first | the quota "Running On-Demand G and VT instances" (`L-DB2E81BA`) raised from 0 to 8 in us-east-2: done, it reads 8 (checked 2026-12-25) |
 | Model | `nvidia/nemotron-3.5-lightning-30b-a3b`, the small model the agents already use |
 | Removal | `terraform destroy`, then a read-only check that nothing is left |
 
@@ -28,7 +28,7 @@ its disk. It accepts no connection from outside. Terraform refuses a longer time
 
 ## Before (no cost)
 
-1. Ask for the quota in the AWS console: Service Quotas, EC2, "Running On-Demand G and VT instances", us-east-2, 8.
+1. The quota, "Running On-Demand G and VT instances" in us-east-2, is already 8.
 2. The secret `fieldops/nvidia-api-key` must hold a personal key that may pull NIM containers. Accept the terms on the
    model's NGC page with the same account.
 3. The prompt mix is committed: 64 requests from recorded Exception Desk traffic (`data/recordings/serving_prompts.jsonl.gz`).

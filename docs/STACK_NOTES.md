@@ -446,3 +446,9 @@ From NVIDIA's support matrix for NIM 2.1.8
   embedders return 404 for this account.
 - **Safety classifiers:** `llama-3.1-nemoguard-8b-topic-control` and `llama-3.1-nemotron-safety-guard-8b-v3` are listed and return 404.
 - **Rerankers:** none is in the model list, and none was called.
+
+## Hosted model check (2026-12-25, 07:40 CST)
+
+- **Working:** `nemotron-3.5-super-vl-120b-a12b` and `nemotron-3.5-lightning-30b-a3b`.
+- **Still down:** embed-1b, embed-8b and rerank-8b return 400 DEGRADED; rerank-1b timed out after 45 s; the topic-control and
+  safety-guard classifiers return 404 for this account.

@@ -77,6 +77,14 @@ This sets the service to zero tasks and removes the ALB, the CloudFront distribu
 ECR, secrets, logs and roles stay (cents per month). `-var enabled=true` brings it back with a **new**
 CloudFront URL (CloudFront takes 5 to 15 minutes to deploy). Then run `make deploy` or wait for the task.
 
+Afterwards, check that no task is left. On 2026-12-24 the service showed zero desired tasks, but the old task was still running
+more than 25 minutes later and had to be stopped by hand:
+
+```bash
+aws ecs list-tasks --cluster fieldops
+aws ecs stop-task --cluster fieldops --task <task id>
+```
+
 ## Destroy everything
 
 Check first, then destroy only when you mean it:
