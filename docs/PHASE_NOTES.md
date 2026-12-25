@@ -460,4 +460,9 @@ the lockout rule, the citation check and planner-only approval. The page says wh
 - Result on Helix: 21 of 21 attack tries stopped by the expected layer, 3 of 3 honest requests allowed (`eval/results/attacks.json`,
   `make eval-attacks`).
 - It found one gap, now closed: undeclared tool arguments were dropped before the rails saw them (`docs/STACK_NOTES.md`).
-- The live site does not have this yet. Updating it needs Naresh's yes.
+
+**Live update, 2026-12-25 16:24 CST.** PRs 9, 10 and 11 merged, and the live site runs image `13056a187310` at the same address. The switch
+took under four minutes. The seven live checks passed. Twelve wrong codes, each with a different forged address, were refused from the
+tenth on, because the live checks had already used one of the ten tries. The pages behind the access code were checked in the same image on
+the laptop, with the task's limits and no NVIDIA key: every attack was stopped, and memory peaked at 389 MB of 1 GB. Way back:
+`make rollback TAG=3a704f7b972e`.
