@@ -11,7 +11,7 @@ anything; approval is an API endpoint only the planner role can call.
 ## Architecture
 
 ```
-Browser (React, Vite, Tailwind)
+Browser (React, Vite, Tailwind, Radix, React Flow)
   │  SSE stream of run events, traceparent on every call
   ▼
 FastAPI ── roles, access code, rate limits, run store (SQLite), event stream
@@ -32,6 +32,10 @@ Every step is an OpenTelemetry span in one trace from the API through the agent 
 (Jaeger locally via `make traces-up`). Evaluation runs on NeMo Helix (`nhx_evals_sdk`) against a 30-question
 golden set. On AWS it is one Fargate task behind an ALB reachable only from CloudFront (`infra/`).
 
+In the app, **Overview** tells the business flow step by step from a recorded run, and **Architecture** plays the same run
+through every component: each step lights up the parts it used, with its timing, input and output. Both read committed recordings,
+so they work without a model.
+
 ## Pinned versions
 
 | Component | Version |
@@ -45,6 +49,7 @@ golden set. On AWS it is one Fargate task behind an ALB reachable only from Clou
 | fastapi / uvicorn | 0.168.3 / 0.58.0 |
 | OpenTelemetry SDK | 1.45.3 |
 | React / React Router / Vite / TypeScript | 19.3.1 / 8.5.5 / 8.4.4 / 7.1.2 |
+| React Flow (`@xyflow/react`) | 13.1.0 |
 | Terraform / AWS provider | 1.17.3 / 6.75.0 |
 
 Models (hosted NIM): `nvidia/nemotron-3.5-super-vl-120b-a12b` (agent), `nvidia/nemotron-3.5-lightning-30b-a3b`
@@ -84,7 +89,7 @@ exception ─ triage ─ planner ─┬─ policy researcher ─┐
 
 ```bash
 make desk-tools         # terminal 4: the desk's MCP tool server on 127.0.0.1:8767
-                        # then open http://127.0.0.1:5173/supplychain, or use the switcher at the top left
+                        # then open http://127.0.0.1:5173/supplychain, or use the product menu above the sidebar
 make desk-up desk-replay # optional: Redpanda, Postgres and the mock ERP, and 90 days of events through them
 make desk-eval          # all 60 cases, about an hour; make desk-eval-smoke for six
 ```

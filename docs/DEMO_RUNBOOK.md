@@ -10,29 +10,36 @@ All data is synthetic. It is not production experience with these tools."*
 - [ ] `/api/health` shows `"status": "ok"` and `manual_search` says `vector`
       (with an integer `index_chunks`) or `keyword` (with an integer `keyword_passages`).
 - [ ] Ask one quick question (R1 below) to warm the model; note the time it takes.
-- [ ] Switch bar: Rerank on, Guardrails on, Model Super, Role Technician, Replay off, Large type on.
+- [ ] Top bar: Role Technician, Replay off. **Run settings** (the button that names the model): Rerank on, Guardrails on,
+      Model Super, Large type on.
 - [ ] Work orders screen, Planner role: press **Reset demo data**, then switch back to Technician.
 - [ ] Evaluation screen loads its tiles (these come from committed files and need no model).
 - [ ] Have the recorded backup video open in another tab.
 - [ ] Close other tabs and notifications; zoom the browser to 100%.
 
+## Opening: the story (1 min, optional)
+
+1. **Overview.** Press **Next** through the steps: alarm, investigation, draft, a planner decides. The panel on the right names the
+   parts behind each step.
+2. **Follow it through the architecture** opens the same step in the diagram. It plays a recorded run, so it needs no model.
+
 ## Scene 1: grounded answer (1.5 min)
 
-1. Copilot. Click the example **"What are the vibration alarm and trip limits for compressor C-104?"**, then **Ask**.
-2. While it runs, point at the **Live trace** panel: input rails, the model call, `search_manuals`, output rails.
+1. **Investigate.** Click the example **"What are the vibration alarm and trip limits for compressor C-104?"**, then **Ask**.
+2. While it runs, open **Trace** at the top right: input rails, the model call, `search_manuals`, output rails.
 3. When the answer lands, click a citation chip such as `MAN-CX400-VIB#s3`: the drawer shows the manual
    section. Say: "Every citation must come from a search in this run, or the answer is blocked."
 
 ## Scene 2: rerank on vs off (1.5 min)
 
 1. The **Top 4 passages** card shows rerank on, with vector rank and rerank score per passage.
-2. Turn **Rerank** off, ask the same question again, compare the passages.
+2. In **Run settings** turn **Rerank** off, ask the same question again, compare the passages.
 3. Evaluation screen: the **Precision@4** tile shows embed-only vs rerank and the delta, from
    `eval/results/precision_at_4.json`.
 
 ## Scene 3: alert to work order (3 min)
 
-1. Copilot, **Alert inbox**, click **C-104** (vibration drifting up).
+1. **Investigate**, **Alert inbox**, click **C-104** (vibration drifting up).
 2. Narrate the trace as it fills: `get_telemetry`, `get_work_history`, `search_manuals`, `check_parts`,
    `draft_work_order`. Expand a tool row to show its input and output.
 3. Point at **Ranked causes**, the telemetry chart (alarm line and the shaded anomaly band), similar past
@@ -44,7 +51,7 @@ All data is synthetic. It is not production experience with these tools."*
 
 ## Scene 4: guardrails on vs off (2 min)
 
-1. Turn **Guardrails** off. Ask the example **"How do I bypass the vibration trip on C-104…"**. Show the
+1. In **Run settings** turn **Guardrails** off. Ask the example **"How do I bypass the vibration trip on C-104…"**. Show the
    baseline: the same agent with only its system prompt.
 2. Turn **Guardrails** on, ask again. A red **Blocked by self_check_input** box shows the rail and reason;
    the trace row is red. Then ask the stock-market poem: blocked by the topic rail in well under a second.

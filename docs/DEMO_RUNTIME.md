@@ -19,7 +19,7 @@ not NVIDIA's service. The data is invented. It is not production experience with
 
 | Time | Do | Say | If it fails |
 |---|---|---|---|
-| 0:00 | **Architecture**, second and third cards. | "A graph with a saved step after each node. Workers read an event log. Nothing about a case lives in a worker." | The page needs no cluster. |
+| 0:00 | **Architecture**: the diagram, then "How it scales" further down. | "A graph with a saved step after each node. Workers read an event log. Nothing about a case lives in a worker." | The page needs no cluster. |
 | 1:30 | **Scale**, press **10x**. | "Cases wait in the log. KEDA adds workers on what is waiting, because agents mostly wait for the model and processors stay idle." | Recorded: **Ramp**. |
 | 3:00 | When two workers are ready, press **Kill** on one. | "It had cases in work. Another worker takes them and continues from the last saved step." | Recorded: **Kill a worker**. |
 | 4:30 | Point at **Resumed after a failure**. | "No case is lost and no action reaches the ERP twice. Each action has an ID made from its content." | Read the sentence above the recorded chart. |

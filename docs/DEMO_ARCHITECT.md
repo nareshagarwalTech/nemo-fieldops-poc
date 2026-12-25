@@ -11,7 +11,7 @@ the data are invented. It is not production experience with these tools."*
 - [ ] Terminals: `make traces-up`, `make tools-server`, `make desk-tools`, `make api`, `make ui`.
 - [ ] http://127.0.0.1:5173/supplychain opens and the inbox has rows.
 - [ ] `/api/health` says `"status": "ok"`.
-- [ ] Switches: Guardrails on, Router on, Data "Local tables", Role "Analyst", Replay off, Large type on.
+- [ ] Top bar: Role "Analyst", Replay off. **Run settings**: Guardrails on, Router on, Data "Local tables", Large type on.
 - [ ] Investigate one case you will not show. It warms the model and tells you today's speed.
 - [ ] Open **Why this stack** once, and check that the charts load.
 - [ ] A second window has Replay switched on. That is the backup for every step below.
@@ -33,5 +33,5 @@ the data are invented. It is not production experience with these tools."*
 
 ## Questions to expect
 
-`docs/INTERVIEW_QA.md` has short answers. The two that come first are "why not one agent?" (Architecture, second card) and
+`docs/INTERVIEW_QA.md` has short answers. The two that come first are "why not one agent?" (**Why this stack**, "Which orchestration approach?", and the diagram on Architecture) and
 "what happens when the model is wrong?" (Evaluation, the misses).

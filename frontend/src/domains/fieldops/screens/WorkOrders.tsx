@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { StatusChip } from "../../../shell/components/StatusChip";
-import { Button, Card, Empty } from "../../../shell/components/ui";
+import { Button, Card, Empty, Input, Page, PageHeader, Select } from "../../../shell/components/ui";
 import { getJson, postJson } from "../../../shell/lib/api";
 import { useRun } from "../../../shell/lib/run-context";
 import { useFieldOpsRuns } from "../runs";
@@ -34,7 +34,9 @@ export function WorkOrders() {
   }, [filter]);
   useEffect(load, [load]);
   return (
-    <div className="grid gap-4 lg:grid-cols-[1fr_28rem]">
+    <Page>
+      <PageHeader title="Work orders">The agent drafts, a planner decides. Pick one to read it, and to approve or reject it as a planner.</PageHeader>
+      <div className="grid gap-4 lg:grid-cols-[1fr_28rem]">
       <Card
         title="Work orders"
         right={
@@ -51,35 +53,37 @@ export function WorkOrders() {
               }
             }}>Reset demo data</Button>
           )}
-          <select value={filter} onChange={(e) => setFilter(e.target.value)} className="rounded border px-2 py-1 text-sm" data-testid="wo-filter">
+          <Select value={filter} onChange={(e) => setFilter(e.target.value)} data-testid="wo-filter">
             <option value="awaiting_approval">Awaiting approval</option>
             <option value="approved">Approved</option>
             <option value="rejected">Rejected</option>
             <option value="">All</option>
-          </select>
+          </Select>
           </span>
         }
       >
-        {resetMsg && <p className="mb-2 text-sm text-slate-600">{resetMsg}</p>}
-        {!rows && <div className="h-24 animate-pulse rounded bg-slate-100" />}
+        {resetMsg && <p className="mb-2 text-sm text-muted-foreground">{resetMsg}</p>}
+        {!rows && <div className="h-24 animate-pulse rounded-lg bg-slate-200/70" />}
         {rows?.length === 0 && <Empty>No work orders with this status.</Empty>}
-        <table className="w-full text-sm" data-testid="wo-table">
+        {Boolean(rows?.length) && <table className="w-full text-sm" data-testid="wo-table">
+          <thead className="text-left text-xs text-muted-foreground"><tr><th className="pb-2 font-medium">Number</th><th className="font-medium">Asset</th><th className="font-medium">Work</th><th className="text-right font-medium">Status</th></tr></thead>
           <tbody>
             {rows?.map((w) => (
-              <tr key={w.wo_id} className="border-t border-slate-100">
-                <td className="py-1 font-mono">
-                  <Link to={`/work-orders/${w.wo_id}`} className="text-sky-700 underline">{w.wo_id}</Link>
+              <tr key={w.wo_id} className="border-t border-border">
+                <td className="whitespace-nowrap py-2 pr-4 font-mono">
+                  <Link to={`/work-orders/${w.wo_id}`} className="link">{w.wo_id}</Link>
                 </td>
-                <td>{w.asset_id}</td>
-                <td>{w.title}</td>
+                <td className="whitespace-nowrap pr-4">{w.asset_id}</td>
+                <td className="pr-4">{w.title}</td>
                 <td className="text-right"><StatusChip status={w.status} /></td>
               </tr>
             ))}
           </tbody>
-        </table>
+        </table>}
       </Card>
       {id ? <Detail id={id} onChange={load} /> : <Card title="Detail"><Empty>Select a work order.</Empty></Card>}
     </div>
+    </Page>
   );
 }
 
@@ -106,7 +110,7 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
     }
   }
 
-  if (!wo) return <Card title={id}>{error ? <p className="text-red-700">{error}</p> : <div className="h-24 animate-pulse rounded bg-slate-100" />}</Card>;
+  if (!wo) return <Card title={id}>{error ? <p className="text-red-700">{error}</p> : <div className="h-24 animate-pulse rounded-lg bg-slate-200/70" />}</Card>;
   const planner = switches.role === "planner";
   return (
     <Card title={<span className="font-mono">{wo.wo_id}</span>} right={<span data-testid="wo-status"><StatusChip status={wo.status} /></span>}>
@@ -116,31 +120,31 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
         {wo.procedure_steps && (
           <ol className="list-decimal pl-5">
             {wo.procedure_steps.map((s, i) => (
-              <li key={i}>{s.step}{s.chunk_id && <span className="ml-1 font-mono text-xs text-slate-500">[{s.chunk_id}]</span>}</li>
+              <li key={i}>{s.step}{s.chunk_id && <span className="ml-1 font-mono text-xs text-muted-foreground">[{s.chunk_id}]</span>}</li>
             ))}
           </ol>
         )}
         {wo.run_id && (
           <p>
-            Drafted by run <Link className="text-sky-700 underline" to={`/traces/${wo.run_id}`}>{wo.run_id}</Link>
+            Drafted by run <Link className="link" to={`/traces/${wo.run_id}`}>{wo.run_id}</Link>
           </p>
         )}
         {wo.status === "awaiting_approval" && (
-          <div className="space-y-2 rounded border border-slate-200 p-2">
-            <input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason (optional)" className="w-full rounded border px-2 py-1" />
+          <div className="space-y-2 rounded-md border p-2">
+            <Input value={reason} onChange={(e) => setReason(e.target.value)} placeholder="Reason (optional)" />
             <div className="flex gap-2">
               <Button onClick={() => decide("approve")} disabled={!planner} data-testid="approve">Approve</Button>
               <Button variant="danger" onClick={() => decide("reject")} disabled={!planner} data-testid="reject">Reject</Button>
             </div>
-            {!planner && <p className="text-slate-500">Switch the role to Planner to approve or reject.</p>}
+            {!planner && <p className="text-muted-foreground">Switch the role to Planner to approve or reject.</p>}
           </div>
         )}
         {wo.status !== "rejected" && (
           <div className="flex flex-wrap gap-2">
-            <Button variant="ghost" data-testid="wo-brief" onClick={() => { void workOrderRun(wo.wo_id, "brief", `Pre-work brief for ${wo.wo_id}`); navigate("/"); }}>
+            <Button variant="ghost" data-testid="wo-brief" onClick={() => { void workOrderRun(wo.wo_id, "brief", `Pre-work brief for ${wo.wo_id}`); navigate("/copilot"); }}>
               Pre-work brief
             </Button>
-            <Button variant="ghost" data-testid="wo-summary" onClick={() => { void workOrderRun(wo.wo_id, "summary", `Post-work summary for ${wo.wo_id}`); navigate("/"); }}>
+            <Button variant="ghost" data-testid="wo-summary" onClick={() => { void workOrderRun(wo.wo_id, "summary", `Post-work summary for ${wo.wo_id}`); navigate("/copilot"); }}>
               Post-work summary
             </Button>
           </div>

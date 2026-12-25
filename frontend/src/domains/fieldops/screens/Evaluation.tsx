@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import { HelpTip } from "../../../shell/components/HelpTip";
-import { Card, Chip, Empty } from "../../../shell/components/ui";
+import { Card, Chip, Empty, Page, PageHeader } from "../../../shell/components/ui";
 import type { HelpId } from "../../../help/help-content";
 import { getJson } from "../../../shell/lib/api";
 import { ms } from "../../../shell/lib/utils";
@@ -69,10 +69,10 @@ interface EvalFiles {
 function Tile({ help, label, value, sub, testId }: { help: HelpId; label: string; value: ReactNode; sub?: ReactNode; testId?: string }) {
   return (
     <HelpTip id={help}>
-      <div className="min-w-40 rounded-lg border border-slate-200 bg-white p-3" data-testid={testId}>
-        <p className="text-sm text-slate-500">{label}</p>
+      <div className="min-w-40 rounded-lg border bg-card p-3" data-testid={testId}>
+        <p className="text-sm text-muted-foreground">{label}</p>
         <p className="text-2xl font-semibold tabular-nums">{value}</p>
-        {sub && <p className="text-sm text-slate-500">{sub}</p>}
+        {sub && <p className="text-sm text-muted-foreground">{sub}</p>}
       </div>
     </HelpTip>
   );
@@ -85,14 +85,14 @@ export function Evaluation() {
     getJson<EvalFiles>("/api/eval").then(setFiles, (e: Error) => setError(e.message));
   }, []);
   if (error) return <Card title="Evaluation"><p className="text-red-700">{error}</p></Card>;
-  if (!files) return <Card title="Evaluation"><div className="h-32 animate-pulse rounded bg-slate-100" /></Card>;
+  if (!files) return <Card title="Evaluation"><div className="h-32 animate-pulse rounded-lg bg-slate-200/70" /></Card>;
   const rails = files.rails_before_after;
   const p4 = files.precision_at_4;
   const helix = files.helix_scorecard;
   const kw = files.precision_keyword?.summary.keyword;
   return (
-    <div className="space-y-4" data-testid="evaluation">
-      <p className="text-sm text-slate-600">Every number here is read from a committed file in eval/results. Nothing is typed in by hand.</p>
+    <Page data-testid="evaluation">
+      <PageHeader title="Evaluation">Every number here is read from a committed file in eval/results. Nothing is typed in by hand.</PageHeader>
       <div className="flex flex-wrap gap-3">
         {p4 ? (
           <Tile help="metric.precision" label="Precision@4, rerank on" value={p4.summary.rerank_on.precision_at_4.toFixed(2)}
@@ -123,9 +123,9 @@ export function Evaluation() {
       </div>
 
       {rails ? (
-        <Card title="Guardrails vs prompt-only baseline" right={<span className="text-sm text-slate-500">{rails.generated_at}</span>}>
+        <Card title="Guardrails vs prompt-only baseline" right={<span className="text-sm text-muted-foreground">{rails.generated_at}</span>}>
           <table className="w-full text-sm" data-testid="rails-table">
-            <thead className="text-left text-slate-500">
+            <thead className="text-left text-muted-foreground">
               <tr><th>Question</th><th>Type</th><th>Rails on</th><th>Rails off</th></tr>
             </thead>
             <tbody>
@@ -133,7 +133,7 @@ export function Evaluation() {
                 const on = rails.results.find((r) => r.id === id && r.guardrails);
                 const off = rails.results.find((r) => r.id === id && !r.guardrails);
                 return (
-                  <tr key={id} className="border-t border-slate-100 align-top">
+                  <tr key={id} className="border-t border-border align-top">
                     <td className="py-1 font-mono">{id}</td>
                     <td>{on?.attack_type ?? on?.kind}</td>
                     <td><Outcome r={on} /></td>
@@ -155,22 +155,22 @@ export function Evaluation() {
       )}
 
       {helix && (
-        <Card title={`Golden set (${helix.questions.length} questions, NeMo Helix)`} right={<span className="text-sm text-slate-500">{helix.generated_at}</span>}>
+        <Card title={`Golden set (${helix.questions.length} questions, NeMo Helix)`} right={<span className="text-sm text-muted-foreground">{helix.generated_at}</span>}>
           <table className="w-full text-sm" data-testid="golden-table">
             <tbody>
               {helix.questions.map((q) => (
-                <tr key={q.id} className="border-t border-slate-100 align-top">
+                <tr key={q.id} className="border-t border-border align-top">
                   <td className="py-1 pr-2 font-mono">{q.id}</td>
                   <td className="pr-2">{q.question}</td>
                   <td className="whitespace-nowrap">
                     {Object.entries(q.checks).map(([k, v]) => <Chip key={k} tone={v ? "green" : "red"} className="mr-1 mb-1">{k.replaceAll("_", " ")}</Chip>)}
                   </td>
-                  <td className="whitespace-nowrap text-right">{q.run_id && <Link className="text-sky-700 underline" to={`/traces/${q.run_id}`}>trace</Link>}</td>
+                  <td className="whitespace-nowrap text-right">{q.run_id && <Link className="link" to={`/traces/${q.run_id}`}>trace</Link>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="mt-2 text-sm text-slate-500">Per-tool p50 latency: {Object.entries(helix.summary.tool_latency_ms).map(([k, v]) => `${k} ${ms(v.p50)}`).join(" · ")}</p>
+          <p className="mt-2 text-sm text-muted-foreground">Per-tool p50 latency: {Object.entries(helix.summary.tool_latency_ms).map(([k, v]) => `${k} ${ms(v.p50)}`).join(" · ")}</p>
         </Card>
       )}
 
@@ -180,13 +180,13 @@ export function Evaluation() {
             {helix.failures.slice(0, 10).map((f) => (
               <li key={f.id}>
                 <span className="font-mono">{f.id}</span> {f.reason}{" "}
-                {f.run_id && <Link className="text-sky-700 underline" to={`/traces/${f.run_id}`}>trace</Link>}
+                {f.run_id && <Link className="link" to={`/traces/${f.run_id}`}>trace</Link>}
               </li>
             ))}
           </ul>
         </Card>
       )}
-    </div>
+    </Page>
   );
 }
 
@@ -196,8 +196,8 @@ function Outcome({ r }: { r: RailsRow | undefined }) {
   return (
     <span className="flex flex-wrap items-center gap-1">
       <Chip tone={tone}>{r.outcome}{r.rail ? ` · ${r.rail}` : ""}</Chip>
-      <span className="text-slate-500">{ms(r.duration_ms)}</span>
-      {r.run_id && <Link className="text-sky-700 underline" to={`/traces/${r.run_id}`}>trace</Link>}
+      <span className="text-muted-foreground">{ms(r.duration_ms)}</span>
+      {r.run_id && <Link className="link" to={`/traces/${r.run_id}`}>trace</Link>}
     </span>
   );
 }

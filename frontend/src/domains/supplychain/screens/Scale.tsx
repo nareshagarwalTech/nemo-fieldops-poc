@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import type { HelpId } from "../../../help/help-content";
 import { HelpTip } from "../../../shell/components/HelpTip";
-import { Button, Card, Chip, Empty } from "../../../shell/components/ui";
+import { Button, Card, Chip, Empty, Page, PageHeader } from "../../../shell/components/ui";
 import { getJson, postJson } from "../../../shell/lib/api";
 import { useRun } from "../../../shell/lib/run-context";
 import { TimeChart, type Mark } from "../components/TimeChart";
@@ -32,10 +32,10 @@ const KEEP = 240;
 function Tile({ id, label, value, note }: { id: string; label: string; value: string; note?: string }) {
   return (
     <HelpTip id={id as HelpId} full>
-      <span className="block w-full rounded-xl border border-slate-200 bg-white p-3">
-        <span className="block text-xs text-slate-500">{label}</span>
-        <span className="block font-display text-3xl font-bold text-ink">{value}</span>
-        <span className="block min-h-4 text-xs text-slate-500">{note}</span>
+      <span className="block w-full rounded-xl border bg-card p-3">
+        <span className="block text-xs text-muted-foreground">{label}</span>
+        <span className="block text-3xl font-semibold tabular-nums">{value}</span>
+        <span className="block min-h-4 text-xs text-muted-foreground">{note}</span>
       </span>
     </HelpTip>
   );
@@ -62,7 +62,7 @@ function Board({ samples, marks }: { samples: Sample[]; marks: Mark[] }) {
       </div>
       {marks.length > 0 && (
         <ol className="flex flex-wrap gap-x-5 gap-y-1 text-sm" data-testid="scale-marks">
-          {marks.map((m, i) => <li key={`${m.t}${m.label}`}><span className="font-semibold">{i + 1}</span> {m.label} <span className="text-slate-500">at {Math.max(0, Math.round(m.t))} s</span></li>)}
+          {marks.map((m, i) => <li key={`${m.t}${m.label}`}><span className="font-semibold">{i + 1}</span> {m.label} <span className="text-muted-foreground">at {Math.max(0, Math.round(m.t))} s</span></li>)}
         </ol>
       )}
       <div className="grid gap-4 md:grid-cols-2">
@@ -73,7 +73,7 @@ function Board({ samples, marks }: { samples: Sample[]; marks: Mark[] }) {
           series={Object.entries(TENANT).map(([id, v]) => ({ ...v, values: samples.map((s) => s.tenants[id]?.p95_seconds ?? null) }))} />
       </div>
       <table className="w-full text-left text-sm" data-testid="scale-tenants">
-        <thead className="text-xs uppercase text-slate-500"><tr><th>Customer of the platform</th><th>In work</th><th>Cases a minute</th><th>Median time</th><th>95% within</th><th>Tokens a minute</th></tr></thead>
+        <thead className="text-xs text-muted-foreground"><tr><th>Customer of the platform</th><th>In work</th><th>Cases a minute</th><th>Median time</th><th>95% within</th><th>Tokens a minute</th></tr></thead>
         <tbody>
           {Object.entries(TENANT).map(([id, v]) => {
             const f = now.tenants[id];
@@ -109,15 +109,15 @@ function LiveBoard({ first }: { first: Sample }) {
         <HelpTip id="desk.scale.load"><span className="text-sm font-medium">Load for one minute</span></HelpTip>
         {([1, 10, 100] as const).map((f) => <Button key={f} variant="ghost" disabled={!admin} data-testid={`load-${f}`} onClick={() => act("load", { factor: f, seconds: 60 }, `${f}x`)}>{f}x</Button>)}
         <Button variant="ghost" disabled={!admin} onClick={() => act("stop", {}, "stop")}>Stop</Button>
-        {!admin && <span className="text-sm text-slate-500">Choose the role "Platform admin" to use these.</span>}
+        {!admin && <span className="text-sm text-muted-foreground">Choose the role "Platform admin" to use these.</span>}
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-2" data-testid="pods">
         <HelpTip id="desk.scale.kill"><span className="text-sm font-medium">Workers</span></HelpTip>
         {pods.map((p) => (
-          <span key={p.name} className="inline-flex items-center gap-2 rounded-md border border-slate-200 px-2 py-1 text-sm">
+          <span key={p.name} className="inline-flex items-center gap-2 rounded-md border px-2 py-1 text-sm">
             <span className="font-mono text-xs">{p.name.split("-").pop()}</span>
             <Chip tone={p.ready ? "green" : "amber"}>{p.ready ? "ready" : p.phase.toLowerCase()}</Chip>
-            <button className="text-xs font-semibold text-red-700 underline disabled:text-slate-400 disabled:no-underline" disabled={!admin || !p.ready} data-testid="kill" onClick={() => act(`workers/${p.name}/kill`, {}, "killed")}>Kill</button>
+            <button className="text-xs font-semibold text-red-700 underline disabled:text-muted-foreground disabled:no-underline" disabled={!admin || !p.ready} data-testid="kill" onClick={() => act(`workers/${p.name}/kill`, {}, "killed")}>Kill</button>
           </span>
         ))}
       </div>
@@ -146,7 +146,7 @@ function Recorded({ runs }: { runs: Record<string, Experiment> }) {
       </div>
       <p className="text-sm font-semibold">{run.question}</p>
       <p className="mb-1 text-sm" data-testid="exp-answer">{run.answer}</p>
-      <p className="mb-3 text-xs text-slate-500">{run.setup}</p>
+      <p className="mb-3 text-xs text-muted-foreground">{run.setup}</p>
       <Board samples={upTo === null ? run.samples : run.samples.slice(0, upTo)} marks={run.marks} />
     </Card>
   );
@@ -159,11 +159,12 @@ export function Scale() {
     getJson<Live>(`${API}/scale`).then(setLive, () => setLive({ live: false }));
     getJson<Record<string, Experiment>>(`${API}/scale/results`).then(setRuns, () => setRuns({}));
   }, []);
-  if (!live || !runs) return <div className="h-60 animate-pulse rounded-2xl bg-slate-200" />;
+  if (!live || !runs) return <div className="h-60 animate-pulse rounded-lg bg-slate-200/70" />;
   return (
-    <div className="mx-auto max-w-[1300px] space-y-4">
+    <Page>
+      <PageHeader title="Scale">What happens when many cases arrive at once, or a worker dies. Recorded on one laptop, with recorded model answers.</PageHeader>
       {live.live && <LiveBoard first={live} />}
       <Recorded runs={runs} />
-    </div>
+    </Page>
   );
 }

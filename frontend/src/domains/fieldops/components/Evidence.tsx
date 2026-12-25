@@ -26,14 +26,14 @@ export function PassagesCard({ events }: { events: FieldOpsEvent[] }) {
   if (!out) return null;
   return (
     <Card title={out.search === "keyword" ? "Top passages (keyword search)" : `Top 4 passages (rerank ${out.rerank ? "on" : "off"})`} className="text-sm">
-      {out.note && <p className="mb-1 text-slate-600" data-testid="search-note">Used {out.note}.</p>}
+      {out.note && <p className="mb-1 text-muted-foreground" data-testid="search-note">Used {out.note}.</p>}
       <ol className="space-y-1" data-testid="passages">
         {out.passages.map((p, i) => (
           <li key={p.chunk_id} className="flex justify-between gap-2">
             <span>
               {i + 1}. <span className="font-mono">{p.chunk_id}</span> {p.title}: {p.section}
             </span>
-            <span className="whitespace-nowrap tabular-nums text-slate-500">
+            <span className="whitespace-nowrap tabular-nums text-muted-foreground">
               {p.vector_score != null && `vec #${p.vector_rank} ${p.vector_score.toFixed(3)}`}
               {p.keyword_score != null && `match ${p.keyword_score.toFixed(2)}`}
               {p.rerank_score != null && ` · rr ${p.rerank_score.toFixed(2)}`}
@@ -50,7 +50,7 @@ export function HistoryCard({ events }: { events: FieldOpsEvent[] }) {
   if (!h) return null;
   return (
     <Card title="Similar past work orders" className="text-sm">
-      <p className="mb-1 text-slate-600">
+      <p className="mb-1 text-muted-foreground">
         {Object.entries(h.failure_mode_counts)
           .map(([k, v]) => `${k.replaceAll("_", " ")} ×${v}`)
           .join(" · ")}
@@ -95,7 +95,7 @@ export function DraftCard({ events }: { events: FieldOpsEvent[] }) {
     <Card title="Work order draft" className="border-amber-300" right={<StatusChip status={wo.status ?? "awaiting_approval"} />}>
       <p data-testid="draft-card">
         <span className="font-mono text-lg">{wo.wo_id}</span> is saved and waits for a planner.{" "}
-        <Link className="text-sky-700 underline" to={`/work-orders/${wo.wo_id}`}>
+        <Link className="link" to={`/work-orders/${wo.wo_id}`}>
           Open it
         </Link>
       </p>

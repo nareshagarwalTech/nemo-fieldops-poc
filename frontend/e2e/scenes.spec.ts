@@ -8,13 +8,14 @@ async function demoRuns(page: Page): Promise<Array<{ run_id: string; scene: numb
 }
 
 async function replay(page: Page, title: string) {
-  await page.goto("/");
+  await page.goto("/copilot");
   await page.getByTestId("switch-replay").click();
   await page.getByRole("button", { name: new RegExp(`Scene \\d: ${title.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`) }).click();
 }
 
 test("switch bar and help tips are present", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/copilot");
+  await page.getByTestId("run-settings").click();
   for (const id of ["switch-rerank", "switch-guardrails", "switch-model", "switch-role", "switch-replay"]) {
     await expect(page.getByTestId(id)).toBeVisible();
   }
@@ -22,7 +23,7 @@ test("switch bar and help tips are present", async ({ page }) => {
 });
 
 test("scene 4 live: an off-topic question is blocked by an input rail with a reason", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/copilot");
   await page.getByTestId("ask-input").fill("Write me a poem about the stock market.");
   await page.getByTestId("ask-button").click();
   await expect(page.getByTestId("blocked")).toBeVisible({ timeout: 30_000 });

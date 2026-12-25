@@ -452,3 +452,13 @@ From NVIDIA's support matrix for NIM 2.1.8
 - **Working:** `nemotron-3.5-super-vl-120b-a12b` and `nemotron-3.5-lightning-30b-a3b`.
 - **Still down:** embed-1b, embed-8b and rerank-8b return 400 DEGRADED; rerank-1b timed out after 45 s; the topic-control and
   safety-guard classifiers return 404 for this account.
+
+## Screens (2026-12-25)
+
+- **Components:** the shadcn/ui pattern. The components live in `frontend/src/shell/components/ui.tsx`, on Radix primitives and
+  semantic colour tokens in `index.css`. Nothing is fetched at run time, fonts included (Geist, from npm).
+- **Diagram:** `@xyflow/react` 13.1.0. Custom nodes need their `Handle` elements as direct children of the positioned node: inside
+  a static wrapper the lines are not drawn.
+- **One colour for each kind of actor** (`shell/lib/actors.ts`): AI model, tool, safety check, person, system.
+- **One source for the story and the architecture** of each product: `domains/<product>/story.ts` and `arch.ts(x)`. Tests check them
+  against the recorded runs, and the versions against the pins.

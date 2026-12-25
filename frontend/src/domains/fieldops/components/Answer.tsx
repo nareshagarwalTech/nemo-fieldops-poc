@@ -43,7 +43,7 @@ function inline(text: string, open: (id: string) => void) {
         <button
           onClick={() => open(id)}
           data-testid="citation-chip"
-          className="mx-0.5 rounded bg-sky-100 px-1.5 font-mono text-sm text-sky-900 hover:bg-sky-200"
+          className="mx-0.5 rounded bg-tool/10 px-1.5 font-mono text-sm text-tool hover:bg-tool/20"
         >
           {id}
         </button>
@@ -77,19 +77,19 @@ export function SourceDrawer({ chunkId, onClose }: { chunkId: string | null; onC
     <Dialog.Root open={chunkId != null} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 bg-black/30" />
-        <Dialog.Content className="fixed right-0 top-0 h-full w-[32rem] max-w-full overflow-auto bg-white p-5 shadow-xl" data-testid="source-drawer">
-          <Dialog.Title className="font-mono text-sm text-slate-500">{chunkId}</Dialog.Title>
+        <Dialog.Content className="fixed right-0 top-0 h-full w-[32rem] max-w-full overflow-auto bg-card p-5 shadow-xl" data-testid="source-drawer">
+          <Dialog.Title className="font-mono text-sm text-muted-foreground">{chunkId}</Dialog.Title>
           {chunk && (
             <>
               <h3 className="mt-2 text-lg font-semibold">{chunk.title}</h3>
-              <p className="text-sm font-medium text-slate-600">Section: {chunk.section}</p>
+              <p className="text-sm font-medium text-muted-foreground">Section: {chunk.section}</p>
               <p className="mt-3 whitespace-pre-wrap leading-relaxed">{chunk.text}</p>
-              <p className="mt-4 text-xs text-slate-400">Synthetic manual written for this demo.</p>
+              <p className="mt-4 text-xs text-muted-foreground">Synthetic manual written for this demo.</p>
             </>
           )}
           {error && <p className="mt-3 text-red-700">{error}</p>}
-          {!chunk && !error && <p className="mt-3 text-slate-500">Loading…</p>}
-          <Dialog.Close className="absolute right-4 top-4 rounded border px-2">Close</Dialog.Close>
+          {!chunk && !error && <p className="mt-3 text-muted-foreground">Loading…</p>}
+          <Dialog.Close className="absolute right-4 top-4 rounded-md border px-2">Close</Dialog.Close>
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

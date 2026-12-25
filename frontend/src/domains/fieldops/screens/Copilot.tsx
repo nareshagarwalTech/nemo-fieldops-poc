@@ -1,14 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router";
 import { LiveRun } from "../../../shell/components/LiveRun";
 import { Answer } from "../components/Answer";
 import { CausesCard, DraftCard, HistoryCard, PartsCard, PassagesCard } from "../components/Evidence";
 import { RunFooter } from "../../../shell/components/RunFooter";
 import { TelemetryChart } from "../components/Telemetry";
-import { Button, Card, Chip, Empty } from "../../../shell/components/ui";
+import { Journey } from "../../../shell/components/Journey";
+import { Waterfall } from "../../../shell/components/TracePanel";
+import { Button, Card, Chip, Empty, Input, Page, PageHeader } from "../../../shell/components/ui";
 import { getJson } from "../../../shell/lib/api";
 import { blockOf, finalOf, streamingText, toolBlocks } from "../../../shell/lib/derive";
+import { journey } from "../../../shell/lib/story";
 import { useRun } from "../../../shell/lib/run-context";
 import { useFieldOpsRuns } from "../runs";
+import { story } from "../story";
 import type { FieldOpsEvent } from "../../../types/events";
 
 interface Alert {
@@ -48,22 +53,26 @@ export function Copilot() {
   const block = blockOf(run.events);
   const asset = useMemo(() => assetOf(run.events, run.label), [run.events, run.label]);
 
+  const steps = useMemo(() => journey(story, run.events, run.running), [run.events, run.running]);
+
   async function playDemo(id: string, label: string) {
     const d = await getJson<{ events: FieldOpsEvent[] }>(`/api/demo-runs/${id}`);
     await replay(d.events, label);
   }
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[18rem_1fr]">
-      <div className="space-y-4">
+    <Page>
+      <PageHeader title="Investigate">Pick an alert or ask a question. You see each step as it happens, and the sources behind the answer.</PageHeader>
+      <div className="grid items-start gap-5 lg:grid-cols-[18rem_minmax(0,1fr)]">
+      <div className="space-y-5">
         <Card title="Alert inbox">
-          {!alerts && <div className="h-20 animate-pulse rounded bg-slate-100" />}
+          {!alerts && <div className="h-20 animate-pulse rounded-lg bg-slate-200/70" />}
           {alerts?.length === 0 && <Empty>No alerts.</Empty>}
           <ul className="space-y-2" data-testid="alerts">
             {alerts?.filter((a) => a.status === "open").map((a) => (
               <li key={a.alert_id}>
                 <button
-                  className="w-full rounded border border-slate-200 p-2 text-left hover:border-nv disabled:opacity-50"
+                  className="w-full rounded-lg border p-3 text-left hover:border-primary/40 hover:bg-accent disabled:opacity-50"
                   disabled={run.running || switches.replay}
                   onClick={() => investigate(a.alert_id, `Investigate ${a.alert_id} on ${a.asset_id}`)}
                   data-testid={`alert-${a.alert_id}`}
@@ -72,7 +81,7 @@ export function Copilot() {
                     <span className="font-semibold">{a.asset_id}</span>
                     <Chip tone={a.severity === "high" ? "red" : "amber"}>{a.severity}</Chip>
                   </span>
-                  <span className="text-sm text-slate-600">{a.message}</span>
+                  <span className="text-sm text-muted-foreground">{a.message}</span>
                 </button>
               </li>
             ))}
@@ -84,7 +93,7 @@ export function Copilot() {
             <ul className="space-y-1 text-sm" data-testid="demo-runs">
               {demo.map((d) => (
                 <li key={d.run_id}>
-                  <button className="text-left text-sky-700 underline" onClick={() => playDemo(d.run_id, d.title)} disabled={run.running}>
+                  <button className="text-left link" onClick={() => playDemo(d.run_id, d.title)} disabled={run.running}>
                     Scene {d.scene}: {d.title}
                   </button>
                 </li>
@@ -94,7 +103,7 @@ export function Copilot() {
         )}
       </div>
 
-      <div className="min-w-0 space-y-4">
+      <div className="min-w-0 space-y-5">
         <Card>
           <form
             className="flex gap-2"
@@ -103,11 +112,12 @@ export function Copilot() {
               if (q.trim() && !switches.replay) void ask(q.trim());
             }}
           >
-            <input
+            <Input
               value={q}
+              aria-label="Question"
               onChange={(e) => setQ(e.target.value)}
               placeholder={switches.replay ? "Replay is on: pick a saved run" : "Ask about equipment, alarms, manuals or work orders"}
-              className="flex-1 rounded border border-slate-300 px-3 py-2"
+              className="flex-1"
               disabled={switches.replay}
               data-testid="ask-input"
             />
@@ -119,12 +129,17 @@ export function Copilot() {
           </form>
           <div className="mt-2 flex flex-wrap gap-2">
             {EXAMPLES.map((e) => (
-              <button key={e} className="rounded-full border border-slate-300 px-3 py-0.5 text-sm hover:bg-slate-100" onClick={() => setQ(e)}>
-                {e.length > 60 ? `${e.slice(0, 58)}…` : e}
+              <button key={e} className="rounded-full border px-3 py-0.5 text-sm hover:bg-accent" onClick={() => setQ(e)}>
+                {e}
               </button>
             ))}
           </div>
         </Card>
+
+        {!run.label && run.events.length === 0 && (
+          <Card title="What happens when you start"><Journey steps={journey(story, [], false)} /><p className="mt-3 text-sm text-muted-foreground">New here? <Link className="link" to="/">The overview explains each step.</Link></p></Card>
+        )}
+        {(run.label || run.events.length > 0) && <Card title="Where this run is"><Journey steps={steps} /></Card>}
 
         {(run.label || run.events.length > 0) && (
           <Card
@@ -133,14 +148,14 @@ export function Copilot() {
           >
             <div className="min-h-24">
               {block && (
-                <div className="rounded border border-red-300 bg-red-50 p-3 text-red-900" data-testid="blocked">
+                <div className="rounded-md border border-red-300 bg-red-50 p-3 text-red-900" data-testid="blocked">
                   <p className="font-semibold">Blocked by {block.rail}</p>
                   <p>{block.reason}</p>
                 </div>
               )}
               {final && <Answer text={final.text} />}
               {!final && !block && run.running && (
-                <p className="whitespace-pre-wrap text-slate-500" data-testid="streaming">
+                <p className="whitespace-pre-wrap text-muted-foreground" data-testid="streaming">
                   {streamingText(run.events) || "Working…"}
                 </p>
               )}
@@ -165,8 +180,15 @@ export function Copilot() {
           <HistoryCard events={run.events} />
           <PartsCard events={run.events} />
         </div>
+
+        {run.events.length > 0 && (
+          <Card title="Trace" description="The same steps on a time axis." right={<Link className="link text-sm" to="/architecture?run=screen">Follow it through the architecture</Link>}>
+            <Waterfall events={run.events} live={run.running} />
+          </Card>
+        )}
       </div>
-    </div>
+      </div>
+    </Page>
   );
 }
 

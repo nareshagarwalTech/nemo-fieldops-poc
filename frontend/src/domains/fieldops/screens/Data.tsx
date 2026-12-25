@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useSearchParams } from "react-router";
 import { HelpTip } from "../../../shell/components/HelpTip";
-import { Button, Card, Chip, Empty } from "../../../shell/components/ui";
+import { Button, Card, Chip, Empty, Page, PageHeader } from "../../../shell/components/ui";
 import { getJson, postJson } from "../../../shell/lib/api";
 import { cn } from "../../../shell/lib/utils";
 
@@ -31,7 +31,7 @@ const EXAMPLES: Array<[string, string]> = [
 const preview = (t: string) => `SELECT *\nFROM ${t}\nLIMIT 200`;
 
 function Cell({ v }: { v: unknown }) {
-  if (v === null || v === undefined) return <span className="text-slate-400">null</span>;
+  if (v === null || v === undefined) return <span className="text-muted-foreground">null</span>;
   const s = String(v);
   return s.length > 160 ? <span title={s}>{s.slice(0, 160)}…</span> : <>{s}</>;
 }
@@ -81,7 +81,9 @@ export function Data() {
   const info = tables?.find((t) => t.name === active);
 
   return (
-    <div className="grid gap-4 xl:grid-cols-[18rem_1fr]">
+    <Page>
+      <PageHeader title="Data">Everything the agent can read, open for you to check. All of it is synthetic.</PageHeader>
+      <div className="grid gap-4 xl:grid-cols-[18rem_1fr]">
       <Card title="Datasets" right={<HelpTip id="chip.data-readonly"><Chip tone="green">read-only</Chip></HelpTip>}>
         {!tables && !error && <Empty>Loading…</Empty>}
         <ul className="space-y-1" data-testid="data-tables">
@@ -89,11 +91,11 @@ export function Data() {
             <li key={t.name}>
               <button
                 onClick={() => open(t.name)}
-                className={cn("w-full rounded px-2 py-1 text-left hover:bg-slate-100", active === t.name && "bg-slate-100 font-semibold")}
+                className={cn("w-full rounded px-2 py-1 text-left hover:bg-accent", active === t.name && "bg-muted font-semibold")}
               >
                 <span className="font-mono text-sm">{t.name}</span>
-                <span className="float-right text-sm text-slate-500">{t.rows.toLocaleString()}</span>
-                <span className="block text-xs text-slate-500">{t.source}</span>
+                <span className="float-right text-sm text-muted-foreground">{t.rows.toLocaleString()}</span>
+                <span className="block text-xs text-muted-foreground">{t.source}</span>
               </button>
             </li>
           ))}
@@ -102,13 +104,13 @@ export function Data() {
 
       <div className="min-w-0 space-y-4">
         {info && (
-          <Card title={<span className="font-mono">{info.name}</span>} right={<span className="text-sm text-slate-500">{info.rows.toLocaleString()} rows</span>}>
+          <Card title={<span className="font-mono">{info.name}</span>} right={<span className="text-sm text-muted-foreground">{info.rows.toLocaleString()} rows</span>}>
             <p className="text-sm">{info.description}</p>
-            <p className="mt-1 font-mono text-xs text-slate-500">{info.columns.join(" · ")}</p>
+            <p className="mt-1 font-mono text-xs text-muted-foreground">{info.columns.join(" · ")}</p>
           </Card>
         )}
 
-        <Card title="Query" right={<span className="text-xs text-slate-500">SQLite · SELECT only · first 1,000 rows · 2 s limit</span>}>
+        <Card title="Query" right={<span className="text-xs text-muted-foreground">SQLite · SELECT only · first 1,000 rows · 2 s limit</span>}>
           <textarea
             value={sql}
             onChange={(e) => setSql(e.target.value)}
@@ -119,37 +121,37 @@ export function Data() {
             rows={6}
             aria-label="SQL query"
             data-testid="data-sql"
-            className="w-full rounded border border-slate-300 p-2 font-mono text-sm"
+            className="w-full rounded-md border p-2 font-mono text-sm"
           />
           <div className="mt-2 flex flex-wrap items-center gap-2">
             <Button onClick={() => void run(sql)} disabled={busy} data-testid="data-run">{busy ? "Running…" : "Run (⌘↵)"}</Button>
-            <span className="text-sm text-slate-500">Examples:</span>
+            <span className="text-sm text-muted-foreground">Examples:</span>
             {EXAMPLES.map(([label, q]) => (
-              <button key={label} className="rounded border border-slate-200 px-2 py-0.5 text-sm hover:bg-slate-100" onClick={() => { setSql(q); setActive(null); void run(q); }}>
+              <button key={label} className="rounded-md border px-2 py-0.5 text-sm hover:bg-accent" onClick={() => { setSql(q); setActive(null); void run(q); }}>
                 {label}
               </button>
             ))}
           </div>
         </Card>
 
-        {error && <p className="rounded border border-red-200 bg-red-50 p-2 text-sm text-red-900" role="alert">{error}</p>}
+        {error && <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-900" role="alert">{error}</p>}
 
         {result && (
           <Card
             title="Results"
-            right={<span className="text-sm text-slate-500">{result.rows.length.toLocaleString()} rows{result.truncated ? " (first 1,000)" : ""} · {result.ms} ms</span>}
+            right={<span className="text-sm text-muted-foreground">{result.rows.length.toLocaleString()} rows{result.truncated ? " (first 1,000)" : ""} · {result.ms} ms</span>}
           >
             {result.rows.length === 0 ? (
               <Empty>No rows.</Empty>
             ) : (
               <div className="max-h-[60vh] overflow-auto">
                 <table className="w-full border-collapse text-sm" data-testid="data-results">
-                  <thead className="sticky top-0 bg-slate-50">
+                  <thead className="sticky top-0 bg-muted">
                     <tr>{result.columns.map((c) => <th key={c} className="border-b px-2 py-1 text-left font-mono font-semibold">{c}</th>)}</tr>
                   </thead>
                   <tbody>
                     {result.rows.map((r, i) => (
-                      <tr key={i} className="odd:bg-white even:bg-slate-50/60">
+                      <tr key={i} className="odd:bg-card even:bg-muted/50">
                         {r.map((v, j) => <td key={j} className="whitespace-nowrap border-b px-2 py-1 align-top"><Cell v={v} /></td>)}
                       </tr>
                     ))}
@@ -161,5 +163,6 @@ export function Data() {
         )}
       </div>
     </div>
+    </Page>
   );
 }

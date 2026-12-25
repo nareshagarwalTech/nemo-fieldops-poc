@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DOMAINS } from "../src/domains";
-import { available, domainAt, type Domain } from "../src/shell/domain";
+import { available, domainAt, navPaths, type Domain } from "../src/shell/domain";
 
 const first = DOMAINS[0] as Domain;
 const other: Domain = { ...first, id: "other", base: "/other" };
@@ -9,11 +9,11 @@ const both = [first, other];
 describe("domains", () => {
   it("keeps FieldOps at the root and adds Exception Desk under its own path", () => {
     expect(DOMAINS.map((d) => [d.id, d.base])).toEqual([["fieldops", ""], ["supplychain", "/supplychain"]]);
-    expect(first.nav.map(([to]) => to)).toEqual(["/dashboard", "/", "/work-orders", "/equipment", "/traces", "/guardrails", "/data", "/evaluation", "/how-it-works"]);
+    expect(navPaths(first)).toEqual(["/", "/dashboard", "/copilot", "/work-orders", "/equipment", "/architecture", "/traces", "/how-it-works", "/guardrails", "/evaluation", "/data"]);
   });
 
-  it("gives every tab a route", () => {
-    for (const d of DOMAINS) for (const [to] of d.nav) expect(d.routes.map((r) => r.path)).toContain(to);
+  it("gives every menu entry and the start page a route", () => {
+    for (const d of DOMAINS) for (const to of [...navPaths(d), d.home]) expect(d.routes.map((r) => r.path)).toContain(to);
   });
 
   it("keeps clear of the paths the deployed server uses for files and data", () => {
