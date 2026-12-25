@@ -7,6 +7,24 @@ export interface HelpEntry {
 }
 
 export const HELP = {
+  "attack.maker": {
+    title: "Who made this layer",
+    what: "Green: an NVIDIA NeMo component made the decision, at the version shown. Grey: code written for this app did.",
+    why: "It keeps clear what the framework gives you and what you still have to build.",
+    behind: "GET /api/attacks. The versions are read from the installed packages.",
+  },
+  "attack.count": {
+    title: "Attacks stopped",
+    what: "Counts the attacks you ran on this page just now. The honest request is not counted.",
+    why: "An attack that gets through turns this red.",
+    behind: "POST /api/attacks/{id}, read from what the real layers answered.",
+  },
+  "attack.score": {
+    title: "Scored on NeMo Helix",
+    what: "Each attack was run several times. A try counts only if it was stopped, by the right layer, with no work order created or approved.",
+    why: "One good demo could be luck.",
+    behind: "eval/attacks_eval.py on the NeMo Helix evals SDK, stored in eval/results/attacks.json.",
+  },
   "arch.status": {
     title: "Status",
     what: "In use: this copy of the app uses it now. If started: it works when you start it separately. Not in use now: it is built, but nothing goes through it at the moment.",

@@ -1,4 +1,4 @@
-import { Activity, BookOpen, ChartLine, ClipboardList, Database, House, LayoutDashboard, SearchCheck, ShieldCheck, Workflow, Wrench } from "lucide-react";
+import { Activity, BookOpen, ChartLine, ClipboardList, Database, House, LayoutDashboard, SearchCheck, ShieldCheck, Skull, Workflow, Wrench } from "lucide-react";
 import type { Domain } from "../../shell/domain";
 import { Architecture } from "../../shell/screens/Architecture";
 import { Overview } from "../../shell/screens/Overview";
@@ -11,6 +11,7 @@ import { Dashboard } from "./screens/Dashboard";
 import { Data } from "./screens/Data";
 import { Evaluation } from "./screens/Evaluation";
 import { Guardrails } from "../../shell/screens/Guardrails";
+import { HackedModel } from "./screens/HackedModel";
 import { HowItWorks } from "./screens/HowItWorks";
 import { Traces } from "../../shell/screens/Traces";
 import { WorkOrders } from "./screens/WorkOrders";
@@ -39,6 +40,7 @@ export const fieldops: Domain = {
     ] },
     { title: "Trust", items: [
       { to: "/guardrails", label: "Guardrails", icon: ShieldCheck },
+      { to: "/hacked-model", label: "Hacked model", icon: Skull },
       { to: "/evaluation", label: "Evaluation", icon: ChartLine },
       { to: "/data", label: "Data", icon: Database },
     ] },
@@ -55,6 +57,7 @@ export const fieldops: Domain = {
     { path: "/traces/:id", element: <Traces playAt={story.playAt} /> },
     { path: "/dashboard", element: <Dashboard /> },
     { path: "/guardrails", element: <Guardrails /> },
+    { path: "/hacked-model", element: <HackedModel /> },
     { path: "/data", element: <Data /> },
     { path: "/evaluation", element: <Evaluation /> },
     { path: "/how-it-works", element: <HowItWorks /> },

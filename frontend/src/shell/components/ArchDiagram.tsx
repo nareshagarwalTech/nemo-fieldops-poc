@@ -6,11 +6,11 @@ import { cn } from "../lib/utils";
 
 const COL = 192, ROW = 104, W = 172, H = 60, TOP = 26, COLS = 6;
 
-type BoxData = { node: ArchNode; order: number | null; dim: boolean; idle: boolean; optional: boolean };
+type BoxData = { node: ArchNode; order: number | null; dim: boolean; idle: boolean; optional: boolean; stopped: boolean };
 type LaneData = { title: string };
 
 function Box({ data }: NodeProps<Node<BoxData>>) {
-  const { node, order, dim, idle, optional } = data;
+  const { node, order, dim, idle, optional, stopped } = data;
   const a = ACTOR[node.actor];
   return (
     <div
@@ -22,6 +22,7 @@ function Box({ data }: NodeProps<Node<BoxData>>) {
         (idle || optional) && "border-dashed",
         idle && "bg-muted",
         dim && "opacity-60",
+        stopped && "border-red-600 bg-red-50 ring-4 ring-red-200",
       )}
     >
       {(["Top", "Bottom", "Left", "Right"] as const).map((side) => (
@@ -33,9 +34,9 @@ function Box({ data }: NodeProps<Node<BoxData>>) {
       <span className={cn("grid size-7 shrink-0 place-items-center rounded-md", idle ? "bg-slate-200 text-muted-foreground" : cn(a.soft, a.text))}><a.icon className="size-4" aria-hidden /></span>
       <span className="min-w-0">
         <span className="line-clamp-2 text-[12.5px] font-semibold leading-tight">{node.label}</span>
-        <span className="block truncate text-xs leading-tight text-muted-foreground">{idle ? "not in use now" : node.sub}</span>
+        <span className="block truncate text-xs leading-tight text-muted-foreground">{stopped ? "stopped here" : idle ? "not in use now" : node.sub}</span>
       </span>
-      {order !== null && <span className={cn("absolute -left-2 -top-2 grid size-5 place-items-center rounded-full text-xs font-semibold text-white", a.bg)}>{order}</span>}
+      {order !== null && <span className={cn("absolute -left-2 -top-2 grid size-5 place-items-center rounded-full text-xs font-semibold text-white", stopped ? "bg-red-600" : a.bg)}>{order}</span>}
     </div>
   );
 }
@@ -50,7 +51,16 @@ const handlesFor = (w: number) => ([["Top", w / 2, 0], ["Bottom", w / 2, H], ["L
 
 const nodeTypes = { box: Box, lane: Lane };
 
-function Flow({ model, path, health, onNode }: { model: ArchModel; path: readonly string[]; health: Health | null; onNode: (id: string) => void }) {
+interface Props {
+  model: ArchModel;
+  path: readonly string[];
+  health: Health | null;
+  onNode: (id: string) => void;
+  /** The part that refused to let the request go further. */
+  stopped?: string;
+}
+
+function Flow({ model, path, health, onNode, stopped }: Props) {
   const { fitView } = useReactFlow();
   const frame = useRef<HTMLDivElement>(null);
   useEffect(() => {
@@ -70,10 +80,10 @@ function Flow({ model, path, health, onNode }: { model: ArchModel; path: readonl
       return {
         id: n.id, type: "box", ariaLabel: `${n.label}, ${n.sub}`,
         position: { x: 14 + n.col * COL, y: TOP + n.row * ROW }, width, height: H, measured: { width, height: H }, handles: handlesFor(width),
-        data: { node: n, order: at >= 0 ? at + 1 : null, dim: path.length > 0 && at < 0, idle: status === "standby", optional: status === "optional" },
+        data: { node: n, order: at >= 0 ? at + 1 : null, dim: path.length > 0 && at < 0, idle: status === "standby", optional: status === "optional", stopped: n.id === stopped },
       };
     }),
-  ], [model, path, health]);
+  ], [model, path, health, stopped]);
   const edges = useMemo<Edge[]>(() => {
     const at = new Map(model.nodes.map((n) => [n.id, n]));
     const on = edgesOn(model, path);
@@ -109,6 +119,6 @@ function Flow({ model, path, health, onNode }: { model: ArchModel; path: readonl
 }
 
 /** Every component as a box, every connection as a line, and the parts one step touches lit up in order. */
-export function ArchDiagram(props: { model: ArchModel; path: readonly string[]; health: Health | null; onNode: (id: string) => void }) {
+export function ArchDiagram(props: Props) {
   return <ReactFlowProvider><Flow {...props} /></ReactFlowProvider>;
 }
