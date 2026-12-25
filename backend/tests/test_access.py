@@ -58,6 +58,29 @@ def test_code_attempts_are_limited(locked: TestClient) -> None:
     assert codes[:10] == [401] * 10 and codes[-1] == 429
 
 
+def _attempts(c: TestClient, forwarded: list[str]) -> list[int]:
+    return [
+        c.post("/api/session", json={"code": "nope"}, headers={"X-Forwarded-For": f}).status_code for f in forwarded
+    ]
+
+
+def test_a_forged_address_does_not_reset_the_attempt_limit(locked: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Behind CloudFront and the load balancer, what the visitor sent stays in front of the two real entries."""
+    monkeypatch.setenv("FIELDOPS_TRUSTED_PROXIES", "2")
+    forged = [f"10.0.0.{i}, 203.0.113.9, 130.176.0.1" for i in range(12)]
+    assert _attempts(locked, forged) == [401] * 10 + [429] * 2
+    assert _attempts(locked, ["203.0.113.10, 130.176.0.1"]) == [401], "another visitor is not locked out"
+
+
+def test_without_trusted_proxies_the_header_is_ignored(locked: TestClient) -> None:
+    assert _attempts(locked, [f"10.0.0.{i}" for i in range(12)]) == [401] * 10 + [429] * 2
+
+
+def test_addresses_of_one_ipv6_network_share_the_limit(locked: TestClient, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("FIELDOPS_TRUSTED_PROXIES", "2")
+    assert _attempts(locked, [f"2001:db8:1:2::{i:x}, 130.176.0.1" for i in range(12)]) == [401] * 10 + [429] * 2
+
+
 def test_security_headers_and_no_cors(locked: TestClient) -> None:
     r = locked.get("/api/health", headers={"Origin": "https://evil.example"})
     assert r.headers["x-content-type-options"] == "nosniff"

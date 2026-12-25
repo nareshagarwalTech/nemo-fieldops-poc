@@ -19,3 +19,14 @@ The image and secret scans passed again in CI on 2026-12-23, with the Exception 
 
 `backend/tests/test_hardening.py` calls every route without a session and expects a refusal, checks that an analyst cannot send load or
 stop a worker, and checks that no service writes a password, a run token or a model key to its log.
+
+## Found by review: the attempt limit could be walked around (fixed 2026-12-25)
+
+The limits on access-code tries and on runs per address took the first entry of `X-Forwarded-For`. CloudFront keeps what the
+visitor sent and adds the real address after it ([AWS documentation](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/RequestAndResponseBehaviorCustomOrigin.html#RequestCustomIPAddresses)),
+so a new made-up address per request gave a new allowance. In a local test, 50 of 50 tries passed a limit of 10.
+
+- The address is now read from the end of the header, past our own two proxies (`FIELDOPS_TRUSTED_PROXIES=2` in Terraform). Without
+  that setting the header is ignored.
+- IPv6 addresses count per /64 network, because one customer usually holds a whole one.
+- Not covered: somebody with many real addresses. The access code must be long enough to hold on its own.
