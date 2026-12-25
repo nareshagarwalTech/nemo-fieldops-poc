@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "metadata": "metadata.json",
+    "scores": "scores.jsonl",
+    "summary": "summary.json",
+    "tasks": "tasks.jsonl",
+    "trials": "trials.jsonl"
+  },
+  "dashboard_path": "/Users/nareshagarwal/code/nemo-fieldops-poc/.claude/worktrees/interesting-shannon-298f66/eval/results/helix/attacks-20261225T220907Z/report.html",
+  "output_dir": "/Users/nareshagarwal/code/nemo-fieldops-poc/.claude/worktrees/interesting-shannon-298f66/eval/results/helix/attacks-20261225T220907Z",
+  "run_id": "attacks-20261225T220907Z"
+}

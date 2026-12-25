@@ -5,7 +5,7 @@ BACKEND := backend
 PY := $(BACKEND)/.venv/bin/python
 
 .PHONY: setup spike test lint fmt hooks data index eval-retrieval tools-server api events live reset-cmms \
-	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay desk-tools desk-eval desk-eval-smoke desk-eval-smoke-broken desk-demo-runs k8s-up k8s-image k8s-open k8s-status k8s-down lab-models lab-guardrails lab-orchestration lab-records scale-experiments capacity lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
+	ui-setup ui ui-test eval-rails eval-keyword eval-helix eval-attacks eval-smoke eval-smoke-broken scorecard demo-runs desk-data desk-up desk-down desk-replay desk-tools desk-eval desk-eval-smoke desk-eval-smoke-broken desk-demo-runs k8s-up k8s-image k8s-open k8s-status k8s-down lab-models lab-guardrails lab-orchestration lab-records scale-experiments capacity lake-sql lake-deploy lake-build lake-destroy traces-up traces-stop deploy rollback smoke-live
 
 setup:            ## install pinned backend deps into backend/.venv
 	cd $(BACKEND) && $(UV) sync --python 3.12 --frozen
@@ -75,6 +75,9 @@ eval-keyword:  ## Keyword search precision@4 (no key needed) -> eval/results/pre
 
 eval-helix:  ## Golden set on NeMo Helix -> eval/results/helix_scorecard.json and helix/<run>/report.html
 	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/helix_eval.py
+
+eval-attacks:  ## "Assume the model is hacked" on NeMo Helix, no key needed -> eval/results/attacks.json
+	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/attacks_eval.py
 
 eval-smoke:  ## 6-question smoke eval with thresholds (exit 1 on a miss)
 	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/helix_eval.py --smoke
