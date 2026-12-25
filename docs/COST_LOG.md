@@ -33,6 +33,7 @@ left out.
 | 2026-12-24 | FieldOps moved to image `4ef52d42c8ae` with Naresh's yes: adds the Assets page and the recorded Exception Desk cases. Same task size, same address. | on until told otherwise | $0 more | not yet billed |
 | 2026-12-24 | FieldOps scaled to zero at Naresh's request (public address, load balancer and alarm removed, task stopped 23:50 CST). Image `4ef52d42c8ae`, secrets and logs kept. | - | saves about $42 a month while off | not yet billed |
 | 2026-12-25 | FieldOps turned back on at Naresh's request, same image `4ef52d42c8ae`, new address. AWS reports $0.00 for December so far. | on until told otherwise | about $1.45 a day, so about $10 to 31 December | not yet billed |
+| 2026-12-25 | FieldOps moved to image `3a704f7b972e` with Naresh's yes: the redesigned screens. Same task size, same address. | on until told otherwise | $0 more | not yet billed |
 
 **Position on 2026-12-24.** The other project now has a second stopped machine. The two keep 100 GB of disk and two reserved
 addresses, about $15 a month at list price ($0.08 per GB, $0.005 per address hour). With FieldOps on for a full month the account
