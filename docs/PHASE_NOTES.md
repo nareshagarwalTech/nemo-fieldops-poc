@@ -445,6 +445,11 @@ The live site still runs the image from 2026-12-24. Updating it needs Naresh's y
 
 Tests at the close: backend 279 passed and 4 skipped, frontend unit 50, browser 26. Both demo scripts were rehearsed in replay.
 
+**Live update, 2026-12-25 15:18 CST.** PR 8 merged, and the live site runs image `3a704f7b972e` at the same address. The switch took under
+four minutes. The seven live checks passed. A signed-in live investigation was not run. Way back: `make rollback TAG=4ef52d42c8ae`, from a
+checkout that is up to date with main and uses the Terraform state in the main checkout. The shared Docker disk was too full to build on,
+so the image was built on the Colima profile `desk-k8s` (`docker --context colima-desk-k8s`).
+
 ## "Assume the model is hacked" (2026-12-25)
 
 Asked for by Naresh: a security feature that is easy to show live and built on NVIDIA's tools. The page `/hacked-model` sends seven

@@ -39,8 +39,7 @@ def main() -> None:
         "app.main:app",
         host="0.0.0.0",  # noqa: S104 - container port; the task accepts traffic only from the ALB
         port=int(os.environ.get("PORT", "8080")),
-        proxy_headers=True,
-        forwarded_allow_ips="*",
+        proxy_headers=False,  # core.access reads X-Forwarded-For itself and trusts only our own proxies' entries
         timeout_keep_alive=75,
     )
 

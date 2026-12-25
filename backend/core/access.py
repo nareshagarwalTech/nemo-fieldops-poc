@@ -13,6 +13,7 @@ from __future__ import annotations
 import base64
 import hashlib
 import hmac
+import ipaddress
 import json
 import logging
 import os
@@ -103,9 +104,22 @@ def verify(token: str) -> dict[str, Any] | None:
 
 
 def client_ip(request: Request) -> str:
-    """CloudFront puts the viewer first in X-Forwarded-For; the ALB appends. Locally, the socket peer."""
-    fwd = request.headers.get("x-forwarded-for", "")
-    return fwd.split(",")[0].strip() or (request.client.host if request.client else "unknown")
+    """The visitor's address, for the limits. Never a value the visitor could have written.
+
+    Each proxy adds the address it was called from to the end of X-Forwarded-For, and whatever the visitor sent stays
+    in front. So only the last FIELDOPS_TRUSTED_PROXIES entries are ours: on AWS that is 2, CloudFront adding the
+    visitor and the load balancer adding CloudFront. With 0, the default, the header is ignored.
+    """
+    peer = request.client.host if request.client else "unknown"
+    hops = int(os.environ.get("FIELDOPS_TRUSTED_PROXIES", "0"))
+    chain = [part.strip() for part in request.headers.get("x-forwarded-for", "").split(",")]
+    found = chain[-hops] if 0 < hops <= len(chain) else peer
+    try:
+        ip = ipaddress.ip_address(found)
+    except ValueError:
+        return peer
+    # One IPv6 customer usually holds a whole /64, so a single address would be a limit they can walk around.
+    return str(ipaddress.ip_network(f"{ip}/64", strict=False)) if ip.version == 6 else str(ip)
 
 
 class Window:

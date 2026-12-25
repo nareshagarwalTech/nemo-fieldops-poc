@@ -38,6 +38,8 @@ test("watching the example plays the recorded run on the work screen", async ({ 
   await page.getByTestId("play-example").click();
   await expect(page).toHaveURL(/\/copilot$/);
   await expect(page.getByTestId("journey-screen")).toHaveAttribute("data-state", "done", { timeout: 20_000 });
+  // The timer counts the recorded seconds, not the days since the recording was made.
+  await expect(page.getByTitle("Run took")).toHaveText(/^\d{1,2} s$/);
 });
 
 test("a phone can open the menu and reach every screen", async ({ page }) => {
