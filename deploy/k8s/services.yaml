@@ -1,0 +1,176 @@
+# One image, one process each. Copies of the tool server are free to come and go: it keeps no session.
+apiVersion: v1
+kind: Service
+metadata:
+  name: erp
+spec:
+  selector: {app: erp}
+  ports: [{port: 8790}]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: erp-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: erp
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: erp}}
+  strategy: {type: Recreate}
+  template:
+    metadata:
+      labels: {app: erp}
+      annotations: {prometheus.io/port: "8790"}
+    spec:
+      containers:
+        - name: erp
+          image: exceptiondesk:local
+          imagePullPolicy: Never
+          command: [python, -m, packs.supplychain.service, erp]
+          envFrom: [{configMapRef: {name: desk}}]
+          env: [{name: DESK_STATE_DIR, value: /state}, {name: DESK_ERP_DB, value: /state/erp.sqlite}]
+          ports: [{containerPort: 8790}]
+          readinessProbe: {httpGet: {path: /health, port: 8790}, periodSeconds: 5}
+          resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {memory: 768Mi}}
+          volumeMounts: [{name: state, mountPath: /state}]
+      securityContext: {fsGroup: 10001}
+      volumes: [{name: state, persistentVolumeClaim: {claimName: erp-state}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: tools
+spec:
+  selector: {app: tools}
+  ports: [{port: 8767}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tools
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: tools}}
+  template:
+    metadata:
+      labels: {app: tools}
+      annotations: {prometheus.io/port: "8767"}
+    spec:
+      containers:
+        - name: tools
+          image: exceptiondesk:local
+          imagePullPolicy: Never
+          command: [python, -m, packs.supplychain.service, tools]
+          envFrom: [{configMapRef: {name: desk}}]
+          env:
+            - name: PGPASSWORD
+              valueFrom: {secretKeyRef: {name: desk, key: postgres-password}}
+            - name: FIELDOPS_SESSION_KEY
+              valueFrom: {secretKeyRef: {name: desk, key: session-key}}
+            - {name: STORE_URL_SUPPLYCHAIN, value: "postgresql://desk:$(PGPASSWORD)@postgres:5432/desk"}
+            - {name: DESK_CHECKPOINT_URL, value: "postgresql://desk:$(PGPASSWORD)@postgres:5432/desk"}
+          ports: [{containerPort: 8767}]
+          readinessProbe: {httpGet: {path: /health, port: 8767}, periodSeconds: 5}
+          resources: {requests: {cpu: 200m, memory: 400Mi}, limits: {memory: 1Gi}}
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: detector-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: detector
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: detector}}
+  strategy: {type: Recreate}
+  template:
+    metadata:
+      labels: {app: detector}
+      annotations: {prometheus.io/port: "9100"}
+    spec:
+      containers:
+        - name: detector
+          image: exceptiondesk:local
+          imagePullPolicy: Never
+          command: [python, -m, packs.supplychain.service, detector]
+          envFrom: [{configMapRef: {name: desk}}]
+          env: [{name: DESK_STATE_DIR, value: /state}, {name: DESK_ERP_DB, value: /state/erp.sqlite}]
+          resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {memory: 768Mi}}
+          volumeMounts: [{name: state, mountPath: /state}]
+      securityContext: {fsGroup: 10001}
+      volumes: [{name: state, persistentVolumeClaim: {claimName: detector-state}}]
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: lake-writer-state
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: {requests: {storage: 1Gi}}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lake-writer
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: lake-writer}}
+  strategy: {type: Recreate}
+  template:
+    metadata:
+      labels: {app: lake-writer}
+      annotations: {prometheus.io/port: "9100"}
+    spec:
+      containers:
+        - name: lake-writer
+          image: exceptiondesk:local
+          imagePullPolicy: Never
+          command: [python, -m, packs.supplychain.service, lake-writer]
+          envFrom: [{configMapRef: {name: desk}}]
+          env: [{name: DESK_STATE_DIR, value: /state}, {name: DESK_ERP_DB, value: /state/erp.sqlite}]
+          resources: {requests: {cpu: 50m, memory: 256Mi}, limits: {memory: 768Mi}}
+          volumeMounts: [{name: state, mountPath: /state}]
+      securityContext: {fsGroup: 10001}
+      volumes: [{name: state, persistentVolumeClaim: {claimName: lake-writer-state}}]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: replay-model
+spec:
+  selector: {app: replay-model}
+  ports: [{port: 8791}]
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: replay-model
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: replay-model}}
+  template:
+    metadata:
+      labels: {app: replay-model}
+      annotations: {prometheus.io/port: "8791"}
+    spec:
+      containers:
+        - name: replay-model
+          image: exceptiondesk:local
+          imagePullPolicy: Never
+          command: [python, -m, core.replay_model, replay, --host, 0.0.0.0]
+          envFrom: [{configMapRef: {name: desk}}]
+          ports: [{containerPort: 8791}]
+          readinessProbe: {httpGet: {path: /health, port: 8791}, periodSeconds: 5}
+          resources: {requests: {cpu: 100m, memory: 256Mi}, limits: {memory: 768Mi}}

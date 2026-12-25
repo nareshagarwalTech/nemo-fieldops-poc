@@ -2,13 +2,14 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { blockOf, finalOf, streamingText, traceRows, type TraceRow } from "../lib/derive";
 import { describeStep, resultSummary } from "../lib/describe";
+import { useDomain } from "../domain";
 import { useRun } from "../lib/run-context";
 import { cn, ms } from "../lib/utils";
 import { StepDetail } from "./StepDetail";
 import { runFacts } from "../lib/step-tech";
 import { Button, Card } from "./ui";
 
-const ICON: Record<TraceRow["kind"], string> = { rail: "🛡", llm: "🧠", tool: "🔧", approval: "✅" };
+const ICON: Record<TraceRow["kind"], string> = { rail: "🛡", llm: "🧠", tool: "🔧", approval: "✅", node: "👤" };
 
 /** Live seconds while running; once finished, the run's own length (first to last event), not time since it began. */
 function Elapsed({ since, until, running }: { since: number; until: number; running: boolean }) {
@@ -25,6 +26,8 @@ function Elapsed({ since, until, running }: { since: number; until: number; runn
 /** The current run as a step-by-step activity feed: what the agent is doing now, each tool's input and result. */
 export function LiveRun({ className, showAnswer = true }: { className?: string; showAnswer?: boolean }) {
   const { run, stop } = useRun();
+  const domain = useDomain();
+  const base = domain?.base ?? "";
   const [open, setOpen] = useState<string | null>(null);
   if (!run.events.length && !run.running) return null;
   const rows = traceRows(run.events);
@@ -51,7 +54,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
         <span className="flex items-center gap-2 text-sm text-slate-500">
           {started && <Elapsed since={started.ts} until={run.events[run.events.length - 1]?.ts ?? started.ts} running={run.running} />}
           {run.running && showAnswer && <Button variant="ghost" onClick={stop}>Stop</Button>}
-          {!run.running && runId && <Link className="text-sky-700 underline" to={`/traces/${runId}`}>Full trace</Link>}
+          {!run.running && runId && <Link className="text-sky-700 underline" to={`${base}/traces/${runId}`}>Full trace</Link>}
         </span>
       }
     >
@@ -63,7 +66,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       <ol className="space-y-1" data-testid="live-run">
         {rows.map((r) => {
           if (r.kind === "llm") llm += 1;
-          const summary = resultSummary(r);
+          const summary = domain?.summary?.(r) ?? resultSummary(r);
           return (
             <li key={r.id} data-testid={`live-step-${r.kind}`}>
               <button
@@ -79,7 +82,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
               >
                 <span aria-hidden>{ICON[r.kind]}</span>
                 <span>
-                  <span className={cn(r.status === "running" && "font-medium")}>{describeStep(r, llm)}</span>
+                  <span className={cn(r.status === "running" && "font-medium")}>{domain?.describe?.(r) ?? describeStep(r, llm)}</span>
                   {summary && <span className="block text-xs text-slate-600">{summary}</span>}
                   {r.status === "blocked" && r.detail && <span className="block text-xs">{r.detail}</span>}
                 </span>

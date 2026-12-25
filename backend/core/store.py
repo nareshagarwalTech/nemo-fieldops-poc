@@ -70,6 +70,12 @@ class SqlStore:
             "tenant TEXT NOT NULL, run_id TEXT NOT NULL, action TEXT NOT NULL, payload TEXT NOT NULL, "
             f"roles TEXT NOT NULL, status TEXT NOT NULL, requested_at {f} NOT NULL, decided_at {f}, actor TEXT, "
             "role TEXT, reason TEXT, request_trace_id TEXT, decision_trace_id TEXT)",
+            f"CREATE TABLE IF NOT EXISTS tool_calls (call_id TEXT PRIMARY KEY, at {f} NOT NULL, domain TEXT NOT NULL, "
+            "tenant TEXT, run_id TEXT, agent_role TEXT, tool TEXT NOT NULL, args_hash TEXT NOT NULL, "
+            f"decision TEXT NOT NULL, rule TEXT, reason TEXT, duration_ms {f}, trace_id TEXT, policy_version TEXT, "
+            "evidence TEXT)",
+            "CREATE TABLE IF NOT EXISTS cases (case_id TEXT PRIMARY KEY, domain TEXT NOT NULL, tenant TEXT NOT NULL, "
+            "kind TEXT NOT NULL, as_of TEXT NOT NULL, body TEXT NOT NULL)",
         ]
 
     # ---- runs ----
@@ -131,6 +137,12 @@ class SqlStore:
         rows, _ = self._run(("SELECT event FROM run_events WHERE run_id=? ORDER BY seq", (run_id,)))
         return [json.loads(r["event"]) for r in rows]
 
+    def next_seq(self, run_id: str) -> int:
+        """Where a continued run writes its next event. Not the number of stored events: heartbeats take a number
+        and are not stored, so counting would overwrite the last ones."""
+        rows, _ = self._run(("SELECT max(seq) AS n FROM run_events WHERE run_id=?", (run_id,)))
+        return 0 if rows[0]["n"] is None else int(rows[0]["n"]) + 1
+
     def list_runs(self, limit: int = 50, domain: str | None = None, kind: str | None = None) -> list[Row]:
         where, args = _where(domain=domain, kind=kind)
         rows, _ = self._run(
@@ -152,6 +164,21 @@ class SqlStore:
         out["events"] = self.events(run_id)
         return out
 
+    def latest_by_option(self, domain: str, option: str) -> dict[str, Row]:
+        """The newest run for each value of one run option, such as an exception ID, with its final event."""
+        rows, _ = self._run(
+            (
+                "SELECT run_id, status, started_at, options, final FROM runs WHERE domain=? ORDER BY started_at",
+                (domain,),
+            )
+        )
+        out: dict[str, Row] = {}
+        for r in rows:
+            value = (json.loads(r.pop("options") or "null") or {}).get(option)
+            if value:
+                out[str(value)] = r | {"final": json.loads(r["final"] or "null")}
+        return out
+
     def count_runs(self, domain: str | None = None) -> int:
         where, args = _where(domain=domain)
         rows, _ = self._run((f"SELECT count(*) AS n FROM runs{where}", args))  # noqa: S608 - fixed columns
@@ -171,6 +198,56 @@ class SqlStore:
             )
         )
         return [({k: v for k, v in r.items() if k != "event"}, json.loads(r["event"])) for r in rows]
+
+    # ---- tool calls seen by a gateway ----
+
+    def record_tool_call(self, row: Row) -> None:
+        """One audit row per call. Arguments are kept as a hash, so the audit never holds business data."""
+        names = list(row)
+        self._run(
+            (
+                f"INSERT INTO tool_calls ({', '.join(names)}) VALUES ({','.join('?' * len(names))})",  # noqa: S608
+                list(row.values()),
+            )
+        )
+
+    def list_tool_calls(self, run_id: str | None = None, domain: str | None = None, limit: int = 200) -> list[Row]:
+        where, args = _where(run_id=run_id, domain=domain)
+        rows, _ = self._run((f"SELECT * FROM tool_calls{where} ORDER BY at DESC LIMIT ?", (*args, limit)))  # noqa: S608
+        return rows
+
+    def evidence(self, run_id: str) -> set[str]:
+        """Every row and passage ID that allowed tool calls returned in this run. Proposals may cite only these."""
+        rows, _ = self._run(
+            (
+                "SELECT evidence FROM tool_calls WHERE run_id=? AND decision='allowed' AND evidence IS NOT NULL",
+                (run_id,),
+            )
+        )
+        return {e for r in rows for e in json.loads(r["evidence"])}
+
+    # ---- resolved cases: an agent's long-term memory ----
+
+    def remember_case(self, case_id: str, domain: str, tenant: str, kind: str, as_of: str, body: Row) -> None:
+        values = (case_id, domain, tenant, kind, as_of, json.dumps(body, default=str))
+        self._run(
+            (
+                "INSERT INTO cases (case_id, domain, tenant, kind, as_of, body) VALUES (?,?,?,?,?,?) "
+                "ON CONFLICT (case_id) DO UPDATE SET as_of = excluded.as_of, body = excluded.body",
+                values,
+            )
+        )
+
+    def past_cases(self, domain: str, tenant: str, kind: str, before: str, limit: int = 50) -> list[Row]:
+        """Resolved cases of one tenant and kind, newest first, none later than `before`."""
+        rows, _ = self._run(
+            (
+                "SELECT case_id, body FROM cases WHERE domain=? AND tenant=? AND kind=? AND as_of < ? "
+                "ORDER BY as_of DESC LIMIT ?",
+                (domain, tenant, kind, before, limit),
+            )
+        )
+        return [{"case_id": r["case_id"], **json.loads(r["body"])} for r in rows]
 
     # ---- approvals ----
 

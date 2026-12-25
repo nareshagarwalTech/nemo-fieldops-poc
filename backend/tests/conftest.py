@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import math
 import re
+import socket
 import sys
+import threading
+import time
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -171,3 +176,25 @@ def fake_rails(monkeypatch: pytest.MonkeyPatch) -> FakeGuardrails:
 @pytest.fixture(scope="session")
 def desk(tmp_path_factory: pytest.TempPathFactory) -> Desk:
     return make_desk(tmp_path_factory.mktemp("desk"))
+
+
+@pytest.fixture(scope="session")
+def desk_tools_url() -> Iterator[str]:
+    """Exception Desk's real tool server. One for the whole session: its session manager can only be started once."""
+    import uvicorn
+
+    from packs.supplychain import tools
+
+    with contextlib.closing(socket.socket()) as s:
+        s.bind(("127.0.0.1", 0))
+        port = s.getsockname()[1]
+    app = tools.server.streamable_http_app()
+    srv = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
+    thread = threading.Thread(target=srv.run, daemon=True)
+    thread.start()
+    while not srv.started:
+        assert thread.is_alive(), "the tool server did not start"
+        time.sleep(0.02)
+    yield f"http://127.0.0.1:{port}/mcp"
+    srv.should_exit = True
+    thread.join(5)

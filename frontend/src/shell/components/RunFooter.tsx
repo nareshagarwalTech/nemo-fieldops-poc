@@ -1,11 +1,13 @@
 import { Link } from "react-router";
 import { blockOf, finalOf, totalTokens, traceRows } from "../lib/derive";
+import { useBase } from "../domain";
 import { ms } from "../lib/utils";
 import type { FieldOpsEvent } from "../../types/events";
 import { HelpTip } from "./HelpTip";
 import { Chip } from "./ui";
 
 export function RunFooter({ events, replaying }: { events: FieldOpsEvent[]; replaying: boolean }) {
+  const base = useBase();
   const final = finalOf(events);
   const block = blockOf(events);
   const first = events[0];
@@ -16,7 +18,7 @@ export function RunFooter({ events, replaying }: { events: FieldOpsEvent[]; repl
   return (
     <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-2 text-sm text-slate-600" data-testid="run-footer">
       {replaying && <Chip tone="amber">Replay</Chip>}
-      <Link to={`/traces/${first.run_id}`} className="font-mono text-sky-700 underline">
+      <Link to={`${base}/traces/${first.run_id}`} className="font-mono text-sky-700 underline">
         trace {first.trace_id?.slice(0, 12) ?? first.run_id}
       </Link>
       <span>{ms(final?.duration_ms ?? block?.duration_ms ?? null)}</span>

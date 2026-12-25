@@ -19,7 +19,7 @@ from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from pydantic import BaseModel, Field
 
-from core import access, rails_catalog, store
+from core import access, decisions, metrics, rails_catalog, store
 from core.pack import Pack
 from core.serving import rate_limited
 from core.tracing import current_trace_id, log, memory, setup, span
@@ -54,6 +54,7 @@ def create_app(packs: Sequence[Pack], title: str, version: str, service: str = "
         app.include_router(_pack_routes(pack), prefix=prefix)
         if pack.router is not None:
             app.include_router(pack.router(), prefix=prefix)
+    metrics.add_to(app)
     _static_ui(app)
     return app
 
@@ -88,6 +89,12 @@ def _platform_routes(app: FastAPI, packs: Sequence[Pack]) -> None:
             }
             for i, p in enumerate(packs)
         ]
+
+    @app.get("/api/decisions")
+    def decision_cards() -> list[dict[str, Any]]:
+        """The Decision Lab: each question, its measured tables and what its record says."""
+        with span("api.decisions"):
+            return decisions.cards()
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:
@@ -176,6 +183,7 @@ def _pack_routes(pack: Pack) -> APIRouter:
                         k: d.get(k)
                         for k in ("run_id", "scene", "title", "kind", "question", "status", "trace_id", "recorded_at")
                     }
+                    | {"exception_id": (d.get("options") or {}).get("exception_id")}
                 )
             return sorted(out, key=lambda d: (d.get("scene") or 0, str(d.get("title"))))
 

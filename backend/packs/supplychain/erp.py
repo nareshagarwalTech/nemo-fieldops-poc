@@ -12,12 +12,14 @@ import sqlite3
 import threading
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from pydantic import ValidationError
 
+from core import metrics
 from core.bus import KafkaPublisher, Publisher
 from core.tracing import log, setup, span
 from packs.supplychain import events as ev
@@ -34,7 +36,9 @@ class Erp:
             """CREATE TABLE IF NOT EXISTS document (event_id TEXT PRIMARY KEY, tenant_id TEXT, kind TEXT, doc_id TEXT,
               body TEXT);
             CREATE TABLE IF NOT EXISTS outbox (seq INTEGER PRIMARY KEY AUTOINCREMENT, event_id TEXT UNIQUE,
-              topic TEXT, tenant_id TEXT, event TEXT, sent INTEGER DEFAULT 0);"""
+              topic TEXT, tenant_id TEXT, event TEXT, sent INTEGER DEFAULT 0);
+            CREATE TABLE IF NOT EXISTS action (action_id TEXT PRIMARY KEY, tenant_id TEXT, kind TEXT, body TEXT,
+              applied_at TEXT);"""
         )
 
     def record(self, events: list[ev.Event]) -> int:
@@ -51,6 +55,37 @@ class Erp:
                     )
                     new += 1
             return new
+
+    def apply(self, a: ev.ApprovedAction) -> dict[str, Any]:
+        """Carry out an approved action once. The action ID is the idempotency key: a repeat changes nothing."""
+        body = a.model_dump_json()
+        with self.lock, self.db:
+            now = datetime.now(UTC)
+            row = (a.action_id, a.tenant_id, a.action, body, now.isoformat())
+            if not self.db.execute("INSERT OR IGNORE INTO action VALUES (?,?,?,?,?)", row).rowcount:
+                first = self.db.execute("SELECT body, applied_at FROM action WHERE action_id=?", (a.action_id,))
+                kept, at = first.fetchone()
+                if kept != body:
+                    raise ValueError(f"{a.action_id} was already applied with different content")
+                return {"document_id": f"DOC-{a.action_id}", "applied_at": at, "repeat": True}
+            payload = {"action_id": a.action_id, "action": a.action, "document_id": f"DOC-{a.action_id}"}
+            done = ev.Event(
+                event_id=f"confirm-{a.action_id}",
+                topic=ev.CONFIRMATIONS,
+                tenant_id=a.tenant_id,
+                event_ts=now,
+                payload=payload,
+            )
+            self.db.execute(
+                "INSERT INTO outbox (event_id, topic, tenant_id, event) VALUES (?,?,?,?)",
+                (done.event_id, done.topic, done.tenant_id, done.model_dump_json()),
+            )
+            return {"document_id": payload["document_id"], "applied_at": row[4], "repeat": False}
+
+    def actions(self) -> list[dict[str, Any]]:
+        with self.lock:
+            rows = self.db.execute("SELECT action_id, kind, applied_at FROM action ORDER BY applied_at").fetchall()
+        return [{"action_id": r[0], "action": r[1], "applied_at": r[2]} for r in rows]
 
     def publish_outbox(self, publisher: Publisher, limit: int = 500) -> int:
         with self.lock:
@@ -77,6 +112,7 @@ class Erp:
         with self.lock, self.db:
             self.db.execute("DELETE FROM document")
             self.db.execute("DELETE FROM outbox")
+            self.db.execute("DELETE FROM action")
 
 
 def create_erp(erp: Erp, publisher: Publisher | None) -> FastAPI:
@@ -104,6 +140,7 @@ def create_erp(erp: Erp, publisher: Publisher | None) -> FastAPI:
             thread.join(timeout=5)
 
     app = FastAPI(title="Exception Desk mock ERP", lifespan=lifespan)
+    metrics.add_to(app)
 
     @app.get("/health")
     def health() -> dict[str, Any]:
@@ -118,6 +155,20 @@ def create_erp(erp: Erp, publisher: Publisher | None) -> FastAPI:
                 return {"recorded": erp.record(events)}
             except ValidationError as exc:
                 raise HTTPException(422, f"bad document: {exc.error_count()} errors") from exc
+
+    @app.post("/actions")
+    def apply(action: ev.ApprovedAction) -> dict[str, Any]:
+        with span("erp.apply", action_id=action.action_id, action=action.action) as s:
+            try:
+                out = erp.apply(action)
+            except ValueError as exc:
+                raise HTTPException(409, str(exc)) from exc
+            s.set_attribute("fieldops.repeat", out["repeat"])
+            return out
+
+    @app.get("/actions")
+    def actions() -> list[dict[str, Any]]:
+        return erp.actions()
 
     @app.post("/reset")
     def reset() -> dict[str, str]:

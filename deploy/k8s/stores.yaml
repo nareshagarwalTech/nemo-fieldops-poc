@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: redpanda
+spec:
+  clusterIP: None
+  selector: {app: redpanda}
+  ports: [{name: kafka, port: 9092}, {name: admin, port: 9644}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: redpanda
+spec:
+  serviceName: redpanda
+  selector: {matchLabels: {app: redpanda}}
+  template:
+    metadata:
+      labels: {app: redpanda}
+      annotations: {prometheus.io/port: "9644", prometheus.io/path: /public_metrics}
+    spec:
+      containers:
+        - name: redpanda
+          image: redpandadata/redpanda:v26.2.1
+          args:
+            - redpanda
+            - start
+            - --mode=dev-container
+            - --smp=1
+            - --memory=700M
+            - --kafka-addr=internal://0.0.0.0:9092
+            - --advertise-kafka-addr=internal://redpanda.exceptiondesk.svc.cluster.local:9092
+          ports: [{containerPort: 9092}, {containerPort: 9644}]
+          readinessProbe:
+            exec: {command: [rpk, cluster, info, -X, "brokers=127.0.0.1:9092"]}
+            periodSeconds: 5
+            timeoutSeconds: 5
+          resources: {requests: {cpu: 200m, memory: 800Mi}, limits: {memory: 1Gi}}
+          volumeMounts: [{name: data, mountPath: /var/lib/redpanda/data}]
+      securityContext: {fsGroup: 101}
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 3Gi}}}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+spec:
+  clusterIP: None
+  selector: {app: postgres}
+  ports: [{port: 5432}]
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+spec:
+  serviceName: postgres
+  selector: {matchLabels: {app: postgres}}
+  template:
+    metadata:
+      labels: {app: postgres}
+    spec:
+      containers:
+        - name: postgres
+          image: postgres:17-alpine
+          # Each worker holds up to 17 connections: 8 for the store, 8 for checkpoints, 1 for its case locks.
+          args: [-c, max_connections=400, -c, shared_buffers=256MB]
+          env:
+            - {name: POSTGRES_USER, value: desk}
+            - {name: POSTGRES_DB, value: desk}
+            - {name: PGDATA, value: /var/lib/postgresql/data/db}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: desk, key: postgres-password}}
+          ports: [{containerPort: 5432}]
+          readinessProbe:
+            exec: {command: [pg_isready, -U, desk]}
+            periodSeconds: 5
+          resources: {requests: {cpu: 200m, memory: 384Mi}, limits: {memory: 1Gi}}
+          volumeMounts: [{name: data, mountPath: /var/lib/postgresql/data}]
+  volumeClaimTemplates:
+    - metadata: {name: data}
+      spec: {accessModes: [ReadWriteOnce], resources: {requests: {storage: 3Gi}}}

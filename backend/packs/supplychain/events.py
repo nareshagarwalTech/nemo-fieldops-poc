@@ -17,6 +17,8 @@ PAYMENTS, INVENTORY, CARRIER = "desk.payments", "desk.inventory", "desk.carrier_
 EXCEPTIONS, ACTIONS, CONFIRMATIONS = "desk.exceptions", "desk.actions", "desk.confirmations"
 DEAD_LETTER = "desk.dead_letter"
 SOURCE_TOPICS = (ORDERS, SHIP_NOTICES, INVOICES, PAYMENTS, INVENTORY, CARRIER)
+# A worker group can have as many members as the topic has partitions.
+PARTITIONS = {EXCEPTIONS: 24} | dict.fromkeys((*SOURCE_TOPICS, ACTIONS, CONFIRMATIONS, DEAD_LETTER), 3)
 ALL_TOPICS = (*SOURCE_TOPICS, EXCEPTIONS, ACTIONS, CONFIRMATIONS, DEAD_LETTER)
 
 ExceptionKind = Literal["allocation_shortfall", "late_shipment", "short_pay", "price_mismatch"]
@@ -122,6 +124,21 @@ class Event(Strict):
     tenant_id: str
     event_ts: datetime
     payload: dict[str, Any]
+
+
+class Approver(Strict):
+    actor: str = Field(min_length=1)
+    role: str = Field(min_length=1)
+
+
+class ApprovedAction(Strict):
+    """What the ERP is asked to do. It carries who approved it; the ERP refuses one that nobody did."""
+
+    action_id: str
+    tenant_id: str
+    action: str
+    payload: dict[str, Any]
+    approved_by: list[Approver] = Field(min_length=1)
 
 
 class DetectedException(Strict):

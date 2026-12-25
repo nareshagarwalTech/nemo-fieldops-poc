@@ -320,3 +320,90 @@ these commands do not touch. If the trial ends, the local mirror answers the sam
 - Exception Desk is not in the running API or the UI yet. That is Stage 3.
 
 **Tests:** 168 backend tests pass (4 Postgres tests skipped locally, 3 live tests not run).
+
+## Stage 3: the exception team, approval, screens and evals (done 2026-12-23)
+
+**Built:** a LangGraph graph (triage, planner, three specialists at the same time, reviewer with code checks, draft,
+approval, apply, confirm), a tool gateway with signed run tokens and a log of every call, approval with roles and a second
+approver, a screen for hidden instructions in data, the Exception Desk pages, a 60-case evaluation on Helix, a smoke
+evaluation in CI, and seven recorded runs.
+
+**Done when, checked 2026-12-23:**
+- One exception of each kind goes from event to confirmation in the browser: yes, by Playwright, all 14 scene tests pass.
+- Full evaluation committed: yes. Right action 60 of 60, 53 of 53 without the seven cases the prompts were tuned on. The
+  full run before it had 59 of 60.
+- Approval rule broken: 0 of 60, tested on every case, wrong roles included.
+- FieldOps still passes its tests, and its contract has not changed.
+- The smoke evaluation passes (6 of 6), and misses its thresholds when the tools are broken (0 of 6).
+
+**Weak spots, as measured**
+- The expected policy section is cited in 36 of 60 cases, and expected evidence recall is 0.74. Probable reason: the final
+  claims cite the rows they count from, and often leave out the clause that the rule comes from. The code checks apply the
+  rule either way, so the action is right and its explanation is thinner than it should be.
+- About 44,000 tokens and 16 model calls for one case. Most of it is the specialists reading.
+- A plain program that knows the rules also solves all 60. The seeded cases do not show what a model adds.
+
+**Choices worth knowing**
+- The credit above 5,000 dollars is handed to a person and not drafted. Between 2,000 and 5,000 it needs two approvers.
+  No recorded scene shows two approvers; tests do.
+- When the gateway says a tenant is at its limit, the client waits and asks again. Before this, the model got the refusal
+  and wasted a turn. A replay of all 60 cases at 50 times the speed showed it.
+
+**CI:** the backend job is red for one reason, `pillow` 13.0.0 (CVE-2026-137940), which has no fixed version yet.
+
+## Stage 4: Decision Lab (done 2026-12-23; serving waits for the GPU session)
+
+**Built:** three comparisons with committed results, their decision records, a playbook for choosing a model, and the "Why this
+stack" screen that reads the same files.
+
+**Done when, checked 2026-12-23:**
+- Three records and the playbook are committed. A test holds each table to its results.
+- The product follows the decisions: a small model for triage only, code checks before AI judges, LangGraph for the team.
+
+**Not done:** the fourth framework and the classifier-only guardrails variant were cut (`BACKLOG.md`). DR-004 on serving needs the
+paid GPU session.
+
+**A mistake to remember:** the score of the Fabric version was 0 at first, because our scoring looked in the wrong step. We scored
+the stored runs again and added a test.
+
+## Stage 5: Scale runtime (done 2026-12-23)
+
+**Built:** the team as separate services on a local Kubernetes cluster, an event log, workers that KEDA adds and removes, fair slots
+for each customer, a Scale screen with a load dial and a kill button, five recorded experiments, and `docs/CAPACITY.md`.
+
+**Done when, checked 2026-12-23:**
+- Five experiments are committed, and the Scale screen replays them without a cluster.
+- The live kill demo worked three times in a row (`eval/results/scale/kill_repeat_*.json`): each time 3 workers killed, 24 cases,
+  0 lost, 24 actions applied once.
+- The load ramp was repeated with the loop and Fabric as workers, and is in DR-003.
+- The capacity tables are filled, and a test holds them to the results.
+
+**The whole path, once:** 90 days of events went through the mock ERP and the event log, and the rules raised all 60 exceptions. 52
+got a proposal, 7 were closed with no action, and 1 was set aside. That one is a gap in our recordings and not a fault in the case:
+the evaluation looks at it five hours after it was raised, so there is no recorded answer for the earlier moment.
+
+**What the load tests do not say**
+- Load is copies of seeded cases with recorded answers at their real pace. NVIDIA's service is not measured.
+- One in ten traces is kept under load.
+- The table writer runs in the cluster, but the agents there read the prepared tables and not its output.
+
+## Stage 6: GPU session (prepared 2026-12-23, not run)
+
+The infrastructure code, scripts, prompts and cost are ready (`docs/GPU_SESSION.md`). Nothing was created. It needs Naresh's go, a
+GPU quota of 8 and the NVIDIA container terms. DR-004 and the GPU column of the capacity table wait for it.
+
+## Stage 7: explain, demo and harden (done 2026-12-23)
+
+**Done when, checked 2026-12-23:**
+- Both demo scripts were rehearsed twice, once live and once fully recorded, with timings (`docs/REHEARSALS.md`).
+- The README has both scorecards, the comparison results, the limitations and the cost.
+- Every new route refuses a caller without a session. Services do not log secrets. Scans: `docs/SECURITY_SCANS.md`.
+- Deployment: laptop, with recordings as the backup (`docs/DEPLOYMENT.md`).
+
+**Tests at the close:** backend 278 passed and 4 skipped, frontend unit 29 passed, browser 16 passed. Types and style are clean.
+
+**Open:** the quizzes of all stages, and the paid GPU session. The pillow advisory has no fixed version yet; Naresh accepted it on 2026-12-24.
+
+**Added 2026-12-24:** the FieldOps Assets screen (`/assets`), the last screen of the original spec. It shows the asset register, four
+charts per asset against their limits, and the finished work orders as a timeline that can be filtered by failure mode. V-402 and S-501
+have no sensors, and the screen says so. It needed no new API. Tests now: backend 278 passed and 4 skipped, frontend unit 33, browser 17.

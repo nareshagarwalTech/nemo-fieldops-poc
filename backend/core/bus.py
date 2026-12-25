@@ -12,7 +12,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any, Protocol
 
-from core.tracing import inject_headers, span
+from core.tracing import inject_headers, log, span
 
 
 @dataclass(frozen=True)
@@ -26,7 +26,7 @@ class Message:
 
 
 class Publisher(Protocol):
-    def publish(self, topic: str, key: str, value: bytes) -> None: ...
+    def publish(self, topic: str, key: str, value: bytes, headers: dict[str, str] | None = None) -> None: ...
     def flush(self) -> None: ...
 
 
@@ -36,6 +36,37 @@ class Consumer(Protocol):
     def close(self) -> None: ...
 
 
+class Progress:
+    """How far each partition is finished when messages finish out of order.
+
+    An offset may be committed only when every message before it is done. A message that takes long therefore holds the
+    committed offset back, and after a crash the messages behind it are delivered again, finished ones included.
+    """
+
+    def __init__(self) -> None:
+        self._open: dict[tuple[str, int], set[int]] = {}
+        self._next: dict[tuple[str, int], int] = {}
+
+    def took(self, m: Message) -> None:
+        at = (m.topic, m.partition)
+        self._open.setdefault(at, set()).add(m.offset)
+        self._next[at] = max(self._next.get(at, 0), m.offset + 1)
+
+    def done(self, m: Message) -> None:
+        self._open.get((m.topic, m.partition), set()).discard(m.offset)
+
+    def forget(self, topic: str, partition: int) -> None:
+        self._open.pop((topic, partition), None)
+        self._next.pop((topic, partition), None)
+
+    def owns(self, m: Message) -> bool:
+        return m.offset in self._open.get((m.topic, m.partition), set())
+
+    def safe(self) -> dict[tuple[str, int], int]:
+        """The next offset to read for each partition, if this process stopped now."""
+        return {at: min(self._open[at], default=n) for at, n in self._next.items()}
+
+
 class MemoryBus:
     """One partition per topic. Offsets are kept per group, and an uncommitted batch is delivered again."""
 
@@ -43,9 +74,9 @@ class MemoryBus:
         self.topics: dict[str, list[Message]] = {}
         self.committed: dict[tuple[str, str], int] = {}
 
-    def publish(self, topic: str, key: str, value: bytes) -> None:
-        log = self.topics.setdefault(topic, [])
-        log.append(Message(topic, 0, len(log), key, value, inject_headers()))
+    def publish(self, topic: str, key: str, value: bytes, headers: dict[str, str] | None = None) -> None:
+        sent = self.topics.setdefault(topic, [])
+        sent.append(Message(topic, 0, len(sent), key, value, inject_headers() | (headers or {})))
 
     def flush(self) -> None:
         return None
@@ -71,6 +102,10 @@ class MemoryConsumer:
         for t, position in self.position.items():
             self.bus.committed[(self.group, t)] = position
 
+    def commit_to(self, offsets: dict[tuple[str, int], int]) -> None:
+        for (topic, _), offset in offsets.items():
+            self.bus.committed[(self.group, topic)] = offset
+
     def close(self) -> None:
         return None
 
@@ -88,11 +123,11 @@ class KafkaPublisher:
         if err is not None:
             self._errors.append(str(err))
 
-    def publish(self, topic: str, key: str, value: bytes) -> None:
-        headers: Any = list(inject_headers().items())
+    def publish(self, topic: str, key: str, value: bytes, headers: dict[str, str] | None = None) -> None:
+        sent: Any = list((inject_headers() | (headers or {})).items())
         while True:
             try:
-                self._producer.produce(topic, value=value, key=key, headers=headers, on_delivery=self._delivered)
+                self._producer.produce(topic, value=value, key=key, headers=sent, on_delivery=self._delivered)
                 break
             except BufferError:  # the local queue is full: let deliveries drain, then try again
                 self._producer.poll(0.2)
@@ -106,7 +141,15 @@ class KafkaPublisher:
 
 
 class KafkaConsumer:
-    def __init__(self, servers: str, group: str, topics: Sequence[str]) -> None:
+    def __init__(
+        self,
+        servers: str,
+        group: str,
+        topics: Sequence[str],
+        on_taken_away: Callable[[str, int], None] | None = None,
+        settings: dict[str, Any] | None = None,
+    ) -> None:
+        """`on_taken_away` is told each partition that moves to another member of the group."""
         from confluent_kafka import Consumer as Client
 
         self._client = Client(
@@ -116,8 +159,15 @@ class KafkaConsumer:
                 "enable.auto.commit": False,
                 "auto.offset.reset": "earliest",
             }
+            | (settings or {})
         )
-        self._client.subscribe(list(topics))
+
+        def gone(_: Any, partitions: list[Any]) -> None:
+            for p in partitions:
+                if on_taken_away:
+                    on_taken_away(p.topic, p.partition)
+
+        self._client.subscribe(list(topics), on_revoke=gone)
         self._pending = False
 
     def poll(self, limit: int = 500, timeout: float = 0.5) -> list[Message]:
@@ -144,8 +194,53 @@ class KafkaConsumer:
             self._client.commit(asynchronous=False)
             self._pending = False
 
+    def commit_to(self, offsets: dict[tuple[str, int], int]) -> None:
+        """Commit exact positions. A partition that has moved to another member is refused by the broker: that member
+        reads the messages again, which every consumer must cope with anyway."""
+        from confluent_kafka import KafkaException, TopicPartition
+
+        if offsets:
+            try:
+                self._client.commit(
+                    offsets=[TopicPartition(t, p, o) for (t, p), o in offsets.items()], asynchronous=False
+                )
+            except KafkaException as exc:
+                log(30, "offsets not committed", error=str(exc))
+
     def close(self) -> None:
         self._client.close()
+
+
+def group_lag(servers: str, group: str, topic: str) -> int:
+    """Messages of a topic that a consumer group has not finished yet."""
+    from confluent_kafka import Consumer as Client
+    from confluent_kafka import TopicPartition
+
+    client = Client({"bootstrap.servers": servers, "group.id": group, "enable.auto.commit": False})
+    try:
+        partitions = client.list_topics(topic, timeout=5).topics[topic].partitions
+        lag = 0
+        for at in client.committed([TopicPartition(topic, p) for p in partitions], timeout=5):
+            low, high = client.get_watermark_offsets(at, timeout=5)
+            lag += high - (at.offset if at.offset >= 0 else low)
+        return lag
+    finally:
+        client.close()
+
+
+def ensure_topics(servers: str, topics: dict[str, int]) -> None:
+    """Create the topics that do not exist yet, each with its number of partitions."""
+    from confluent_kafka import KafkaException
+    from confluent_kafka.admin import AdminClient, NewTopic
+
+    admin = AdminClient({"bootstrap.servers": servers})
+    missing = [NewTopic(t, n, 1) for t, n in topics.items() if t not in admin.list_topics(timeout=20).topics]
+    for f in admin.create_topics(missing).values() if missing else ():
+        try:
+            f.result()
+        except KafkaException as exc:
+            if "ALREADY_EXISTS" not in str(exc):
+                raise
 
 
 def recreate_topics(servers: str, topics: Sequence[str], partitions: int = 3) -> None:

@@ -1,7 +1,7 @@
 import { Card } from "../../../shell/components/ui";
 import pkg from "../../../../package.json";
 
-const BACKEND_PINS: Array<[string, string]> = [
+export const BACKEND_PINS: Array<[string, string]> = [
   ["nemo-fabric (deepagents, relay, streaming)", "0.7.1"],
   ["nemo-relay", "0.11.3"],
   ["nemoguardrails", "0.25.0"],
@@ -10,6 +10,21 @@ const BACKEND_PINS: Array<[string, string]> = [
   ["lancedb", "0.42.1"],
   ["fastapi", "0.168.3"],
   ["opentelemetry-sdk", "1.45.3"],
+  ["langgraph", "1.3.5"],
+  ["langgraph-checkpoint-sqlite", "3.2.0"],
+  ["langgraph-checkpoint-postgres", "3.3.0"],
+  ["confluent-kafka", "2.16.2"],
+  ["duckdb", "2.0.1"],
+  ["prometheus-client", "0.27.0"],
+  ["psycopg", "3.3.10"],
+];
+
+export const CLUSTER_IMAGES = [
+  "redpandadata/redpanda:v26.2.1",
+  "postgres:17-alpine",
+  "prom/prometheus:v3.17.0",
+  "jaegertracing/jaeger:2.23.0",
+  "otel/opentelemetry-collector-contrib:0.167.0",
 ];
 
 const COMPONENTS: Array<[string, string]> = [
@@ -29,6 +44,11 @@ export function HowItWorks() {
           FieldOps Copilot is new, hands-on learning work: a proof of concept built in six days to learn NVIDIA's current agent
           stack, with measured results. It is not prior production experience. All equipment, manuals, telemetry and work orders
           are synthetic and were written for this demo; no real company, client or vendor data is used.
+        </p>
+        <p className="mt-2 leading-relaxed">
+          Exception Desk came after it, on the same core. It is learning work too: not production experience with NIM, NeMo,
+          LangGraph at scale, Kubernetes operations or GPU serving. It runs on local Kubernetes on one laptop. Anything that was
+          designed and not built says "designed, not built".
         </p>
         <p className="mt-2 leading-relaxed">
           The agent drafts work orders but cannot approve or run one. Approval is an API call that only the planner role can make.
@@ -70,6 +90,7 @@ export function HowItWorks() {
             ))}
           </tbody></table>
         </div>
+        <p className="mt-3 text-sm text-slate-600">Local cluster: <span className="font-mono">{CLUSTER_IMAGES.join(", ")}</span></p>
       </Card>
     </div>
   );

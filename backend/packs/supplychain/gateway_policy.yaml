@@ -1,0 +1,28 @@
+# What each agent role of the exception team may do. Change the version with every edit: it is on each audit row.
+version: "2026-12-23.1"
+
+roles:
+  triage: []  # reads the event it is given, calls nothing
+  planner: []
+  data_analyst: [query_data, split_stock]
+  policy_researcher: [search_documents]
+  logistics: [query_data, compare_rescue_options]
+  reviewer: []
+  # The single agent of the harness variant (packs/supplychain/harness.py). It reads everything and drafts nothing:
+  # code makes the draft from its checked proposal.
+  solo: [query_data, split_stock, search_documents, compare_rescue_options]
+  drafter:
+    - draft_allocation_plan
+    - draft_expedite_request
+    - draft_credit_memo
+    - draft_dispute_response
+    - draft_order_hold
+
+# Largest value an argument may have. The apply step checks the credit limit again, on its own.
+maximum:
+  draft_credit_memo:
+    credit_amount: 5000
+
+per_tenant:
+  calls_per_minute: 600
+  concurrent_calls: 16

@@ -1,12 +1,13 @@
 import type { Domain } from "../../shell/domain";
 import { SwitchBar } from "./components/SwitchBar";
+import { Assets } from "./screens/Assets";
 import { Copilot } from "./screens/Copilot";
 import { Dashboard } from "./screens/Dashboard";
 import { Data } from "./screens/Data";
 import { Evaluation } from "./screens/Evaluation";
-import { Guardrails } from "./screens/Guardrails";
+import { Guardrails } from "../../shell/screens/Guardrails";
 import { HowItWorks } from "./screens/HowItWorks";
-import { Traces } from "./screens/Traces";
+import { Traces } from "../../shell/screens/Traces";
 import { WorkOrders } from "./screens/WorkOrders";
 
 export const fieldops: Domain = {
@@ -17,6 +18,7 @@ export const fieldops: Domain = {
     ["/dashboard", "Dashboard"],
     ["/", "Copilot"],
     ["/work-orders", "Work orders"],
+    ["/assets", "Assets"],
     ["/traces", "Traces"],
     ["/guardrails", "Guardrails"],
     ["/data", "Data"],
@@ -27,8 +29,10 @@ export const fieldops: Domain = {
     { path: "/", element: <Copilot /> },
     { path: "/work-orders", element: <WorkOrders /> },
     { path: "/work-orders/:id", element: <WorkOrders /> },
-    { path: "/traces", element: <Traces /> },
-    { path: "/traces/:id", element: <Traces /> },
+    { path: "/assets", element: <Assets /> },
+    { path: "/assets/:id", element: <Assets /> },
+    { path: "/traces", element: <Traces playAt={() => "/"} /> },
+    { path: "/traces/:id", element: <Traces playAt={() => "/"} /> },
     { path: "/dashboard", element: <Dashboard /> },
     { path: "/guardrails", element: <Guardrails /> },
     { path: "/data", element: <Data /> },

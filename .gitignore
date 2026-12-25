@@ -32,10 +32,10 @@ artifacts/
 data/cache/
 
 # Terraform
-infra/.terraform/
-infra/*.tfstate
-infra/*.tfstate.*
-infra/*.tfvars
+infra/**/.terraform/
+infra/**/*.tfstate
+infra/**/*.tfstate.*
+infra/**/*.tfvars
 !infra/*.tfvars.example
 infra/.terraform.lock.hcl.bak
 
@@ -53,3 +53,5 @@ data/index/
 
 # Databricks bundle state
 infra/databricks/.databricks/
+frontend/e2e/*.tmp.mjs
+eval/results/helix/desk-*-smoke/

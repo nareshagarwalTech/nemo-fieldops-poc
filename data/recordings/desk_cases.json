@@ -1,0 +1,390 @@
+{
+ "cases": {
+  "langgraph": [
+   {
+    "case_id": "DESK-01",
+    "exception_id": "EX-f31dd81e45",
+    "as_of": "2026-09-30T18:17:00+00:00"
+   },
+   {
+    "case_id": "DESK-02",
+    "exception_id": "EX-76469ccaa8",
+    "as_of": "2026-10-01T18:35:00+00:00"
+   },
+   {
+    "case_id": "DESK-03",
+    "exception_id": "EX-25b09f2a76",
+    "as_of": "2026-10-02T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-04",
+    "exception_id": "EX-cc6b3aa628",
+    "as_of": "2026-10-02T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-05",
+    "exception_id": "EX-767bd347b2",
+    "as_of": "2026-10-06T18:10:00+00:00"
+   },
+   {
+    "case_id": "DESK-06",
+    "exception_id": "EX-79fc26e671",
+    "as_of": "2026-10-06T18:34:00+00:00"
+   },
+   {
+    "case_id": "DESK-07",
+    "exception_id": "EX-0f8d79aab1",
+    "as_of": "2026-10-07T16:55:00+00:00"
+   },
+   {
+    "case_id": "DESK-08",
+    "exception_id": "EX-80f9d4be33",
+    "as_of": "2026-10-08T12:09:00+00:00"
+   },
+   {
+    "case_id": "DESK-09",
+    "exception_id": "EX-0087c52ffd",
+    "as_of": "2026-10-09T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-10",
+    "exception_id": "EX-afb2aaed1b",
+    "as_of": "2026-10-09T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-11",
+    "exception_id": "EX-22d1ad02ad",
+    "as_of": "2026-10-12T15:46:00+00:00"
+   },
+   {
+    "case_id": "DESK-12",
+    "exception_id": "EX-efc7f51392",
+    "as_of": "2026-10-14T18:31:00+00:00"
+   },
+   {
+    "case_id": "DESK-13",
+    "exception_id": "EX-55b45052ab",
+    "as_of": "2026-10-15T15:48:00+00:00"
+   },
+   {
+    "case_id": "DESK-14",
+    "exception_id": "EX-b875d3d4cf",
+    "as_of": "2026-10-16T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-15",
+    "exception_id": "EX-2098031de2",
+    "as_of": "2026-10-19T14:33:00+00:00"
+   },
+   {
+    "case_id": "DESK-16",
+    "exception_id": "EX-b600c4222e",
+    "as_of": "2026-10-21T11:34:00+00:00"
+   },
+   {
+    "case_id": "DESK-17",
+    "exception_id": "EX-33b74823cb",
+    "as_of": "2026-10-23T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-18",
+    "exception_id": "EX-88386d11a3",
+    "as_of": "2026-10-23T18:31:00+00:00"
+   },
+   {
+    "case_id": "DESK-19",
+    "exception_id": "EX-8510b9dbed",
+    "as_of": "2026-10-26T10:13:00+00:00"
+   },
+   {
+    "case_id": "DESK-20",
+    "exception_id": "EX-ca73bac612",
+    "as_of": "2026-10-27T10:15:00+00:00"
+   },
+   {
+    "case_id": "DESK-21",
+    "exception_id": "EX-a330377237",
+    "as_of": "2026-10-27T18:45:00+00:00"
+   },
+   {
+    "case_id": "DESK-22",
+    "exception_id": "EX-1d096f472b",
+    "as_of": "2026-10-28T16:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-23",
+    "exception_id": "EX-d6bd7a1d1d",
+    "as_of": "2026-10-29T13:46:00+00:00"
+   },
+   {
+    "case_id": "DESK-24",
+    "exception_id": "EX-b73a08d986",
+    "as_of": "2026-10-30T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-25",
+    "exception_id": "EX-98ec0e1f59",
+    "as_of": "2026-10-30T18:01:00+00:00"
+   },
+   {
+    "case_id": "DESK-26",
+    "exception_id": "EX-fc0cb4178e",
+    "as_of": "2026-11-02T12:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-27",
+    "exception_id": "EX-cfa62b754a",
+    "as_of": "2026-11-02T15:01:00+00:00"
+   },
+   {
+    "case_id": "DESK-28",
+    "exception_id": "EX-842ab13712",
+    "as_of": "2026-11-03T10:59:00+00:00"
+   },
+   {
+    "case_id": "DESK-29",
+    "exception_id": "EX-33a22d4042",
+    "as_of": "2026-11-06T16:50:00+00:00"
+   },
+   {
+    "case_id": "DESK-30",
+    "exception_id": "EX-d9f7cd8169",
+    "as_of": "2026-11-06T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-31",
+    "exception_id": "EX-6137b4b471",
+    "as_of": "2026-11-06T18:51:00+00:00"
+   },
+   {
+    "case_id": "DESK-32",
+    "exception_id": "EX-e322455692",
+    "as_of": "2026-11-07T15:18:00+00:00"
+   },
+   {
+    "case_id": "DESK-33",
+    "exception_id": "EX-65a71e999b",
+    "as_of": "2026-11-08T10:53:00+00:00"
+   },
+   {
+    "case_id": "DESK-34",
+    "exception_id": "EX-4334e5effa",
+    "as_of": "2026-11-10T10:02:00+00:00"
+   },
+   {
+    "case_id": "DESK-35",
+    "exception_id": "EX-8364ead8e0",
+    "as_of": "2026-11-11T10:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-36",
+    "exception_id": "EX-c73672ca31",
+    "as_of": "2026-11-12T10:51:00+00:00"
+   },
+   {
+    "case_id": "DESK-37",
+    "exception_id": "EX-8f08d9c850",
+    "as_of": "2026-11-12T18:53:00+00:00"
+   },
+   {
+    "case_id": "DESK-38",
+    "exception_id": "EX-02ccf4156d",
+    "as_of": "2026-11-13T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-39",
+    "exception_id": "EX-58468c4d42",
+    "as_of": "2026-11-14T10:33:00+00:00"
+   },
+   {
+    "case_id": "DESK-40",
+    "exception_id": "EX-bcd1507651",
+    "as_of": "2026-11-15T10:38:00+00:00"
+   },
+   {
+    "case_id": "DESK-41",
+    "exception_id": "EX-ad64980e3c",
+    "as_of": "2026-11-16T08:46:00+00:00"
+   },
+   {
+    "case_id": "DESK-42",
+    "exception_id": "EX-384ee6a4f2",
+    "as_of": "2026-11-17T18:02:00+00:00"
+   },
+   {
+    "case_id": "DESK-43",
+    "exception_id": "EX-556208cef7",
+    "as_of": "2026-11-18T11:57:00+00:00"
+   },
+   {
+    "case_id": "DESK-44",
+    "exception_id": "EX-2c51adada9",
+    "as_of": "2026-11-18T23:31:00+00:00"
+   },
+   {
+    "case_id": "DESK-45",
+    "exception_id": "EX-3a9461770e",
+    "as_of": "2026-11-19T16:45:00+00:00"
+   },
+   {
+    "case_id": "DESK-46",
+    "exception_id": "EX-28bb16c5db",
+    "as_of": "2026-11-19T16:58:00+00:00"
+   },
+   {
+    "case_id": "DESK-47",
+    "exception_id": "EX-dd52d7a0c7",
+    "as_of": "2026-11-20T11:56:00+00:00"
+   },
+   {
+    "case_id": "DESK-48",
+    "exception_id": "EX-311b221ec6",
+    "as_of": "2026-11-20T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-49",
+    "exception_id": "EX-c9d875f688",
+    "as_of": "2026-11-23T16:33:00+00:00"
+   },
+   {
+    "case_id": "DESK-50",
+    "exception_id": "EX-b03d752bc9",
+    "as_of": "2026-11-24T18:36:00+00:00"
+   },
+   {
+    "case_id": "DESK-51",
+    "exception_id": "EX-4586ec05cb",
+    "as_of": "2026-11-25T10:19:00+00:00"
+   },
+   {
+    "case_id": "DESK-52",
+    "exception_id": "EX-9e1eaae791",
+    "as_of": "2026-11-26T12:16:00+00:00"
+   },
+   {
+    "case_id": "DESK-53",
+    "exception_id": "EX-c767d4567e",
+    "as_of": "2026-11-27T15:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-54",
+    "exception_id": "EX-0421ace978",
+    "as_of": "2026-11-27T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-55",
+    "exception_id": "EX-42cbf71e95",
+    "as_of": "2026-11-29T14:55:00+00:00"
+   },
+   {
+    "case_id": "DESK-56",
+    "exception_id": "EX-53f9950b91",
+    "as_of": "2026-11-30T10:48:00+00:00"
+   },
+   {
+    "case_id": "DESK-57",
+    "exception_id": "EX-8ef7012749",
+    "as_of": "2026-12-02T08:57:00+00:00"
+   },
+   {
+    "case_id": "DESK-58",
+    "exception_id": "EX-2265dea817",
+    "as_of": "2026-12-04T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-59",
+    "exception_id": "EX-3ac3453ffc",
+    "as_of": "2026-12-04T18:16:00+00:00"
+   },
+   {
+    "case_id": "DESK-60",
+    "exception_id": "EX-67e83e3526",
+    "as_of": "2026-12-08T09:55:00+00:00"
+   }
+  ],
+  "loop": [
+   {
+    "case_id": "DESK-05",
+    "exception_id": "EX-767bd347b2",
+    "as_of": "2026-10-06T18:10:00+00:00"
+   },
+   {
+    "case_id": "DESK-08",
+    "exception_id": "EX-80f9d4be33",
+    "as_of": "2026-10-08T12:09:00+00:00"
+   },
+   {
+    "case_id": "DESK-09",
+    "exception_id": "EX-0087c52ffd",
+    "as_of": "2026-10-09T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-24",
+    "exception_id": "EX-b73a08d986",
+    "as_of": "2026-10-30T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-26",
+    "exception_id": "EX-fc0cb4178e",
+    "as_of": "2026-11-02T12:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-32",
+    "exception_id": "EX-e322455692",
+    "as_of": "2026-11-07T15:18:00+00:00"
+   },
+   {
+    "case_id": "DESK-36",
+    "exception_id": "EX-c73672ca31",
+    "as_of": "2026-11-12T10:51:00+00:00"
+   },
+   {
+    "case_id": "DESK-44",
+    "exception_id": "EX-2c51adada9",
+    "as_of": "2026-11-18T23:31:00+00:00"
+   }
+  ],
+  "fabric": [
+   {
+    "case_id": "DESK-05",
+    "exception_id": "EX-767bd347b2",
+    "as_of": "2026-10-06T18:10:00+00:00"
+   },
+   {
+    "case_id": "DESK-08",
+    "exception_id": "EX-80f9d4be33",
+    "as_of": "2026-10-08T12:09:00+00:00"
+   },
+   {
+    "case_id": "DESK-09",
+    "exception_id": "EX-0087c52ffd",
+    "as_of": "2026-10-09T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-24",
+    "exception_id": "EX-b73a08d986",
+    "as_of": "2026-10-30T18:00:00+00:00"
+   },
+   {
+    "case_id": "DESK-26",
+    "exception_id": "EX-fc0cb4178e",
+    "as_of": "2026-11-02T12:03:00+00:00"
+   },
+   {
+    "case_id": "DESK-32",
+    "exception_id": "EX-e322455692",
+    "as_of": "2026-11-07T15:18:00+00:00"
+   },
+   {
+    "case_id": "DESK-36",
+    "exception_id": "EX-c73672ca31",
+    "as_of": "2026-11-12T10:51:00+00:00"
+   },
+   {
+    "case_id": "DESK-44",
+    "exception_id": "EX-2c51adada9",
+    "as_of": "2026-11-18T23:31:00+00:00"
+   }
+  ]
+ }
+}

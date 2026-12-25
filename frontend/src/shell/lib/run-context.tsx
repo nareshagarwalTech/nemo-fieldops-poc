@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useMemo, useRef, useState, type ReactNode } from "react";
 import type { FieldOpsEvent } from "../../types/events";
-import { streamRun, type Role } from "./api";
+import { streamRun, type DeskRole, type FieldOpsRole } from "./api";
 
 export const MODELS = [
   { id: "nvidia/nemotron-3.5-super-vl-120b-a12b", label: "Nemotron 3.5 Super" },
@@ -13,7 +13,12 @@ export interface Switches {
   /** Single rails switched off for this visitor's runs (Guardrails page). Sent with each run, never stored server-side. */
   railsOff: string[];
   model: string;
-  role: Role;
+  role: FieldOpsRole;
+  deskRole: DeskRole;
+  /** Exception Desk: triage on the small model. Off sends every step to the large one. */
+  router: boolean;
+  dataPlane: string;
+  endpoint: string;
   replay: boolean;
   present: boolean;
 }
@@ -34,7 +39,12 @@ interface Ctx {
   start: (path: string, body: unknown, label: string) => Promise<void>;
   /** The run options the switches add up to, as every run endpoint takes them. */
   options: { rerank: boolean; guardrails: boolean; rails_off: string[]; model: string };
-  replay: (events: FieldOpsEvent[], label: string) => Promise<void>;
+  /** `after` keeps what is on screen and plays on from there. */
+  replay: (events: FieldOpsEvent[], label: string, after?: FieldOpsEvent[]) => Promise<void>;
+  /** Puts a stored run on screen at once. */
+  show: (events: FieldOpsEvent[], label: string) => void;
+  /** Adds what happened after a decision to the run on screen. */
+  append: (events: FieldOpsEvent[]) => void;
   stop: () => void;
 }
 
@@ -48,6 +58,10 @@ export function RunProvider({ children }: { children: ReactNode }) {
     railsOff: [],
     model: MODELS[0].id,
     role: "technician",
+    deskRole: "analyst",
+    router: true,
+    dataPlane: "local",
+    endpoint: "hosted",
     replay: false,
     present: false,
   });
@@ -79,7 +93,7 @@ export function RunProvider({ children }: { children: ReactNode }) {
       } catch (e) {
         if (!controller.signal.aborted) setRun((r) => ({ ...r, error: (e as Error).message }));
       } finally {
-        setRun((r) => ({ ...r, running: false }));
+        if (abort.current === controller) setRun((r) => ({ ...r, running: false }));
       }
     },
     [switches.role],
@@ -91,11 +105,11 @@ export function RunProvider({ children }: { children: ReactNode }) {
   );
 
   /** Replays stored events at their original pace (gaps capped at 4 s so a slow model call does not stall). */
-  const replay = useCallback(async (events: FieldOpsEvent[], label: string) => {
+  const replay = useCallback(async (events: FieldOpsEvent[], label: string, after: FieldOpsEvent[] = []) => {
     abort.current?.abort();
     const controller = new AbortController();
     abort.current = controller;
-    setRun({ events: [], running: true, replaying: true, error: null, label });
+    setRun({ events: after, running: true, replaying: true, error: null, label });
     let prev = events[0]?.ts ?? 0;
     for (const ev of events) {
       if (ev.type === "heartbeat") continue;
@@ -108,14 +122,20 @@ export function RunProvider({ children }: { children: ReactNode }) {
     setRun((r) => ({ ...r, running: false }));
   }, []);
 
+  const show = useCallback((events: FieldOpsEvent[], label: string) => {
+    abort.current?.abort();
+    setRun({ events: events.filter((e) => e.type !== "heartbeat"), running: false, replaying: false, error: null, label });
+  }, []);
+  const append = useCallback((events: FieldOpsEvent[]) => setRun((r) => ({ ...r, events: [...r.events, ...events] })), []);
+
   const stop = useCallback(() => {
     abort.current?.abort();
     setRun((r) => ({ ...r, running: false }));
   }, []);
 
   const value = useMemo(
-    () => ({ switches, setSwitch, run, start, options, replay, stop }),
-    [switches, setSwitch, run, start, options, replay, stop],
+    () => ({ switches, setSwitch, run, start, options, replay, show, append, stop }),
+    [switches, setSwitch, run, start, options, replay, show, append, stop],
   );
   return <RunContext.Provider value={value}>{children}</RunContext.Provider>;
 }

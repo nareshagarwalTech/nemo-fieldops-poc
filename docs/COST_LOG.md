@@ -28,3 +28,9 @@ left out.
 | 2026-12-22 | Stage 0 checks: read-only AWS calls, hosted NVIDIA endpoints on the developer key | - | $0 | $0 expected; not yet billed |
 | 2026-12-22 | FieldOps moved to image `39e354d9e845`, then scaled to zero at Naresh's request | - | $0 more; saves about $42 a month while off | not yet billed |
 | 2026-12-22 | Databricks trial: 3 pipeline updates and about 10 minutes of a 2X-Small warehouse (4 DBU an hour, about $0.70 a DBU) | under 0.5 | under $5 of trial credits, no card attached as far as we know | not yet reported |
+| 2026-12-23 | Stages 3 to 7: local cluster on the Mac, hosted NVIDIA endpoints on the developer key. The GPU session was prepared and not run. | - | $0 | $0 expected |
+| 2026-12-24 | FieldOps turned back on at Naresh's request, same image `39e354d9e845`. Budget reads $0.00 so far this month. | on until told otherwise | about $1.45 a day, so about $10 to 31 December | not yet billed |
+
+**Position on 2026-12-24.** The other project now has a second stopped machine. The two keep 100 GB of disk and two reserved
+addresses, about $15 a month at list price ($0.08 per GB, $0.005 per address hour). With FieldOps on for a full month the account
+would come to about $59, over the $50 limit. December stays under it, because FieldOps was off for part of the month.

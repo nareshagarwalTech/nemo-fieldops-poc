@@ -55,6 +55,7 @@ def stream_run(
     question: str,
     run: AsyncIterator[dict[str, Any]],
     audit_extra: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    tenant: str = store.DEFAULT_TENANT,
 ) -> EventSourceResponse:
     """Stream one run as SSE and store it. The `api.stream` span covers the stream's whole lifetime, under the
     request span."""
@@ -69,7 +70,7 @@ def stream_run(
             seq = 0
             try:
                 async for ev in run:
-                    runs.record(seq, ev, kind, domain, audit_extra=audit_extra)
+                    runs.record(seq, ev, kind, domain, tenant, audit_extra=audit_extra)
                     last = ev
                     if ev["type"] == "run_started":
                         set_attributes(s, run_id=ev["run_id"])

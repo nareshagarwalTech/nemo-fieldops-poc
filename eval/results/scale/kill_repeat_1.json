@@ -1,0 +1,2373 @@
+{
+ "title": "Kill a worker",
+ "question": "What is lost when a worker dies in the middle of its cases?",
+ "answer": "3 workers were killed with 24 cases in work. 14 times another worker carried a case on from its last saved step; a case with no saved step yet began again. Of 24 cases 0 were lost; 24 proposals became 24 approvals, and 24 actions reached the ERP exactly once, 0 twice.",
+ "run_at": "2026-12-23T15:35:31Z",
+ "setup": "Local Kubernetes in a virtual machine with 6 processors and 9 GB on one Mac. 1 to 8 workers with 8 slots each, scaled by KEDA on queue length. Copies of 60 seeded cases. The model answers are recorded ones at 1x their recorded pace, so NVIDIA's service is not measured. Team version: langgraph.",
+ "marks": [
+  {
+   "t": 0.0,
+   "label": "24 cases sent"
+  },
+  {
+   "t": 25.2,
+   "label": "worker killed (8 cases in work)"
+  },
+  {
+   "t": 43.3,
+   "label": "worker killed (8 cases in work)"
+  },
+  {
+   "t": 61.6,
+   "label": "worker killed (8 cases in work)"
+  },
+  {
+   "t": 157.0,
+   "label": "every case has a result"
+  }
+ ],
+ "samples": [
+  {
+   "at": 1798039967.99,
+   "lag": 5,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 4,
+   "p50_seconds": 128.0,
+   "p95_seconds": 128.8,
+   "tokens_per_minute": 317158,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 128.0,
+     "p95_seconds": 128.8,
+     "tokens_per_minute": 317158,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798039970.02,
+   "lag": 14,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 4,
+   "p50_seconds": 128.0,
+   "p95_seconds": 128.8,
+   "tokens_per_minute": 317158,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 128.0,
+     "p95_seconds": 128.8,
+     "tokens_per_minute": 317158,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039972.06,
+   "lag": 22,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 3,
+   "p50_seconds": 127.7,
+   "p95_seconds": 128.8,
+   "tokens_per_minute": 201091,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 3,
+     "p50_seconds": 127.7,
+     "p95_seconds": 128.8,
+     "tokens_per_minute": 201091,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039974.09,
+   "lag": 24,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 3,
+   "p50_seconds": 127.7,
+   "p95_seconds": 128.8,
+   "tokens_per_minute": 201091,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 3,
+     "p50_seconds": 127.7,
+     "p95_seconds": 128.8,
+     "tokens_per_minute": 201091,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039976.14,
+   "lag": 24,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 3,
+   "p50_seconds": 127.7,
+   "p95_seconds": 128.8,
+   "tokens_per_minute": 201091,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 3,
+     "p50_seconds": 127.7,
+     "p95_seconds": 128.8,
+     "tokens_per_minute": 201091,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039978.17,
+   "lag": 24,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 2,
+   "p50_seconds": 127.7,
+   "p95_seconds": 128.8,
+   "tokens_per_minute": 170659,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 127.7,
+     "p95_seconds": 128.8,
+     "tokens_per_minute": 170659,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039980.2,
+   "lag": 24,
+   "workers": 1,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 1,
+   "p50_seconds": 127.7,
+   "p95_seconds": 127.7,
+   "tokens_per_minute": 54592,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 127.7,
+     "p95_seconds": 127.7,
+     "tokens_per_minute": 54592,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039982.26,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 1,
+   "p50_seconds": 127.7,
+   "p95_seconds": 127.7,
+   "tokens_per_minute": 54592,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 127.7,
+     "p95_seconds": 127.7,
+     "tokens_per_minute": 54592,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039984.31,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039986.35,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798039988.4,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 12
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798039990.46,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 12
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798039992.55,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 12
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798039994.59,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 12
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798039996.62,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 12
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798039998.7,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 12
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798040000.8,
+   "lag": 24,
+   "workers": 3,
+   "resumes": 0,
+   "dead": 0,
+   "finished": 0,
+   "per_minute": 0,
+   "p50_seconds": null,
+   "p95_seconds": null,
+   "tokens_per_minute": 0,
+   "running": 22,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 16
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040002.84,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040004.87,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040006.93,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040008.98,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040011.09,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040013.13,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040015.16,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040017.19,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040019.22,
+   "lag": 23,
+   "workers": 3,
+   "resumes": 1,
+   "dead": 0,
+   "finished": 1,
+   "per_minute": 1,
+   "p50_seconds": 34.9,
+   "p95_seconds": 34.9,
+   "tokens_per_minute": 45793,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 1,
+     "p50_seconds": 34.9,
+     "p95_seconds": 34.9,
+     "tokens_per_minute": 45793,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040021.28,
+   "lag": 22,
+   "workers": 3,
+   "resumes": 2,
+   "dead": 0,
+   "finished": 2,
+   "per_minute": 2,
+   "p50_seconds": 34.9,
+   "p95_seconds": 53.8,
+   "tokens_per_minute": 77735,
+   "running": 21,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 2,
+     "p50_seconds": 34.9,
+     "p95_seconds": 53.8,
+     "tokens_per_minute": 77735,
+     "running": 15
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040023.32,
+   "lag": 20,
+   "workers": 3,
+   "resumes": 2,
+   "dead": 0,
+   "finished": 4,
+   "per_minute": 4,
+   "p50_seconds": 50.8,
+   "p95_seconds": 53.8,
+   "tokens_per_minute": 153791,
+   "running": 19,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 50.8,
+     "p95_seconds": 53.8,
+     "tokens_per_minute": 153791,
+     "running": 13
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040025.38,
+   "lag": 20,
+   "workers": 3,
+   "resumes": 2,
+   "dead": 0,
+   "finished": 4,
+   "per_minute": 4,
+   "p50_seconds": 50.8,
+   "p95_seconds": 53.8,
+   "tokens_per_minute": 153791,
+   "running": 19,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 50.8,
+     "p95_seconds": 53.8,
+     "tokens_per_minute": 153791,
+     "running": 13
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040027.44,
+   "lag": 20,
+   "workers": 3,
+   "resumes": 2,
+   "dead": 0,
+   "finished": 4,
+   "per_minute": 4,
+   "p50_seconds": 50.8,
+   "p95_seconds": 53.8,
+   "tokens_per_minute": 153791,
+   "running": 19,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 50.8,
+     "p95_seconds": 53.8,
+     "tokens_per_minute": 153791,
+     "running": 13
+    },
+    "pellbrook": {
+     "per_minute": 0,
+     "p50_seconds": null,
+     "p95_seconds": null,
+     "tokens_per_minute": 0,
+     "running": 6
+    }
+   }
+  },
+  {
+   "at": 1798040029.51,
+   "lag": 19,
+   "workers": 3,
+   "resumes": 3,
+   "dead": 0,
+   "finished": 6,
+   "per_minute": 6,
+   "p50_seconds": 50.8,
+   "p95_seconds": 59.1,
+   "tokens_per_minute": 239132,
+   "running": 17,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 50.8,
+     "p95_seconds": 59.1,
+     "tokens_per_minute": 201484,
+     "running": 12
+    },
+    "pellbrook": {
+     "per_minute": 1,
+     "p50_seconds": 58.3,
+     "p95_seconds": 58.3,
+     "tokens_per_minute": 37648,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798040031.54,
+   "lag": 18,
+   "workers": 3,
+   "resumes": 4,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 7,
+   "p50_seconds": 53.8,
+   "p95_seconds": 62.1,
+   "tokens_per_minute": 265937,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 50.8,
+     "p95_seconds": 62.1,
+     "tokens_per_minute": 228289,
+     "running": 11
+    },
+    "pellbrook": {
+     "per_minute": 1,
+     "p50_seconds": 58.3,
+     "p95_seconds": 58.3,
+     "tokens_per_minute": 37648,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798040033.68,
+   "lag": 18,
+   "workers": 3,
+   "resumes": 4,
+   "dead": 0,
+   "finished": 7,
+   "per_minute": 7,
+   "p50_seconds": 53.8,
+   "p95_seconds": 62.1,
+   "tokens_per_minute": 265937,
+   "running": 16,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 50.8,
+     "p95_seconds": 62.1,
+     "tokens_per_minute": 228289,
+     "running": 11
+    },
+    "pellbrook": {
+     "per_minute": 1,
+     "p50_seconds": 58.3,
+     "p95_seconds": 58.3,
+     "tokens_per_minute": 37648,
+     "running": 5
+    }
+   }
+  },
+  {
+   "at": 1798040035.76,
+   "lag": 17,
+   "workers": 3,
+   "resumes": 4,
+   "dead": 0,
+   "finished": 8,
+   "per_minute": 8,
+   "p50_seconds": 58.3,
+   "p95_seconds": 63.5,
+   "tokens_per_minute": 304183,
+   "running": 15,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 50.8,
+     "p95_seconds": 62.1,
+     "tokens_per_minute": 228289,
+     "running": 11
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 58.3,
+     "p95_seconds": 63.5,
+     "tokens_per_minute": 75894,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798040037.87,
+   "lag": 17,
+   "workers": 3,
+   "resumes": 4,
+   "dead": 0,
+   "finished": 9,
+   "per_minute": 9,
+   "p50_seconds": 58.3,
+   "p95_seconds": 66.3,
+   "tokens_per_minute": 357542,
+   "running": 14,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 53.8,
+     "p95_seconds": 66.3,
+     "tokens_per_minute": 281648,
+     "running": 10
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 58.3,
+     "p95_seconds": 63.5,
+     "tokens_per_minute": 75894,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798040039.99,
+   "lag": 15,
+   "workers": 3,
+   "resumes": 4,
+   "dead": 0,
+   "finished": 9,
+   "per_minute": 9,
+   "p50_seconds": 58.3,
+   "p95_seconds": 66.3,
+   "tokens_per_minute": 357542,
+   "running": 15,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 53.8,
+     "p95_seconds": 66.3,
+     "tokens_per_minute": 281648,
+     "running": 11
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 58.3,
+     "p95_seconds": 63.5,
+     "tokens_per_minute": 75894,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798040042.03,
+   "lag": 15,
+   "workers": 3,
+   "resumes": 4,
+   "dead": 0,
+   "finished": 9,
+   "per_minute": 9,
+   "p50_seconds": 58.3,
+   "p95_seconds": 66.3,
+   "tokens_per_minute": 357542,
+   "running": 15,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 53.8,
+     "p95_seconds": 66.3,
+     "tokens_per_minute": 281648,
+     "running": 11
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 58.3,
+     "p95_seconds": 63.5,
+     "tokens_per_minute": 75894,
+     "running": 4
+    }
+   }
+  },
+  {
+   "at": 1798040044.13,
+   "lag": 14,
+   "workers": 3,
+   "resumes": 5,
+   "dead": 0,
+   "finished": 10,
+   "per_minute": 10,
+   "p50_seconds": 58.3,
+   "p95_seconds": 74.4,
+   "tokens_per_minute": 401814,
+   "running": 14,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 53.8,
+     "p95_seconds": 66.3,
+     "tokens_per_minute": 281648,
+     "running": 11
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040046.22,
+   "lag": 13,
+   "workers": 3,
+   "resumes": 5,
+   "dead": 0,
+   "finished": 12,
+   "per_minute": 12,
+   "p50_seconds": 62.1,
+   "p95_seconds": 74.4,
+   "tokens_per_minute": 500170,
+   "running": 12,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 9,
+     "p50_seconds": 59.1,
+     "p95_seconds": 75.4,
+     "tokens_per_minute": 380004,
+     "running": 9
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040048.33,
+   "lag": 11,
+   "workers": 3,
+   "resumes": 6,
+   "dead": 0,
+   "finished": 13,
+   "per_minute": 13,
+   "p50_seconds": 62.1,
+   "p95_seconds": 75.4,
+   "tokens_per_minute": 568582,
+   "running": 11,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 59.1,
+     "p95_seconds": 79.5,
+     "tokens_per_minute": 448416,
+     "running": 8
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040050.43,
+   "lag": 10,
+   "workers": 3,
+   "resumes": 6,
+   "dead": 0,
+   "finished": 14,
+   "per_minute": 14,
+   "p50_seconds": 62.1,
+   "p95_seconds": 77.4,
+   "tokens_per_minute": 623910,
+   "running": 10,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 11,
+     "p50_seconds": 62.1,
+     "p95_seconds": 79.5,
+     "tokens_per_minute": 503744,
+     "running": 7
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040052.65,
+   "lag": 9,
+   "workers": 3,
+   "resumes": 6,
+   "dead": 0,
+   "finished": 15,
+   "per_minute": 15,
+   "p50_seconds": 63.5,
+   "p95_seconds": 79.4,
+   "tokens_per_minute": 662759,
+   "running": 9,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 66.3,
+     "p95_seconds": 79.4,
+     "tokens_per_minute": 542593,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040054.77,
+   "lag": 9,
+   "workers": 3,
+   "resumes": 6,
+   "dead": 0,
+   "finished": 15,
+   "per_minute": 15,
+   "p50_seconds": 63.5,
+   "p95_seconds": 79.4,
+   "tokens_per_minute": 662759,
+   "running": 9,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 66.3,
+     "p95_seconds": 79.4,
+     "tokens_per_minute": 542593,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040056.83,
+   "lag": 9,
+   "workers": 3,
+   "resumes": 6,
+   "dead": 0,
+   "finished": 15,
+   "per_minute": 15,
+   "p50_seconds": 63.5,
+   "p95_seconds": 79.4,
+   "tokens_per_minute": 662759,
+   "running": 9,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 66.3,
+     "p95_seconds": 79.4,
+     "tokens_per_minute": 542593,
+     "running": 6
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040058.86,
+   "lag": 8,
+   "workers": 3,
+   "resumes": 7,
+   "dead": 0,
+   "finished": 16,
+   "per_minute": 16,
+   "p50_seconds": 66.3,
+   "p95_seconds": 79.5,
+   "tokens_per_minute": 707224,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 66.3,
+     "p95_seconds": 79.5,
+     "tokens_per_minute": 587058,
+     "running": 5
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040060.92,
+   "lag": 8,
+   "workers": 3,
+   "resumes": 7,
+   "dead": 0,
+   "finished": 16,
+   "per_minute": 16,
+   "p50_seconds": 66.3,
+   "p95_seconds": 79.5,
+   "tokens_per_minute": 707224,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 66.3,
+     "p95_seconds": 79.5,
+     "tokens_per_minute": 587058,
+     "running": 5
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040062.95,
+   "lag": 8,
+   "workers": 3,
+   "resumes": 7,
+   "dead": 0,
+   "finished": 16,
+   "per_minute": 15,
+   "p50_seconds": 66.3,
+   "p95_seconds": 79.5,
+   "tokens_per_minute": 661431,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 72.2,
+     "p95_seconds": 79.5,
+     "tokens_per_minute": 541265,
+     "running": 5
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040065.0,
+   "lag": 8,
+   "workers": 3,
+   "resumes": 7,
+   "dead": 0,
+   "finished": 16,
+   "per_minute": 15,
+   "p50_seconds": 66.3,
+   "p95_seconds": 79.5,
+   "tokens_per_minute": 661431,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 72.2,
+     "p95_seconds": 79.5,
+     "tokens_per_minute": 541265,
+     "running": 5
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040067.06,
+   "lag": 8,
+   "workers": 3,
+   "resumes": 7,
+   "dead": 0,
+   "finished": 16,
+   "per_minute": 15,
+   "p50_seconds": 66.3,
+   "p95_seconds": 79.5,
+   "tokens_per_minute": 661431,
+   "running": 8,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 72.2,
+     "p95_seconds": 79.5,
+     "tokens_per_minute": 541265,
+     "running": 5
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040069.16,
+   "lag": 7,
+   "workers": 3,
+   "resumes": 8,
+   "dead": 0,
+   "finished": 17,
+   "per_minute": 16,
+   "p50_seconds": 72.2,
+   "p95_seconds": 90.5,
+   "tokens_per_minute": 757744,
+   "running": 7,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 72.2,
+     "p95_seconds": 90.5,
+     "tokens_per_minute": 637578,
+     "running": 4
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 63.5,
+     "p95_seconds": 74.4,
+     "tokens_per_minute": 120166,
+     "running": 3
+    }
+   }
+  },
+  {
+   "at": 1798040071.2,
+   "lag": 7,
+   "workers": 2,
+   "resumes": 9,
+   "dead": 0,
+   "finished": 18,
+   "per_minute": 17,
+   "p50_seconds": 72.2,
+   "p95_seconds": 98.8,
+   "tokens_per_minute": 817334,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 72.2,
+     "p95_seconds": 90.5,
+     "tokens_per_minute": 637578,
+     "running": 4
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 74.4,
+     "p95_seconds": 98.8,
+     "tokens_per_minute": 179756,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798040073.29,
+   "lag": 7,
+   "workers": 2,
+   "resumes": 9,
+   "dead": 0,
+   "finished": 18,
+   "per_minute": 17,
+   "p50_seconds": 72.2,
+   "p95_seconds": 98.8,
+   "tokens_per_minute": 817334,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 72.2,
+     "p95_seconds": 90.5,
+     "tokens_per_minute": 637578,
+     "running": 4
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 74.4,
+     "p95_seconds": 98.8,
+     "tokens_per_minute": 179756,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798040075.38,
+   "lag": 7,
+   "workers": 2,
+   "resumes": 9,
+   "dead": 0,
+   "finished": 18,
+   "per_minute": 17,
+   "p50_seconds": 72.2,
+   "p95_seconds": 98.8,
+   "tokens_per_minute": 817334,
+   "running": 6,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 72.2,
+     "p95_seconds": 90.5,
+     "tokens_per_minute": 637578,
+     "running": 4
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 74.4,
+     "p95_seconds": 98.8,
+     "tokens_per_minute": 179756,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798040077.48,
+   "lag": 7,
+   "workers": 2,
+   "resumes": 10,
+   "dead": 0,
+   "finished": 19,
+   "per_minute": 18,
+   "p50_seconds": 72.2,
+   "p95_seconds": 100.9,
+   "tokens_per_minute": 913759,
+   "running": 5,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 14,
+     "p50_seconds": 72.2,
+     "p95_seconds": 100.9,
+     "tokens_per_minute": 734003,
+     "running": 3
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 74.4,
+     "p95_seconds": 98.8,
+     "tokens_per_minute": 179756,
+     "running": 2
+    }
+   }
+  },
+  {
+   "at": 1798040079.55,
+   "lag": 7,
+   "workers": 2,
+   "resumes": 11,
+   "dead": 0,
+   "finished": 20,
+   "per_minute": 19,
+   "p50_seconds": 74.4,
+   "p95_seconds": 106.0,
+   "tokens_per_minute": 953328,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 14,
+     "p50_seconds": 72.2,
+     "p95_seconds": 100.9,
+     "tokens_per_minute": 734003,
+     "running": 3
+    },
+    "pellbrook": {
+     "per_minute": 5,
+     "p50_seconds": 74.4,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 219325,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040081.59,
+   "lag": 7,
+   "workers": 2,
+   "resumes": 11,
+   "dead": 0,
+   "finished": 20,
+   "per_minute": 17,
+   "p50_seconds": 75.4,
+   "p95_seconds": 106.0,
+   "tokens_per_minute": 882395,
+   "running": 4,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 77.4,
+     "p95_seconds": 100.9,
+     "tokens_per_minute": 663070,
+     "running": 3
+    },
+    "pellbrook": {
+     "per_minute": 5,
+     "p50_seconds": 74.4,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 219325,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040083.74,
+   "lag": 6,
+   "workers": 2,
+   "resumes": 11,
+   "dead": 0,
+   "finished": 21,
+   "per_minute": 17,
+   "p50_seconds": 77.4,
+   "p95_seconds": 108.0,
+   "tokens_per_minute": 886581,
+   "running": 3,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 12,
+     "p50_seconds": 79.4,
+     "p95_seconds": 106.0,
+     "tokens_per_minute": 667256,
+     "running": 2
+    },
+    "pellbrook": {
+     "per_minute": 5,
+     "p50_seconds": 74.4,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 219325,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040085.83,
+   "lag": 6,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 18,
+   "p50_seconds": 77.4,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 936861,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 79.4,
+     "p95_seconds": 113.7,
+     "tokens_per_minute": 717536,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 5,
+     "p50_seconds": 74.4,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 219325,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040087.91,
+   "lag": 6,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 17,
+   "p50_seconds": 79.4,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 899213,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 13,
+     "p50_seconds": 79.4,
+     "p95_seconds": 113.7,
+     "tokens_per_minute": 717536,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 181677,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040089.96,
+   "lag": 6,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 15,
+   "p50_seconds": 79.5,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 824715,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 11,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 643038,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 181677,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040092.03,
+   "lag": 4,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 15,
+   "p50_seconds": 79.5,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 824715,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 11,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 643038,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 181677,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040094.11,
+   "lag": 4,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 15,
+   "p50_seconds": 79.5,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 824715,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 11,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 643038,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 4,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 181677,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040096.16,
+   "lag": 4,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 14,
+   "p50_seconds": 79.5,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 786469,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 11,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 643038,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 143431,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040098.21,
+   "lag": 4,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 13,
+   "p50_seconds": 90.5,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 733110,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 589679,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 143431,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040100.28,
+   "lag": 4,
+   "workers": 2,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 13,
+   "p50_seconds": 90.5,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 733110,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 589679,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 143431,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040102.34,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 13,
+   "p50_seconds": 90.5,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 733110,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 589679,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 143431,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040104.39,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 12,
+   "p50_seconds": 98.8,
+   "p95_seconds": 113.7,
+   "tokens_per_minute": 688838,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 10,
+     "p50_seconds": 79.5,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 589679,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 99159,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040106.44,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 10,
+   "p50_seconds": 98.8,
+   "p95_seconds": 115.3,
+   "tokens_per_minute": 590482,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 8,
+     "p50_seconds": 100.9,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 491323,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 99159,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040108.47,
+   "lag": 4,
+   "workers": 1,
+   "resumes": 12,
+   "dead": 0,
+   "finished": 22,
+   "per_minute": 9,
+   "p50_seconds": 100.9,
+   "p95_seconds": 115.3,
+   "tokens_per_minute": 522070,
+   "running": 2,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 7,
+     "p50_seconds": 100.9,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 422911,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 98.8,
+     "p95_seconds": 108.0,
+     "tokens_per_minute": 99159,
+     "running": 1
+    }
+   }
+  },
+  {
+   "at": 1798040110.56,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 13,
+   "dead": 0,
+   "finished": 23,
+   "per_minute": 9,
+   "p50_seconds": 106.0,
+   "p95_seconds": 141.8,
+   "tokens_per_minute": 554661,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 6,
+     "p50_seconds": 100.9,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 367583,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040112.58,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 13,
+   "dead": 0,
+   "finished": 23,
+   "per_minute": 8,
+   "p50_seconds": 108.0,
+   "p95_seconds": 141.8,
+   "tokens_per_minute": 515812,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 106.0,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 328734,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040114.6,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 13,
+   "dead": 0,
+   "finished": 23,
+   "per_minute": 8,
+   "p50_seconds": 108.0,
+   "p95_seconds": 141.8,
+   "tokens_per_minute": 515812,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 106.0,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 328734,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040116.62,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 13,
+   "dead": 0,
+   "finished": 23,
+   "per_minute": 8,
+   "p50_seconds": 108.0,
+   "p95_seconds": 141.8,
+   "tokens_per_minute": 515812,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 106.0,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 328734,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040118.65,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 13,
+   "dead": 0,
+   "finished": 23,
+   "per_minute": 7,
+   "p50_seconds": 108.0,
+   "p95_seconds": 141.8,
+   "tokens_per_minute": 471347,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 113.7,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 284269,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040120.71,
+   "lag": 2,
+   "workers": 1,
+   "resumes": 13,
+   "dead": 0,
+   "finished": 23,
+   "per_minute": 7,
+   "p50_seconds": 108.0,
+   "p95_seconds": 141.8,
+   "tokens_per_minute": 471347,
+   "running": 1,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 113.7,
+     "p95_seconds": 115.3,
+     "tokens_per_minute": 284269,
+     "running": 1
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040122.74,
+   "lag": 0,
+   "workers": 1,
+   "resumes": 14,
+   "dead": 0,
+   "finished": 24,
+   "per_minute": 8,
+   "p50_seconds": 113.7,
+   "p95_seconds": 151.1,
+   "tokens_per_minute": 556808,
+   "running": 0,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 113.7,
+     "p95_seconds": 151.1,
+     "tokens_per_minute": 369730,
+     "running": 0
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040124.79,
+   "lag": 0,
+   "workers": 1,
+   "resumes": 14,
+   "dead": 0,
+   "finished": 24,
+   "per_minute": 8,
+   "p50_seconds": 113.7,
+   "p95_seconds": 151.1,
+   "tokens_per_minute": 556808,
+   "running": 0,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 113.7,
+     "p95_seconds": 151.1,
+     "tokens_per_minute": 369730,
+     "running": 0
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040126.84,
+   "lag": 0,
+   "workers": 1,
+   "resumes": 14,
+   "dead": 0,
+   "finished": 24,
+   "per_minute": 8,
+   "p50_seconds": 113.7,
+   "p95_seconds": 151.1,
+   "tokens_per_minute": 556808,
+   "running": 0,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 5,
+     "p50_seconds": 113.7,
+     "p95_seconds": 151.1,
+     "tokens_per_minute": 369730,
+     "running": 0
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040128.87,
+   "lag": 0,
+   "workers": 1,
+   "resumes": 14,
+   "dead": 0,
+   "finished": 24,
+   "per_minute": 7,
+   "p50_seconds": 113.7,
+   "p95_seconds": 151.1,
+   "tokens_per_minute": 460495,
+   "running": 0,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 115.3,
+     "p95_seconds": 151.1,
+     "tokens_per_minute": 273417,
+     "running": 0
+    },
+    "pellbrook": {
+     "per_minute": 3,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 187078,
+     "running": 0
+    }
+   }
+  },
+  {
+   "at": 1798040130.89,
+   "lag": 0,
+   "workers": 1,
+   "resumes": 14,
+   "dead": 0,
+   "finished": 24,
+   "per_minute": 6,
+   "p50_seconds": 113.7,
+   "p95_seconds": 151.1,
+   "tokens_per_minute": 400905,
+   "running": 0,
+   "tenants": {
+    "harrowfen": {
+     "per_minute": 4,
+     "p50_seconds": 115.3,
+     "p95_seconds": 151.1,
+     "tokens_per_minute": 273417,
+     "running": 0
+    },
+    "pellbrook": {
+     "per_minute": 2,
+     "p50_seconds": 108.0,
+     "p95_seconds": 141.8,
+     "tokens_per_minute": 127488,
+     "running": 0
+    }
+   }
+  }
+ ],
+ "result": {
+  "cases": 24,
+  "ended": {
+   "proposed": 24
+  },
+  "p50_seconds": 77.4,
+  "p95_seconds": 141.8,
+  "resumes": 14,
+  "tokens": 1264032,
+  "killed": [
+   {
+    "worker": "worker-7f79566cd9-b66nh",
+    "cases_in_work": 8
+   },
+   {
+    "worker": "worker-7f79566cd9-bkt8w",
+    "cases_in_work": 8
+   },
+   {
+    "worker": "worker-7f79566cd9-s52tw",
+    "cases_in_work": 8
+   }
+  ],
+  "proposals": 24,
+  "proposed_cases": 24,
+  "approved_and_applied_once": 24,
+  "applied_more_than_once": 0,
+  "runs_that_repeated_a_finished_triage": 0
+ }
+}

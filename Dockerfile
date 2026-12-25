@@ -30,12 +30,16 @@ COPY backend/ ./
 COPY data/generated /app/data/generated
 COPY data/index /app/data/index
 COPY data/demo_runs /app/data/demo_runs
+COPY data/recordings /app/data/recordings
 COPY data/golden_set.json /app/data/golden_set.json
 COPY eval/results /app/eval/results
+COPY docs/decisions /app/docs/decisions
 COPY --from=ui /ui/dist /app/frontend/dist
+# Exception Desk's local copy of its data is made here, so no replica spends its first seconds building one.
+RUN DESK_MIRROR=/app/desk/mirror.duckdb python -c "from packs.supplychain.lake_access import plane; plane('local')"
 RUN useradd --uid 10001 --create-home fieldops && mkdir -p /app/artifacts && chown -R fieldops /app/artifacts
 USER fieldops
-ENV FIELDOPS_STATIC_DIR=/app/frontend/dist FIELDOPS_CMMS_PATH=/app/artifacts/cmms.sqlite \
+ENV FIELDOPS_STATIC_DIR=/app/frontend/dist DESK_MIRROR=/app/desk/mirror.duckdb FIELDOPS_CMMS_PATH=/app/artifacts/cmms.sqlite \
     FIELDOPS_RUNS_PATH=/app/artifacts/runs.sqlite PORT=8080
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \

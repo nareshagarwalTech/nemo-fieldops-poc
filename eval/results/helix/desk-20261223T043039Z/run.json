@@ -1,0 +1,12 @@
+{
+  "artifacts": {
+    "metadata": "metadata.json",
+    "scores": "scores.jsonl",
+    "summary": "summary.json",
+    "tasks": "tasks.jsonl",
+    "trials": "trials.jsonl"
+  },
+  "dashboard_path": "/Users/nareshagarwal/code/nemo-fieldops-poc/.claude/worktrees/admiring-yalow-015958/eval/results/helix/desk-20261223T043039Z/report.html",
+  "output_dir": "/Users/nareshagarwal/code/nemo-fieldops-poc/.claude/worktrees/admiring-yalow-015958/eval/results/helix/desk-20261223T043039Z",
+  "run_id": "desk-20261223T043039Z"
+}

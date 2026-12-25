@@ -1,4 +1,4 @@
-# FieldOps Copilot
+# FieldOps Copilot and Exception Desk
 
 **This is a hands-on proof of concept built to learn NVIDIA's NeMo agent stack. All data is synthetic.
 It is not production experience with these tools.**
@@ -69,13 +69,75 @@ Tests: `make test` (backend), `make ui-test` (typecheck, unit, Playwright scene 
 (live model tests). Evals: `make eval-retrieval`, `make eval-rails`, `make eval-helix`, `make eval-smoke`,
 then `make scorecard` to refresh the table below.
 
-## Exception Desk (in progress)
+## Exception Desk
 
-A second domain on the same core: supply chain and order-to-cash exceptions of two invented distributors. The data, event
-log, rule-based detector and data tables work, both locally and on Databricks. There are no agents or screens for it yet. `make desk-up` then `make desk-replay` plays 90 days of events and checks the exceptions found; see
-[Stage 2 explained](docs/explain/STAGE-2.md).
+A second domain on the same core: supply chain and order-to-cash exceptions of two invented distributors. Rules find the
+exceptions in an event stream. A team of agents (LangGraph) gathers evidence and drafts an action, code recomputes the
+numbers, and a person approves. No agent has a tool that approves or applies anything.
 
-## Evaluation results
+```
+exception ─ triage ─ planner ─┬─ policy researcher ─┐
+            (small             ├─ data analyst ──────┼─ reviewer ── draft ── a person ── apply once ── confirmed
+             model)            └─ logistics / billing ┘   │  ▲                approves        in the ERP     by the ERP
+                                                          └──┘ code checks; at most two more looks, then a person
+```
+
+```bash
+make desk-tools         # terminal 4: the desk's MCP tool server on 127.0.0.1:8767
+                        # then open http://127.0.0.1:5173/supplychain, or use the switcher at the top left
+make desk-up desk-replay # optional: Redpanda, Postgres and the mock ERP, and 90 days of events through them
+make desk-eval          # all 60 cases, about an hour; make desk-eval-smoke for six
+```
+
+The agents read local tables or the same tables in Databricks (`DESK_DATABRICKS=on` offers the switch). How it works:
+[Stage 2](docs/explain/STAGE-2.md) for the data, [Stage 3](docs/explain/STAGE-3.md) for the agents.
+
+The same parts also run as separate services on a local Kubernetes cluster, where workers are added as cases wait and a
+killed worker's cases continue elsewhere:
+
+```bash
+make k8s-up             # a virtual machine of its own (6 processors, 9 GB), with Redpanda, Postgres, KEDA and Prometheus
+make k8s-open           # then http://127.0.0.1:8090/supplychain/scale
+make k8s-down           # deletes it, after asking
+```
+
+<!-- desk-scorecard:start -->
+| Metric | Measured |
+|---|---|
+| Right action with the right numbers | 60/60 (100%) |
+| The same, without the 7 cases the prompts were tuned on | 53/53 (100%) |
+| Right on the first look, before any correction | 55/60 (92%) |
+| Wrong action put to a person | 0 |
+| Handed to a person without need | 0 |
+| Approval rule broken (acting without the right person's approval) | 0 |
+| Triage | 60/60 (100%) |
+| Policy section cited | 36/60 (60%) |
+| Expected evidence cited (recall) | 0.74 |
+| Claims without valid evidence: written by the model, shown to a person | 4 of 201, 0 |
+| Seconds to a proposal, p50 and p95 | 53.1 / 85.3 |
+| Tokens per case, p50 | 44,465 |
+
+Filled by `scripts/fill_scorecard.py` from `eval/results/desk/scorecard.json`.
+<!-- desk-scorecard:end -->
+
+A plain program that knows the playbooks solves all 60 seeded cases from the same tables
+(`backend/tests/test_desk_lake.py`). The seeded cases follow written rules, so the agents add no accuracy here. What they
+add is reading the contracts and notes, explaining the case with evidence, and handling wording no rule was written for.
+
+## What the comparisons found
+
+| Question | Result | Decision |
+|---|---|---|
+| [Which model?](docs/decisions/DR-001-models.md) | Small model for triage and large for the rest: 24 of 24. Large alone 23, small alone 16. | Keep the mix |
+| [What do guardrails buy?](docs/decisions/DR-002-guardrails.md) | A prompt stopped 74 of 75 attacks. NeMo Guardrails with an untuned topic judge stopped 75, and also 22 of 75 good requests. | Code checks first, AI judges only for open text |
+| [Which orchestration?](docs/decisions/DR-003-orchestration.md) | Graph 24, plain loop 23, Fabric 22 of 24. After a crash only the graph carried on. | LangGraph |
+| Which model server? | Not run. Prepared in `docs/GPU_SESSION.md`. | Open |
+
+On the local cluster, with recorded model answers, up to 8 workers kept up with 60 cases a minute and fell behind at 80. Killing
+three workers in the middle of 24 cases lost none, and every approved action reached the ERP once. The free model key would be
+full much earlier, at about 145 cases an hour ([capacity](docs/CAPACITY.md)).
+
+## FieldOps evaluation results
 
 <!-- scorecard:start -->
 | Metric | Target | Measured |
@@ -101,6 +163,24 @@ in the app reads the same files.
 
 ## Limitations
 
+**Both domains**
+
+- Never used in production. No real company, customer or vendor data.
+- No model server of our own has run. One GPU session is prepared (`docs/GPU_SESSION.md`), and every mention of
+  self-hosted serving is "designed, not built".
+- What was cut, and what would bring it back: `docs/BACKLOG.md`.
+
+**Exception Desk**
+
+- The ERP is a mock. There is no SAP or other real connection.
+- Kubernetes runs in one virtual machine on a laptop, with one copy of the database and of the event log. It says nothing
+  about failed machines or cloud cost. Load tests copy seeded cases and use recorded model answers.
+- Inside that cluster the services trust each other: the mock ERP takes an approved action from any of them.
+- Roles are chosen in a menu, not taken from a company sign-in.
+- Each bake-off uses a small set of cases, so a difference of one or two cases proves nothing.
+
+**FieldOps**
+
 - Synthetic everything: seven assets, twenty manuals written for this demo, seeded telemetry and work
   orders. Numbers here say how the pipeline behaves on this data, not on a real plant.
 - Hosted models only; no self-hosted NIM. Latency depends on NVIDIA's hosted endpoints, and their
@@ -115,13 +195,20 @@ in the app reads the same files.
 
 ## Cost and teardown
 
-About $44 a month always on in us-east-2 at list prices (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, three
+Exception Desk and FieldOps both run on a laptop for $0, with NVIDIA's free developer key. FieldOps on AWS is switched off
+at the moment. The prepared GPU session would cost about $5 (`docs/GPU_SESSION.md`).
+
+FieldOps on AWS: about $44 a month always on in us-east-2 at list prices (Fargate ARM64 0.5 vCPU / 1 GB, ALB, CloudFront, three
 public IPv4 addresses; breakdown in `docs/COST_LOG.md`), about $2 a month scaled to zero with `terraform -chdir=infra apply -var enabled=false`.
 Teardown: `terraform -chdir=infra plan -destroy`, then `destroy`. Details: `docs/RUNBOOK.md`.
 
 ## Docs
 
-- `docs/MASTER_PROMPT.md`: the build spec. `docs/PHASE_NOTES.md`: what each phase delivered.
+- `docs/MASTER_PROMPT_V3.md`: the build spec (`docs/MASTER_PROMPT.md` is the first one, for FieldOps). `docs/PHASE_NOTES.md`: what each phase delivered.
 - `docs/STACK_NOTES.md`: what was confirmed in the installed NeMo packages, and every surprise.
 - `docs/EVENTS.md`: the event stream schema. `docs/RUNBOOK.md`: deploy, roll back, rotate, scale, destroy.
-- `docs/DEMO_RUNBOOK.md`: the ten-minute, five-scene demo script.
+- `docs/DEMO_RUNBOOK.md`: the ten-minute, five-scene FieldOps demo. `docs/DEMO_ARCHITECT.md` and `docs/DEMO_RUNTIME.md`:
+  ten minutes each on Exception Desk, for an architect and for a runtime engineer. `docs/REHEARSALS.md`: their timings.
+- `docs/DEPLOYMENT.md`: where each part is shown, and why.
+- `docs/decisions/`: what the bake-offs found, and how to choose a model. `docs/CAPACITY.md`: how much for how many cases.
+- `docs/explain/`: each stage explained. `docs/INTERVIEW_QA.md`: likely questions, with the gaps first.

@@ -346,3 +346,96 @@ calls on 2026-12-20. Nothing here is written from memory.
   `gold_payment_links` does that join first. A pipeline that is not in development mode retries a failed update by itself.
   Expectation counts are in the pipeline events API under `details.flow_progress.data_quality.expectations`.
 - **Databricks CLI** 1.31.0 deploys the bundle in `infra/databricks`. Resource keys must be unique across types.
+
+## Stage 3 checks (2026-12-22 and 23)
+
+**LangGraph 1.3.5**, confirmed in the installed package:
+- `StateGraph.add_node(..., input_schema=, retry_policy=, timeout=, destinations=)`, `compile(checkpointer=...)`, and
+  `Send("node", {...})` for a fan-out whose results a reducer joins.
+- `interrupt(value)` stops the graph and saves it. `Command(resume=...)` with the same `thread_id` continues it. The node
+  runs again **from its first line**, so nothing before the `interrupt` may have a side effect.
+- After a crash, calling the graph with input `None` continues from the last checkpoint. `durability="sync"` writes each
+  checkpoint before the next step starts.
+- `astream(stream_mode="custom")` with `get_stream_writer()` carries our own events out of a node.
+- `AsyncSqliteSaver.from_conn_string(...)` locally; the Postgres saver has the same interface.
+- The type overloads refuse a node built by a factory function, so the graph variable is typed `Any`.
+
+**MCP 1.30.0 (FastMCP):** the streamable HTTP session manager can be started once per server object. `stateless_http=True`
+with `json_response=True` lets any replica answer, and removes the "Error in standalone SSE writer" log lines.
+
+**NeMo Guardrails 0.25.0:** an IORails configuration that has only tool-call rails and no input or output rails works. The
+desk uses it to check drafts.
+
+**Hosted models, probed 2026-12-22** with one tool-call request each:
+
+| Answered with a correct tool call | Seconds |
+|---|---|
+| poolside/laguna-xs-2.1 | 0.6 |
+| nvidia/nemotron-3.5-lightning-30b-a3b | 0.8 |
+| nvidia/nemotron-3-ultra-550b-a55b | 1.1 |
+| nvidia/nemotron-3.5-super-vl-120b-a12b | 1.4 |
+| qwen/qwen4-35b-a3b | 1.4 |
+| nvidia/nemotron-3-nano-omni-30b-a3b-reasoning | 2.0 |
+| thinkingmachines/inkling-2-small | 44.3 |
+
+No answer in 60 s: minimax-m3.1-flash, kimi-k3.1-pro, nemotron-3.5-bolt-e4b, step-5-preview, glm-5.3-flash. Listed but
+not served (404, 503 or "degraded"): inkling-2-mini, starcoder2-15b, gemma-3-12b-it, gemma-3-4b-it, cosmos-reason2-8b,
+nemotron-3.5-decision-8b, pplx-decider-v1.3, ising-calibration-1.5-31b. One request each, so this says what was up that
+day, not how good a model is.
+
+**Usage reporting switched off.** `nemoguardrails` sent usage statistics to `events.telemetry.data.nvidia.com` when it
+loaded. `backend/core/__init__.py` now sets `DO_NOT_TRACK`, `NEMO_GUARDRAILS_NO_USAGE_STATS`, `NEMO_TELEMETRY_ENABLED` and
+`NVIDIA_USAGE_TELEMETRY_ENABLED` before any library loads.
+
+**Safety classifiers, tried 2026-12-22 and 23, none usable on this key:**
+
+| Model | Answer |
+|---|---|
+| llama-3.1-nemotron-safety-guard-8b-v3 | 404 |
+| llama-3.1-nemoguard-8b-topic-control | 404 |
+| nemotron-3.5-content-safety | 410, retired |
+| nemotron-3.5-decision-8b | 404 |
+| pplx-decider-v1.3 | 404 |
+| gliner2-pii | no reply in 60 s |
+
+So the guardrails bake-off has no classifier-only variant. It is in `docs/BACKLOG.md`.
+
+## Stage 5 checks: local Kubernetes (2026-12-23)
+
+**New pins:** `langgraph-checkpoint-postgres` 3.3.0 and `prometheus-client` 0.27.0. Images: Redpanda v26.2.1,
+postgres:17-alpine, KEDA 2.21.2, Prometheus v3.17.0, k3s v1.35.0+k3s1 through Colima 0.10.3.
+
+- **AsyncPostgresSaver** needs a connection with `autocommit=True` and `row_factory=dict_row`. `setup()` creates its
+  tables and is called once.
+- **KEDA kafka trigger:** `bootstrapServers`, `consumerGroup`, `topic`, `lagThreshold` (10 if not given) and
+  `offsetResetPolicy`. It never asks for more copies than the topic has partitions, unless `allowIdleConsumers` is set.
+  `pollingInterval` and `cooldownPeriod` do nothing useful when the minimum is one copy, so they are not set.
+- **Redpanda must advertise a full name** (`redpanda.exceptiondesk.svc.cluster.local:9092`). A client connects to the
+  address the broker advertises, and KEDA runs in another namespace, where the short name does not resolve.
+- **FastMCP** refuses unknown host names only when it listens on 127.0.0.1 or localhost. In the cluster it listens on all
+  addresses, and only the cluster's network can reach it.
+- **Colima** `--activate=false` still changes kubectl's current context. Pass `--context` on every command.
+- **The virtual machine's clock had two masters.** `systemd-timesyncd` and Lima's guest agent disagreed by 14 seconds and
+  took turns, so time jumped every 10 seconds and Kafka sessions expired. `make k8s-up` switches the first one off in that
+  machine.
+
+## Stage 6 checks: serving on one GPU (read 2026-12-22, not run)
+
+From NVIDIA's support matrix for NIM 2.1.8
+(docs.nvidia.com/nim/large-language-models/latest/reference/support-matrix.html), Nemotron 3.5 Lightning:
+
+| Format | Least memory on one card |
+|---|---|
+| BF16 | 66 GB |
+| W4A16 | 32 GB |
+| NVFP4 (Blackwell cards only) | 30 GB |
+
+- An L40S has 48 GB and is listed as verified for W4A16 on one card, and for BF16 on two or more.
+- NIM image `nvcr.io/nim/nvidia/nemotron-3.5-lightning-30b-a3b:2.0.9-variant`. It needs a personal NGC key, driver 580 or
+  newer, container toolkit 1.14 or newer and Docker 24 or newer. `list-model-profiles` shows the profiles, and
+  `NIM_MODEL_PROFILE` picks one.
+- vLLM image `vllm/vllm-openai:v0.27.1` with the published NVFP4 checkpoint and `--quantization modelopt_fp4`, which the
+  model card says also runs through W4A16 kernels. Parsers: `--reasoning-parser nemotron_v3`,
+  `--tool-call-parser qwen3_coder`, `--enable-auto-tool-choice`. Thinking is switched off for each request with
+  `chat_template_kwargs {"enable_thinking": false}`.
+- AWS lists 44 GiB of usable GPU memory for `g6e.2xlarge`.

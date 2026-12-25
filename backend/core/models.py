@@ -1,5 +1,7 @@
 """Pinned hosted NIM model IDs (checked against GET /v1/models on 2026-12-20; see docs/STACK_NOTES.md)."""
 
+import os
+
 NIM_BASE_URL = "https://integrate.api.nvidia.com/v1"
 NIM_RETRIEVAL_BASE_URL = "https://ai.api.nvidia.com/v1/retrieval"
 
@@ -16,3 +18,14 @@ RERANK_MODEL = "nvidia/nemotron-3.5-rerank-1b"
 CONTENT_SAFETY_MODEL = "nvidia/llama-3.1-nemotron-safety-guard-8b-v3"
 TOPIC_CONTROL_MODEL = "nvidia/llama-3.1-nemoguard-8b-topic-control"
 PII_MODEL = "fastino/gliner2-pii"
+
+
+def endpoints() -> dict[str, str]:
+    """Model endpoints a run may choose. "hosted" is NVIDIA's; others come from CORE_ENDPOINTS="name=url,name=url"."""
+    extra = [e.split("=", 1) for e in os.environ.get("CORE_ENDPOINTS", "").split(",") if "=" in e]
+    return {"hosted": NIM_BASE_URL} | {name.strip(): url.strip() for name, url in extra}
+
+
+def key_variable(endpoint: str) -> str:
+    """The variable that holds an endpoint's key. NVIDIA's key is only ever sent to NVIDIA."""
+    return "NVIDIA_API_KEY" if endpoint == "hosted" else f"CORE_ENDPOINT_KEY_{endpoint.upper()}"

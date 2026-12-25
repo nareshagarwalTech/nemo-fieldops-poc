@@ -1,0 +1,1 @@
+Real model traffic, recorded by `core/replay_model.py` and served again for load tests. One line for each different request: a hash of it, the first answer, and how long each call took. Prompts are not stored. All cases are synthetic.

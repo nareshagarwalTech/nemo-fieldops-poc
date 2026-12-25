@@ -1,0 +1,54 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: worker
+spec:
+  selector: {matchLabels: {app: worker}}
+  template:
+    metadata:
+      labels: {app: worker}
+      annotations: {prometheus.io/port: "9100"}
+    spec:
+      # Time to finish what is nearly done. The kill button gives none, as a crash would.
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: worker
+          image: exceptiondesk:local
+          imagePullPolicy: Never
+          command: [python, -m, packs.supplychain.worker]
+          envFrom: [{configMapRef: {name: desk}}]
+          env:
+            - name: PGPASSWORD
+              valueFrom: {secretKeyRef: {name: desk, key: postgres-password}}
+            - name: FIELDOPS_SESSION_KEY
+              valueFrom: {secretKeyRef: {name: desk, key: session-key}}
+            - {name: STORE_URL_SUPPLYCHAIN, value: "postgresql://desk:$(PGPASSWORD)@postgres:5432/desk"}
+            - {name: DESK_CHECKPOINT_URL, value: "postgresql://desk:$(PGPASSWORD)@postgres:5432/desk"}
+          resources: {requests: {cpu: 100m, memory: 350Mi}, limits: {memory: 900Mi}}
+---
+# KEDA adds workers while cases wait. The target is waiting cases for each worker; at zero lag one worker stays, because
+# a cold start would be the slowest part of a single case.
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: worker
+spec:
+  scaleTargetRef: {name: worker}
+  minReplicaCount: 1
+  maxReplicaCount: 8
+  advanced:
+    horizontalPodAutoscalerConfig:
+      behavior:
+        scaleUp:
+          stabilizationWindowSeconds: 0
+          policies: [{type: Pods, value: 4, periodSeconds: 15}]
+        scaleDown:
+          stabilizationWindowSeconds: 60
+  triggers:
+    - type: kafka
+      metadata:
+        bootstrapServers: redpanda.exceptiondesk.svc:9092
+        consumerGroup: desk-workers
+        topic: desk.exceptions
+        lagThreshold: "10"
+        offsetResetPolicy: earliest

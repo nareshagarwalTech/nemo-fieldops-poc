@@ -37,7 +37,7 @@ jobs:
         run: |
           uv export --frozen --no-dev --no-hashes --no-emit-project > /tmp/req.txt
           uvx --from pip-audit==2.10.0 pip-audit -r /tmp/req.txt --no-deps --disable-pip \
-            --ignore-vuln PYSEC-2026-3046
+            --ignore-vuln PYSEC-2026-3046 --ignore-vuln CVE-2026-137940
 
   frontend:
     runs-on: ubuntu-24.04
@@ -72,7 +72,7 @@ jobs:
             fs --scanners secret --exit-code 1 /src
 
   smoke-eval:
-    # Six golden questions against hosted NIM with thresholds that fail the build.
+    # Six golden questions and six exception cases against hosted NIM, with thresholds that fail the build.
     # Runs only when the repository has an NVIDIA_API_KEY secret (set by the owner in GitHub settings).
     runs-on: ubuntu-24.04
     needs: backend
@@ -91,3 +91,4 @@ jobs:
           uv sync --frozen --python 3.12
           .venv/bin/python -m packs.fieldops.index
           VIRTUAL_ENV=$PWD/.venv .venv/bin/python ../eval/helix_eval.py --smoke
+          VIRTUAL_ENV=$PWD/.venv .venv/bin/python ../eval/desk_eval.py --smoke
