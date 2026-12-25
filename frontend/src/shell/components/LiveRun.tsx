@@ -10,7 +10,7 @@ import { StepDetail } from "./StepDetail";
 import { runFacts } from "../lib/step-tech";
 import { Button, Card } from "./ui";
 
-/** Live seconds while running; once finished, the run's own length (first to last event), not time since it began. */
+/** Live seconds while running. For a recording, and once finished, the run's own length (first to last event), not time since it began. */
 function Elapsed({ since, until, running }: { since: number; until: number; running: boolean }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => {
@@ -51,7 +51,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       }
       right={
         <span className="flex items-center gap-2 text-sm text-muted-foreground">
-          {started && <Elapsed since={started.ts} until={run.events[run.events.length - 1]?.ts ?? started.ts} running={run.running} />}
+          {started && <Elapsed since={started.ts} until={run.events[run.events.length - 1]?.ts ?? started.ts} running={run.running && !run.replaying} />}
           {run.running && showAnswer && <Button variant="ghost" onClick={stop}>Stop</Button>}
           {!run.running && runId && <Link className="link" to={`${base}/traces/${runId}`}>Full trace</Link>}
         </span>
