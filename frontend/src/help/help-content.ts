@@ -7,9 +7,27 @@ export interface HelpEntry {
 }
 
 export const HELP = {
+  "arch.status": {
+    title: "Status",
+    what: "In use: this copy of the app uses it now. If started: it works when you start it separately. Not in use now: it is built, but nothing goes through it at the moment.",
+    why: "The picture shows what really runs, not only what was designed.",
+    behind: "GET /api/health, plus the address this page was opened from.",
+  },
+  "arch.run": {
+    title: "Run to follow",
+    what: "The run that is played through the picture: the one on screen, a recorded one, or one stored on this server.",
+    why: "Every step you see is something that really happened.",
+    behind: "The run's own events, mapped to components in domains/<product>/arch.",
+  },
+  "trace.all-spans": {
+    title: "Show all spans",
+    what: "Adds database queries, HTTP calls and the inner spans of each rail.",
+    why: "The short list is easier to read, and the full one is what an engineer would open.",
+    behind: "GET /api/runs/{id}/trace, the OpenTelemetry spans the server still has in memory.",
+  },
   "switch.domain": {
-    title: "Domain",
-    what: "Moves between the business domains this deployment has loaded. Each has its own agents, tools, data and screens.",
+    title: "Product",
+    what: "Moves between the two products this deployment has loaded. Each has its own agents, tools, data and screens.",
     why: "They share one core: tracing, guardrails, run store and approvals.",
     behind: "GET /api/domains, which lists the packs passed to create_app in backend/app/main.py.",
   },

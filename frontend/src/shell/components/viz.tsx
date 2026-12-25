@@ -54,8 +54,8 @@ export function Ring({ pct, size = 84, label }: { pct: number; size?: number; la
         cx="42" cy="42" r={r} fill="none" stroke={STROKE[tone]} strokeWidth="8" strokeLinecap="round"
         strokeDasharray={`${c * filled} ${c}`} transform="rotate(-90 42 42)"
       />
-      <text x="42" y="40" textAnchor="middle" className="fill-slate-900 font-display text-[20px] font-bold">{pct}%</text>
-      <text x="42" y="55" textAnchor="middle" className="fill-slate-500 text-[9px] uppercase tracking-wider">of alarm</text>
+      <text x="42" y="40" textAnchor="middle" className="fill-slate-900 text-[20px] font-bold">{pct}%</text>
+      <text x="42" y="55" textAnchor="middle" className="fill-slate-500 text-[9px] ">of alarm</text>
     </svg>
   );
 }
@@ -64,7 +64,7 @@ export function Ring({ pct, size = 84, label }: { pct: number; size?: number; la
 export function Bar({ value, max, tone = "ember" }: { value: number; max: number; tone?: "ember" | "ai" | "slate" }) {
   const colors = { ember: "bg-ember", ai: "bg-ai", slate: "bg-slate-400" };
   return (
-    <span className="block h-2 w-full overflow-hidden rounded-full bg-slate-100">
+    <span className="block h-2 w-full overflow-hidden rounded-full bg-muted">
       <span className={cn("block h-2 rounded-full", colors[tone])} style={{ width: `${Math.max(4, (value / Math.max(max, 1)) * 100)}%` }} />
     </span>
   );

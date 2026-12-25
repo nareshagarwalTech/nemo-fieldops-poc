@@ -32,11 +32,11 @@ export function AccessGate({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="grid h-screen place-items-center bg-slate-100 p-4">
+    <div className="grid h-screen place-items-center bg-muted p-4">
       <Card title="FieldOps Copilot demo" className="w-full max-w-md">
-        <p className="mb-3 text-sm text-slate-600">A hands-on proof of concept on NVIDIA's NeMo agent stack. All data is synthetic. Enter the access code you were given.</p>
+        <p className="mb-3 text-sm text-muted-foreground">A hands-on proof of concept on NVIDIA's NeMo agent stack. All data is synthetic. Enter the access code you were given.</p>
         <form onSubmit={submit} className="flex gap-2">
-          <input type="password" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} className="flex-1 rounded border border-slate-300 px-3 py-2" aria-label="Access code" data-testid="access-code" />
+          <input type="password" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} className="flex-1 rounded-md border px-3 py-2" aria-label="Access code" data-testid="access-code" />
           <Button type="submit" disabled={!code}>Enter</Button>
         </form>
         {error && <p className="mt-2 text-sm text-red-700" data-testid="access-error">{error}</p>}

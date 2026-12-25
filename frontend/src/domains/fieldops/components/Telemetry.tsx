@@ -55,7 +55,7 @@ export function SignalChart({ assetId, signal, data, error }: { assetId: string;
     <Card title={`${assetId} ${signal}${s ? ` (${s.unit})` : ""}`} right={s && <span className="text-sm">now {s.latest}, {s.trend_per_day > 0 ? "+" : ""}{s.trend_per_day}/day</span>}>
       <div className="h-48" data-testid="telemetry-chart">
         {problem && <Empty>Telemetry unavailable: {problem}</Empty>}
-        {!data && !problem && <div className="h-full animate-pulse rounded bg-slate-100" />}
+        {!data && !problem && <div className="h-full animate-pulse rounded-lg bg-slate-200/70" />}
         {data && !problem && (
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data.series} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>

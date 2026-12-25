@@ -16,9 +16,9 @@ export function RunFooter({ events, replaying }: { events: FieldOpsEvent[]; repl
   const passed = rails.filter((r) => r.status === "ok").length;
   const guardrailsOn = (first.type === "run_started" && (first.options as { guardrails?: boolean }).guardrails) ?? false;
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-slate-200 pt-2 text-sm text-slate-600" data-testid="run-footer">
+    <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-border pt-2 text-sm text-muted-foreground" data-testid="run-footer">
       {replaying && <Chip tone="amber">Replay</Chip>}
-      <Link to={`${base}/traces/${first.run_id}`} className="font-mono text-sky-700 underline">
+      <Link to={`${base}/traces/${first.run_id}`} className="font-mono link">
         trace {first.trace_id?.slice(0, 12) ?? first.run_id}
       </Link>
       <span>{ms(final?.duration_ms ?? block?.duration_ms ?? null)}</span>

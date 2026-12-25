@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router";
 import { HelpTip } from "../../../shell/components/HelpTip";
-import { Button, Card, Chip, Empty } from "../../../shell/components/ui";
+import { Button, Card, Chip, Empty, Page, PageHeader, Select } from "../../../shell/components/ui";
 import { getJson } from "../../../shell/lib/api";
 import { useRun } from "../../../shell/lib/run-context";
 import { cn } from "../../../shell/lib/utils";
@@ -37,24 +37,21 @@ export function Inbox() {
   );
   const tenants = [...new Set(data?.exceptions.map((x) => x.tenant_id))].sort();
   return (
-    <div className="mx-auto max-w-[1500px] space-y-4">
-      <section className="hero-grid rounded-2xl px-6 py-5 text-white shadow-lg">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ember">Supply chain and order to cash</p>
-        <h1 className="font-display text-4xl font-bold uppercase leading-none">Exception inbox</h1>
-        <p className="mt-2 max-w-3xl text-sm text-slate-300">
-          Rules find the exceptions in the event stream. Pick one, and a team of agents gathers evidence and drafts an action. A person decides.
-        </p>
-        <div className="mt-4 flex flex-wrap gap-2">
+    <Page>
+      
+      <PageHeader title="Exception inbox">
+        Rules find the exceptions in the event stream. Pick one, and a team of agents gathers evidence and drafts an action. A person decides.
+      </PageHeader>
+        <div className="flex flex-wrap gap-2">
           {Object.entries(STATE).filter(([id]) => data?.states[id]).map(([id, s]) => (
             <HelpTip key={id} id="desk.tile">
-              <button className={cn("rounded-xl px-4 py-2 text-left", state === id ? "bg-ember text-white" : "bg-white/10 hover:bg-white/20")} onClick={() => setState(state === id ? "" : id)} aria-pressed={state === id}>
-                <span className="block font-display text-2xl font-bold leading-none">{data?.states[id]}</span>
+              <button className={cn("min-w-28 rounded-lg border bg-card px-4 py-2.5 text-left shadow-xs hover:bg-accent", state === id && "border-primary ring-2 ring-ring/20")} onClick={() => setState(state === id ? "" : id)} aria-pressed={state === id}>
+                <span className="block text-2xl font-semibold leading-none tabular-nums">{data?.states[id]}</span>
                 <span className="text-xs">{s.label}</span>
               </button>
             </HelpTip>
           ))}
         </div>
-      </section>
 
       {(switches.replay || switches.recordedOnly) && (
         <Card title="Recorded cases">
@@ -71,30 +68,30 @@ export function Inbox() {
         title="Exceptions"
         right={
           <span className="flex flex-wrap items-center gap-2 text-sm">
-            <select aria-label="Kind" className="rounded border border-slate-300 px-2 py-1" value={kind} onChange={(e) => setKind(e.target.value)} data-testid="filter-kind">
+            <Select aria-label="Kind" value={kind} onChange={(e) => setKind(e.target.value)} data-testid="filter-kind">
               <option value="">All kinds</option>
               {Object.entries(KIND).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-            </select>
-            <select aria-label="Company" className="rounded border border-slate-300 px-2 py-1" value={tenant} onChange={(e) => setTenant(e.target.value)}>
+            </Select>
+            <Select aria-label="Company" value={tenant} onChange={(e) => setTenant(e.target.value)}>
               <option value="">Both companies</option>
               {tenants.map((t) => <option key={t} value={t}>{t}</option>)}
-            </select>
+            </Select>
           </span>
         }
       >
         {error && <p className="text-red-700">{error}</p>}
-        {!data && !error && <div className="h-40 animate-pulse rounded bg-slate-100" />}
+        {!data && !error && <div className="h-40 animate-pulse rounded-lg bg-slate-200/70" />}
         {data && rows.length === 0 && <Empty>No exception matches these filters.</Empty>}
         {rows.length > 0 && (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-sm" data-testid="inbox">
-              <thead className="text-xs uppercase text-slate-500">
+              <thead className="text-xs text-muted-foreground">
                 <tr><th className="py-1">Kind</th><th>Subject</th><th>Customer</th><th>Company</th><th className="text-right">Size</th><th className="pl-4">Severity</th><th>Found</th><th>State</th></tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-border">
                 {rows.map((x) => (
-                  <tr key={x.exception_id} className="hover:bg-slate-50">
-                    <td className="py-1.5"><Link className="font-medium text-sky-700 underline" to={`${BASE}/cases/${x.exception_id}`}>{KIND[x.kind] ?? x.kind}</Link></td>
+                  <tr key={x.exception_id} className="hover:bg-accent">
+                    <td className="py-1.5"><Link className="font-medium link" to={`${BASE}/cases/${x.exception_id}`}>{KIND[x.kind] ?? x.kind}</Link></td>
                     <td className="font-mono text-xs">{x.key}</td>
                     <td className="font-mono text-xs">{x.customer_id ?? "several"}</td>
                     <td>{x.tenant_id}</td>
@@ -109,6 +106,6 @@ export function Inbox() {
           </div>
         )}
       </Card>
-    </div>
+    </Page>
   );
 }

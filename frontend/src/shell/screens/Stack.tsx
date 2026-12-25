@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { HelpTip } from "../components/HelpTip";
-import { Card, Chip, Empty } from "../components/ui";
+import { Card, Chip, Empty, Page, PageHeader } from "../components/ui";
 import { getJson } from "../lib/api";
 
 export interface Table { title: string; columns: string[]; rows: string[][]; bars: (number | null)[] }
@@ -24,7 +24,7 @@ function Bars({ table }: { table: Table }) {
       {table.rows.map((r, i) => (
         <div key={r[0]} className="grid grid-cols-[14rem_1fr_5rem] items-center gap-3 text-sm" title={`${table.columns[1]}: ${r[1]}`}>
           <span className="truncate" title={r[0]}>{(r[0] ?? "").split("/").pop()}</span>
-          <span className="h-3 bg-slate-100"><span className="block h-3 rounded-r bg-[#4f7c00]" style={{ width: `${(table.bars[i] ?? 0) * 100}%` }} /></span>
+          <span className="h-3 bg-muted"><span className="block h-3 rounded-r bg-[#4f7c00]" style={{ width: `${(table.bars[i] ?? 0) * 100}%` }} /></span>
           <span className="tabular-nums">{r[1]}</span>
         </div>
       ))}
@@ -37,8 +37,8 @@ function Figures({ table }: { table: Table }) {
     <div className="overflow-x-auto">
       <p className="mb-1 text-sm font-semibold">{table.title}</p>
       <table className="w-full text-left text-sm">
-        <thead className="text-xs text-slate-500"><tr>{table.columns.map((c) => <th key={c} className="py-1 pr-3 font-medium">{c}</th>)}</tr></thead>
-        <tbody>{table.rows.map((r, i) => <tr key={i} className="border-t border-slate-100">{r.map((v, j) => <td key={j} className="py-1 pr-3 tabular-nums">{v}</td>)}</tr>)}</tbody>
+        <thead className="text-xs text-muted-foreground"><tr>{table.columns.map((c) => <th key={c} className="py-1 pr-3 font-medium">{c}</th>)}</tr></thead>
+        <tbody>{table.rows.map((r, i) => <tr key={i} className="border-t border-border">{r.map((v, j) => <td key={j} className="py-1 pr-3 tabular-nums">{v}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
@@ -66,7 +66,7 @@ function DecisionCard({ d }: { d: Decision }) {
           </details>
         )}
         {d.tables.length === 0 && <Empty>The scripts are ready. It needs one paid session on a rented GPU, which has not run, so there is no figure to show.</Empty>}
-        {d.record && <p className="text-xs text-slate-500">Full record: {d.record}</p>}
+        {d.record && <p className="text-xs text-muted-foreground">Full record: {d.record}</p>}
       </div>
     </Card>
   );
@@ -77,11 +77,11 @@ export function Stack() {
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { getJson<Decision[]>("/api/decisions").then(setCards, (e: Error) => setError(e.message)); }, []);
   if (error) return <Card title="Why this stack"><p className="text-red-700">{error}</p></Card>;
-  if (!cards) return <div className="h-60 animate-pulse rounded-2xl bg-slate-200" />;
+  if (!cards) return <div className="h-60 animate-pulse rounded-lg bg-slate-200/70" />;
   return (
-    <div className="mx-auto max-w-[1300px] space-y-4" data-testid="stack">
-      <p className="max-w-3xl text-sm">Each choice was tested on the same made-up cases, with the same tools and limits for every option. The test sets are small: a difference of one or two cases proves nothing.</p>
+    <Page data-testid="stack">
+      <PageHeader title="Why this stack">Each choice was tested on the same made-up cases, with the same tools and limits for every option. The test sets are small: a difference of one or two cases proves nothing.</PageHeader>
       {cards.map((d) => <DecisionCard key={d.id} d={d} />)}
-    </div>
+    </Page>
   );
 }

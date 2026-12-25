@@ -57,13 +57,13 @@ function ControlCard({ c, on, masterOn, onToggle }: { c: Control; on: boolean; m
   const active = c.switchable ? on && masterOn : true;
   return (
     <div
-      className={cn("flex flex-col rounded-xl border p-4 transition", active ? "border-slate-200 bg-white" : "border-dashed border-slate-300 bg-slate-50")}
+      className={cn("flex flex-col rounded-xl border p-4 transition", active ? "border-border bg-card" : "border-dashed border-border bg-muted")}
       data-testid={`rail-card-${c.id}`}
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className={cn("font-display text-lg font-bold leading-tight", active ? "text-ink" : "text-slate-400")}>{c.title}</p>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-500">{STAGE[c.stage] ?? c.stage}</p>
+          <p className={cn("text-lg font-bold leading-tight", active ? "text-ink" : "text-muted-foreground")}>{c.title}</p>
+          <p className="text-xs font-medium text-muted-foreground">{STAGE[c.stage] ?? c.stage}</p>
         </div>
         {c.switchable ? (
           <HelpTip id={`rail.${c.id}` as HelpId}>
@@ -75,15 +75,15 @@ function ControlCard({ c, on, masterOn, onToggle }: { c: Control; on: boolean; m
           </span>
         )}
       </div>
-      <p className={cn("mt-2 text-sm", active ? "text-slate-700" : "text-slate-400")}>{c.checks}</p>
-      {c.locked_reason && <p className="mt-1 text-xs text-slate-500">{c.locked_reason}</p>}
+      <p className={cn("mt-2 text-sm", active ? "text-foreground" : "text-muted-foreground")}>{c.checks}</p>
+      {c.locked_reason && <p className="mt-1 text-xs text-muted-foreground">{c.locked_reason}</p>}
       {c.switchable && on && !masterOn && <p className="mt-1 text-xs font-semibold text-ember-dark">Off because all guardrails are off.</p>}
-      {c.judge_model && <p className="mt-2 text-xs text-slate-500">Judge: <span className="font-mono">{c.judge_model}</span></p>}
+      {c.judge_model && <p className="mt-2 text-xs text-muted-foreground">Judge: <span className="font-mono">{c.judge_model}</span></p>}
       {c.prompt && <PromptView text={c.prompt} />}
-      <div className="mt-auto flex items-end justify-between gap-2 pt-3 text-xs text-slate-500">
+      <div className="mt-auto flex items-end justify-between gap-2 pt-3 text-xs text-muted-foreground">
         <span className="font-mono break-all">{c.where}</span>
         {c.layer !== "app" && (
-          <span className="shrink-0 rounded-full bg-slate-100 px-2 py-0.5 font-semibold text-slate-700" title="Blocks recorded across all stored runs">
+          <span className="shrink-0 rounded-full bg-muted px-2 py-0.5 font-semibold text-foreground" title="Blocks recorded across all stored runs">
             {c.blocks} {c.blocks === 1 ? "block" : "blocks"}
           </span>
         )}
@@ -107,27 +107,27 @@ function RecentBlocks({ blocks }: { blocks: RecentBlock[] }) {
   const base = useBase();
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" data-testid="recent-blocks">
+    <section className="rounded-xl border bg-card p-5 shadow-xs" data-testid="recent-blocks">
       <div className="mb-3 flex flex-wrap items-center gap-3">
         <span className="rounded-lg bg-red-100 p-1.5 text-red-700"><ShieldCheck className="h-4 w-4" aria-hidden /></span>
-        <h2 className="font-display text-xl font-bold uppercase tracking-wide text-ink">Recent blocks</h2>
-        <span className="text-sm text-slate-500">What was asked, which rail stopped it, and why. Open one to see the judge's prompt and reply, or re-check it.</span>
+        <h2 className="text-base font-semibold">Recent blocks</h2>
+        <span className="text-sm text-muted-foreground">What was asked, which rail stopped it, and why. Open one to see the judge's prompt and reply, or re-check it.</span>
       </div>
       {blocks.length === 0 ? (
-        <p className="text-sm text-slate-500">No run has been blocked yet.</p>
+        <p className="text-sm text-muted-foreground">No run has been blocked yet.</p>
       ) : (
-        <ul className="divide-y divide-slate-100">
+        <ul className="divide-y divide-border">
           {blocks.map((b) => (
             <li key={b.run_id} className="py-2">
               <button className="flex w-full items-start gap-3 text-left" onClick={() => setOpen(open === b.run_id ? null : b.run_id)}>
-                <ChevronDown className={cn("mt-0.5 h-4 w-4 shrink-0 text-slate-400 transition", open === b.run_id && "rotate-180")} aria-hidden />
+                <ChevronDown className={cn("mt-0.5 h-4 w-4 shrink-0 text-muted-foreground transition", open === b.run_id && "rotate-180")} aria-hidden />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm">{b.question}</span>
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-muted-foreground">
                     Blocked by the <b>{RAIL_TITLE[b.rail] ?? b.rail}</b> · {new Date(b.started_at * 1000).toLocaleString()} · {b.kind}
                   </span>
                 </span>
-                <Link className="shrink-0 text-xs text-sky-700 underline" to={`${base}/traces/${b.run_id}`} onClick={(e) => e.stopPropagation()}>
+                <Link className="shrink-0 text-xs link" to={`${base}/traces/${b.run_id}`} onClick={(e) => e.stopPropagation()}>
                   Trace
                 </Link>
               </button>
@@ -136,7 +136,7 @@ function RecentBlocks({ blocks }: { blocks: RecentBlock[] }) {
                   {b.evidence.length ? (
                     <RailEvidenceList items={b.evidence} />
                   ) : (
-                    <p className="text-xs text-slate-500">{b.reason} The judge's prompt and reply were not recorded for this run (it ran before this view existed).</p>
+                    <p className="text-xs text-muted-foreground">{b.reason} The judge's prompt and reply were not recorded for this run (it ran before this view existed).</p>
                   )}
                 </div>
               )}
@@ -171,27 +171,26 @@ export function Guardrails({ api = "/api" }: { api?: string }) {
   const activeCount = switches.guardrails ? switchable.filter((c) => !off.has(c.id)).length : 0;
 
   return (
-    <div className="mx-auto max-w-[1600px] space-y-5">
-      <section className="hero-grid rounded-2xl px-6 py-5 text-white shadow-lg">
+    <div className="mx-auto max-w-[1440px] space-y-5">
+      <section>
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ember">Safety controls</p>
-            <h1 className="font-display text-4xl font-bold uppercase leading-none">
-              Guardrails <span className="text-ember">{controls ? `${activeCount}/${switchable.length} on` : ""}</span>
+            <h1 className="text-2xl font-semibold tracking-tight" data-testid="page-title">
+              Guardrails <span className="font-normal text-muted-foreground">{controls ? `${activeCount}/${switchable.length} on` : ""}</span>
             </h1>
-            <p className="mt-2 max-w-2xl text-sm text-slate-300">
+            <p className="mt-1 max-w-3xl text-[15px] text-muted-foreground">
               Switch single rails off to see what each one catches. Your choices apply to your own runs only, from the next run you start;
               nobody else's runs change. Every skipped rail shows in the run's trace.
             </p>
           </div>
           <div className="flex flex-col items-end gap-2">
             <HelpTip id="page.guardrails-master">
-              <span className="rounded-xl bg-white/10 px-3 py-2">
+              <span className="flex items-center rounded-lg border bg-card px-3 py-2 shadow-xs">
                 <Toggle label="All guardrails" checked={switches.guardrails} onChange={(v) => setSwitch("guardrails", v)} testId="rails-master" />
               </span>
             </HelpTip>
             {switches.railsOff.length > 0 && (
-              <button className="text-xs font-semibold text-ember underline" onClick={() => setSwitch("railsOff", [])} data-testid="rails-reset">
+              <button className="link text-sm" onClick={() => setSwitch("railsOff", [])} data-testid="rails-reset">
                 Turn all rails back on
               </button>
             )}
@@ -200,18 +199,18 @@ export function Guardrails({ api = "/api" }: { api?: string }) {
       </section>
 
       {error && <p className="text-red-700">{error}</p>}
-      {!controls && !error && <div className="h-40 animate-pulse rounded-2xl bg-slate-200" />}
+      {!controls && !error && <div className="h-40 animate-pulse rounded-lg bg-slate-200/70" />}
 
       {controls &&
         LAYERS.map((layer) => {
           const items = controls.filter((c) => c.layer === layer.id);
           if (!items.length) return null;
           return (
-            <section key={layer.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <section key={layer.id} className="rounded-xl border bg-card p-5 shadow-xs">
               <div className="mb-3 flex flex-wrap items-center gap-3">
                 <span className="rounded-lg bg-ai/10 p-1.5 text-ai">{layer.icon}</span>
-                <h2 className="font-display text-xl font-bold uppercase tracking-wide text-ink">{layer.title}</h2>
-                <span className="text-sm text-slate-500">{layer.blurb}</span>
+                <h2 className="text-base font-semibold">{layer.title}</h2>
+                <span className="text-sm text-muted-foreground">{layer.blurb}</span>
               </div>
               <div className="grid gap-3 [grid-template-columns:repeat(auto-fill,minmax(19rem,1fr))]">
                 {items.map((c) => (
@@ -225,7 +224,7 @@ export function Guardrails({ api = "/api" }: { api?: string }) {
       {controls && <RecentBlocks blocks={recent} />}
 
       {controls && (
-        <p className="flex items-center justify-center gap-1 text-center text-xs text-slate-400">
+        <p className="flex items-center justify-center gap-1 text-center text-xs text-muted-foreground">
           <ShieldCheck className="h-3.5 w-3.5" aria-hidden /> Block counts come from the {runs} runs stored on this server.
         </p>
       )}

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { blockOf, finalOf, streamingText, traceRows, type TraceRow } from "../lib/derive";
+import { blockOf, finalOf, streamingText, traceRows } from "../lib/derive";
+import { ACTOR, actorOf } from "../lib/actors";
 import { describeStep, resultSummary } from "../lib/describe";
 import { useDomain } from "../domain";
 import { useRun } from "../lib/run-context";
@@ -8,8 +9,6 @@ import { cn, ms } from "../lib/utils";
 import { StepDetail } from "./StepDetail";
 import { runFacts } from "../lib/step-tech";
 import { Button, Card } from "./ui";
-
-const ICON: Record<TraceRow["kind"], string> = { rail: "🛡", llm: "🧠", tool: "🔧", approval: "✅", node: "👤" };
 
 /** Live seconds while running; once finished, the run's own length (first to last event), not time since it began. */
 function Elapsed({ since, until, running }: { since: number; until: number; running: boolean }) {
@@ -47,14 +46,14 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       title={
         <span className="flex items-center gap-2">
           {run.running && <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-nv" aria-hidden />}
-          {showAnswer ? <>{run.running ? "Live: " : "Last run: "}{run.label}</> : "Step by step: what went in and what came out"}
+          {showAnswer ? <>{run.running ? "Live: " : "Last run: "}{run.label}</> : "What the agent did"}
         </span>
       }
       right={
-        <span className="flex items-center gap-2 text-sm text-slate-500">
+        <span className="flex items-center gap-2 text-sm text-muted-foreground">
           {started && <Elapsed since={started.ts} until={run.events[run.events.length - 1]?.ts ?? started.ts} running={run.running} />}
           {run.running && showAnswer && <Button variant="ghost" onClick={stop}>Stop</Button>}
-          {!run.running && runId && <Link className="text-sky-700 underline" to={`${base}/traces/${runId}`}>Full trace</Link>}
+          {!run.running && runId && <Link className="link" to={`${base}/traces/${runId}`}>Full trace</Link>}
         </span>
       }
     >
@@ -66,27 +65,28 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       <ol className="space-y-1" data-testid="live-run">
         {rows.map((r) => {
           if (r.kind === "llm") llm += 1;
+          const actor = ACTOR[actorOf(r)];
           const summary = domain?.summary?.(r) ?? resultSummary(r);
           return (
             <li key={r.id} data-testid={`live-step-${r.kind}`}>
               <button
                 className={cn(
-                  "grid w-full grid-cols-[1.5rem_1fr_4.5rem] items-start gap-2 rounded px-1 py-1 text-left text-sm hover:bg-slate-100",
-                  r.status === "running" && "bg-sky-50",
+                  "grid w-full grid-cols-[1.5rem_1fr_4.5rem] items-start gap-3 rounded-md px-1.5 py-1.5 text-left text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
+                  r.status === "running" && "bg-ai/8",
                   r.status === "blocked" && "bg-red-50 text-red-800",
-                  r.status === "skipped" && "text-slate-400 line-through decoration-slate-300",
+                  r.status === "skipped" && "text-muted-foreground line-through decoration-slate-300",
                   r.status === "error" && "text-amber-800",
                 )}
                 onClick={() => setOpen(open === r.id ? null : r.id)}
                 aria-expanded={open === r.id}
               >
-                <span aria-hidden>{ICON[r.kind]}</span>
+                <span className={cn("mt-px grid size-6 place-items-center rounded-md", r.status === "blocked" ? "bg-red-100 text-red-700" : cn(actor.soft, actor.text))}><actor.icon className="size-3.5" aria-label={actor.label} /></span>
                 <span>
                   <span className={cn(r.status === "running" && "font-medium")}>{domain?.describe?.(r) ?? describeStep(r, llm)}</span>
-                  {summary && <span className="block text-xs text-slate-600">{summary}</span>}
+                  {summary && <span className="block text-xs text-muted-foreground">{summary}</span>}
                   {r.status === "blocked" && r.detail && <span className="block text-xs">{r.detail}</span>}
                 </span>
-                <span className="text-right tabular-nums text-xs text-slate-500">
+                <span className="text-right tabular-nums text-xs text-muted-foreground">
                   {r.status === "running" ? <span className="animate-pulse">running</span> : ms(r.durationMs)}
                   {r.tokens != null && <span className="block">{r.tokens} tok</span>}
                 </span>
@@ -96,26 +96,26 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
           );
         })}
         {run.running && !rows.some((r) => r.status === "running") && (
-          <li className="px-1 py-1 text-sm text-slate-500">
+          <li className="px-1 py-1 text-sm text-muted-foreground">
             {rows.length === 0 ? "Starting the agent and connecting to the model (about 10 seconds)…" : "Waiting for the next step…"}
           </li>
         )}
       </ol>
       {showAnswer && (text || block || error) && (
         <div className="mt-3 border-t pt-2">
-          <p className="mb-1 text-xs font-semibold text-slate-600">{final ? "Answer" : block ? "Blocked" : error ? "Error" : "Latest model text"}</p>
+          <p className="mb-1 text-xs font-semibold text-muted-foreground">{final ? "Answer" : block ? "Blocked" : error ? "Error" : "Latest model text"}</p>
           {block ? <p className="text-sm text-red-800">{block.reason}</p> : error && !text ? <p className="text-sm text-red-800">{error}</p> : (
             <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words text-sm">{text}</pre>
           )}
           {final?.work_order_ids?.length ? (
             <p className="mt-1 text-sm">
               Work order:{" "}
-              {final.work_order_ids.map((id) => <Link key={id} className="mr-2 font-mono text-sky-700 underline" to={`/work-orders/${id}`}>{id}</Link>)}
+              {final.work_order_ids.map((id) => <Link key={id} className="mr-2 font-mono link" to={`/work-orders/${id}`}>{id}</Link>)}
             </p>
           ) : null}
         </div>
       )}
-      <p className="mt-2 text-xs text-slate-500">Click any step to see exactly what went in and what came out.</p>
+      <p className="mt-2 text-xs text-muted-foreground">Click any step to see exactly what went in and what came out.</p>
     </Card>
   );
 }

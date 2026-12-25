@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import type { HelpId } from "../../../help/help-content";
 import { HelpTip } from "../../../shell/components/HelpTip";
-import { Card, Chip, Empty } from "../../../shell/components/ui";
+import { Card, Chip, Empty, Page, PageHeader } from "../../../shell/components/ui";
 import { getJson } from "../../../shell/lib/api";
 import { ACTION, API, BASE, KIND, words } from "../lib";
 
@@ -35,11 +35,11 @@ const pct = (r: Rate) => `${r.passed} of ${r.total}`;
 
 function Tile({ label, value, note }: { label: string; value: string; note?: string }) {
   return (
-    <HelpTip id={"desk.eval" as HelpId}>
-      <span className="block rounded-xl border border-slate-200 bg-white p-3">
-        <span className="block text-xs text-slate-500">{label}</span>
-        <span className="block font-display text-3xl font-bold text-ink">{value}</span>
-        {note && <span className="block text-xs text-slate-500">{note}</span>}
+    <HelpTip id={"desk.eval" as HelpId} full>
+      <span className="block w-full rounded-xl border bg-card p-3">
+        <span className="block text-xs text-muted-foreground">{label}</span>
+        <span className="block text-3xl font-semibold tabular-nums">{value}</span>
+        {note && <span className="block text-xs text-muted-foreground">{note}</span>}
       </span>
     </HelpTip>
   );
@@ -50,12 +50,13 @@ export function Evaluation() {
   useEffect(() => {
     getJson<{ scorecard?: Scorecard }>(`${API}/eval`).then((d) => setCard(d.scorecard ?? null), () => setCard(null));
   }, []);
-  if (card === undefined) return <div className="h-60 animate-pulse rounded-2xl bg-slate-200" />;
+  if (card === undefined) return <div className="h-60 animate-pulse rounded-lg bg-slate-200/70" />;
   if (card === null) return <Card title="Evaluation"><Empty>The full evaluation has not been committed yet.</Empty></Card>;
   const s = card.summary;
   return (
-    <div className="mx-auto max-w-[1300px] space-y-4">
-      <Card title="Evaluation" right={<span className="text-sm text-slate-500">{card.generated_at.slice(0, 10)}</span>}>
+    <Page>
+      <PageHeader title="Evaluation">How often the agent team proposed the right action, measured on cases with known answers.</PageHeader>
+      <Card title="Results" right={<span className="text-sm text-muted-foreground">{card.generated_at.slice(0, 10)}</span>}>
         <p className="mb-3 text-sm">
           {s.action_correct.total} seeded cases, worked by the real team and compared with answers no agent can see. The prompts were written while
           looking at {card.tuned_on.length} of them; without those, {pct(card.not_tuned_on.action_correct)} were right.
@@ -73,7 +74,7 @@ export function Evaluation() {
       </Card>
       <Card title="By kind of case">
         <table className="w-full text-left text-sm">
-          <thead className="text-xs uppercase text-slate-500"><tr><th>Kind</th><th>Right</th><th>Passed the first review</th><th>Evidence cited</th><th>Median time</th></tr></thead>
+          <thead className="text-xs text-muted-foreground"><tr><th>Kind</th><th>Right</th><th>Passed the first review</th><th>Evidence cited</th><th>Median time</th></tr></thead>
           <tbody>
             {[...Object.entries(card.by_type), ["Unusual cases, all kinds", card.edge_cases] as const].map(([k, v]) => (
               <tr key={k}><td>{KIND[k] ?? k}</td><td>{pct(v.action_correct)}</td><td>{pct(v.first_look_passed)}</td><td>{Math.round(v.evidence_recall * 100)}%</td><td>{v.seconds_to_proposal.p50} s</td></tr>
@@ -83,8 +84,8 @@ export function Evaluation() {
       </Card>
       <Card title="Cases">
         <table className="w-full text-left text-sm">
-          <thead className="text-xs uppercase text-slate-500"><tr><th>Case</th><th>Kind</th><th>Unusual because</th><th>Action</th><th>Result</th></tr></thead>
-          <tbody className="divide-y divide-slate-100">
+          <thead className="text-xs text-muted-foreground"><tr><th>Case</th><th>Kind</th><th>Unusual because</th><th>Action</th><th>Result</th></tr></thead>
+          <tbody className="divide-y divide-border">
             {card.cases.map((r) => (
               <tr key={r.case_id}>
                 <td className="font-mono text-xs">{r.case_id}</td><td>{KIND[r.type]}</td><td>{r.edge ? words(r.edge) : ""}</td><td>{ACTION[r.action] ?? r.action}</td>
@@ -93,8 +94,8 @@ export function Evaluation() {
             ))}
           </tbody>
         </table>
-        <p className="mt-2 text-xs text-slate-500">Run with {card.models.large} and {card.models.small}. <Link className="underline" to={BASE}>Try a case yourself</Link>.</p>
+        <p className="mt-2 text-xs text-muted-foreground">Run with {card.models.large} and {card.models.small}. <Link className="underline" to={BASE}>Try a case yourself</Link>.</p>
       </Card>
-    </div>
+    </Page>
   );
 }

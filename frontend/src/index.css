@@ -1,31 +1,84 @@
+@layer theme, base, xyflow, components, utilities;
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "@xyflow/react/style.css" layer(xyflow);
 
-@theme {
-  --color-nv: #76b900;
-  --color-nv-dark: #4f7c00;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
-  --color-ember: #f2762e;
-  --color-ember-dark: #c95a17;
-  --color-ink: #0d1220;
-  --color-ai: #6d5ce8;
+/* Design tokens. Components use the semantic names (card, muted, border...), never raw greys. */
+:root {
+  --radius: 0.75rem;
+  --background: #f7f8fa;
+  --foreground: #10141f;
+  --card: #ffffff;
+  --card-foreground: #10141f;
+  --primary: #10141f;
+  --primary-foreground: #ffffff;
+  --muted: #f1f3f6;
+  --muted-foreground: #5b6474;
+  --accent: #eceff4;
+  --accent-foreground: #10141f;
+  --border: #e3e7ed;
+  --input: #cfd6e0;
+  --ring: #6d5ce8;
+  --destructive: #c62f35;
+  --sidebar: #ffffff;
 }
 
-html { font-size: 17px; }
-html.present { font-size: 20px; }
-body { @apply bg-slate-100 text-slate-900 antialiased; }
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-sidebar: var(--sidebar);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
 
-/* Dark hero band: a faint engineering grid over a deep navy gradient. */
-.hero-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    radial-gradient(120% 140% at 100% 0%, #2a2470 0%, transparent 55%),
-    linear-gradient(135deg, #0d1220 0%, #141b2e 60%, #1a1f3d 100%);
-  background-size: 32px 32px, 32px 32px, auto, auto;
+@theme {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  --font-display: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-nv: #76b900;
+  --color-nv-dark: #4a7400;
+  --color-ember: #f2762e;
+  --color-ember-dark: #b54e12;
+  --color-ink: #10141f;
+  /* Who does a step. The same five colours are used in the flow, the traces and the architecture diagram. */
+  --color-ai: #6d5ce8;
+  --color-safety: #0f8a7e;
+  --color-tool: #2f6fde;
+  --color-person: #c8590f;
+  --color-system: #5b6474;
+}
+
+html { font-size: 16px; }
+html.present { font-size: 19px; }
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; }
+  button:not(:disabled), select:not(:disabled), summary { cursor: pointer; }
+  h1, h2, h3 { letter-spacing: -0.015em; }
+}
+@layer components {
+  .link { @apply font-medium text-tool underline decoration-tool/30 underline-offset-2 hover:decoration-tool; }
 }
 
 @keyframes slide {
   0% { transform: translateX(-100%); }
   100% { transform: translateX(300%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }

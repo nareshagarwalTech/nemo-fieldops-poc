@@ -15,7 +15,7 @@ const ROLE: Record<string, string> = {
 
 function Json({ value }: { value: unknown }) {
   return (
-    <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded bg-slate-900 p-2 text-xs text-slate-100">
+    <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded bg-ink p-2 text-xs text-slate-100">
       {typeof value === "string" ? value : JSON.stringify(value, null, 2)}
     </pre>
   );
@@ -25,8 +25,8 @@ function Message({ m }: { m: LlmMessage }) {
   const [full, setFull] = useState(!(m.role === "system" || (m.role === "tool" && m.content.length > 600)));
   const long = m.content.length > 600;
   return (
-    <div className="rounded border border-slate-200 bg-white p-2">
-      <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+    <div className="rounded-md border bg-card p-2">
+      <p className="mb-1 text-xs font-medium text-muted-foreground">
         {ROLE[m.role] ?? m.role}
         {m.tool && <span className="ml-1 font-mono normal-case">{m.tool}</span>}
       </p>
@@ -34,7 +34,7 @@ function Message({ m }: { m: LlmMessage }) {
         <pre className={cn("whitespace-pre-wrap break-words text-xs", !full && "max-h-24 overflow-hidden")}>{m.content}</pre>
       )}
       {long && (
-        <button className="mt-1 text-xs text-sky-700 underline" onClick={() => setFull(!full)}>
+        <button className="mt-1 text-xs link" onClick={() => setFull(!full)}>
           {full ? "Show less" : "Show all"}
         </button>
       )}
@@ -50,7 +50,7 @@ function Message({ m }: { m: LlmMessage }) {
 function Section({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <p className="mb-1 text-xs font-semibold text-slate-600">{label}</p>
+      <p className="mb-1 text-xs font-semibold text-muted-foreground">{label}</p>
       {children}
     </div>
   );
@@ -74,31 +74,31 @@ function StepBody({ row }: { row: TraceRow }) {
     const input = row.input as LlmInput | undefined;
     const output = row.output as LlmOutput | undefined;
     return (
-      <div className="space-y-2 rounded bg-slate-50 p-2" data-testid="step-detail">
+      <div className="space-y-2 rounded bg-muted p-2" data-testid="step-detail">
         <Section label={input ? `Input: ${input.new_messages.length} new of ${input.message_count} messages sent` : "Input"}>
           {input ? (
             <div className="space-y-1">
               {input.new_messages.map((m, i) => <Message key={i} m={m} />)}
-              {input.tools_offered && <p className="text-xs text-slate-500">Tools offered: {input.tools_offered.join(", ")}</p>}
+              {input.tools_offered && <p className="text-xs text-muted-foreground">Tools offered: {input.tools_offered.join(", ")}</p>}
             </div>
-          ) : <p className="text-xs text-slate-500">Not recorded for this run (recorded before this view existed).</p>}
+          ) : <p className="text-xs text-muted-foreground">Not recorded for this run (recorded before this view existed).</p>}
         </Section>
         <Section label="Output">
-          {row.status === "running" ? <p className="text-xs text-slate-500">Waiting for the model…</p> : output ? (
+          {row.status === "running" ? <p className="text-xs text-muted-foreground">Waiting for the model…</p> : output ? (
             <Message m={{ role: "ai", content: output.text, tool_calls: output.tool_calls }} />
-          ) : <p className="text-xs text-slate-500">Not recorded for this run.</p>}
+          ) : <p className="text-xs text-muted-foreground">Not recorded for this run.</p>}
         </Section>
       </div>
     );
   }
   if (row.kind === "rail" && row.status !== "skipped") {
     return (
-      <div className="space-y-2 rounded bg-slate-50 p-2" data-testid="step-detail">
+      <div className="space-y-2 rounded bg-muted p-2" data-testid="step-detail">
         <Section label="How and why the rails decided">
           {row.evidence && row.evidence.length > 0 ? (
             <RailEvidenceList items={row.evidence} />
           ) : (
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-muted-foreground">
               {row.detail ? `${row.detail} ` : ""}The judge's prompt and reply were not recorded for this run (it ran before this view existed). Run it again to see them.
             </p>
           )}
@@ -107,12 +107,12 @@ function StepBody({ row }: { row: TraceRow }) {
     );
   }
   return (
-    <div className="space-y-2 rounded bg-slate-50 p-2" data-testid="step-detail">
+    <div className="space-y-2 rounded bg-muted p-2" data-testid="step-detail">
       <Section label={row.kind === "tool" ? "Input (arguments)" : "Input"}>
-        {row.input !== undefined ? <Json value={row.input} /> : <p className="text-xs text-slate-500">None.</p>}
+        {row.input !== undefined ? <Json value={row.input} /> : <p className="text-xs text-muted-foreground">None.</p>}
       </Section>
       <Section label={row.kind === "tool" ? "Output (result)" : "Output"}>
-        {row.status === "running" ? <p className="text-xs text-slate-500">Running…</p> : row.output !== undefined ? <Json value={row.output} /> : <p className="text-xs text-slate-500">None.</p>}
+        {row.status === "running" ? <p className="text-xs text-muted-foreground">Running…</p> : row.output !== undefined ? <Json value={row.output} /> : <p className="text-xs text-muted-foreground">None.</p>}
       </Section>
     </div>
   );

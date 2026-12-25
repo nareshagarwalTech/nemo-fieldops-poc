@@ -427,3 +427,20 @@ registry.
 **Off and on again, 2026-12-24 and 25.** FieldOps was turned off, then on the next morning with the same image and a new address. All seven
 live checks pass. Still open: the GPU session with DR-004 (the quota is granted), the quizzes, one signed-in investigation on the live
 site, and vector search, which waits for NVIDIA's hosted models.
+
+## Redesign of the screens (2026-12-25)
+
+Asked for by Naresh: a modern look, a business flow anybody can follow, and the whole technical flow explained in the app.
+
+- **Overview** (FieldOps `/`, Exception Desk `/supplychain/overview`) tells the flow in eight steps from a recorded run: who acts, what
+  happens, why, and the parts behind it. The FieldOps dashboard moved from `/` to `/dashboard`, and the Copilot screen is called
+  Investigate in the menu.
+- **Architecture** (`/architecture`, `/supplychain/architecture`) plays a recorded run, or the run on screen, through a diagram of every
+  component. It says which parts are not in use now, read from the server's health check. Traces links to the same step.
+- **Traces** has three views: steps, the span tree, and raw events.
+- Navigation is a sidebar in groups. Model, router, guardrails and data settings moved from the top bar into **Run settings**.
+- No API, prompt, guardrail or stored data changed. Recordings are the same files as before.
+
+The live site still runs the image from 2026-12-24. Updating it needs Naresh's yes.
+
+Tests at the close: backend 279 passed and 4 skipped, frontend unit 50, browser 26. Both demo scripts were rehearsed in replay.

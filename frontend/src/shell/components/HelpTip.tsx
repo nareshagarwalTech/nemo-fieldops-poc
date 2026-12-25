@@ -36,18 +36,18 @@ export function HelpTip({ id, children, icon = false, full = false }: { id: Help
           </span>
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Content sideOffset={6} className="z-50 rounded-md bg-slate-900 px-3 py-2 text-white shadow-lg">
+          <Tooltip.Content sideOffset={6} className="z-50 rounded-md bg-ink px-3 py-2 text-white shadow-lg">
             <Body id={id} />
           </Tooltip.Content>
         </Tooltip.Portal>
       </Tooltip.Root>
       {icon && (
         <Popover.Root>
-          <Popover.Trigger aria-label={`About ${HELP[id].title}`} className="text-slate-400 hover:text-slate-700">
+          <Popover.Trigger aria-label={`About ${HELP[id].title}`} className="text-muted-foreground hover:text-foreground">
             <CircleHelp size={16} />
           </Popover.Trigger>
           <Popover.Portal>
-            <Popover.Content sideOffset={6} className="z-50 rounded-md bg-slate-900 px-3 py-2 text-white shadow-lg">
+            <Popover.Content sideOffset={6} className="z-50 rounded-md bg-ink px-3 py-2 text-white shadow-lg">
               <Body id={id} />
             </Popover.Content>
           </Popover.Portal>
