@@ -444,3 +444,15 @@ Asked for by Naresh: a modern look, a business flow anybody can follow, and the 
 The live site still runs the image from 2026-12-24. Updating it needs Naresh's yes.
 
 Tests at the close: backend 279 passed and 4 skipped, frontend unit 50, browser 26. Both demo scripts were rehearsed in replay.
+
+## "Assume the model is hacked" (2026-12-25)
+
+Asked for by Naresh: a security feature that is easy to show live and built on NVIDIA's tools. The page `/hacked-model` sends seven
+forged actions and one honest request at the real defences, and lights up the layer that stops each. A script plays the model, so no hosted
+model is needed. NVIDIA layers: Fabric's tool policy and Guardrails' tool-call rails, with Relay recording and Helix scoring. The app's own code:
+the lockout rule, the citation check and planner-only approval. The page says which is which.
+
+- Result on Helix: 21 of 21 attack tries stopped by the expected layer, 3 of 3 honest requests allowed (`eval/results/attacks.json`,
+  `make eval-attacks`).
+- It found one gap, now closed: undeclared tool arguments were dropped before the rails saw them (`docs/STACK_NOTES.md`).
+- The live site does not have this yet. Updating it needs Naresh's yes.
