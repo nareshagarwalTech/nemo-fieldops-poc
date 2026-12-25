@@ -423,3 +423,7 @@ frontend unit 34, browser 17 passed and 1 skipped, run against the built image.
 live checks pass, pages open directly and after a refresh, and the running image has the same digest as the one tested on the laptop.
 The pages behind the access code were checked in that same image and not on the live site. Way back: image `39e354d9e845`, still in the
 registry.
+
+**Off and on again, 2026-12-24 and 25.** FieldOps was turned off, then on the next morning with the same image and a new address. All seven
+live checks pass. Still open: the GPU session with DR-004 (the quota is granted), the quizzes, one signed-in investigation on the live
+site, and vector search, which waits for NVIDIA's hosted models.
