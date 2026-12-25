@@ -30,6 +30,7 @@ left out.
 | 2026-12-22 | Databricks trial: 3 pipeline updates and about 10 minutes of a 2X-Small warehouse (4 DBU an hour, about $0.70 a DBU) | under 0.5 | under $5 of trial credits, no card attached as far as we know | not yet reported |
 | 2026-12-23 | Stages 3 to 7: local cluster on the Mac, hosted NVIDIA endpoints on the developer key. The GPU session was prepared and not run. | - | $0 | $0 expected |
 | 2026-12-24 | FieldOps turned back on at Naresh's request, same image `39e354d9e845`. Budget reads $0.00 so far this month. | on until told otherwise | about $1.45 a day, so about $10 to 31 December | not yet billed |
+| 2026-12-24 | FieldOps moved to image `4ef52d42c8ae` with Naresh's yes: adds the Assets page and the recorded Exception Desk cases. Same task size, same address. | on until told otherwise | $0 more | not yet billed |
 
 **Position on 2026-12-24.** The other project now has a second stopped machine. The two keep 100 GB of disk and two reserved
 addresses, about $15 a month at list price ($0.08 per GB, $0.005 per address hour). With FieldOps on for a full month the account
