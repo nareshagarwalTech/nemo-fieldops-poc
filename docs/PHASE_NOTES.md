@@ -418,3 +418,8 @@ closed:
 Still open: updating the live site, the GPU session with DR-004, and the quizzes. Vector search, reranking and the safety classifier wait
 for NVIDIA's hosted models, which were still down on 2026-12-24 (`docs/STACK_NOTES.md`). Tests now: backend 279 passed and 4 skipped,
 frontend unit 34, browser 17 passed and 1 skipped, run against the built image.
+
+**Live update, 2026-12-24 22:08 CST.** PR 5 merged, and the live site runs image `4ef52d42c8ae`. The switch took about three minutes. The seven
+live checks pass, pages open directly and after a refresh, and the running image has the same digest as the one tested on the laptop.
+The pages behind the access code were checked in that same image and not on the live site. Way back: image `39e354d9e845`, still in the
+registry.

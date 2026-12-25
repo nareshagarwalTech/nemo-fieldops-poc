@@ -43,6 +43,9 @@ Commit, then `make deploy`. The image tag is the short git SHA. The script waits
 stable and runs `scripts/smoke_live.py` against the live URL (health, manual search works, access code required,
 API closed without a token, UI served, security headers).
 
+**Run Terraform only from an up-to-date main.** `REPLAY_ONLY`, which keeps Exception Desk to recorded runs on the public site, is set in
+`infra/main.tf`. An older checkout does not have it, and applying from there would let visitors start live cases.
+
 ## Roll back
 
 ```bash
