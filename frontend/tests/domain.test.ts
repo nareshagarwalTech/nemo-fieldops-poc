@@ -9,7 +9,7 @@ const both = [first, other];
 describe("domains", () => {
   it("keeps FieldOps at the root and adds Exception Desk under its own path", () => {
     expect(DOMAINS.map((d) => [d.id, d.base])).toEqual([["fieldops", ""], ["supplychain", "/supplychain"]]);
-    expect(navPaths(first)).toEqual(["/", "/dashboard", "/copilot", "/work-orders", "/equipment", "/architecture", "/traces", "/how-it-works", "/guardrails", "/evaluation", "/data"]);
+    expect(navPaths(first)).toEqual(["/", "/dashboard", "/copilot", "/work-orders", "/equipment", "/architecture", "/traces", "/how-it-works", "/guardrails", "/hacked-model", "/evaluation", "/data"]);
   });
 
   it("gives every menu entry and the start page a route", () => {

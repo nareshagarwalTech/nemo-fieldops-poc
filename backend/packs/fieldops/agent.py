@@ -55,8 +55,9 @@ def store_trajectory(runtime_id: str, run_id: str) -> Path | None:
 class FabricSession:
     """One Fabric runtime for one run: a runtime per run lets the per-run MCP headers reach the tool server."""
 
-    def __init__(self, options: RunOptions) -> None:
+    def __init__(self, options: RunOptions, standin_url: str | None = None) -> None:
         self.options = options
+        self.standin_url = standin_url  # a scripted model in place of the hosted one (packs.fieldops.attacks)
         self.run_id = ""
         self.runtime: Any = None
         self.stream: Any = None
@@ -66,7 +67,7 @@ class FabricSession:
         self.run_id = state.run_id
         os.environ.setdefault("VIRTUAL_ENV", sys.prefix)  # the adapter host needs the project venv (STACK_NOTES)
         headers = {**self.options.extra_headers, **state.trace_headers}
-        config = build_config(state.run_id, dataclasses.replace(self.options, extra_headers=headers))
+        config = build_config(state.run_id, dataclasses.replace(self.options, extra_headers=headers), self.standin_url)
         with span("fabric.start_runtime"):
             self.runtime = await Fabric().start_runtime(config, base_dir=ARTIFACTS, streaming=True)
         state.root.set_attribute("fieldops.runtime_id", self.runtime.runtime_id)
@@ -107,7 +108,7 @@ def _final_fields(text: str, state: RunState) -> dict[str, Any]:
     }
 
 
-def _citations(text: str, state: RunState) -> tuple[str, Decision]:
+def check_answer_sources(text: str, state: RunState) -> tuple[str, Decision]:
     returned = {
         p["chunk_id"]
         for o in state.tool_outputs
@@ -132,7 +133,7 @@ def run_agent(question: str, options: RunOptions, run_id: str | None = None) -> 
         guardrails=options.guardrails,
         rails_off=options.rails_off,
         app_written=options.app_written,
-        evidence_check=(lambda text, state: None) if "citation_check" in options.rails_off else _citations,
+        evidence_check=(lambda text, state: None) if "citation_check" in options.rails_off else check_answer_sources,
         final_fields=_final_fields,
         span_attributes={"rerank": options.rerank, "model": options.model},
     )

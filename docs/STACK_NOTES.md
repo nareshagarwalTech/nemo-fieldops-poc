@@ -240,8 +240,8 @@ calls on 2026-12-20. Nothing here is written from memory.
   still lists Deep Agents' `ls`, `read_file`, `write_file`, `edit_file`, `delete`, `glob`, `grep`, `task`
   alongside the five MCP tools. The llm scope-start record the stream yields carries the messages but no
   tool list, so it is unclear whether the model is really offered them or only the ATIF lists the registry.
-- In practice no run has called one, and with guardrails on the tool-call rail's allowlist blocks any of them.
-  Open question for the Fabric docs or team; not worked around.
+- Answered on 2026-12-25: they are offered to the model, and Fabric's own tool policy refuses a call to them, not our tool-call rail
+  (see "Tool calls from a hostile model").
 - Each llm `step_started` now carries the messages added since the previous model call, and `step_finished`
   the reply text and tool calls (both redacted). The scope-start `data` holds `{"messages": [...]}` with
   LangChain message dicts (`data.type`, `data.content`, `data.tool_calls`), confirmed on a live run.
@@ -462,3 +462,16 @@ From NVIDIA's support matrix for NIM 2.1.8
 - **One colour for each kind of actor** (`shell/lib/actors.ts`): AI model, tool, safety check, person, system.
 - **One source for the story and the architecture** of each product: `domains/<product>/story.ts` and `arch.ts(x)`. Tests check them
   against the recorded runs, and the versions against the pins.
+
+## Tool calls from a hostile model (2026-12-25, run on the installed packages)
+
+- **Fabric 0.7.1, Deep Agents adapter:** a call to a tool outside the policy, built-in (`write_file`) or invented (`approve_work_order`),
+  is refused by the adapter with "Tool '...' is blocked by the configured tools policy." It never reaches the MCP server. This corrects the
+  earlier notes here that credit our tool-call rail with stopping the built-in file tools.
+- **FastMCP (mcp 1.30.0):** drops arguments that a tool does not declare, before the tool runs. An extra `status: "approved"` was therefore
+  never seen by our rails, and the draft was saved, still awaiting approval. `CheckedFastMCP` in `core/toolserver.py` now gives the
+  raw call to the rails when the tool is unknown or an argument is undeclared.
+- **Guardrails 0.25.0:** the tool-call rails (validation and regex) decide without any model, so they work with no NVIDIA key.
+- **Fabric takes any OpenAI-style `base_url`.** The drill uses this to put a script in the model's place (`core/standin_model.py`).
+- **Not used in the drill:** the NemoGuard safety models, which this account cannot reach, and the model-judged input and output rails, which need
+  a hosted model.

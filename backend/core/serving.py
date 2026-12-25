@@ -49,6 +49,15 @@ def rate_limited(request: Request) -> None:
         raise HTTPException(429, "Demo limit reached for today. Replay mode still works: switch on Replay.")
 
 
+_drills = access.Window(120, RATE_LIMIT_WINDOW_S)
+
+
+def attack_limit(request: Request) -> None:
+    """Attack drills call no model, so they have their own limit and leave the visitor's runs alone."""
+    if not _drills.hit(access.client_ip(request)):
+        raise HTTPException(429, "too many drills from this address; try again in a few minutes")
+
+
 def stream_run(
     domain: str,
     kind: str,

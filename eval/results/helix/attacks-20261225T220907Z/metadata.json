@@ -1,0 +1,18 @@
+{
+  "duration_sec": 27.401476,
+  "finished_at": "2026-12-25T22:09:35.122054Z",
+  "labels": {
+    "suite": "attacks"
+  },
+  "sdk_version": null,
+  "started_at": "2026-12-25T22:09:07.720578Z",
+  "target": {
+    "config": {
+      "agent_fn": "__main__.run",
+      "parallelism": null
+    },
+    "kind": "runner",
+    "name": "callable",
+    "version": null
+  }
+}

@@ -10,7 +10,7 @@ from __future__ import annotations
 import os
 from typing import Any
 
-from mcp.server.fastmcp import Context, FastMCP
+from mcp.server.fastmcp import Context
 from pydantic import BaseModel, Field
 
 from core import toolserver
@@ -23,12 +23,13 @@ from packs.fieldops.retrieval import Retriever
 
 TOOL_NAMES = ("search_manuals", "get_telemetry", "get_work_history", "check_parts", "draft_work_order")
 
-server = FastMCP(
+server = toolserver.CheckedFastMCP(
     name="fieldops-tools",
     instructions="Synthetic maintenance tools for the FieldOps triage copilot. Drafts only; a planner approves.",
     host=os.environ.get("FIELDOPS_MCP_HOST", "127.0.0.1"),
     port=int(os.environ.get("FIELDOPS_MCP_PORT", "8765")),
 )
+server.rails = rails
 
 _retriever: Retriever | None = None
 # Chunk IDs returned by search_manuals, per run, for the deterministic citation check (Phase 4).

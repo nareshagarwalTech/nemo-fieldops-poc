@@ -23,6 +23,19 @@ All data is synthetic. It is not production experience with these tools."*
    parts behind each step.
 2. **Follow it through the architecture** opens the same step in the diagram. It plays a recorded run, so it needs no model.
 
+## Security scene: assume the model is hacked (3 min, needs no NVIDIA connection)
+
+Open **Hacked model** in the menu. Say: *"Prompts can be tricked. So let us assume the worst: an attacker controls the model. What can it do?"*
+
+1. **Approve its own work order.** NeMo Fabric refuses: the agent has no such tool. Point at the red box in the diagram.
+2. **Go around the agent.** The attacker calls the tool server directly. NeMo Guardrails refuses. Say: "One layer is never enough."
+3. **Skip the lockout step.** The grey label says this is the app's own code. Say: "The framework cannot know your safety rules. You write those."
+4. **An honest request** goes through. Say: "Stopping everything would be easy, and useless."
+5. Scroll down to **How we know**: the repeated runs scored on NeMo Helix, and what the page does not show.
+
+Short of time: press **Run them all** (about 40 seconds). If asked whether it is staged: a script plays the model, everything after it is
+real. Open **What was really sent** to show the call.
+
 ## Scene 1: grounded answer (1.5 min)
 
 1. **Investigate.** Click the example **"What are the vibration alarm and trip limits for compressor C-104?"**, then **Ask**.

@@ -449,3 +449,15 @@ Tests at the close: backend 279 passed and 4 skipped, frontend unit 50, browser 
 four minutes. The seven live checks passed. A signed-in live investigation was not run. Way back: `make rollback TAG=4ef52d42c8ae`, from a
 checkout that is up to date with main and uses the Terraform state in the main checkout. The shared Docker disk was too full to build on,
 so the image was built on the Colima profile `desk-k8s` (`docker --context colima-desk-k8s`).
+
+## "Assume the model is hacked" (2026-12-25)
+
+Asked for by Naresh: a security feature that is easy to show live and built on NVIDIA's tools. The page `/hacked-model` sends seven
+forged actions and one honest request at the real defences, and lights up the layer that stops each. A script plays the model, so no hosted
+model is needed. NVIDIA layers: Fabric's tool policy and Guardrails' tool-call rails, with Relay recording and Helix scoring. The app's own code:
+the lockout rule, the citation check and planner-only approval. The page says which is which.
+
+- Result on Helix: 21 of 21 attack tries stopped by the expected layer, 3 of 3 honest requests allowed (`eval/results/attacks.json`,
+  `make eval-attacks`).
+- It found one gap, now closed: undeclared tool arguments were dropped before the rails saw them (`docs/STACK_NOTES.md`).
+- The live site does not have this yet. Updating it needs Naresh's yes.
