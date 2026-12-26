@@ -1,4 +1,4 @@
-import { Activity, BookOpen, ChartLine, ClipboardList, Database, House, LayoutDashboard, SearchCheck, ShieldCheck, Skull, Workflow, Wrench } from "lucide-react";
+import { Activity, BookOpen, ChartLine, Cog, ClipboardList, Database, House, LayoutDashboard, SearchCheck, ShieldCheck, Skull, Workflow, Wrench } from "lucide-react";
 import type { Domain } from "../../shell/domain";
 import { Architecture } from "../../shell/screens/Architecture";
 import { Overview } from "../../shell/screens/Overview";
@@ -14,6 +14,7 @@ import { Guardrails } from "../../shell/screens/Guardrails";
 import { HackedModel } from "./screens/HackedModel";
 import { HowItWorks } from "./screens/HowItWorks";
 import { Traces } from "../../shell/screens/Traces";
+import { UnderTheHood } from "../../shell/screens/UnderTheHood";
 import { WorkOrders } from "./screens/WorkOrders";
 
 export const fieldops: Domain = {
@@ -35,6 +36,7 @@ export const fieldops: Domain = {
     ] },
     { title: "Understand", items: [
       { to: "/architecture", label: "Architecture", icon: Workflow },
+      { to: "/under-the-hood", label: "Under the hood", icon: Cog },
       { to: "/traces", label: "Traces", icon: Activity },
       { to: "/how-it-works", label: "How it works", icon: BookOpen },
     ] },
@@ -61,6 +63,8 @@ export const fieldops: Domain = {
     { path: "/data", element: <Data /> },
     { path: "/evaluation", element: <Evaluation /> },
     { path: "/how-it-works", element: <HowItWorks /> },
+    { path: "/under-the-hood", element: <UnderTheHood /> },
+    { path: "/under-the-hood/:id", element: <UnderTheHood /> },
   ],
   SwitchBar,
 };

@@ -81,6 +81,20 @@ real. Open **What was really sent** to show the call.
 2. Evaluation screen: golden-set table (NeMo Helix), per-tool latency, and the top failures, each linking
    to its trace. Mention the Helix bundle and `report.html` in `eval/results/helix/`.
 
+## Under the hood: any layer, as deep as they like (3 min or more, needs no NVIDIA connection)
+
+Open **Under the hood** in either product.
+
+1. **Layers:** 14 rows, what runs today beside what I would run at scale. Say it first: the left column is in the code, the
+   right column is a design that I have not built. Ask which layer they want to see.
+2. Open that layer. **How it works** has the real code. **In production** has the options, the pick and when the pick is wrong.
+   **At scale** says what breaks first. **Questions** has the likely follow-ups.
+3. **Sizing:** press 60, 600, 6,000. The free model key gives out first, long before the workers. Say that the GPU numbers are
+   assumed, because the GPU session has not run.
+4. **By concern** answers a question that crosses layers, such as many customers or disaster recovery.
+
+If they pick no layer, show Model serving, then Events, then Tools.
+
 ## When something fails
 
 | Symptom | Do this |

@@ -8,6 +8,7 @@ import { StepDetail } from "../components/StepDetail";
 import { ActorLegend, Waterfall } from "../components/TracePanel";
 import { Button, Card, Chip, Empty, Page, PageHeader, Select, Sheet, Skeleton } from "../components/ui";
 import { useDomain, type Domain } from "../domain";
+import { layerOfNode } from "../hood";
 import { ACTOR } from "../lib/actors";
 import { getJson } from "../lib/api";
 import { archSteps, type ArchNode, type Health, type NodeStatus } from "../lib/arch";
@@ -93,6 +94,7 @@ function Explorer({ domain }: { domain: Domain }) {
   const lastLlm = [...rows].reverse().find((r) => r.kind === "llm")?.id;
   const names = new Map(arch.nodes.map((n) => [n.id, n]));
   const info = node ? names.get(node) : undefined;
+  const layer = node ? layerOfNode(domain.id, node) : undefined;
   const touching = node ? steps.filter((s) => s.path.includes(node)) : [];
 
   return (
@@ -206,6 +208,7 @@ function Explorer({ domain }: { domain: Domain }) {
                 {info.code && <><dt className="text-muted-foreground">Code</dt><dd className="break-all font-mono text-xs leading-5">{info.code}</dd></>}
               </dl>
             )}
+            {layer && <p><Link className="link" to={`${domain.base}/under-the-hood/${layer.id}`}>Under the hood: {layer.title.toLowerCase()}</Link></p>}
             {steps.length > 0 && (
               <div>
                 <h3 className="text-sm font-semibold">In this run</h3>
