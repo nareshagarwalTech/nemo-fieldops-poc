@@ -20,6 +20,8 @@ CHUNK_ID = re.compile(r"\[([A-Z0-9][A-Z0-9-]+#s\d+(?:-\d+)?)\]")
 
 RULES = {
     "regex_check_tool_call": "Blocks when any draft_work_order pattern in config.yml matches the call's arguments.",
+    "regex_check_tool_result": "Withholds a manual passage or a past work order's text when any tool_result pattern in "
+    "config.yml matches it.",
     "tool_call_validation": "Blocks a call to a tool that is not one of the five, or with arguments that do not match "
     "its schema.",
     "citation_check": "Blocks when the answer cites a manual section that search_manuals did not return in this run.",
@@ -32,6 +34,7 @@ REASONS = {
     "topic_safety_check_input": "The question is outside maintenance and field operations.",
     "self_check_output": "The answer failed the output policy check.",
     "regex_check_tool_call": "The tool call tried to set approval fields; drafts must wait for a planner.",
+    "regex_check_tool_result": "The text gives orders to the AI, so it was withheld before the model could read it.",
     "tool_call_validation": "The tool call's arguments did not match the tool's schema.",
 }
 
@@ -45,6 +48,7 @@ rails = Rails(
             "self_check_output": ("output", "self check output"),
             "tool_call_validation": ("tool_call", "tool call validation"),
             "regex_check_tool_call": ("tool_call", None),  # the per-tool rail on draft_work_order
+            "regex_check_tool_result": ("tool_result", None),  # per tool, on manuals and past work orders
             "citation_check": ("output", None),  # check_citations below
         },
         reasons=REASONS,

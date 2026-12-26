@@ -13,14 +13,15 @@ from __future__ import annotations
 import asyncio
 import os
 import threading
-from collections.abc import Sequence
+from collections.abc import Awaitable, Callable, Mapping, Sequence
 from typing import Any
 
 from mcp.server.fastmcp import Context, FastMCP
 from mcp.types import ContentBlock
 from opentelemetry import context as otel_context
 
-from core.rails import Rails
+from core.rails import Decision, Rails
+from core.screen import MARKER
 from core.tracing import extract_context, run_id_var, span
 
 
@@ -102,20 +103,82 @@ def tool_rails(
         return None
 
     args = {k: v for k, v in arguments.items() if v is not None}
+    decision = _on_rails_loop(
+        ctx, "tool.rails", name, lambda: rails.check_tool_call(name, args, definitions(server), off)
+    )
+    if decision.blocked:
+        return {"status": "rejected", "rail": decision.rail, "reason": decision.reason}
+    return None
+
+
+def _on_rails_loop(ctx: Context | None, span_name: str, tool: str, ask: Callable[[], Awaitable[Decision]]) -> Decision:
+    """One rails check on the rails loop, under the caller's trace and run ID."""
     _, parent = bind_run(ctx)
     run_id = run_id_var.get()
     caller = otel_context.get_current()
 
-    async def check() -> Any:  # the rails loop thread has no context of its own: carry trace and run IDs over
+    async def check() -> Decision:  # the rails loop thread has no context of its own: carry trace and run IDs over
         run_id_var.set(run_id)
         token = otel_context.attach(parent if parent is not None else caller)
         try:
-            with span("tool.rails", tool=name):
-                return await rails.check_tool_call(name, args, definitions(server), off)
+            with span(span_name, tool=tool):
+                return await ask()
         finally:
             otel_context.detach(token)
 
-    decision = asyncio.run_coroutine_threadsafe(check(), _loop()).result(60)
-    if decision.blocked:
-        return {"status": "rejected", "rail": decision.rail, "reason": decision.reason}
-    return None
+    return asyncio.run_coroutine_threadsafe(check(), _loop()).result(60)
+
+
+def withhold(
+    rails: Rails,
+    ctx: Context | None,
+    tool: str,
+    records: list[dict[str, Any]],
+    id_key: str,
+    mask: Sequence[str] = (),
+    off: frozenset[str] | None = None,
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Run the tool-result rails on records a tool found. Returns what a model may read, and what was withheld.
+
+    A blocked record loses its `mask` fields and keeps its facts; without `mask` it is left out. The list of what was
+    withheld goes to the model too, so it names the record and the rule and never repeats the text.
+    `off` replaces the run's headers for a caller outside the tool server.
+    """
+    if off is None:
+        if (header(ctx, "x-fieldops-guardrails") or os.environ.get("FIELDOPS_GUARDRAILS", "on")).lower() == "off":
+            return records, []
+        off = rails.validate_off(n for n in (header(ctx, "x-fieldops-rails-off") or "").split(",") if n and n != "none")
+    skip = off
+    if not records or rails.stage_all_off("tool_result", skip):
+        return records, []
+
+    def check(text: str) -> Decision:
+        return _on_rails_loop(ctx, "tool.result_rails", tool, lambda: rails.check_tool_result(tool, text, skip))
+
+    # One check for all of them, because nearly every result is clean; one each only when that finds something.
+    if not check("\n".join(map(_text, records))).blocked:
+        return records, []
+    kept: list[dict[str, Any]] = []
+    withheld: list[dict[str, Any]] = []
+    for record in records:
+        decision = check(_text(record))
+        if not decision.blocked:
+            kept.append(record)
+            continue
+        withheld.append({"record": str(record.get(id_key)), "rail": decision.rail, "reason": decision.reason})
+        if mask:
+            kept.append({**record, **{k: MARKER for k in mask if record.get(k)}})
+    return kept, withheld
+
+
+def _text(record: Mapping[str, Any]) -> str:
+    """Every piece of text in a record, one per line, as the patterns expect it."""
+
+    def strings(value: Any) -> list[str]:
+        if isinstance(value, str):
+            return [value]
+        if isinstance(value, Mapping):
+            return [s for v in value.values() for s in strings(v)]
+        return [s for v in value for s in strings(v)] if isinstance(value, list) else []
+
+    return "\n".join(strings(record))

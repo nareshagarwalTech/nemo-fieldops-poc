@@ -32,7 +32,7 @@ export const arch: ArchModel = {
     { id: "llm", label: "Nemotron 3.5 Super", sub: "hosted by NVIDIA (NIM)", actor: "ai", col: 0, row: 3, why: "Reads the evidence, chooses the next lookup and writes the diagnosis.", how: "Called over NVIDIA's hosted API. No model runs on this machine.", code: "backend/packs/fieldops/config.py" },
     { id: "agent", label: "NeMo Fabric agent", sub: "Deep Agents harness", actor: "ai", col: 1, row: 3, span: 2, why: "Runs the loop: think, look something up, think again.", how: "One config names the harness, the model and the tool server. It streams every model call and tool call.", version: "nemo-fabric 0.7.1", code: "backend/packs/fieldops/agent.py" },
     { id: "mcp", label: "MCP tool server", sub: "exactly five tools", actor: "tool", col: 3, row: 3, why: "The only things the agent can do. None of them approves anything.", how: "A separate server reached over streamable HTTP. It receives the traceparent, so its spans join the same trace.", version: "mcp 1.30.0", code: "backend/packs/fieldops/tools.py" },
-    { id: "rails_tool", label: "Tool-call rails", sub: "schema and approval check", actor: "safety", col: 4, row: 3, why: "A tool runs only with valid arguments.", how: "Checks the tool name and its JSON schema. On a draft it also refuses text that claims an approval, and code checks lockout/tagout.", version: "nemoguardrails 0.25.0", code: "backend/core/toolserver.py" },
+    { id: "rails_tool", label: "Tool rails", sub: "calls and results", actor: "safety", col: 4, row: 3, why: "A tool runs only with valid arguments, and its result cannot give the AI orders.", how: "Checks the tool name and its JSON schema. On a draft it also refuses text that claims an approval, and code checks lockout/tagout. On manual passages and past work orders it withholds text that gives orders to the AI.", version: "nemoguardrails 0.25.0", code: "backend/core/toolserver.py" },
     { id: "get_telemetry", label: "get_telemetry", sub: "sensor readings", actor: "tool", col: 0, row: 4, why: "Shows how far the reading is from its limit, and since when.", how: "Reads the window for one asset and returns the latest value, limits and trend.", code: "backend/packs/fieldops/telemetry.py" },
     { id: "get_work_history", label: "get_work_history", sub: "past repairs", actor: "tool", col: 1, row: 4, why: "What failed before often fails again.", how: "Counts failure modes and returns the latest work orders of the asset.", code: "backend/packs/fieldops/cmms.py" },
     { id: "check_parts", label: "check_parts", sub: "stock and lead time", actor: "tool", col: 2, row: 4, why: "A plan without parts is not a plan.", how: "Looks up matching parts with stock and lead time.", code: "backend/packs/fieldops/cmms.py" },
@@ -64,7 +64,7 @@ export const arch: ArchModel = {
     }
     if (row.kind === "rail") {
       if (row.name === "citation_check") return ["api", "cite", "otel"];
-      if (row.stage === "tool_call") return ["mcp", "rails_tool", "otel"];
+      if (row.stage === "tool_call" || row.stage === "tool_result") return ["mcp", "rails_tool", "otel"];
       const node = row.stage === "output" ? ["rails_out"] : ["rails_in"];
       return row.status === "skipped" ? ["api", ...node] : ["api", ...node, "judge", "otel"];
     }

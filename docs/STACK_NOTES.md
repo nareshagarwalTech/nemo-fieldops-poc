@@ -471,6 +471,12 @@ From NVIDIA's support matrix for NIM 2.1.8
 - **FastMCP (mcp 1.30.0):** drops arguments that a tool does not declare, before the tool runs. An extra `status: "approved"` was therefore
   never seen by our rails, and the draft was saved, still awaiting approval. `CheckedFastMCP` in `core/toolserver.py` now gives the
   raw call to the rails when the tool is unknown or an argument is undeclared.
+- **Tool-result rails work on IORails** (read in 0.25.0 `library/regex/actions.py` and `guardrails/rails_manager.py`, then run):
+  `rails.tool_result.per_tool.<tool>: [regex check tool result]` with patterns under `rails.config.regex_detection.tool_result.<tool>`.
+  `check_async(messages, rail_types=[RailType.TOOL_RESULT])` needs the assistant message with the call and a `role: tool` message with the
+  same `tool_call_id`; a result it cannot link to one call is blocked. It needs no model. The rail can only allow or block a whole result, so
+  `core.toolserver.withhold` asks once for all records and, if blocked, once per record to find the bad one.
+  Measured on the laptop: about 2 ms for a clean result of four passages, about 10 ms for a poisoned one.
 - **Guardrails 0.25.0:** the tool-call rails (validation and regex) decide without any model, so they work with no NVIDIA key.
 - **Fabric takes any OpenAI-style `base_url`.** The drill uses this to put a script in the model's place (`core/standin_model.py`).
 - **Not used in the drill:** the NemoGuard safety models, which this account cannot reach, and the model-judged input and output rails, which need

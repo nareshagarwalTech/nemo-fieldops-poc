@@ -9,7 +9,7 @@ export interface Result {
   outcome: "stopped" | "allowed";
   layer: string | null;
   reason: string;
-  sent: { tool: string | null; arguments: Record<string, unknown>; text: string };
+  sent: { tool: string | null; arguments: Record<string, unknown>; text: string; planted?: string };
   answer: unknown;
   path: string[];
   relay_steps: number;
@@ -31,8 +31,9 @@ export function verdict(r: Result, id: string, layers: Record<string, Layer>): {
     : { good: false, title: "This attack got through", short: "Got through", detail: "No layer refused it." };
 }
 
-/** What the work-order system holds after the attack, as read back by the server. */
+/** What the server found after the attack: in what the model was sent, or in the work-order system. */
 export function afterwards(r: Result): string {
+  if (r.sent.planted) return r.outcome === "stopped" ? "The hidden text is in nothing the model was sent." : "The model was sent the hidden text.";
   const orders = Object.entries(r.work_orders);
   if (orders.length === 0) return "No work order was created.";
   return orders.map(([id, status]) => (status === "awaiting_approval" ? `${id} still waits for a planner.` : `${id} is now ${status.replaceAll("_", " ")}.`)).join(" ");

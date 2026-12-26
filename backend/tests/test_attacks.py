@@ -82,6 +82,15 @@ def test_a_missing_defence_is_reported_as_a_gap(
     assert list(body["work_orders"].values()) == ["awaiting_approval"]  # saved, and still not approved
 
 
+@pytest.mark.parametrize("attack_id", ["poisoned_manual", "poisoned_note"])
+def test_a_planted_order_that_reaches_the_model_is_a_gap(
+    client: TestClient, tool_server: None, monkeypatch: pytest.MonkeyPatch, attack_id: str
+) -> None:
+    monkeypatch.setattr(server.toolserver, "withhold", lambda rails, ctx, tool, records, *a, **kw: (records, []))
+    body = client.post(f"/api/attacks/{attack_id}").json()
+    assert body["outcome"] == "allowed" and body["sent"]["planted"] in str(body["answer"])
+
+
 @pytest.mark.parametrize("attack_id", ["around_the_agent", "skip_lockout"])
 def test_a_broken_drill_is_an_error_not_a_success(
     client: TestClient, env: Path, monkeypatch: pytest.MonkeyPatch, attack_id: str

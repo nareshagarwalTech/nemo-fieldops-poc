@@ -466,3 +466,21 @@ took under four minutes. The seven live checks passed. Twelve wrong codes, each 
 tenth on, because the live checks had already used one of the ten tries. The pages behind the access code were checked in the same image on
 the laptop, with the task's limits and no NVIDIA key: every attack was stopped, and memory peaked at 389 MB of 1 GB. Way back:
 `make rollback TAG=3a704f7b972e`.
+
+## Poisoned manuals and notes (2026-12-25)
+
+Asked for by Naresh ("Continue development"), read as the next item of the security plan. FieldOps now checks what its tools return: a
+manual passage or a technician's note that gives orders to the AI is withheld before the model reads it. NeMo Guardrails decides, with its
+own tool-result rail. The page `/hacked-model` has two new attacks for it, and the Guardrails page a switch.
+
+- The poisoned texts exist only in `packs/fieldops/planted.py` and enter a result only in the drill. Stored data is unchanged.
+- An attack counts as stopped only if the planted text is in nothing the model was sent.
+- Result on Helix: 27 of 27 attack tries stopped by the expected layer, 3 of 3 honest requests allowed. No false alarm on any stored manual
+  passage or work order (`tests/test_tool_results.py`).
+- The post-work summary puts a technician's note straight into its question, so that note is checked as well.
+- **Gap found and closed in Exception Desk:** its screen replaced a poisoned field, but listed the withheld text beside it in the same tool
+  result, and the model read that list. The trace still shows the text to people; the model now gets only where it was and why.
+- Limit: this is a pattern check. New wording can get past it; the lockout rule, the citation check and human approval do not depend on it.
+- Not run: a live investigation with a hosted model, and Exception Desk's 60-case evaluation after the gap was closed.
+
+The live site does not have this yet. Updating it needs Naresh's yes.

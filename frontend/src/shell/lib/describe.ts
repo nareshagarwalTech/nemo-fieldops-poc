@@ -35,6 +35,7 @@ export const RAIL_TITLE: Record<string, string> = {
   self_check_output: "output safety check",
   tool_call_validation: "tool-call validation",
   regex_check_tool_call: "draft approval check",
+  regex_check_tool_result: "hidden-instruction check",
   citation_check: "citation check",
 };
 
