@@ -483,4 +483,7 @@ own tool-result rail. The page `/hacked-model` has two new attacks for it, and t
 - Limit: this is a pattern check. New wording can get past it; the lockout rule, the citation check and human approval do not depend on it.
 - Not run: a live investigation with a hosted model, and Exception Desk's 60-case evaluation after the gap was closed.
 
-The live site does not have this yet. Updating it needs Naresh's yes.
+**Live update, 2026-12-25 20:52 CST.** PR 12 merged, and with Naresh's yes the live site runs image `acc743b09730` at the same address. The
+switch took under four minutes. The seven live checks passed and the log showed no server errors. The live image has the same digest as
+the one tested on the laptop, where all nine attacks were stopped. The pages behind the access code were not opened on the live site.
+Way back: `make rollback TAG=13056a187310`.
