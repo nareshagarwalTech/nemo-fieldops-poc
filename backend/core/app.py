@@ -19,7 +19,7 @@ from opentelemetry.instrumentation.fastapi import FastAPIInstrumentor
 from opentelemetry.instrumentation.httpx import HTTPXClientInstrumentor
 from pydantic import BaseModel, Field
 
-from core import access, decisions, metrics, rails_catalog, store
+from core import access, decisions, metrics, rails_catalog, source, store
 from core.pack import Pack
 from core.serving import rate_limited
 from core.tracing import current_trace_id, log, memory, setup, span
@@ -96,6 +96,15 @@ def _platform_routes(app: FastAPI, packs: Sequence[Pack]) -> None:
         """The Decision Lab: each question, its measured tables and what its record says."""
         with span("api.decisions"):
             return decisions.cards()
+
+    @app.get("/api/source/{name}")
+    def source_excerpt(name: str) -> dict[str, Any]:
+        """A short piece of this app's own code, from a fixed list (core/source.py)."""
+        with span("api.source", excerpt=name):
+            try:
+                return source.read(name)
+            except LookupError as exc:  # an unknown name, or a file this image does not carry
+                raise HTTPException(404, "no such excerpt") from exc
 
     @app.get("/api/health")
     def health() -> dict[str, Any]:

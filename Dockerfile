@@ -34,6 +34,9 @@ COPY data/recordings /app/data/recordings
 COPY data/golden_set.json /app/data/golden_set.json
 COPY eval/results /app/eval/results
 COPY docs/decisions /app/docs/decisions
+# Read by the Under the hood screen, which shows short pieces of them (core/source.py).
+COPY infra/main.tf /app/infra/main.tf
+COPY deploy/k8s/workers.yaml /app/deploy/k8s/workers.yaml
 COPY --from=ui /ui/dist /app/frontend/dist
 # Exception Desk's local copy of its data is made here, so no replica spends its first seconds building one.
 RUN DESK_MIRROR=/app/desk/mirror.duckdb python -c "from packs.supplychain.lake_access import plane; plane('local')"
