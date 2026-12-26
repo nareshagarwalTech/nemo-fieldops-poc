@@ -484,3 +484,21 @@ own tool-result rail. The page `/hacked-model` has two new attacks for it, and t
 - Not run: a live investigation with a hosted model, and Exception Desk's 60-case evaluation after the gap was closed.
 
 The live site does not have this yet. Updating it needs Naresh's yes.
+
+## Under the hood, layer by layer (2026-12-25)
+
+Asked for by Naresh: every layer of the system in depth, with what would replace it in a large production system, to show an
+interviewer. The page is `/under-the-hood` in both products. The Architecture page still shows how one run flows, and its boxes link here.
+
+- 14 layers. Each has what runs today, how it works inside, a piece of the real code, what breaks first, three to five options, a
+  pick with its reason and its exception, the steps to get there, and the likely questions.
+- The same content by concern: scaling, latency and cost, failure, many customers, governance, security, release, disaster recovery.
+- A sizing calculator with the arithmetic of `eval/capacity.py`. It shows which limit is reached first.
+- **Kept true by tests** (`frontend/tests/hood.test.ts`): each statement about today and each measured number is looked up in its file, every
+  box of both diagrams has a layer, and the calculator is compared with `docs/CAPACITY.md`.
+- The code comes from `GET /api/source/{name}`, a fixed list in `backend/core/source.py`. It needs the access code like the rest of the API and
+  takes no path. The Docker image now also holds `infra/main.tf` and `deploy/k8s/workers.yaml` for it.
+- Limits: the options are read, not tested. The GPU speeds are assumptions. The reliability targets are proposals. The text itself is in the
+  page's JavaScript, which anybody can load without the access code.
+
+The live site does not have this yet. Updating it needs Naresh's yes.
