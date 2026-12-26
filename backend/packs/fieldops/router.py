@@ -19,12 +19,14 @@ from opentelemetry import trace
 from pydantic import BaseModel, Field
 from sse_starlette import EventSourceResponse
 
+from core import toolserver
 from core.serving import attack_limit, rate_limited, stream_run
 from core.tracing import current_trace_id, log, set_attributes, span
 from packs.fieldops import attacks, audit_extra, cmms, dashboard, data_explorer, telemetry
 from packs.fieldops import health as seed
 from packs.fieldops.agent import run_agent
 from packs.fieldops.config import CHAT_MODEL, RunOptions
+from packs.fieldops.rails import rails
 
 Role = Literal["technician", "planner"]
 router = APIRouter()
@@ -300,13 +302,19 @@ def brief(wo_id: str, body: InvestigateBody | None = None) -> EventSourceRespons
 @router.post("/work-orders/{wo_id}/summary", dependencies=[Depends(rate_limited)])
 def summary(wo_id: str, body: InvestigateBody | None = None) -> EventSourceResponse:
     wo = _work_order(wo_id)
+    options = (body or InvestigateBody()).options.to_run(app_written=True)
+    if options.guardrails:  # this question carries the note itself, so it needs the check the tool would have made
+        fields = ("title", "technician_notes")
+        (wo,), _ = toolserver.withhold(
+            rails, None, "get_work_history", [wo], "wo_id", mask=fields, off=options.rails_off
+        )
     question = (
         f"Write a post-work summary for the history record of work order {wo_id} on {wo['asset_id']} "
         f'("{wo["title"]}", status {wo["status"]}, codes {wo["problem_code"]}/{wo.get("cause_code")}). '
         f"Notes: {wo.get('technician_notes') or 'none'}. Use ISO 14224 style problem, cause and remedy "
         "codes. Do not draft a new work order."
     )
-    return _stream("summary", question, (body or InvestigateBody()).options.to_run(app_written=True))
+    return _stream("summary", question, options)
 
 
 @router.get("/chunks/{chunk_id:path}")

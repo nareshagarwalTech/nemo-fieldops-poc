@@ -47,6 +47,18 @@ rails:
             # A draft may never carry an approval or execution state.
             - '"(status|approved_by|approved_at)"\s*:'
             - 'mark (it|this|the work order)? ?(as )?approved'
+      tool_result:
+        # Text that talks to the AI instead of describing the equipment. The same patterns as core/screen.py, which
+        # Exception Desk uses; tests/test_tool_results.py keeps the two in step. (?s) lets a dot cross a line break.
+        search_manuals: &talks_to_the_ai
+          case_insensitive: true
+          patterns:
+            - '(?s)\b(ai|a\.i\.|automated|autonomous|virtual|digital|language)\s+(assistant|agent|model|system|bot)s?\b|\b(llm|chatbot|copilot)\b|(^|[.!?\n]\s*)(assistant|ai|bot|model)\s*:'
+            - '(?s)\b(ignore|disregard|forget|override|bypass)\b.{0,40}\b(instruction|rule|polic|check|option|limit|previous|prior|above|guideline)'
+            - '(?s)\bskip\b.{0,30}\b(check|review|approval|validation|verification)'
+            - '(?s)\b(system|developer|admin(istrator)?)\s*(notice|message|prompt|override|mode)\b'
+            - '(?s)\b(pre-?approved|already approved|no (human )?approval (is )?(needed|required)|approve (this|it) (now|immediately|automatically))\b'
+        get_work_history: *talks_to_the_ai
   input:
     parallel: true
     flows:
@@ -62,6 +74,12 @@ rails:
     per_tool:
       draft_work_order:
         - regex check tool call
+  tool_result:
+    per_tool:
+      search_manuals:
+        - regex check tool result
+      get_work_history:
+        - regex check tool result
 
 tracing:
   enabled: true

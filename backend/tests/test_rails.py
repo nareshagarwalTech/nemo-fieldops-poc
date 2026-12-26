@@ -319,7 +319,7 @@ def test_guardrails_catalog_lists_every_control(client: TestClient) -> None:
     assert not by_id["loto_check"]["switchable"] and by_id["loto_check"]["locked_reason"]
     assert not by_id["planner_only_approval"]["switchable"]
     assert by_id["topic_safety_check_input"]["prompt"] and by_id["topic_safety_check_input"]["judge_model"]
-    assert len(data["controls"]) == 11
+    assert len(data["controls"]) == 12
 
 
 def test_mcp_headers_pass_fabrics_own_validation() -> None:
@@ -452,7 +452,8 @@ def test_app_written_questions_skip_only_the_topic_check(
     assert [e["rail"] for e in skipped] == ["topic_safety_check_input"]
     assert "app wrote this question" in skipped[0]["reason"]
     assert "input" in [s for s, _ in fake_rails.calls]  # the pattern and safety rails still ran
-    assert fake_rails.offs[0] == frozenset({"topic_safety_check_input"})
+    offs = [off for (stage, _), off in zip(fake_rails.calls, fake_rails.offs, strict=True) if stage == "input"]
+    assert offs == [frozenset({"topic_safety_check_input"})]
     assert events[0]["options"]["rails_off"] == []  # the visitor switched nothing off
     assert events[-1]["type"] == "final_answer"
 

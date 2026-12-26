@@ -75,7 +75,7 @@ export const HELP = {
   },
   "page.guardrails-master": {
     title: "All guardrails",
-    what: "The master switch: off runs the agent with none of the seven rails below.",
+    what: "The master switch: off runs the agent with none of the eight rails below.",
     why: "Same as the Guardrails switch in the top bar.",
     behind: "NeMo Guardrails on the IORails engine, plus the FieldOps citation check.",
   },
@@ -114,6 +114,12 @@ export const HELP = {
     what: "A draft work order may not carry approval fields.",
     why: "Switch it off to show the planner-only approval endpoint still holds.",
     behind: "NeMo Guardrails regex detection, per tool on draft_work_order.",
+  },
+  "rail.regex_check_tool_result": {
+    title: "Hidden-instruction check",
+    what: "Withholds a manual passage or a technician's note that gives orders to the AI.",
+    why: "Switch it off to let the agent read every text as it is stored.",
+    behind: "NeMo Guardrails regex detection on tool results, run by the FieldOps tool server.",
   },
   "rail.citation_check": {
     title: "Citation check",

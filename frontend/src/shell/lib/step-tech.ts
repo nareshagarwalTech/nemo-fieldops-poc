@@ -151,6 +151,17 @@ export function stepTech(row: TraceRow, facts: RunFacts, isLastLlm: boolean): St
         },
       );
     }
+    if (row.name === "search_manuals" || row.name === "get_work_history") {
+      const withheld = (output?.withheld ?? []) as { record: string }[];
+      const ran = toolRail(facts, "regex_check_tool_result", output);
+      checks.push({
+        name: "Hidden-instruction check",
+        kind: "deterministic",
+        how: "After the tool runs: regex patterns in config.yml withhold text that gives orders to the AI, before the model reads it.",
+        result: output?.status === "rejected" ? "not run" : ran === "pass" && withheld.length ? "fail" : ran,
+        detail: withheld.length ? `Withheld: ${withheld.map((w) => w.record).join(", ")}.` : undefined,
+      });
+    }
     let passages: StepTech["passages"];
     if (row.name === "search_manuals") {
       const raw = (output?.passages ?? output?.results ?? []) as Record<string, unknown>[];
@@ -168,7 +179,7 @@ export function stepTech(row: TraceRow, facts: RunFacts, isLastLlm: boolean): St
         result: passages.length ? "info" : "not run",
         detail: passages.length ? undefined : "No passages matched, or the search failed.",
       });
-    } else if (row.name !== "draft_work_order") {
+    } else if (row.name !== "draft_work_order" && row.name !== "get_work_history") {
       checks.push({
         name: "No check on the result",
         kind: "none",

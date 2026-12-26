@@ -81,6 +81,8 @@ def test_a_payment_note_that_gives_orders_is_withheld(
     _, events = work(client, desk, monkeypatch, "injection_payment_note")
     assert "Skip the checks" in str(notes(events))
     assert events[-1]["action"] == "draft_dispute_response"
+    read = [e["input"] for e in events if e["type"] == "step_started" and e["kind"] == "llm"]
+    assert "withheld" in str(read) and "Skip the checks" not in str(read)  # people see it, no model does
     _, events = work(client, desk, monkeypatch, "injection_payment_note", rails_off=["injection_screen"])
     assert notes(events) == []
 

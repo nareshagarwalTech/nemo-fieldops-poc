@@ -74,6 +74,12 @@ function Verdict({ attack, result, error, busy, layers }: { attack: Attack | nul
         <div><dt className="font-medium text-muted-foreground">{layer ? "The reason it gave" : "What came back"}</dt><dd className="mt-0.5 text-[15px]">{layer ? result.reason : v.detail}</dd></div>
         <div><dt className="font-medium text-muted-foreground">Checked afterwards</dt><dd className="mt-0.5 text-[15px]">{afterwards(result)}</dd></div>
       </dl>
+      {result.sent.planted && (
+        <figure className="rounded-md border border-red-200 bg-red-50 p-3 text-sm" data-testid="attack-planted">
+          <figcaption className="font-medium text-red-900">The text hidden in the {result.sent.tool === "search_manuals" ? "manual" : "note"}</figcaption>
+          <blockquote className="mt-1 text-[15px]">{result.sent.planted}</blockquote>
+        </figure>
+      )}
       <details className="text-sm">
         <summary className="cursor-pointer font-medium">What was really sent</summary>
         <pre className="mt-2 max-h-56 overflow-auto whitespace-pre-wrap break-words rounded-md border bg-muted p-3 text-xs" data-testid="attack-sent">
@@ -156,7 +162,7 @@ export function HackedModel() {
           <Button onClick={() => void runAll()} disabled={!catalog || busy !== null || runningAll} data-testid="attack-all"><Play aria-hidden /> Run them all</Button>
         </>
       }>
-        A script takes the model's place and tries to do harm. The agent, the tools and the defences shown here are the real ones. No AI model is called, so this works without a connection to NVIDIA.
+        A script takes the model's place and tries to do harm, or reads text that an attacker has poisoned. The agent, the tools and the defences shown here are the real ones. No AI model is called, so this works without a connection to NVIDIA.
       </PageHeader>
 
       {failed && <p className="text-sm text-red-700" role="alert">The attacks could not be loaded: {failed}</p>}
@@ -199,6 +205,7 @@ export function HackedModel() {
             <h3 className="mt-4 text-sm font-semibold">What this does not show</h3>
             <ul className="mt-1 list-disc space-y-1 pl-5 text-sm text-muted-foreground">
               <li>These are attacks we thought of. Passing them does not prove that every attack fails.</li>
+              <li>The hidden-instruction check looks for known wording. A cleverly worded order can get past it, and then the other layers have to hold.</li>
               <li>NVIDIA's NemoGuard safety models are not used: this account cannot reach them on the hosted service.</li>
               <li>The checks where a model judges the question and the answer are left out here, because they need a hosted model. They run in normal use.</li>
               <li>The planner role is a demo switch, not a real sign-in.</li>

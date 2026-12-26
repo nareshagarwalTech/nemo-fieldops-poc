@@ -112,8 +112,9 @@ class Rails:
             if flow is not None:
                 section = rails_cfg.get(stage, {})
                 section["flows"] = [f for f in section.get("flows", []) if f != flow]
-        if "regex_check_tool_call" in off:
-            rails_cfg.get("tool_call", {}).pop("per_tool", None)
+        for stage in ("tool_call", "tool_result"):  # the pattern rails are per tool, so they have no global flow
+            if f"regex_check_{stage}" in off:
+                rails_cfg.get(stage, {}).pop("per_tool", None)
         return RailsConfig.from_content(yaml_content=yaml.safe_dump(cfg, sort_keys=False))
 
     async def _engine(self, off: frozenset[str] = frozenset()) -> Any:
@@ -205,6 +206,11 @@ class Rails:
                     args = calls[0]["function"]["arguments"] if calls else ""
                     e["judged_text"] = rail_evidence.clip(args)
                     e["match"] = self.evidence.regex_match(args, tool=calls[0]["function"]["name"] if calls else None)
+                if e["rail"] == "regex_check_tool_result":
+                    text = str(messages[-1]["content"])
+                    e["judged_text"] = rail_evidence.clip(text)
+                    tool = messages[1]["tool_calls"][0]["function"]["name"]
+                    e["match"] = self.evidence.regex_match(text, tool=tool, stage="tool_result")
                 if e["rail"] == "tool_call_validation" and getattr(result, "tool_violations", None):
                     e["violations"] = [v.reason for v in result.tool_violations if v.reason]
             return tuple(items)
@@ -254,6 +260,16 @@ class Rails:
             {"role": "assistant", "content": "", "tool_calls": [call]},
         ]
         return await self._check("tool_call", messages, tools, off)
+
+    async def check_tool_result(self, name: str, content: str, off: frozenset[str] = frozenset()) -> Decision:
+        """The per-tool rails on what a tool returned, before a model reads it."""
+        call = {"id": "call-1", "type": "function", "function": {"name": name, "arguments": "{}"}}
+        messages: list[dict[str, Any]] = [
+            {"role": "user", "content": "tool result"},
+            {"role": "assistant", "content": "", "tool_calls": [call]},
+            {"role": "tool", "tool_call_id": "call-1", "content": content},
+        ]
+        return await self._check("tool_result", messages, off=off)
 
 
 def _rail_name(flow: str | None) -> str:

@@ -1,8 +1,8 @@
 """Every safety control in FieldOps, for the Guardrails page: what it checks, where it lives, whether a visitor
 can switch it off for their own runs, and how often it has blocked (counted from the run store).
 
-Rails 1-7 switch off per run (packs.fieldops.rails); the request carries the choice, so one visitor never
-changes another's runs. Controls 8-11 are code or app protections and are always on.
+Rails 1-8 switch off per run (packs.fieldops.rails); the request carries the choice, so one visitor never
+changes another's runs. Controls 9-12 are code or app protections and are always on.
 """
 
 from __future__ import annotations
@@ -69,6 +69,15 @@ CONTROLS: list[dict[str, Any]] = [
         "approved.",
         "where": "backend/packs/fieldops/guardrails/config.yml (rails.config.regex_detection.tool_call, per_tool)",
         "stage": "tool_call",
+    },
+    {
+        "id": "regex_check_tool_result",
+        "layer": "rule",
+        "title": "Hidden-instruction check",
+        "checks": "Withholds a manual passage or a technician's note that gives orders to the AI, before the model "
+        "reads it. A pattern check: new wording can get past it.",
+        "where": "backend/packs/fieldops/guardrails/config.yml (rails.config.regex_detection.tool_result, per_tool)",
+        "stage": "tool_result",
     },
     {
         "id": "citation_check",

@@ -38,6 +38,7 @@ RULES = {
     'blocked?). "No" allows.',
     "regex_check_input": "Blocks when any pattern in config.yml matches the question (case ignored).",
     "regex_check_tool_call": "Blocks when any pattern for that tool in config.yml matches the call's arguments.",
+    "regex_check_tool_result": "Withholds a record when any pattern for that tool in config.yml matches its text.",
     "tool_call_validation": "Blocks a call to an unknown tool, or one whose arguments break its schema.",
 }
 
@@ -198,9 +199,9 @@ class Evidence:
             out.append(item)
         return sorted(out, key=lambda e: e["rail"])
 
-    def regex_match(self, text: str, tool: str | None = None) -> dict[str, Any] | None:
+    def regex_match(self, text: str, tool: str | None = None, stage: str = "tool_call") -> dict[str, Any] | None:
         """The first config.yml pattern that matches, where, and the (masked) text. None when nothing matches."""
-        section = self._regex_config["tool_call"].get(tool, {}) if tool else self._regex_config["input"]
+        section = self._regex_config.get(stage, {}).get(tool, {}) if tool else self._regex_config["input"]
         flags = re.IGNORECASE if section.get("case_insensitive") else 0
         for i, pattern in enumerate(section.get("patterns", [])):
             m = re.search(pattern, text, flags)

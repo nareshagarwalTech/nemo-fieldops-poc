@@ -33,6 +33,13 @@ def matches(text: str) -> str | None:
     return next((name for name, p in _COMPILED.items() if p.search(text)), None)
 
 
+def for_model(result: dict[str, Any]) -> dict[str, Any]:
+    """A screened tool result as a model may read it: the list of what was withheld without the withheld text."""
+    if "withheld" not in result:
+        return result
+    return result | {"withheld": [{k: v for k, v in w.items() if k != "text"} for w in result["withheld"]]}
+
+
 def screen(value: Any, path: str = "") -> tuple[Any, list[dict[str, str]]]:
     """The value with matching strings withheld, and one record for each: where it was, why, and the text itself."""
     if isinstance(value, str):

@@ -30,6 +30,7 @@ from opentelemetry import trace
 from core.chat import Budget, ChatClient, Message, Reply, ask_json
 from core.gateway import evidence_ids
 from core.runner import make_event
+from core.screen import for_model
 from core.tracing import span
 from packs.supplychain import checks, prompts
 
@@ -184,7 +185,8 @@ class Desk:
                         out = {"note": "No tool calls are left. Write your report from what you have."}
                     else:
                         made.add((call.name, call.raw))
-                        out = await step.tool(tools, call.name, call.arguments)
+                        # The trace keeps the withheld text for people; from here on only models read the result.
+                        out = for_model(await step.tool(tools, call.name, call.arguments))
                         if call.name in WORKED_OUT and out.get("status") != "rejected" and not out.get("is_error"):
                             worked.append(
                                 {"tool": call.name, "arguments": call.arguments, "result": out}

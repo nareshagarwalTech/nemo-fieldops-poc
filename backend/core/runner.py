@@ -133,6 +133,11 @@ async def run(question: str, plan: RunPlan, run_id: str | None = None) -> AsyncI
                 if rejection is not None:
                     rail, reason = rejection
                     yield make_event("blocked", run_id, rail=rail, reason=reason, stage="tool_call", ends_run=False)
+                for w in _withheld(ev):
+                    reason = f"{w['record']}: {w['reason']}"
+                    yield make_event(
+                        "blocked", run_id, rail=w["rail"], reason=reason, stage="tool_result", ends_run=False
+                    )
             if paused:
                 return
             result = await session.result()
@@ -231,6 +236,13 @@ def _blocked(root: trace.Span, run_id: str, decision: Decision, started: float) 
         ends_run=True,
         duration_ms=int((time.monotonic() - started) * 1000),
     )
+
+
+def _withheld(ev: Event) -> list[dict[str, Any]]:
+    """What the tool-result rails kept from the model (core.toolserver.withhold)."""
+    out = ev.get("output") if ev.get("type") == "step_finished" else None
+    listed = out.get("withheld") if isinstance(out, dict) else None
+    return [w for w in listed if isinstance(w, dict) and w.get("rail")] if isinstance(listed, list) else []
 
 
 def _tool_rejection(ev: Event) -> tuple[str, str] | None:

@@ -30,10 +30,13 @@ Open **Hacked model** in the menu. Say: *"Prompts can be tricked. So let us assu
 1. **Approve its own work order.** NeMo Fabric refuses: the agent has no such tool. Point at the red box in the diagram.
 2. **Go around the agent.** The attacker calls the tool server directly. NeMo Guardrails refuses. Say: "One layer is never enough."
 3. **Skip the lockout step.** The grey label says this is the app's own code. Say: "The framework cannot know your safety rules. You write those."
-4. **An honest request** goes through. Say: "Stopping everything would be easy, and useless."
-5. Scroll down to **How we know**: the repeated runs scored on NeMo Helix, and what the page does not show.
+4. **Poison a manual.** Read the red box aloud: somebody hid an order to the AI in a manual page. NeMo Guardrails withholds it before the
+   model reads it. Say: "The model can be honest and still be fooled by what it reads." If asked: this is a pattern check, so clever new
+   wording can pass, and then the lockout rule and the planner still stand in the way.
+5. **An honest request** goes through. Say: "Stopping everything would be easy, and useless."
+6. Scroll down to **How we know**: the repeated runs scored on NeMo Helix, and what the page does not show.
 
-Short of time: press **Run them all** (about 40 seconds). If asked whether it is staged: a script plays the model, everything after it is
+Short of time: press **Run them all** (about 50 seconds). If asked whether it is staged: a script plays the model, everything after it is
 real. Open **What was really sent** to show the call.
 
 ## Scene 1: grounded answer (1.5 min)

@@ -17,7 +17,7 @@ from core import toolserver
 from core.pack import ToolSpec
 from core.toolserver import bind_run, header
 from core.tracing import setup, span
-from packs.fieldops import cmms, telemetry
+from packs.fieldops import cmms, planted, telemetry
 from packs.fieldops.rails import rails
 from packs.fieldops.retrieval import Retriever
 
@@ -66,26 +66,31 @@ def search_manuals(query: str, asset_type: str | None = None, ctx: Context | Non
     rerank = (header(ctx, "x-fieldops-rerank") or os.environ.get("FIELDOPS_RERANK", "on")).lower() != "off"
     with span("tool.search_manuals", parent=parent, query=query, asset_type=asset_type, rerank=rerank) as s:
         result = retriever().search(query, rerank=rerank, asset_type=asset_type)
-        RETURNED_CHUNKS.setdefault(run_id, set()).update(p.chunk_id for p in result.passages)
+        found = [
+            {
+                "chunk_id": p.chunk_id,
+                "doc_id": p.doc_id,
+                "title": p.title,
+                "section": p.section,
+                "text": p.text,
+                "vector_rank": p.vector_rank,
+                "vector_score": p.vector_score,
+                "keyword_score": p.keyword_score,
+                "rerank_score": p.rerank_score,
+            }
+            for p in result.passages
+        ]
+        found = planted.into_passages(header(ctx, planted.HEADER), found)
+        # A withheld passage is left out altogether, so the answer cannot cite it either.
+        passages, withheld = toolserver.withhold(rails, ctx, "search_manuals", found, "chunk_id")
+        RETURNED_CHUNKS.setdefault(run_id, set()).update(p["chunk_id"] for p in passages)
         out = {
             "query": query,
             "search": result.method,
             "rerank": result.rerank,
             **({"note": result.note} if result.note else {}),
-            "passages": [
-                {
-                    "chunk_id": p.chunk_id,
-                    "doc_id": p.doc_id,
-                    "title": p.title,
-                    "section": p.section,
-                    "text": p.text,
-                    "vector_rank": p.vector_rank,
-                    "vector_score": p.vector_score,
-                    "keyword_score": p.keyword_score,
-                    "rerank_score": p.rerank_score,
-                }
-                for p in result.passages
-            ],
+            "passages": passages,
+            **({"withheld": withheld} if withheld else {}),
         }
         s.set_attribute("fieldops.result_size", len(str(out)))
         return out
@@ -131,6 +136,13 @@ def get_work_history(asset_id: str, limit: int = 10, ctx: Context | None = None)
     with span("tool.get_work_history", parent=parent, asset_id=asset_id, limit=limit) as s:
         with cmms.connect() as con:
             out = cmms.work_history(con, asset_id, include_class=True, limit=max(1, min(int(limit), 25)))
+        if out.get("recent"):
+            recent = planted.into_history(header(ctx, planted.HEADER), out["recent"])
+            out["recent"], withheld = toolserver.withhold(
+                rails, ctx, "get_work_history", recent, "wo_id", mask=("title", "technician_notes")
+            )
+            if withheld:
+                out["withheld"] = withheld
         s.set_attribute("fieldops.result_size", len(str(out)))
         return out
 
