@@ -483,7 +483,10 @@ own tool-result rail. The page `/hacked-model` has two new attacks for it, and t
 - Limit: this is a pattern check. New wording can get past it; the lockout rule, the citation check and human approval do not depend on it.
 - Not run: a live investigation with a hosted model, and Exception Desk's 60-case evaluation after the gap was closed.
 
-The live site does not have this yet. Updating it needs Naresh's yes.
+**Live update, 2026-12-25 20:52 CST.** PR 12 merged, and with Naresh's yes the live site moved to image `acc743b09730` at the same address. The
+switch took under four minutes. The seven live checks passed and the log showed no server errors. The live image has the same digest as
+the one tested on the laptop, where all nine attacks were stopped. The pages behind the access code were not opened on the live site.
+The way back then was `13056a187310`. A later update the same evening replaced this image (see the next section).
 
 ## Under the hood, layer by layer (2026-12-25)
 
@@ -501,4 +504,6 @@ interviewer. The page is `/under-the-hood` in both products. The Architecture pa
 - Limits: the options are read, not tested. The GPU speeds are assumptions. The reliability targets are proposals. The text itself is in the
   page's JavaScript, which anybody can load without the access code.
 
-The live site does not have this yet. Updating it needs Naresh's yes.
+**Live update, 2026-12-25 22:39 CST.** PR 14 merged, and with Naresh's yes the live site runs image `8c5f2af21a14` at the same address. The
+seven live checks passed and the log showed no errors after the switch. The pages behind the access code were not opened on the live site.
+Way back: `make rollback TAG=acc743b09730`.
