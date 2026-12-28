@@ -25,6 +25,30 @@ export const HELP = {
     why: "One good demo could be luck.",
     behind: "eval/attacks_eval.py on the NeMo Helix evals SDK, stored in eval/results/attacks.json.",
   },
+  "hood.today": {
+    title: "Runs today",
+    what: "This is in the code of this app. Each line names its file.",
+    why: "It keeps what was built apart from what is only planned.",
+    behind: "shell/hood. A test looks for every statement in the file it names.",
+  },
+  "hood.design": {
+    title: "My design, not built",
+    what: "What I would use in a large production system, and why. It has not been built or tested here.",
+    why: "A plan should not look like experience.",
+    behind: "shell/hood, with a link to the maker's documentation for each option.",
+  },
+  "hood.measured": {
+    title: "Committed results",
+    what: "Numbers from evaluation and load runs of this app. Point at one to see its file.",
+    why: "A number without a source is an opinion.",
+    behind: "eval/results. A test looks for each number in its file.",
+  },
+  "hood.sizing": {
+    title: "From measurements",
+    what: "Worked out from what one case needed in the evaluation and what one worker did in the load test.",
+    why: "It shows which limit is reached first, before anybody buys anything.",
+    behind: "The same sum as eval/capacity.py. A test compares the two.",
+  },
   "arch.status": {
     title: "Status",
     what: "In use: this copy of the app uses it now. If started: it works when you start it separately. Not in use now: it is built, but nothing goes through it at the moment.",

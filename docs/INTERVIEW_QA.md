@@ -74,5 +74,8 @@ with 60 cases a minute, with recorded model answers. The free model key would be
 version does not have. A zero looked too bad to be true, so I read the runs before I wrote the decision. The real score was
 22 of 24. Now a test covers it.
 
+**What would you replace at each layer?** The page `/under-the-hood` has 14 layers with what runs, how it works inside, three to
+five options for each, my pick and when it would be wrong. The options are read from documentation and not tested here.
+
 **What would you do first for production?** Sign-on from the company, a managed database with backups, network rules between
 services, secrets from a vault, and a test set made from the customer's own closed cases.

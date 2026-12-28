@@ -1,10 +1,11 @@
-import { Activity, ChartLine, Gauge, House, Inbox as InboxIcon, Layers, ShieldCheck, Workflow } from "lucide-react";
+import { Activity, ChartLine, Cog, Gauge, House, Inbox as InboxIcon, Layers, ShieldCheck, Workflow } from "lucide-react";
 import type { Domain } from "../../shell/domain";
 import { Architecture } from "../../shell/screens/Architecture";
 import { Guardrails } from "../../shell/screens/Guardrails";
 import { Overview } from "../../shell/screens/Overview";
 import { Stack } from "../../shell/screens/Stack";
 import { Traces } from "../../shell/screens/Traces";
+import { UnderTheHood } from "../../shell/screens/UnderTheHood";
 import { arch } from "./arch";
 import { story } from "./story";
 import { SwitchBar } from "./components/SwitchBar";
@@ -30,6 +31,7 @@ export const supplychain: Domain = {
     { title: "Work", items: [{ to: BASE, label: "Inbox", icon: InboxIcon }] },
     { title: "Understand", items: [
       { to: `${BASE}/architecture`, label: "Architecture", icon: Workflow },
+      { to: `${BASE}/under-the-hood`, label: "Under the hood", icon: Cog },
       { to: `${BASE}/traces`, label: "Traces", icon: Activity },
       { to: `${BASE}/why`, label: "Why this stack", icon: Layers },
     ] },
@@ -50,6 +52,8 @@ export const supplychain: Domain = {
     { path: `${BASE}/scale`, element: <Scale /> },
     { path: `${BASE}/why`, element: <Stack /> },
     { path: `${BASE}/architecture`, element: <Architecture /> },
+    { path: `${BASE}/under-the-hood`, element: <UnderTheHood /> },
+    { path: `${BASE}/under-the-hood/:id`, element: <UnderTheHood /> },
   ],
   SwitchBar,
   describe,

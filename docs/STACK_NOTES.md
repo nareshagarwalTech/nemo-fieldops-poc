@@ -481,3 +481,64 @@ From NVIDIA's support matrix for NIM 2.1.8
 - **Fabric takes any OpenAI-style `base_url`.** The drill uses this to put a script in the model's place (`core/standin_model.py`).
 - **Not used in the drill:** the NemoGuard safety models, which this account cannot reach, and the model-judged input and output rails, which need
   a hosted model.
+
+## Production options on the page "Under the hood" (read 2026-12-25, none installed or run)
+
+These pages back the options in `frontend/src/shell/hood/`. Limits quoted there (Temporal 51,200 events or 50 MB, Step Functions 25,000
+events and 256 KiB, API Gateway streams 15 minutes) come from them and can change. Read them again before building on one.
+The Envoy AI Gateway site now also uses the name Agent Router. OpenTelemetry's conventions for generative AI are still marked as in development.
+
+- Server-sent events with resume: https://html.spec.whatwg.org/multipage/server-sent-events.html
+- API Gateway response streaming: https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html
+- WebSocket: https://websockets.spec.whatwg.org/
+- CloudFront with a VPC origin: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-vpc-origins.html
+- Envoy AI Gateway (now also called Agent Router): https://aigateway.envoyproxy.io/docs/capabilities/traffic/usage-based-ratelimiting/
+- API Gateway: https://docs.aws.amazon.com/apigateway/latest/developerguide/response-transfer-mode.html
+- Amazon Cognito: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-lambda-pre-token-generation.html
+- Microsoft Entra Agent ID: https://learn.microsoft.com/en-us/entra/agent-id/agent-on-behalf-of-oauth-flow
+- Keycloak: https://www.keycloak.org/securing-apps/token-exchange
+- Open Policy Agent: https://www.openpolicyagent.org/docs/deploy/k8s
+- OpenFGA: https://openfga.dev/docs/authorization-concepts
+- LangGraph with a Postgres checkpointer: https://docs.langchain.com/oss/python/langgraph/persistence
+- Temporal: https://docs.temporal.io/workflow-execution/limits
+- Step Functions: https://docs.aws.amazon.com/step-functions/latest/dg/service-quotas.html
+- Bedrock AgentCore Runtime: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-sessions.html
+- NeMo Fabric: https://github.com/NVIDIA/NeMo-Fabric
+- AgentCore Gateway and Policy: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-core-concepts.html
+- Envoy AI Gateway (now also called Agent Router): https://aigateway.envoyproxy.io/release-notes/v1.0/
+- MCP authorisation, as specified: https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization
+- Own gateway, as here: https://github.com/modelcontextprotocol/python-sdk
+- NVIDIA NIM with the NIM Operator: https://docs.nvidia.com/nim-operator/latest/service.html
+- vLLM: https://docs.vllm.ai/en/stable/usage/metrics/
+- NVIDIA Dynamo: https://docs.nvidia.com/dynamo/kubernetes/disaggregated-serving/overview
+- llm-d with the inference gateway: https://llm-d.ai/blog/intelligent-inference-scheduling-with-llm-d
+- Amazon Bedrock: https://docs.aws.amazon.com/bedrock/latest/userguide/scaling-throughput-best-practices.html
+- NeMo Retriever: https://github.com/NVIDIA-AI-Blueprints/rag
+- Postgres with pgvector: https://github.com/pgvector/pgvector
+- OpenSearch: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.html
+- S3 Vectors: https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-opensearch.html
+- Milvus: https://docs.nvidia.com/reference-architectures/enterprise-rag-deployment-guide/introduction
+- NemoGuard safety models: https://docs.nvidia.com/nemo/microservices/26.3.1/guardrails/tutorials/deploy-nemoguard-nims.html
+- Bedrock Guardrails: https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails-prompt-attack.html
+- Automated reasoning checks: https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html
+- Step Functions with a task token: https://docs.aws.amazon.com/step-functions/latest/dg/tutorial-human-approval.html
+- Aurora PostgreSQL: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-global-database-disaster-recovery.html
+- DynamoDB: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/global-tables-mrsc.html
+- Databricks with Unity Catalog: https://docs.databricks.com/aws/en/data-governance/unity-catalog/
+- S3 with Object Lock: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+- Row-level security: https://www.postgresql.org/docs/18/ddl-rowsecurity.html
+- Amazon MSK: https://docs.aws.amazon.com/msk/latest/developerguide/limits.html
+- SQS with fair queues: https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html
+- Redpanda: https://docs.redpanda.com/
+- Temporal task queues: https://docs.temporal.io/workflow-execution/limits
+- NeMo Helix evaluations: https://docs.nvidia.com/nemo-helix/documentation/evaluate-models
+- Langfuse: https://langfuse.com/self-hosting
+- Arize Phoenix: https://arize.com/docs/phoenix
+- Bedrock evaluations: https://docs.aws.amazon.com/bedrock/latest/userguide/evaluation-judge.md
+- OpenTelemetry collectors in two tiers: https://opentelemetry.io/docs/collector/scaling/
+- Datadog: https://docs.datadoghq.com/llm_observability/instrument/otel_instrumentation/
+- NeMo Relay: https://github.com/NVIDIA/NeMo-Relay
+- Amazon EKS with Karpenter: https://docs.aws.amazon.com/eks/latest/best-practices/aiml-compute.html
+- Amazon ECS on Fargate: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs_service-options.html
+- NVIDIA GPU Operator and KAI Scheduler: https://github.com/NVIDIA/KAI-Scheduler
+- Argo Rollouts: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
