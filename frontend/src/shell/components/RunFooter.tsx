@@ -14,6 +14,7 @@ export function RunFooter({ events, replaying }: { events: FieldOpsEvent[]; repl
   if (!first || (!final && !block)) return null;
   const rails = traceRows(events).filter((r) => r.kind === "rail");
   const passed = rails.filter((r) => r.status === "ok").length;
+  const skipped = rails.filter((r) => r.status === "skipped").length;
   const guardrailsOn = (first.type === "run_started" && (first.options as { guardrails?: boolean }).guardrails) ?? false;
   return (
     <div className="mt-3 flex flex-wrap items-center gap-3 border-t border-border pt-2 text-sm text-muted-foreground" data-testid="run-footer">
@@ -26,7 +27,7 @@ export function RunFooter({ events, replaying }: { events: FieldOpsEvent[]; repl
       {final && <span>tools: {final.tools_called.join(", ") || "none"}</span>}
       <HelpTip id="chip.rail">
         <Chip tone={block ? "red" : "green"}>
-          {!guardrailsOn ? "rails off" : block ? `blocked by ${block.rail}` : `rails passed ${passed}/${rails.length}`}
+          {!guardrailsOn ? "rails off" : block ? `blocked by ${block.rail}` : `${passed} of ${rails.length - skipped} checks passed${skipped ? `, ${skipped} not needed` : ""}`}
         </Chip>
       </HelpTip>
     </div>

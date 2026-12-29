@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from "react-router";
 import { HelpTip } from "../../../shell/components/HelpTip";
 import { Journey } from "../../../shell/components/Journey";
 import { Button, Card, Chip, Empty, Input, Page } from "../../../shell/components/ui";
-import { getJson, postJson } from "../../../shell/lib/api";
+import { getJson, postJson, type DeskRole } from "../../../shell/lib/api";
 import { useRun } from "../../../shell/lib/run-context";
 import { journey } from "../../../shell/lib/story";
 import { cn } from "../../../shell/lib/utils";
@@ -46,7 +46,7 @@ function Draft({ draft, action }: { draft: Record<string, unknown>; action: stri
 }
 
 function Decision({ view, replaying, rest, onReplayOn }: { view: CaseView; replaying: boolean; rest: FieldOpsEvent[]; onReplayOn: () => void }) {
-  const { switches, append } = useRun();
+  const { switches, setSwitch, append } = useRun();
   const [approval, setApproval] = useState<Approval | null>(null);
   const [reason, setReason] = useState("");
   const [busy, setBusy] = useState(false);
@@ -98,7 +98,7 @@ function Decision({ view, replaying, rest, onReplayOn }: { view: CaseView; repla
             <div className="flex flex-wrap items-center gap-2">
               <Button disabled={busy} onClick={() => void decide("approve")} data-testid="approve">Approve</Button>
               <Button disabled={busy} variant="danger" onClick={() => void decide("reject")} data-testid="reject">Reject</Button>
-              {!mayDecide && <span className="text-sm text-muted-foreground">You are signed in as {ROLE[switches.deskRole]}. The server will refuse; switch the role in the bar above.</span>}
+              {!mayDecide && <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">You are signed in as {ROLE[switches.deskRole]}, so the server will refuse. {roles[0] && <Button size="sm" variant="ghost" onClick={() => { setError(null); setSwitch("deskRole", roles[0] as DeskRole); }} data-testid="be-approver">Switch to {ROLE[roles[0]] ?? roles[0]}</Button>}</span>}
             </div>
             {error && <p className="text-sm font-medium text-red-700" data-testid="decision-error">{error}</p>}
           </div>

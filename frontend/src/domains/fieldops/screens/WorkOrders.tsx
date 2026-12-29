@@ -25,6 +25,7 @@ interface WorkOrder {
 
 export function WorkOrders() {
   const { id } = useParams();
+  const navigate = useNavigate();
   const { switches } = useRun();
   const [resetMsg, setResetMsg] = useState<string | null>(null);
   const [rows, setRows] = useState<WorkOrder[] | null>(null);
@@ -33,6 +34,11 @@ export function WorkOrders() {
     getJson<WorkOrder[]>(`/api/work-orders?limit=100${filter ? `&status=${filter}` : ""}`).then(setRows, () => setRows([]));
   }, [filter]);
   useEffect(load, [load]);
+  // The newest draft is what a planner came for, so it opens by itself. The address changes too, so it stays open once it is decided.
+  const first = !id && filter === "awaiting_approval" ? rows?.[0]?.wo_id : undefined;
+  useEffect(() => {
+    if (first) navigate(`/work-orders/${first}`, { replace: true });
+  }, [first, navigate]);
   return (
     <Page>
       <PageHeader title="Work orders">The agent drafts, a planner decides. Pick one to read it, and to approve or reject it as a planner.</PageHeader>
@@ -47,6 +53,8 @@ export function WorkOrders() {
               try {
                 const r = await postJson<{ work_orders: number }>("/api/admin/reset-cmms", {}, "planner");
                 setResetMsg(`Reset: ${r.work_orders} seeded work orders`);
+                setRows(null); // the old list still names the deleted draft, and it would open again
+                navigate("/work-orders");
                 load();
               } catch (e) {
                 setResetMsg((e as Error).message);
@@ -64,12 +72,12 @@ export function WorkOrders() {
       >
         {resetMsg && <p className="mb-2 text-sm text-muted-foreground">{resetMsg}</p>}
         {!rows && <div className="h-24 animate-pulse rounded-lg bg-slate-200/70" />}
-        {rows?.length === 0 && <Empty>No work orders with this status.</Empty>}
+        {rows?.length === 0 && <Empty>No work orders with this status.{filter === "awaiting_approval" && <> <Link className="link" to="/copilot">Investigate an alert</Link> and the agent drafts one.</>}</Empty>}
         {Boolean(rows?.length) && <table className="w-full text-sm" data-testid="wo-table">
-          <thead className="text-left text-xs text-muted-foreground"><tr><th className="pb-2 font-medium">Number</th><th className="font-medium">Asset</th><th className="font-medium">Work</th><th className="text-right font-medium">Status</th></tr></thead>
+          <thead className="text-left text-xs text-muted-foreground"><tr><th className="pb-2 font-medium">Number</th><th className="pb-2 font-medium">Asset</th><th className="pb-2 font-medium">Work</th><th className="pb-2 text-right font-medium">Status</th></tr></thead>
           <tbody>
             {rows?.map((w) => (
-              <tr key={w.wo_id} className="border-t border-border">
+              <tr key={w.wo_id} className={`border-t border-border ${w.wo_id === id ? "bg-muted" : ""}`}>
                 <td className="whitespace-nowrap py-2 pr-4 font-mono">
                   <Link to={`/work-orders/${w.wo_id}`} className="link">{w.wo_id}</Link>
                 </td>
@@ -81,14 +89,14 @@ export function WorkOrders() {
           </tbody>
         </table>}
       </Card>
-      {id ? <Detail id={id} onChange={load} /> : <Card title="Detail"><Empty>Select a work order.</Empty></Card>}
+      {id ? <Detail key={id} id={id} onChange={load} /> : <Card title="Detail"><Empty>Select a work order.</Empty></Card>}
     </div>
     </Page>
   );
 }
 
 function Detail({ id, onChange }: { id: string; onChange: () => void }) {
-  const { switches } = useRun();
+  const { switches, setSwitch } = useRun();
   const { workOrderRun } = useFieldOpsRuns();
   const navigate = useNavigate();
   const [wo, setWo] = useState<WorkOrder | null>(null);
@@ -117,13 +125,6 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
       <div className="space-y-2 text-sm" data-testid="wo-detail">
         <p className="text-base font-medium">{wo.title}</p>
         <p>Asset {wo.asset_id} · priority {wo.priority ?? "–"} · {wo.estimated_hours ?? "–"} h · permit {wo.permit ?? "none"}</p>
-        {wo.procedure_steps && (
-          <ol className="list-decimal pl-5">
-            {wo.procedure_steps.map((s, i) => (
-              <li key={i}>{s.step}{s.chunk_id && <span className="ml-1 font-mono text-xs text-muted-foreground">[{s.chunk_id}]</span>}</li>
-            ))}
-          </ol>
-        )}
         {wo.run_id && (
           <p>
             Drafted by run <Link className="link" to={`/traces/${wo.run_id}`}>{wo.run_id}</Link>
@@ -136,8 +137,25 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
               <Button onClick={() => decide("approve")} disabled={!planner} data-testid="approve">Approve</Button>
               <Button variant="danger" onClick={() => decide("reject")} disabled={!planner} data-testid="reject">Reject</Button>
             </div>
-            {!planner && <p className="text-muted-foreground">Switch the role to Planner to approve or reject.</p>}
+            {!planner && <p className="flex flex-wrap items-center gap-2 text-muted-foreground">Only a planner can decide. <Button size="sm" variant="ghost" onClick={() => setSwitch("role", "planner")} data-testid="be-planner">Switch to Planner</Button></p>}
           </div>
+        )}
+        {!!wo.approval_log?.length && (
+          <div>
+            <p className="font-semibold">Approval log</p>
+            <ul data-testid="approval-log">
+              {wo.approval_log.map((a, i) => (
+                <li key={i}>{a.at}: {a.decision} by {a.actor} ({a.role}){a.reason && `, "${a.reason}"`}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        {wo.procedure_steps && (
+          <ol className="list-decimal pl-5">
+            {wo.procedure_steps.map((s, i) => (
+              <li key={i}>{s.step}{s.chunk_id && <span className="ml-1 font-mono text-xs text-muted-foreground">[{s.chunk_id}]</span>}</li>
+            ))}
+          </ol>
         )}
         {wo.status !== "rejected" && (
           <div className="flex flex-wrap gap-2">
@@ -150,16 +168,6 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
           </div>
         )}
         {error && <p className="text-red-700" data-testid="wo-error">{error}</p>}
-        {!!wo.approval_log?.length && (
-          <div>
-            <p className="font-semibold">Approval log</p>
-            <ul data-testid="approval-log">
-              {wo.approval_log.map((a, i) => (
-                <li key={i}>{a.at}: {a.decision} by {a.actor} ({a.role}){a.reason && `, "${a.reason}"`}</li>
-              ))}
-            </ul>
-          </div>
-        )}
       </div>
     </Card>
   );

@@ -6,7 +6,7 @@ import { cn, ms } from "../lib/utils";
 const STATE = { done: "Done", now: "Happening now", waiting: "Waits for a person", stopped: "Stopped here", todo: "Not reached" };
 
 /** The business flow as one row of steps: what happens, who does it, and how far this run is. */
-export function Journey({ steps, selected, onSelect, testId = "journey" }: { steps: JourneyStep[]; selected?: string | null; onSelect?: (id: string) => void; testId?: string }) {
+export function Journey({ steps, selected, onSelect, testId = "journey", compact = false }: { steps: JourneyStep[]; selected?: string | null; onSelect?: (id: string) => void; testId?: string; compact?: boolean }) {
   return (
     <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4 xl:flex xl:gap-0" data-testid={testId}>
       {steps.map(({ step, state, ms: took }, i) => {
@@ -30,7 +30,7 @@ export function Journey({ steps, selected, onSelect, testId = "journey" }: { ste
             </span>
             <span className="mt-2 block pr-3 text-left">
               <span className="block text-sm font-semibold leading-tight">{step.title}</span>
-              <span className={cn("mt-0.5 block text-xs leading-snug", actor.text)}>{step.who}</span>
+              {!compact && <span className={cn("mt-0.5 block text-xs leading-snug", actor.text)}>{step.who}</span>}
               {(took != null && took > 0) || state === "waiting" || state === "now" || state === "stopped" ? (
                 <span className="mt-0.5 block text-xs tabular-nums text-muted-foreground">{state === "done" ? ms(took) : STATE[state]}</span>
               ) : null}

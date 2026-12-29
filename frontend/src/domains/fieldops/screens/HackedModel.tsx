@@ -166,14 +166,14 @@ export function HackedModel() {
       </PageHeader>
 
       {failed && <p className="text-sm text-red-700" role="alert">The attacks could not be loaded: {failed}</p>}
-      <div className="grid items-start gap-5 xl:grid-cols-[20rem_1fr]">
+      <div className="grid items-start gap-5 xl:grid-cols-[18rem_minmax(0,1fr)]">
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
           {!catalog && !failed && <Skeleton className="h-96" />}
           {catalog && all.map((a) => (
             <AttackButton key={a.id} a={a} result={results[a.id]} error={errors[a.id]} active={active === a.id} busy={busy === a.id} disabled={busy !== null || runningAll} layers={catalog.layers} onRun={() => void run(a.id)} />
           ))}
         </div>
-        <div className="min-w-0 space-y-5">
+        <div className="min-w-0 space-y-5 xl:sticky xl:top-0">
           <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
             <div className="min-h-24 border-b p-5" aria-live="polite">
               {catalog && <Verdict attack={attack} result={arrived ? result : undefined} error={active ? errors[active] : undefined} busy={busy !== null || (Boolean(result) && !arrived)} layers={catalog.layers} />}

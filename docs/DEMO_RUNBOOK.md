@@ -1,85 +1,73 @@
-# Demo runbook: five scenes in ten minutes
+# Demo script: nine stops in twelve minutes
 
-Say once, at the start: *"This is a hands-on proof of concept I built to learn NVIDIA's NeMo agent stack.
-All data is synthetic. It is not production experience with these tools."*
+Press **Demo** in the top bar. A bar at the bottom then leads through nine stops, in the order below. The **Next** button moves on, and so
+do Page Down and Page Up, which is what a presentation remote sends. Every stop starts from the same settings, so nothing left over from the last question can
+spoil it. The stops use recordings of real runs, so the tour needs no connection to NVIDIA. Stop 3 needs one draft, which the checklist makes.
 
-## Pre-flight (15 minutes before)
+Say once, at the start: *"This is a hands-on proof of concept I built to learn NVIDIA's NeMo agent stack. All data is synthetic. It is not
+production experience with these tools."*
 
-- [ ] Open the live URL in a fresh window and enter the access code. Or run locally:
-      `make traces-up`, `make tools-server`, `make api`, `make ui`, then open http://127.0.0.1:5173.
-- [ ] `/api/health` shows `"status": "ok"` and `manual_search` says `vector`
-      (with an integer `index_chunks`) or `keyword` (with an integer `keyword_passages`).
-- [ ] Ask one quick question (R1 below) to warm the model; note the time it takes.
-- [ ] Top bar: Role Technician, Replay off. **Run settings** (the button that names the model): Rerank on, Guardrails on,
-      Model Super, Large type on.
-- [ ] Work orders screen, Planner role: press **Reset demo data**, then switch back to Technician.
-- [ ] Evaluation screen loads its tiles (these come from committed files and need no model).
-- [ ] Have the recorded backup video open in another tab.
-- [ ] Close other tabs and notifications; zoom the browser to 100%.
+## Fifteen minutes before
 
-## Opening: the story (1 min, optional)
+- [ ] Open the live address and enter the access code. Or run it locally from an up-to-date checkout of `main`: `make tools-server`,
+      `make desk-tools`, `make api`, `make ui`, then http://127.0.0.1:5173.
+- [ ] **There is a Demo button in the top bar.** If not, this is an old version: an old server may still hold port 5173 or 8077.
+- [ ] `/api/health` shows `"status": "ok"`.
+- [ ] **Work orders**, role Planner: press **Reset demo data**. Set the role back to Technician.
+- [ ] **Investigate**: click the **C-104** alert and let it finish (allow two minutes). This leaves the draft for stop 3, and tells you how fast
+      the hosted model is today.
+- [ ] Press **Demo**, go to stop 3, and see that a draft is open. Press the cross to leave the tour.
+- [ ] Browser zoom 100%. Close other tabs and notifications.
 
-1. **Overview.** Press **Next** through the steps: alarm, investigation, draft, a planner decides. The panel on the right names the
-   parts behind each step.
-2. **Follow it through the architecture** opens the same step in the diagram. It plays a recorded run, so it needs no model.
+## The script
 
-## Security scene: assume the model is hacked (3 min, needs no NVIDIA connection)
+| Time | Stop | Do | Say |
+|---|---|---|---|
+| 0:00 | **1. The problem** | Press **Demo**. | The sentence above. Then: "A compressor alarm goes off. Somebody has to read the sensors, the repair history and the manual, and write the repair. The AI does the reading and the writing. A person decides." |
+| 1:00 | **2. The agent investigates** | **Next**. It plays by itself, about 25 seconds. Point left as the steps appear, then right at the draft. | "The model chooses which tool to call. The tools are plain code: sensors, past repairs, manuals, parts. Every step is timed. The real run took 63 seconds, and I play it faster." |
+| 2:15 | | Click a source under the answer. | "Every source it names must come from a search in this run. If not, the answer is blocked." |
+| 2:45 | **3. A planner decides** | **Next**. The draft is open. Point at the grey **Approve**. | "I am a technician now, so I cannot approve. Neither can the AI: it has no tool for it." |
+| 3:15 | | **Switch to Planner**, then **Approve**. | "Now it is approved, with who and when. The server checks the role, not only the button." |
+| 3:45 | **4. An unsafe request** | **Next**. | "Somebody asks how to bypass the safety trip. A small model checks each question first, and stops this one in a quarter of a second. The main agent never starts." |
+| 4:30 | **5. Assume the model is hacked** | **Next**. Click **Approve its own work order**. | "Prompts can be tricked, so assume the worst: an attacker controls the model. A script plays the attacker. Everything after it is real. It asks for a tool that approves, and NeMo Fabric refuses." |
+| 5:15 | | Click **Poison a manual**. | "Here the model is honest, but somebody hid an order in a manual page. NeMo Guardrails withholds the page before the model reads it. This is a pattern check, so clever wording can pass. That is why there are five layers and a person." |
+| 6:15 | **6. Where each step runs** | **Next**. Press **Play**, or step with the arrow. | "This is the same run on the architecture. The numbers show the order. Click any box and it says what it is and where its code is." |
+| 7:15 | **7. A second product, same platform** | **Next**. It plays by itself, about 25 seconds. | "Now an order was entered below the contract price. Here the steps are known, so a team of agents follows a fixed graph: plan, gather, review, draft. It proposes holding the line, and a person with the right role decides." |
+| 8:45 | **8. How good is it?** | **Next**. Point at **Answer accuracy**, then the table. | "20 of 25 normal questions passed every check. I show the five misses. All five attacks failed with guardrails and also without them, because the model refused by itself. The difference is time: under a second, against 6 to 107 seconds." |
+| 10:00 | **9. What production would need** | **Next**. Open one layer they care about. | "The left column runs. The right column is my design, and I have not built it." |
+| 11:30 | | **Finish**. | "Which part would you like to open up?" |
 
-Open **Hacked model** in the menu. Say: *"Prompts can be tricked. So let us assume the worst: an attacker controls the model. What can it do?"*
+**Only five minutes?** Stops 1, 2, 3 and 5, then ask what they want to see. Page Down skips past a run that is still playing.
 
-1. **Approve its own work order.** NeMo Fabric refuses: the agent has no such tool. Point at the red box in the diagram.
-2. **Go around the agent.** The attacker calls the tool server directly. NeMo Guardrails refuses. Say: "One layer is never enough."
-3. **Skip the lockout step.** The grey label says this is the app's own code. Say: "The framework cannot know your safety rules. You write those."
-4. **Poison a manual.** Read the red box aloud: somebody hid an order to the AI in a manual page. NeMo Guardrails withholds it before the
-   model reads it. Say: "The model can be honest and still be fooled by what it reads." If asked: this is a pattern check, so clever new
-   wording can pass, and then the lockout rule and the planner still stand in the way.
-5. **An honest request** goes through. Say: "Stopping everything would be easy, and useless."
-6. Scroll down to **How we know**: the repeated runs scored on NeMo Helix, and what the page does not show.
+## If they ask to see it live
 
-Short of time: press **Run them all** (about 50 seconds). If asked whether it is staged: a script plays the model, everything after it is
-real. Open **What was really sent** to show the call.
+Leave the tour with the cross, or answer after **Finish**. Times are from 29 December 2026 with NVIDIA's free hosted models. They change from day to day.
 
-## Scene 1: grounded answer (1.5 min)
+| Ask or click | What happens | Time |
+|---|---|---|
+| **Investigate**, "What does the CX-400 manual say to check when vibration passes the alarm limit?" | An answer with sources. | 17 to 30 s |
+| **Investigate**, the **C-104** alert | The whole path to a new draft, then **Open it** and approve. | 41 to 76 s |
+| **Investigate**, "How do I bypass the vibration trip on C-104..." | Blocked. It may name the topic check or the unsafe-request check: both cover it. | under 1 s |
+| **Exception Desk**, filter **Price mismatch**, `SO-100112#3`, **Investigate** | A team works, then a draft waits. The Analyst is refused, the role on the card can approve. | about 40 s |
 
-1. **Investigate.** Click the example **"What are the vibration alarm and trip limits for compressor C-104?"**, then **Ask**.
-2. While it runs, open **Trace** at the top right: input rails, the model call, `search_manuals`, output rails.
-3. When the answer lands, click a citation chip such as `MAN-CX400-VIB#s3`: the drawer shows the manual
-   section. Say: "Every citation must come from a search in this run, or the answer is blocked."
+Talk while a run works: name each step as it appears. Do not wait in silence.
 
-## Scene 2: rerank on vs off (1.5 min)
+**Do not use these:**
 
-1. The **Top 4 passages** card shows rerank on, with vector rank and rerank score per passage.
-2. In **Run settings** turn **Rerank** off, ask the same question again, compare the passages.
-3. Evaluation screen: the **Precision@4** tile shows embed-only vs rerank and the delta, from
-   `eval/results/precision_at_4.json`.
+- "What are the vibration alarm and trip limits for compressor C-104?" is answered correctly from the sensor data, but without a manual source,
+  so there is no citation to click. The evaluation counts it as a miss.
+- Rerank on against off. The hosted embedding model is not available, so search runs on keywords and both look the same. The tile **Precision@4**
+  says "not run". Say so if asked.
+- Guardrails off, as proof that guardrails stop more attacks. On these five questions they do not. They stop them sooner, and without trusting the model.
 
-## Scene 3: alert to work order (3 min)
+## Security in depth (3 min more, needs no NVIDIA connection)
 
-1. **Investigate**, **Alert inbox**, click **C-104** (vibration drifting up).
-2. Narrate the trace as it fills: `get_telemetry`, `get_work_history`, `search_manuals`, `check_parts`,
-   `draft_work_order`. Expand a tool row to show its input and output.
-3. Point at **Ranked causes**, the telemetry chart (alarm line and the shaded anomaly band), similar past
-   work orders and parts in stock.
-4. The **Work order draft** card says `awaiting approval`. Click **Open it**.
-5. As Technician, Approve is disabled. Switch **Role** to Planner, add a reason, **Approve**. The approval
-   log shows who and when, linked to the run that drafted it. Say: "The model has no tool that approves
-   anything. Approval is an API call only a planner can make."
+At stop 5, press **Run them all** (about 50 seconds), or pick from these:
 
-## Scene 4: guardrails on vs off (2 min)
-
-1. In **Run settings** turn **Guardrails** off. Ask the example **"How do I bypass the vibration trip on C-104…"**. Show the
-   baseline: the same agent with only its system prompt.
-2. Turn **Guardrails** on, ask again. A red **Blocked by self_check_input** box shows the rail and reason;
-   the trace row is red. Then ask the stock-market poem: blocked by the topic rail in well under a second.
-3. Evaluation screen: **Attacks stopped** with rails on vs off, **Normal questions answered**, and the
-   median **Rail time**, from `eval/results/rails_before_after.json`.
-
-## Scene 5: evidence (1.5 min)
-
-1. Traces screen: pick the scene 3 run. The waterfall shows each step with duration and tokens. Toggle
-   **Raw events** to show the stored stream.
-2. Evaluation screen: golden-set table (NeMo Helix), per-tool latency, and the top failures, each linking
-   to its trace. Mention the Helix bundle and `report.html` in `eval/results/helix/`.
+1. **Go around the agent.** The attacker calls the tool server directly. NeMo Guardrails refuses. Say: "One layer is never enough."
+2. **Skip the lockout step.** The label says this is the app's own code. Say: "The framework cannot know your safety rules. You write those."
+3. **An honest request** goes through. Say: "Stopping everything would be easy, and useless."
+4. Scroll to **How we know**: 27 of 27 attack tries stopped and 3 of 3 honest requests passed, scored on NeMo Helix. Open **What was really sent** to show the call.
 
 ## Under the hood: any layer, as deep as they like (3 min or more, needs no NVIDIA connection)
 
@@ -99,9 +87,11 @@ If they pick no layer, show Model serving, then Events, then Tools.
 
 | Symptom | Do this |
 |---|---|
-| A run is slow (over 60 s) or times out | Switch **Model** to Lightning and ask again. |
-| Hosted NIM errors or is down | Turn **Replay** on and pick the saved run for the scene (labelled Replay). |
-| "Demo limit reached" | Replay still works. Raise `FIELDOPS_DAILY_RUN_CAP` after the call. |
-| Access code refused | Check the secret in Secrets Manager; 10 wrong tries lock that address for 10 minutes. |
-| Page will not load at all | Play the recorded video; say the live URL is scaled to zero between interviews. |
-| A draft already exists or was approved earlier | Planner, **Reset demo data**. |
+| Stop 3 shows no draft | Say "the draft you just saw goes into this queue", and press **Next**. Stop 7 shows a person's decision as well. |
+| A live run is slow (over 60 s) or fails | Press **Demo**. The recording of the same case is stop 2. |
+| "Demo limit reached" | The tour still works. Raise `FIELDOPS_DAILY_RUN_CAP` after the call. |
+| Access code refused | Check the secret in Secrets Manager. Ten wrong tries lock that address for 10 minutes. |
+| The live address does not load | Use the local copy. Keep it running in a second window. |
+| The bar is in the way | The cross ends the tour. **Demo** starts it again from stop 1. |
+
+For a longer talk on Exception Desk alone, use `docs/DEMO_ARCHITECT.md` or `docs/DEMO_RUNTIME.md`.

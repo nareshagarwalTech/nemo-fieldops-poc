@@ -131,7 +131,7 @@ export function PageHeader({ title, children, actions }: { title: ReactNode; chi
   );
 }
 
-export const Page = ({ children, className, ...p }: ComponentProps<"div">) => <div className={cn("mx-auto max-w-[1440px] space-y-5", className)} {...p}>{children}</div>;
+export const Page = ({ children, className, ...p }: ComponentProps<"div">) => <div className={cn("mx-auto max-w-[1440px] animate-in space-y-5 fade-in-0 duration-200", className)} {...p}>{children}</div>;
 
 export const Tabs = RTabs.Root;
 export const TabsContent = RTabs.Content;

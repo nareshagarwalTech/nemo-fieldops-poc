@@ -507,3 +507,23 @@ interviewer. The page is `/under-the-hood` in both products. The Architecture pa
 **Live update, 2026-12-25 22:39 CST.** PR 14 merged, and with Naresh's yes the live site runs image `8c5f2af21a14` at the same address. The
 seven live checks passed and the log showed no errors after the switch. The pages behind the access code were not opened on the live site.
 Way back: `make rollback TAG=acc743b09730`.
+
+## A smoother demo, and a script for it (2026-12-29)
+
+Asked for by Naresh: merge all changes, test end to end, write a demo script, make the UI smoother to demo. All 14 pull requests were already
+in `main`, so there was nothing left to merge.
+
+- **Demo** in the top bar leads through nine stops with a bar at the bottom (`src/domains/demo.ts`, `src/shell/components/DemoBar.tsx`). A
+  presentation remote works. Every stop resets the switches. It plays recordings, so it needs no hosted model.
+- A run now takes the whole Investigate screen, with the draft and the answer beside the steps. Before, both were below the fold on a projector.
+- A waiting draft opens by itself, with the decision above the steps, and one click switches to the role that may decide.
+- Fixed: a recorded draft linked to a work order that does not exist, a recorded run had no trace page, the Hacked model diagram was cut off,
+  and the telemetry chart repeated its dates.
+- The stops, the screens and `docs/DEMO_RUNBOOK.md` must stay in step. `e2e/demo.spec.ts` walks all nine stops.
+
+**Tested on 2026-12-29:** 330 backend tests (4 skipped), 148 unit tests, 36 browser tests, and both products live with NVIDIA's hosted models
+from the first click to the approval. The Exception Desk smoke evaluation passed. **The FieldOps smoke evaluation failed its threshold**
+(tool routing 3 of 4). The miss is R1, the C-104 limits: the model reads them from the sensor data and does not open the manual. The answer is
+right but has no source. R1 is also a miss in the committed scorecard of 23 December, so this is not new. The new script does not use that question.
+
+- Not run: the full FieldOps golden set, the 60 Exception Desk cases, and the live site, which still runs the version of 25 December.
