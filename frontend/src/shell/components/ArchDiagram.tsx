@@ -104,7 +104,7 @@ function Flow({ model, path, health, onNode, stopped }: Props) {
     });
   }, [model, path]);
   return (
-    <div className="overflow-x-auto"><div ref={frame} className="aspect-[1164/724] max-h-[max(26rem,calc(100svh-13rem))] w-full min-w-[44rem]" data-testid="arch-diagram">
+    <div className="overflow-x-auto"><div ref={frame} className="aspect-[1164/724] max-h-[max(26rem,calc(100svh-13rem))] w-full min-w-[40rem]" data-testid="arch-diagram">
       <ReactFlow
         nodes={nodes} edges={edges} nodeTypes={nodeTypes} fitView fitViewOptions={{ padding: 0.02 }} minZoom={0.3} maxZoom={1.6}
         nodesDraggable={false} nodesConnectable={false} elementsSelectable zoomOnScroll={false} preventScrolling={false}

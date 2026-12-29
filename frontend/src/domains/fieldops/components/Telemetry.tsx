@@ -50,6 +50,8 @@ export function SignalChart({ assetId, signal, data, error }: { assetId: string;
   const s = data?.signals?.[signal];
   const high = s?.alarm ?? s?.alarm_high;
   const low = s?.alarm_low;
+  // One label per day. Automatic ticks can land twice on the same day.
+  const days = [...new Map((data?.series ?? []).map((r) => String(r.timestamp)).reverse().map((t) => [t.slice(0, 10), t])).values()].reverse();
   const first = String(data?.series[0]?.timestamp ?? "");
   return (
     <Card title={`${assetId} ${signal}${s ? ` (${s.unit})` : ""}`} right={s && <span className="text-sm">now {s.latest}, {s.trend_per_day > 0 ? "+" : ""}{s.trend_per_day}/day</span>}>
@@ -60,7 +62,7 @@ export function SignalChart({ assetId, signal, data, error }: { assetId: string;
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={data.series} margin={{ left: 0, right: 8, top: 8, bottom: 0 }}>
               <CartesianGrid stroke="#e2e8f0" />
-              <XAxis dataKey="timestamp" tickFormatter={(t: string) => t.slice(5, 10)} minTickGap={40} />
+              <XAxis dataKey="timestamp" ticks={days} tickFormatter={(t: string) => t.slice(5, 10)} minTickGap={12} />
               <YAxis
                 width={52}
                 domain={[low != null ? (min: number) => Math.floor(Math.min(min, low * 0.95)) : "auto", (max: number) => Math.max(max, (s?.trip ?? high ?? max) * 1.05)]}

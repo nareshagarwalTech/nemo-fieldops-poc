@@ -83,8 +83,12 @@ function RunView({ id, api, playAt }: { id: string; api: string; playAt: (run: R
   const [error, setError] = useState<string | null>(null);
   const recorded = id.startsWith("demo:");
   useEffect(() => {
-    getJson<RunDetail>(recorded ? `${api}/demo-runs/${id.slice(5)}` : `${api}/runs/${id}`).then(setRun, (e: Error) => setError(e.message));
-  }, [id, api, recorded]);
+    getJson<RunDetail>(recorded ? `${api}/demo-runs/${id.slice(5)}` : `${api}/runs/${id}`).then(setRun, (e: Error) => {
+      // The run on screen may be a recording, which lives at its own address.
+      if (recorded) return setError(e.message);
+      getJson<RunDetail>(`${api}/demo-runs/${id}`).then(() => nav(`${domain?.base ?? ""}/traces/demo:${id}`, { replace: true }), () => setError(e.message));
+    });
+  }, [id, api, recorded, nav, domain]);
   const steps = useMemo(() => (domain && run ? journey(domain.story, run.events, false) : []), [domain, run]);
   if (error) return <Card title={id}><p className="text-red-700">{error}</p></Card>;
   if (!run) return <Card title={id}><Skeleton className="h-40" /></Card>;

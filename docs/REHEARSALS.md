@@ -7,6 +7,23 @@ browser (`frontend/e2e/rehearse.mjs`), and all four runs finished without an err
 case took 45 seconds, and the script allows 90. In the runtime script the first resumed case came 53 seconds after the step began, and
 the script allows 90.
 
+## The main demo (`DEMO_RUNBOOK.md`), 2026-12-29
+
+A program pressed the same keys as a presenter, at 1280 by 720 in Chrome, on a laptop. No page error. The talking has not been practised.
+
+| Step | Time |
+|---|---|
+| Before the call: one live alert, from the click to a saved draft | 41 s |
+| Stop 2: the recording, until the draft is on the screen | 20.5 s |
+| Stop 3: switch to Planner and approve | 0.2 s |
+| Stop 4: the unsafe request is blocked | 0.3 s |
+| Stop 5: approve its own work order, then poison a manual | 3.9 s, 2.9 s |
+| Stop 7: the Exception Desk recording, until the draft is on the screen | 27 s |
+| Stops 1, 6, 8 and 9 | under 1 s each |
+
+The live steps of the architect script were pressed again on the same day: the price mismatch took 35.7 s to a draft, the Analyst was refused, the
+operations manager approved, and the ERP confirmed.
+
 ## For an architect (`DEMO_ARCHITECT.md`)
 
 | Step | Live | Recorded |

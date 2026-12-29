@@ -87,17 +87,16 @@ export function PartsCard({ events }: { events: FieldOpsEvent[] }) {
   );
 }
 
-export function DraftCard({ events }: { events: FieldOpsEvent[] }) {
+export function DraftCard({ events, recorded = false }: { events: FieldOpsEvent[]; recorded?: boolean }) {
   const final = finalOf(events);
   const wo = final?.work_order as { wo_id?: string; status?: string } | null | undefined;
   if (!wo?.wo_id) return null;
   return (
     <Card title="Work order draft" className="border-amber-300" right={<StatusChip status={wo.status ?? "awaiting_approval"} />}>
       <p data-testid="draft-card">
-        <span className="font-mono text-lg">{wo.wo_id}</span> is saved and waits for a planner.{" "}
-        <Link className="link" to={`/work-orders/${wo.wo_id}`}>
-          Open it
-        </Link>
+        <span className="font-mono text-lg">{wo.wo_id}</span> {recorded ? "was saved for a planner when this was recorded." : "is saved and waits for a planner."}{" "}
+        {/* A recorded draft is not in this copy's queue, so its own page would be an error. */}
+        <Link className="link" to={recorded ? "/work-orders" : `/work-orders/${wo.wo_id}`}>{recorded ? "See the planner's queue" : "Open it"}</Link>
       </p>
     </Card>
   );
