@@ -23,8 +23,8 @@ export interface Experiment { title: string; question: string; answer: string; r
 type Live = ({ live: true } & Sample) | { live: false };
 
 const TENANT: Record<string, { name: string; color: string }> = {
-  harrowfen: { name: "Harrowfen (large)", color: "#4f7c00" },
-  pellbrook: { name: "Pellbrook (small)", color: "#6d5ce8" },
+  harrowfen: { name: "Harrowfen (large)", color: "var(--lime)" },
+  pellbrook: { name: "Pellbrook (small)", color: "var(--violet)" },
 };
 const ORDER = ["ramp", "kill", "flood", "poison", "limit"];
 const KEEP = 240;
@@ -117,11 +117,11 @@ function LiveBoard({ first }: { first: Sample }) {
           <span key={p.name} className="inline-flex items-center gap-2 rounded-md border px-2 py-1 text-sm">
             <span className="font-mono text-xs">{p.name.split("-").pop()}</span>
             <Chip tone={p.ready ? "green" : "amber"}>{p.ready ? "ready" : p.phase.toLowerCase()}</Chip>
-            <button className="text-xs font-semibold text-red-700 underline disabled:text-muted-foreground disabled:no-underline" disabled={!admin || !p.ready} data-testid="kill" onClick={() => act(`workers/${p.name}/kill`, {}, "killed")}>Kill</button>
+            <button className="text-xs font-semibold text-destructive underline disabled:text-muted-foreground disabled:no-underline" disabled={!admin || !p.ready} data-testid="kill" onClick={() => act(`workers/${p.name}/kill`, {}, "killed")}>Kill</button>
           </span>
         ))}
       </div>
-      {problem && <p className="mb-3 rounded-md bg-red-50 px-3 py-2 text-sm text-red-900">{problem}</p>}
+      {problem && <p className="mb-3 rounded-md bg-destructive-soft px-3 py-2 text-sm text-destructive">{problem}</p>}
       <Board samples={samples} marks={marks.map((m) => ({ t: m.at - t0, label: m.label }))} />
     </Card>
   );
@@ -159,7 +159,7 @@ export function Scale() {
     getJson<Live>(`${API}/scale`).then(setLive, () => setLive({ live: false }));
     getJson<Record<string, Experiment>>(`${API}/scale/results`).then(setRuns, () => setRuns({}));
   }, []);
-  if (!live || !runs) return <div className="h-60 animate-pulse rounded-lg bg-slate-200/70" />;
+  if (!live || !runs) return <div className="h-60 animate-pulse rounded-lg bg-secondary-hover/70" />;
   return (
     <Page>
       <PageHeader title="Scale">What happens when many cases arrive at once, or a worker dies. Recorded on one laptop, with recorded model answers.</PageHeader>

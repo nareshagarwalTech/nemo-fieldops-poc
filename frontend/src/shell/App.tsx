@@ -34,7 +34,7 @@ function Sidebar({ domain, narrow }: { domain: Domain; narrow: boolean }) {
                     aria-label={n.label}
                     className={({ isActive }) => cn(
                       "flex h-8 items-center gap-2.5 rounded-md px-2.5 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
-                      isActive ? "bg-primary text-primary-foreground" : "text-slate-600 hover:bg-accent hover:text-foreground",
+                      isActive ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-accent hover:text-foreground",
                     )}
                   >
                     <n.icon className="size-4 shrink-0" aria-hidden />

@@ -65,7 +65,7 @@ ui:  ## Run the React app on http://127.0.0.1:5173 (proxies /api to the API on 8
 	cd frontend && npx vite --port 5173 --host 127.0.0.1
 
 ui-test:  ## Typecheck, unit tests, then the Playwright scene tests (needs make tools-server and make api)
-	cd frontend && npx tsc --noEmit && npx vitest run && npx playwright test
+	cd frontend && npx tsc --noEmit && npm run --silent ui:check && npx vitest run && npx playwright test
 
 eval-rails:  ## Guardrails on vs prompt-only baseline -> eval/results/rails_before_after.{json,md}
 	cd backend && VIRTUAL_ENV=$$PWD/.venv .venv/bin/python ../eval/rails_eval.py

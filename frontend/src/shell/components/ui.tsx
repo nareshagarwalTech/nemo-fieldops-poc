@@ -9,18 +9,19 @@ import { cn } from "../lib/utils";
 
 /* The component library: Radix behaviour, Tailwind tokens, variants with cva (the shadcn/ui pattern, kept in the repo). */
 
+/* The looks are the Standard UI button classes: one `primary` for each view, `ghost` (outlined) beside it. */
 export const buttonVariants = cva(
-  "inline-flex shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-md text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:cursor-not-allowed disabled:opacity-45 [&_svg]:size-4 [&_svg]:shrink-0",
+  "sui-btn gap-1.5 disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/85",
-        ai: "bg-ai text-white shadow-xs hover:bg-ai/90",
-        ghost: "border border-input bg-card shadow-xs hover:bg-accent",
-        quiet: "text-muted-foreground hover:bg-accent hover:text-foreground",
-        danger: "bg-destructive text-white shadow-xs hover:bg-destructive/90",
+        primary: "sui-btn-primary",
+        ai: "bg-violet text-violet-foreground shadow-sm hover:-translate-y-px hover:bg-violet/90",
+        ghost: "sui-btn-outline",
+        quiet: "sui-btn-ghost text-muted-foreground hover:text-foreground",
+        danger: "sui-btn-destructive",
       },
-      size: { sm: "h-8 px-2.5 text-[13px]", md: "h-9 px-3.5", lg: "h-11 px-5 text-base", icon: "size-9" },
+      size: { sm: "sui-btn-sm", md: "", lg: "sui-btn-lg text-base", icon: "sui-btn-icon" },
     },
     defaultVariants: { variant: "primary", size: "md" },
   },
@@ -45,9 +46,9 @@ export function Toggle({ checked, onChange, label, testId, hideLabel = false }: 
         onCheckedChange={onChange}
         aria-label={label}
         data-testid={testId}
-        className="relative h-5 w-9 shrink-0 rounded-full bg-slate-300 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 data-[state=checked]:bg-nv-dark"
+        className="relative h-5 w-9 shrink-0 rounded-full bg-input outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 data-[state=checked]:bg-primary"
       >
-        <RSwitch.Thumb className="block size-4 translate-x-0.5 rounded-full bg-white shadow-sm transition-transform data-[state=checked]:translate-x-[18px]" />
+        <RSwitch.Thumb className="block size-4 translate-x-0.5 rounded-full bg-card shadow-sm transition-transform data-[state=checked]:translate-x-[18px]" />
       </RSwitch.Root>
       {!hideLabel && <span className="text-sm font-medium">{label}</span>}
     </label>
@@ -59,7 +60,7 @@ export function Select({ className, wrapClassName, children, ...p }: SelectHTMLA
   return (
     <span className={cn("relative inline-flex", wrapClassName)}>
       <select
-        className={cn("h-9 w-full appearance-none truncate rounded-md border border-input bg-card pl-3 pr-8 text-sm font-medium shadow-xs outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring", className)}
+        className={cn("sui-input appearance-none truncate pr-8 font-medium", className)}
         {...p}
       >
         {children}
@@ -70,7 +71,7 @@ export function Select({ className, wrapClassName, children, ...p }: SelectHTMLA
 }
 
 export function Input({ className, ...p }: ComponentProps<"input">) {
-  return <input className={cn("h-9 w-full rounded-md border border-input bg-card px-3 text-sm shadow-xs outline-none placeholder:text-muted-foreground focus-visible:ring-2 focus-visible:ring-ring disabled:bg-muted", className)} {...p} />;
+  return <input className={cn("sui-input disabled:bg-muted", className)} {...p} />;
 }
 
 export function Card({ title, description, children, className, right }: {
@@ -81,7 +82,7 @@ export function Card({ title, description, children, className, right }: {
   right?: ReactNode;
 }) {
   return (
-    <section className={cn("min-w-0 rounded-xl border bg-card p-5 text-card-foreground shadow-xs", className)}>
+    <section className={cn("sui-card min-w-0 rounded-xl p-5", className)}>
       {title && (
         <div className="mb-3 flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
           <div className="min-w-0">
@@ -97,12 +98,12 @@ export function Card({ title, description, children, className, right }: {
 }
 
 const TONES = {
-  slate: "border-border bg-muted text-slate-700",
-  green: "border-emerald-200 bg-emerald-50 text-emerald-800",
-  amber: "border-amber-200 bg-amber-50 text-amber-900",
-  red: "border-red-200 bg-red-50 text-red-800",
-  blue: "border-sky-200 bg-sky-50 text-sky-800",
-  ai: "border-ai/25 bg-ai/8 text-ai",
+  slate: "border-border bg-muted text-foreground",
+  green: "border-success/30 bg-success-soft text-success",
+  amber: "border-warning/30 bg-warning-soft text-warning",
+  red: "border-destructive/30 bg-destructive-soft text-destructive",
+  blue: "border-info/30 bg-info-soft text-info",
+  ai: "border-violet/25 bg-violet/8 text-violet",
 } as const;
 export type Tone = keyof typeof TONES;
 
@@ -115,7 +116,7 @@ export function Empty({ children }: { children: ReactNode }) {
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div className={cn("animate-pulse rounded-lg bg-slate-200/70", className)} />;
+  return <div className={cn("animate-pulse rounded-lg bg-secondary-hover/70", className)} />;
 }
 
 /** The title block every screen starts with: what this screen is for, in one sentence. */
@@ -141,7 +142,7 @@ export function TabsList({ className, ...p }: ComponentProps<typeof RTabs.List>)
 export function TabsTrigger({ className, ...p }: ComponentProps<typeof RTabs.Trigger>) {
   return (
     <RTabs.Trigger
-      className={cn("inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-xs", className)}
+      className={cn("inline-flex h-7 items-center gap-1.5 rounded-md px-3 text-sm font-medium text-muted-foreground outline-none transition focus-visible:ring-2 focus-visible:ring-ring data-[state=active]:bg-card data-[state=active]:text-foreground data-[state=active]:shadow-sm", className)}
       {...p}
     />
   );
@@ -152,11 +153,11 @@ export function Sheet({ open, onOpenChange, title, children, testId, wide = fals
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-40 bg-slate-950/30 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-foreground/30 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content
           aria-describedby={undefined}
           data-testid={testId}
-          className={cn("fixed inset-y-0 right-0 z-40 flex max-w-full flex-col bg-card shadow-2xl outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-right", wide ? "w-[46rem]" : "w-[34rem]")}
+          className={cn("fixed inset-y-0 right-0 z-40 flex max-w-full flex-col bg-card shadow-lg outline-none data-[state=open]:animate-in data-[state=open]:slide-in-from-right", wide ? "w-[46rem]" : "w-[34rem]")}
         >
           <div className="flex items-center justify-between gap-3 border-b px-5 py-3">
             <Dialog.Title className="min-w-0 text-base font-semibold">{title}</Dialog.Title>

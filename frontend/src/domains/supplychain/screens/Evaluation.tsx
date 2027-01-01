@@ -50,7 +50,7 @@ export function Evaluation() {
   useEffect(() => {
     getJson<{ scorecard?: Scorecard }>(`${API}/eval`).then((d) => setCard(d.scorecard ?? null), () => setCard(null));
   }, []);
-  if (card === undefined) return <div className="h-60 animate-pulse rounded-lg bg-slate-200/70" />;
+  if (card === undefined) return <div className="h-60 animate-pulse rounded-lg bg-secondary-hover/70" />;
   if (card === null) return <Card title="Evaluation"><Empty>The full evaluation has not been committed yet.</Empty></Card>;
   const s = card.summary;
   return (

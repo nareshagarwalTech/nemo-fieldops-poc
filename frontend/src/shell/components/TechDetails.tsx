@@ -71,8 +71,8 @@ export function TechDetails({ row, facts, isLastLlm }: { row: TraceRow; facts: R
   const named = on.filter((r) => r.rail === row.name);
   const railEval = named.length ? named : on;
   return (
-    <div className="space-y-2 rounded-md border border-ai/25 bg-ai/5 p-2 text-xs" data-testid="tech-details">
-      <p className="text-xs font-medium text-ai">Technical details</p>
+    <div className="space-y-2 rounded-md border border-violet/25 bg-violet/5 p-2 text-xs" data-testid="tech-details">
+      <p className="text-xs font-medium text-violet">Technical details</p>
       <p>{t.what}</p>
       <dl className="grid grid-cols-[7rem_1fr] gap-x-2 gap-y-0.5">
         <dt className="text-muted-foreground">Step</dt><dd className="font-mono">{row.kind} · {row.name}{row.stage ? ` · ${row.stage}` : ""}</dd>
@@ -91,7 +91,7 @@ export function TechDetails({ row, facts, isLastLlm }: { row: TraceRow; facts: R
             <li key={c.name} className="rounded-md border bg-card p-1.5" data-testid="quality-check">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="font-medium">{c.name}</span>
-                <span className={cn("rounded px-1 text-xs ", c.kind === "none" ? "bg-muted text-muted-foreground" : "bg-ai/10 text-ai")}>{KIND[c.kind]}</span>
+                <span className={cn("rounded px-1 text-xs ", c.kind === "none" ? "bg-muted text-muted-foreground" : "bg-violet/10 text-violet")}>{KIND[c.kind]}</span>
                 <span className="ml-auto">
                   <HelpTip id="step.check-result"><Chip tone={RESULT[c.result].tone}>{RESULT[c.result].label}</Chip></HelpTip>
                 </span>

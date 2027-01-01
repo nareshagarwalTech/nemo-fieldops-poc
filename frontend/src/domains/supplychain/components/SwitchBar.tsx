@@ -45,7 +45,7 @@ export function SwitchBar() {
   const off = switches.guardrails ? railsOff.length : 0;
   return (
     <>
-      {off > 0 && <Link to={`${BASE}/guardrails`} className="rounded-full bg-ember/15 px-2 py-0.5 text-xs font-semibold text-ember-dark">{off} {off === 1 ? "rail" : "rails"} off</Link>}
+      {off > 0 && <Link to={`${BASE}/guardrails`} className="rounded-full bg-orange/15 px-2 py-0.5 text-xs font-semibold text-orange">{off} {off === 1 ? "rail" : "rails"} off</Link>}
       <HelpTip id="switch.replay">
         <Toggle label="Replay" checked={switches.replay} onChange={(v) => setSwitch("replay", v)} testId="switch-replay" />
       </HelpTip>

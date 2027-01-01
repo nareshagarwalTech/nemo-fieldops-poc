@@ -2,7 +2,7 @@ import { cn } from "../lib/utils";
 
 /** Tone for a value as a percent of its alarm limit. */
 export const pctTone = (pct: number) => (pct >= 100 ? "red" : pct >= 85 ? "amber" : "green");
-const STROKE = { red: "#e5484d", amber: "#f2762e", green: "#2fb67c" } as const;
+const STROKE = { red: "var(--destructive)", amber: "var(--orange)", green: "var(--success)" } as const;
 
 /** Small line chart with an optional dashed limit line. Values only; no axes. */
 export function Sparkline({ points, limit, tone = "green", className, label }: {
@@ -33,7 +33,7 @@ export function Sparkline({ points, limit, tone = "green", className, label }: {
       </defs>
       <path d={area} fill={`url(#${id})`} />
       {limit !== undefined && (
-        <line x1="0" x2={w} y1={y(limit)} y2={y(limit)} stroke="#94a3b8" strokeDasharray="4 4" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+        <line x1="0" x2={w} y1={y(limit)} y2={y(limit)} stroke="var(--input)" strokeDasharray="4 4" strokeWidth="1" vectorEffect="non-scaling-stroke" />
       )}
       <path d={line} fill="none" stroke={STROKE[tone]} strokeWidth="2" vectorEffect="non-scaling-stroke" strokeLinejoin="round" />
       <circle cx={x(points.length - 1)} cy={y(points[points.length - 1]!)} r="3" fill={STROKE[tone]} />
@@ -49,20 +49,20 @@ export function Ring({ pct, size = 84, label }: { pct: number; size?: number; la
   const filled = Math.min(pct, 100) / 100;
   return (
     <svg viewBox="0 0 84 84" width={size} height={size} role="img" aria-label={label}>
-      <circle cx="42" cy="42" r={r} fill="none" stroke="#e2e8f0" strokeWidth="8" />
+      <circle cx="42" cy="42" r={r} fill="none" stroke="var(--border)" strokeWidth="8" />
       <circle
         cx="42" cy="42" r={r} fill="none" stroke={STROKE[tone]} strokeWidth="8" strokeLinecap="round"
         strokeDasharray={`${c * filled} ${c}`} transform="rotate(-90 42 42)"
       />
-      <text x="42" y="40" textAnchor="middle" className="fill-slate-900 text-[20px] font-bold">{pct}%</text>
-      <text x="42" y="55" textAnchor="middle" className="fill-slate-500 text-[9px] ">of alarm</text>
+      <text x="42" y="40" textAnchor="middle" className="fill-foreground text-[20px] font-bold">{pct}%</text>
+      <text x="42" y="55" textAnchor="middle" className="fill-muted-foreground text-[9px] ">of alarm</text>
     </svg>
   );
 }
 
 /** A horizontal bar scaled to the largest value in its group. */
 export function Bar({ value, max, tone = "ember" }: { value: number; max: number; tone?: "ember" | "ai" | "slate" }) {
-  const colors = { ember: "bg-ember", ai: "bg-ai", slate: "bg-slate-400" };
+  const colors = { ember: "bg-orange", ai: "bg-violet", slate: "bg-input" };
   return (
     <span className="block h-2 w-full overflow-hidden rounded-full bg-muted">
       <span className={cn("block h-2 rounded-full", colors[tone])} style={{ width: `${Math.max(4, (value / Math.max(max, 1)) * 100)}%` }} />

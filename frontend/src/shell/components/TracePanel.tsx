@@ -49,7 +49,7 @@ export function Waterfall({ events, live = false, selected, onSelect }: { events
                 className={cn(
                   "grid w-full grid-cols-[minmax(9rem,14rem)_1fr_4.5rem] items-center gap-3 rounded-md px-2 py-1 text-left text-[13px] outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
                   on && "bg-accent",
-                  r.status === "blocked" && "bg-red-50 text-red-800",
+                  r.status === "blocked" && "bg-destructive-soft text-destructive",
                   r.kind === "node" && "mt-1 font-semibold",
                   r.status === "skipped" && "text-muted-foreground",
                 )}
@@ -58,12 +58,12 @@ export function Waterfall({ events, live = false, selected, onSelect }: { events
                 onClick={() => (onSelect ? onSelect(r.id) : setOpen(open === r.id ? null : r.id))}
               >
                 <span className={cn("flex min-w-0 items-center gap-1.5", r.agent && "pl-3")} title={r.agent ? `${r.agent}: ${r.name}` : r.name}>
-                  <actor.icon className={cn("size-3.5 shrink-0", r.status === "blocked" ? "text-red-600" : actor.text)} aria-label={actor.label} />
+                  <actor.icon className={cn("size-3.5 shrink-0", r.status === "blocked" ? "text-destructive" : actor.text)} aria-label={actor.label} />
                   <span className={cn("truncate", r.status === "skipped" && "line-through")}>{r.name.replace(/^nvidia\//, "").replaceAll("_", " ")}</span>
                 </span>
                 <span className="relative h-3 rounded-sm bg-muted">
                   <span
-                    className={cn("absolute h-3 rounded-sm", r.status === "blocked" ? "bg-red-600" : actor.bg, r.kind === "node" && "opacity-40", r.status === "running" && "animate-pulse", r.status === "skipped" && "opacity-30")}
+                    className={cn("absolute h-3 rounded-sm", r.status === "blocked" ? "bg-destructive" : actor.bg, r.kind === "node" && "opacity-40", r.status === "running" && "animate-pulse", r.status === "skipped" && "opacity-30")}
                     style={{ left: `${Math.min(99, (r.startMs / end) * 100)}%`, width: `${Math.max(0.8, ((r.durationMs ?? end - r.startMs) / end) * 100)}%` }}
                   />
                 </span>
@@ -72,7 +72,7 @@ export function Waterfall({ events, live = false, selected, onSelect }: { events
                   {r.tokens != null && <span className="block text-xs">{r.tokens.toLocaleString()} tok</span>}
                 </span>
               </button>
-              {r.status === "blocked" && r.detail && <p className="ml-7 text-sm text-red-700">Blocked: {r.detail}</p>}
+              {r.status === "blocked" && r.detail && <p className="ml-7 text-sm text-destructive">Blocked: {r.detail}</p>}
               {!onSelect && open === r.id && <div className="my-1 ml-2"><StepDetail row={r} facts={facts} isLastLlm={r.id === lastLlm} /></div>}
             </li>
           );
@@ -93,7 +93,7 @@ export function TracePanel() {
   return (
     <>
       <Button variant="ghost" onClick={() => setOpen(true)} data-testid="trace-button">
-        {run.running ? <span className="size-2 animate-pulse rounded-full bg-nv" aria-hidden /> : <Activity aria-hidden />}
+        {run.running ? <span className="size-2 animate-pulse rounded-full bg-lime" aria-hidden /> : <Activity aria-hidden />}
         <span className="hidden sm:inline">{run.running ? (run.replaying ? "Replaying" : "Running") : "Trace"}</span>
         {steps > 0 && <span className="rounded-full bg-accent px-1.5 text-xs tabular-nums">{steps}</span>}
       </Button>

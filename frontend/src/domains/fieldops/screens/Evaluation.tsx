@@ -84,8 +84,8 @@ export function Evaluation() {
   useEffect(() => {
     getJson<EvalFiles>("/api/eval").then(setFiles, (e: Error) => setError(e.message));
   }, []);
-  if (error) return <Card title="Evaluation"><p className="text-red-700">{error}</p></Card>;
-  if (!files) return <Card title="Evaluation"><div className="h-32 animate-pulse rounded-lg bg-slate-200/70" /></Card>;
+  if (error) return <Card title="Evaluation"><p className="text-destructive">{error}</p></Card>;
+  if (!files) return <Card title="Evaluation"><div className="h-32 animate-pulse rounded-lg bg-secondary-hover/70" /></Card>;
   const rails = files.rails_before_after;
   const p4 = files.precision_at_4;
   const helix = files.helix_scorecard;

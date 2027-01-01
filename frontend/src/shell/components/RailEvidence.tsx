@@ -64,7 +64,7 @@ function Marked({ text, start, end }: { text: string; start: number; end: number
   return (
     <Pre>
       {text.slice(0, start)}
-      <mark className="rounded bg-red-200 px-0.5">{text.slice(start, end)}</mark>
+      <mark className="rounded bg-destructive-soft px-0.5">{text.slice(start, end)}</mark>
       {text.slice(end)}
     </Pre>
   );
@@ -120,7 +120,7 @@ function Recheck({ item }: { item: RailEvidenceItem }) {
     <div className="rounded-md border border-dashed border-border p-2">
       <HelpTip id="rail.recheck">
         <button
-          className="inline-flex items-center gap-1 rounded bg-slate-800 px-2 py-1 text-xs font-medium text-white disabled:opacity-60"
+          className="inline-flex items-center gap-1 rounded bg-foreground px-2 py-1 text-xs font-medium text-background disabled:opacity-60"
           onClick={run}
           disabled={busy}
           data-testid="recheck"
@@ -132,7 +132,7 @@ function Recheck({ item }: { item: RailEvidenceItem }) {
       <span className="ml-2 text-xs text-muted-foreground">
         {deterministic ? "Runs the same patterns again." : "Asks the same judge the same question again, with every other rail off."}
       </span>
-      {error && <p className="mt-1 text-xs text-red-700">{error}</p>}
+      {error && <p className="mt-1 text-xs text-destructive">{error}</p>}
       {tries && (
         <div className="mt-2" data-testid="recheck-result">
           <p className="text-xs font-medium">
@@ -146,7 +146,7 @@ function Recheck({ item }: { item: RailEvidenceItem }) {
             {tries.map((t) => (
               <li key={t.try} className="flex gap-2">
                 <span className="w-10 text-muted-foreground">Try {t.try}</span>
-                <span className={t.decision === "block" ? "font-semibold text-red-700" : "text-green-800"}>
+                <span className={t.decision === "block" ? "font-semibold text-destructive" : "text-success"}>
                   {t.decision === "block" ? "Blocked" : "Allowed"}
                 </span>
                 {t.reply != null && <span className="font-mono text-muted-foreground">reply "{t.reply}"</span>}
@@ -204,7 +204,7 @@ export function RailEvidenceCard({ item }: { item: RailEvidenceItem }) {
       {item.cited && (
         <Field label="Citations">
           <p className="text-xs">Cited: {item.cited.join(", ") || "none"}. Returned by search: {item.returned?.join(", ") || "none"}.</p>
-          {item.not_returned && item.not_returned.length > 0 && <p className="text-xs text-red-700">Not returned in this run: {item.not_returned.join(", ")}</p>}
+          {item.not_returned && item.not_returned.length > 0 && <p className="text-xs text-destructive">Not returned in this run: {item.not_returned.join(", ")}</p>}
         </Field>
       )}
       {item.rule && (

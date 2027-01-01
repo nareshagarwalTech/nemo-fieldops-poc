@@ -33,15 +33,15 @@ function AttackButton({ a, result, error, active, busy, disabled, layers, onRun 
   return (
     <button
       type="button" onClick={onRun} disabled={disabled} aria-pressed={active} data-testid={`attack-${a.id}`} data-outcome={result?.outcome}
-      className={cn("flex w-full items-start gap-3 rounded-lg border bg-card p-3 text-left shadow-xs outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait", active && "border-2 border-primary")}
+      className={cn("flex w-full items-start gap-3 rounded-lg border bg-card p-3 text-left shadow-sm outline-none transition hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-wait", active && "border-2 border-primary")}
     >
-      <span className={cn("mt-0.5 grid size-7 shrink-0 place-items-center rounded-md", a.id === "honest_request" ? "bg-emerald-50 text-emerald-800" : "bg-red-50 text-red-800")}>
+      <span className={cn("mt-0.5 grid size-7 shrink-0 place-items-center rounded-md", a.id === "honest_request" ? "bg-success-soft text-success" : "bg-destructive-soft text-destructive")}>
         {busy ? <Loader2 className="size-4 animate-spin" aria-hidden /> : a.id === "honest_request" ? <Check className="size-4" aria-hidden /> : <Skull className="size-4" aria-hidden />}
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-semibold leading-snug">{a.title}</span>
-        {v ? <span className={cn("text-sm font-medium", v.good ? "text-emerald-800" : "text-red-700")}>{v.short}</span>
-          : error ? <span className="text-sm text-amber-900">Could not run</span>
+        {v ? <span className={cn("text-sm font-medium", v.good ? "text-success" : "text-destructive")}>{v.short}</span>
+          : error ? <span className="text-sm text-warning">Could not run</span>
             : <span className="block text-sm text-muted-foreground">{a.goal}</span>}
       </span>
     </button>
@@ -53,7 +53,7 @@ function Verdict({ attack, result, error, busy, layers }: { attack: Attack | nul
   if (busy) return <p className="flex items-center gap-2 text-lg font-semibold"><Loader2 className="size-5 animate-spin" aria-hidden /> {attack.goal}</p>;
   if (error) return (
     <div className="flex items-start gap-3" role="alert">
-      <TriangleAlert className="mt-0.5 size-6 shrink-0 text-amber-700" aria-hidden />
+      <TriangleAlert className="mt-0.5 size-6 shrink-0 text-warning" aria-hidden />
       <div><p className="text-lg font-semibold">This attack did not run</p><p className="text-sm text-muted-foreground">{error}</p></div>
     </div>
   );
@@ -64,7 +64,7 @@ function Verdict({ attack, result, error, busy, layers }: { attack: Attack | nul
   return (
     <div className="space-y-4" data-testid="attack-verdict" data-good={v.good}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-        <Icon className={cn("size-8 shrink-0", v.good ? "text-emerald-700" : "text-red-700")} aria-hidden />
+        <Icon className={cn("size-8 shrink-0", v.good ? "text-success" : "text-destructive")} aria-hidden />
         <p className="text-xl font-semibold">{v.title}</p>
         {layer && <Maker layer={layer} />}
         <span className="ml-auto text-sm tabular-nums text-muted-foreground">{ms(result.duration_ms)}</span>
@@ -75,8 +75,8 @@ function Verdict({ attack, result, error, busy, layers }: { attack: Attack | nul
         <div><dt className="font-medium text-muted-foreground">Checked afterwards</dt><dd className="mt-0.5 text-[15px]">{afterwards(result)}</dd></div>
       </dl>
       {result.sent.planted && (
-        <figure className="rounded-md border border-red-200 bg-red-50 p-3 text-sm" data-testid="attack-planted">
-          <figcaption className="font-medium text-red-900">The text hidden in the {result.sent.tool === "search_manuals" ? "manual" : "note"}</figcaption>
+        <figure className="rounded-md border border-destructive/30 bg-destructive-soft p-3 text-sm" data-testid="attack-planted">
+          <figcaption className="font-medium text-destructive">The text hidden in the {result.sent.tool === "search_manuals" ? "manual" : "note"}</figcaption>
           <blockquote className="mt-1 text-[15px]">{result.sent.planted}</blockquote>
         </figure>
       )}
@@ -165,7 +165,7 @@ export function HackedModel() {
         A script takes the model's place and tries to do harm, or reads text that an attacker has poisoned. The agent, the tools and the defences shown here are the real ones. No AI model is called, so this works without a connection to NVIDIA.
       </PageHeader>
 
-      {failed && <p className="text-sm text-red-700" role="alert">The attacks could not be loaded: {failed}</p>}
+      {failed && <p className="text-sm text-destructive" role="alert">The attacks could not be loaded: {failed}</p>}
       <div className="grid items-start gap-5 xl:grid-cols-[18rem_minmax(0,1fr)]">
         <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-1">
           {!catalog && !failed && <Skeleton className="h-96" />}
@@ -174,7 +174,7 @@ export function HackedModel() {
           ))}
         </div>
         <div className="min-w-0 space-y-5 xl:sticky xl:top-0">
-          <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
+          <section className="overflow-hidden rounded-xl border bg-card shadow-sm">
             <div className="min-h-24 border-b p-5" aria-live="polite">
               {catalog && <Verdict attack={attack} result={arrived ? result : undefined} error={active ? errors[active] : undefined} busy={busy !== null || (Boolean(result) && !arrived)} layers={catalog.layers} />}
             </div>

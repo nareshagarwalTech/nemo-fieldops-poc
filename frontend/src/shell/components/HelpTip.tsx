@@ -12,7 +12,7 @@ function Body({ id }: { id: HelpId }) {
       <p>
         {h.what} {h.why}
       </p>
-      <p className="text-slate-300">Behind this: {h.behind}</p>
+      <p className="text-muted-foreground">Behind this: {h.behind}</p>
     </div>
   );
 }
@@ -26,7 +26,7 @@ export function HelpTip({ id, children, icon = false, full = false }: { id: Help
         <Tooltip.Trigger asChild>
           <span
             tabIndex={0}
-            className={`${full ? "flex w-full" : "inline-flex"} rounded outline-none focus-visible:ring-2 focus-visible:ring-nv`}
+            className={`${full ? "flex w-full" : "inline-flex"} rounded outline-none focus-visible:ring-2 focus-visible:ring-lime`}
             onTouchStart={() => {
               press.current = window.setTimeout(() => undefined, 500);
             }}
@@ -36,7 +36,7 @@ export function HelpTip({ id, children, icon = false, full = false }: { id: Help
           </span>
         </Tooltip.Trigger>
         <Tooltip.Portal>
-          <Tooltip.Content sideOffset={6} className="z-50 rounded-md bg-ink px-3 py-2 text-white shadow-lg">
+          <Tooltip.Content sideOffset={6} className="z-50 rounded-md bg-foreground px-3 py-2 text-background shadow-lg">
             <Body id={id} />
           </Tooltip.Content>
         </Tooltip.Portal>
@@ -47,7 +47,7 @@ export function HelpTip({ id, children, icon = false, full = false }: { id: Help
             <CircleHelp size={16} />
           </Popover.Trigger>
           <Popover.Portal>
-            <Popover.Content sideOffset={6} className="z-50 rounded-md bg-ink px-3 py-2 text-white shadow-lg">
+            <Popover.Content sideOffset={6} className="z-50 rounded-md bg-foreground px-3 py-2 text-background shadow-lg">
               <Body id={id} />
             </Popover.Content>
           </Popover.Portal>

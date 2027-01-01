@@ -39,7 +39,7 @@ export function AccessGate({ children }: { children: ReactNode }) {
           <input type="password" autoComplete="off" value={code} onChange={(e) => setCode(e.target.value)} className="flex-1 rounded-md border px-3 py-2" aria-label="Access code" data-testid="access-code" />
           <Button type="submit" disabled={!code}>Enter</Button>
         </form>
-        {error && <p className="mt-2 text-sm text-red-700" data-testid="access-error">{error}</p>}
+        {error && <p className="mt-2 text-sm text-destructive" data-testid="access-error">{error}</p>}
       </Card>
     </div>
   );

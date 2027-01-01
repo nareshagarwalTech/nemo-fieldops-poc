@@ -24,7 +24,7 @@ function Bars({ table }: { table: Table }) {
       {table.rows.map((r, i) => (
         <div key={r[0]} className="grid grid-cols-[14rem_1fr_5rem] items-center gap-3 text-sm" title={`${table.columns[1]}: ${r[1]}`}>
           <span className="truncate" title={r[0]}>{(r[0] ?? "").split("/").pop()}</span>
-          <span className="h-3 bg-muted"><span className="block h-3 rounded-r bg-[#4f7c00]" style={{ width: `${(table.bars[i] ?? 0) * 100}%` }} /></span>
+          <span className="h-3 bg-muted"><span className="block h-3 rounded-r bg-lime" style={{ width: `${(table.bars[i] ?? 0) * 100}%` }} /></span>
           <span className="tabular-nums">{r[1]}</span>
         </div>
       ))}
@@ -55,7 +55,7 @@ function DecisionCard({ d }: { d: Decision }) {
         {first && first.bars.length > 0 && <div><p className="mb-2 text-sm font-semibold">{first.columns[1]}</p><Bars table={first} /></div>}
         {Object.entries(d.sections).map(([k, v]) => (
           <div key={k}>
-            <h3 className="text-sm font-semibold text-ink">{k}</h3>
+            <h3 className="text-sm font-semibold text-foreground">{k}</h3>
             {plain(v).map((p, i) => <p key={i} className="mt-1 whitespace-pre-line text-sm leading-relaxed">{p}</p>)}
           </div>
         ))}
@@ -76,8 +76,8 @@ export function Stack() {
   const [cards, setCards] = useState<Decision[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => { getJson<Decision[]>("/api/decisions").then(setCards, (e: Error) => setError(e.message)); }, []);
-  if (error) return <Card title="Why this stack"><p className="text-red-700">{error}</p></Card>;
-  if (!cards) return <div className="h-60 animate-pulse rounded-lg bg-slate-200/70" />;
+  if (error) return <Card title="Why this stack"><p className="text-destructive">{error}</p></Card>;
+  if (!cards) return <div className="h-60 animate-pulse rounded-lg bg-secondary-hover/70" />;
   return (
     <Page data-testid="stack">
       <PageHeader title="Why this stack">Each choice was tested on the same made-up cases, with the same tools and limits for every option. The test sets are small: a difference of one or two cases proves nothing.</PageHeader>

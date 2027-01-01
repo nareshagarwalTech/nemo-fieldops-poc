@@ -69,16 +69,16 @@ export function DemoBar({ stops, at, go, end }: { stops: readonly Stop[]; at: nu
   const s = stops[at]!;
   const next = stops[at + 1];
   return (
-    <section className="flex items-center gap-3 border-t bg-ink px-3 py-2 text-white" aria-label="Guided demo" data-testid="demo-bar">
-      <Button size="icon" className="bg-white/10 hover:bg-white/20" aria-label="Previous stop" disabled={at === 0} onClick={() => go(at - 1)} data-testid="demo-back"><ChevronLeft /></Button>
+    <section className="flex items-center gap-3 border-t bg-foreground px-3 py-2 text-background" aria-label="Guided demo" data-testid="demo-bar">
+      <Button size="icon" className="bg-background/10 hover:bg-background/20" aria-label="Previous stop" disabled={at === 0} onClick={() => go(at - 1)} data-testid="demo-back"><ChevronLeft /></Button>
       <p className="min-w-0 flex-1" aria-live="polite">
-        <span className="block truncate font-semibold leading-tight"><span className="mr-2 tabular-nums text-white/60">{at + 1} of {stops.length}</span>{s.title}</span>
-        <span className="hidden truncate text-sm text-white/75 sm:block">{s.point}</span>
+        <span className="block truncate font-semibold leading-tight"><span className="mr-2 tabular-nums text-background/60">{at + 1} of {stops.length}</span>{s.title}</span>
+        <span className="hidden truncate text-sm text-background/75 sm:block">{s.point}</span>
       </p>
       {next
-        ? <Button className="bg-white text-ink hover:bg-white/85" onClick={() => go(at + 1)} data-testid="demo-next"><span className="hidden md:inline">Next: {next.title}</span><span className="md:hidden">Next</span> <ChevronRight aria-hidden /></Button>
-        : <Button className="bg-white text-ink hover:bg-white/85" onClick={end} data-testid="demo-finish">Finish</Button>}
-      <Button size="icon" className="bg-transparent hover:bg-white/20" aria-label="Leave the demo" onClick={end} data-testid="demo-end"><X /></Button>
+        ? <Button className="bg-card text-foreground hover:bg-background/85" onClick={() => go(at + 1)} data-testid="demo-next"><span className="hidden md:inline">Next: {next.title}</span><span className="md:hidden">Next</span> <ChevronRight aria-hidden /></Button>
+        : <Button className="bg-card text-foreground hover:bg-background/85" onClick={end} data-testid="demo-finish">Finish</Button>}
+      <Button size="icon" className="bg-transparent hover:bg-background/20" aria-label="Leave the demo" onClick={end} data-testid="demo-end"><X /></Button>
     </section>
   );
 }

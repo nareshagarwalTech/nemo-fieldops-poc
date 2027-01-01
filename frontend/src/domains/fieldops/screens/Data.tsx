@@ -134,7 +134,7 @@ export function Data() {
           </div>
         </Card>
 
-        {error && <p className="rounded-md border border-red-200 bg-red-50 p-2 text-sm text-red-900" role="alert">{error}</p>}
+        {error && <p className="rounded-md border border-destructive/30 bg-destructive-soft p-2 text-sm text-destructive" role="alert">{error}</p>}
 
         {result && (
           <Card

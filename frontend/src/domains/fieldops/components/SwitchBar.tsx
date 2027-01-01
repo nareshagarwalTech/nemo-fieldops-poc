@@ -11,7 +11,7 @@ export function SwitchBar() {
   return (
     <>
       {off > 0 && (
-        <Link to="/guardrails" className="rounded-full bg-ember/15 px-2 py-0.5 text-xs font-semibold text-ember-dark" data-testid="rails-off-chip">
+        <Link to="/guardrails" className="rounded-full bg-orange/15 px-2 py-0.5 text-xs font-semibold text-orange" data-testid="rails-off-chip">
           {off} {off === 1 ? "rail" : "rails"} off
         </Link>
       )}

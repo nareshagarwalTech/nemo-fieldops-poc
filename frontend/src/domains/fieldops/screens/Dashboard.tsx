@@ -103,10 +103,10 @@ function Hero({ eyebrow, title, accent, children, aside }: { eyebrow: string; ti
 }
 
 function Tile({ help, label, value, sub, tone, testId }: { help: HelpId; label: string; value: ReactNode; sub?: ReactNode; tone?: "warn" | "ok" | "alert"; testId?: string }) {
-  const dot = tone === "alert" ? "bg-red-500" : tone === "warn" ? "bg-ember" : tone === "ok" ? "bg-emerald-400" : "bg-slate-400";
+  const dot = tone === "alert" ? "bg-destructive" : tone === "warn" ? "bg-orange" : tone === "ok" ? "bg-success" : "bg-input";
   return (
     <HelpTip id={help} full>
-      <div className="h-full w-full rounded-xl border bg-card p-4 shadow-xs" data-testid={testId}>
+      <div className="h-full w-full rounded-xl border bg-card p-4 shadow-sm" data-testid={testId}>
         <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <span className={cn("h-1.5 w-1.5 rounded-full", dot)} />
           {label}
@@ -120,7 +120,7 @@ function Tile({ help, label, value, sub, tone, testId }: { help: HelpId; label: 
 
 function Section({ title, hint, children, right }: { title: string; hint?: string; children: ReactNode; right?: ReactNode }) {
   return (
-    <section className="rounded-xl border bg-card p-5 shadow-xs">
+    <section className="rounded-xl border bg-card p-5 shadow-sm">
       <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
         <h2 className="text-base font-semibold">{title}</h2>
         {right ?? (hint && <span className="text-sm text-muted-foreground">{hint}</span>)}
@@ -138,7 +138,7 @@ function AiButton({ children, onClick, disabled, busy, title, testId }: { childr
       aria-busy={busy || undefined}
       title={title}
       data-testid={testId}
-      className="inline-flex items-center gap-1.5 rounded-lg bg-ai px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 aria-busy:opacity-100 aria-busy:cursor-progress"
+      className="inline-flex items-center gap-1.5 rounded-lg bg-violet px-3 py-1.5 text-sm font-semibold text-violet-foreground shadow-sm transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40 aria-busy:opacity-100 aria-busy:cursor-progress"
     >
       {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Sparkles className="h-4 w-4" aria-hidden />}
       {children}
@@ -146,8 +146,8 @@ function AiButton({ children, onClick, disabled, busy, title, testId }: { childr
   );
 }
 
-const SEV: Record<string, string> = { high: "bg-red-500", medium: "bg-ember", low: "bg-slate-400" };
-const SEV_TEXT: Record<string, string> = { high: "text-red-600", medium: "text-ember-dark", low: "text-muted-foreground" };
+const SEV: Record<string, string> = { high: "bg-destructive", medium: "bg-orange", low: "bg-input" };
+const SEV_TEXT: Record<string, string> = { high: "text-destructive", medium: "text-orange", low: "text-muted-foreground" };
 
 /* ---------- technician ---------- */
 
@@ -158,12 +158,12 @@ function AssetCard({ a }: { a: AssetState }) {
     <div className="flex flex-col rounded-xl border p-4" data-testid={`asset-card-${a.asset_id}`}>
       <div className="flex items-start justify-between gap-2">
         <div>
-          <Link to={`/equipment/${a.asset_id}`} className="text-lg font-bold leading-tight text-ink hover:underline">{a.asset_id}</Link>
+          <Link to={`/equipment/${a.asset_id}`} className="text-lg font-bold leading-tight text-foreground hover:underline">{a.asset_id}</Link>
           <p className="text-xs text-muted-foreground">{a.name.replace(a.asset_id, "").trim()}</p>
         </div>
         <span className={cn(
           "rounded-full px-2 py-0.5 text-xs font-medium",
-          a.state === "ok" ? "bg-emerald-50 text-emerald-700" : a.state === "trip" ? "bg-red-600 text-white" : "bg-red-50 text-red-700",
+          a.state === "ok" ? "bg-success-soft text-success" : a.state === "trip" ? "bg-destructive text-destructive-foreground" : "bg-destructive-soft text-destructive",
         )}>
           {a.state === "ok" ? "healthy" : a.state}
         </span>
@@ -218,8 +218,8 @@ function Technician({ d }: { d: TechDash }) {
           <ul className="grid gap-3 lg:grid-cols-2" data-testid="dash-alerts">
             {d.alerts.map((a) => (
               <Fragment key={a.alert_id}>
-              <li className={cn("relative flex overflow-hidden rounded-xl border bg-card", activeAlert === a.alert_id ? "border-ai ring-2 ring-ai/30" : "border-border")}>
-                <span className={cn("w-1.5 shrink-0", SEV[a.severity] ?? "bg-slate-400")} aria-hidden />
+              <li className={cn("relative flex overflow-hidden rounded-xl border bg-card", activeAlert === a.alert_id ? "border-violet ring-2 ring-violet/30" : "border-border")}>
+                <span className={cn("w-1.5 shrink-0", SEV[a.severity] ?? "bg-input")} aria-hidden />
                 <div className="flex flex-1 flex-col gap-2 p-4">
                   <div className="flex items-baseline justify-between gap-2">
                     <p className="text-lg font-semibold tabular-nums">
@@ -233,7 +233,7 @@ function Technician({ d }: { d: TechDash }) {
                     <span>
                       {a.investigations ? (
                         <>Investigated {a.investigations}× {a.last_run_id && <Link className="link" to={`/traces/${a.last_run_id}`}>trace</Link>}</>
-                      ) : <span className="font-semibold text-ember-dark">Not investigated</span>}
+                      ) : <span className="font-semibold text-orange">Not investigated</span>}
                     </span>
                     <AiButton
                       busy={run.running && activeAlert === a.alert_id}
@@ -253,7 +253,7 @@ function Technician({ d }: { d: TechDash }) {
               </li>
               {activeAlert === a.alert_id && (
                 <li id={`live-${a.alert_id}`} className="scroll-mt-4 lg:col-span-2" data-testid={`dash-live-${a.alert_id}`}>
-                  <LiveRun className="border-ai/40" />
+                  <LiveRun className="border-violet/40" />
                 </li>
               )}
               </Fragment>
@@ -275,7 +275,7 @@ function Technician({ d }: { d: TechDash }) {
               {d.ready.map((w) => (
                 <li key={w.wo_id} className="flex flex-wrap items-center justify-between gap-2 py-2">
                   <div className="min-w-0">
-                    <Link className="font-mono text-sm font-semibold text-ink underline decoration-slate-300" to={`/work-orders/${w.wo_id}`}>{w.wo_id}</Link>
+                    <Link className="font-mono text-sm font-semibold text-foreground underline decoration-muted-foreground" to={`/work-orders/${w.wo_id}`}>{w.wo_id}</Link>
                     <span className="ml-2 text-xs text-muted-foreground">{w.asset_id} · approved by {w.approved_by ?? "–"}</span>
                     <p className="truncate text-sm text-foreground">{w.title}</p>
                   </div>
@@ -295,7 +295,7 @@ function Technician({ d }: { d: TechDash }) {
               {d.drafts.slice(0, 6).map((w) => (
                 <li key={w.wo_id} className="flex items-center justify-between gap-2 py-2">
                   <div className="min-w-0">
-                    <Link className="font-mono text-sm font-semibold text-ink underline decoration-slate-300" to={`/work-orders/${w.wo_id}`}>{w.wo_id}</Link>
+                    <Link className="font-mono text-sm font-semibold text-foreground underline decoration-muted-foreground" to={`/work-orders/${w.wo_id}`}>{w.wo_id}</Link>
                     <span className="ml-2 text-xs text-muted-foreground">{w.asset_id} · waiting {age(w.age_hours)}</span>
                     <p className="truncate text-sm text-foreground">{w.title}</p>
                   </div>
@@ -344,8 +344,8 @@ function Planner({ d }: { d: PlannerDash }) {
             {queue.map((w) => (
               <li key={w.wo_id} className="flex flex-col gap-2 rounded-xl border p-4">
                 <div className="flex items-baseline justify-between gap-2">
-                  <p className="font-mono text-sm font-semibold text-ink">{w.wo_id} <span className="font-sans text-xs font-normal text-muted-foreground">{w.asset_id}</span></p>
-                  <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", (w.age_hours ?? 0) > 24 ? "bg-ember/15 text-ember-dark" : "bg-muted text-muted-foreground")}>
+                  <p className="font-mono text-sm font-semibold text-foreground">{w.wo_id} <span className="font-sans text-xs font-normal text-muted-foreground">{w.asset_id}</span></p>
+                  <span className={cn("rounded-full px-2 py-0.5 text-xs font-semibold", (w.age_hours ?? 0) > 24 ? "bg-orange/15 text-orange" : "bg-muted text-muted-foreground")}>
                     waiting {age(w.age_hours)}
                   </span>
                 </div>
@@ -355,7 +355,7 @@ function Planner({ d }: { d: PlannerDash }) {
                   <Link
                     to={`/work-orders/${w.wo_id}`}
                     data-testid={`dash-review-${w.wo_id}`}
-                    className="inline-flex items-center gap-1 rounded-lg bg-ink px-3 py-1.5 text-sm font-semibold text-white hover:bg-slate-800"
+                    className="inline-flex items-center gap-1 rounded-lg bg-foreground px-3 py-1.5 text-sm font-semibold text-background hover:bg-foreground"
                   >
                     Review <ArrowRight className="h-4 w-4" aria-hidden />
                   </Link>
@@ -397,7 +397,7 @@ function Planner({ d }: { d: PlannerDash }) {
           {d.parts_low.length === 0 ? <p className="text-sm text-muted-foreground">Stock is fine.</p> : (
             <ul className="space-y-3">
               {parts.map((p) => (
-                <li key={p.part_no} className={cn("rounded-lg p-2", p.needed_by_draft && "bg-ember/10 ring-1 ring-ember/40")}>
+                <li key={p.part_no} className={cn("rounded-lg p-2", p.needed_by_draft && "bg-orange/10 ring-1 ring-orange/40")}>
                   <div className="mb-1 flex items-baseline justify-between gap-2 text-sm">
                     <span className="min-w-0">
                       <Package className="mr-1 inline h-3.5 w-3.5 text-muted-foreground" aria-hidden />
@@ -405,7 +405,7 @@ function Planner({ d }: { d: PlannerDash }) {
                       <span className="ml-1 text-muted-foreground">{p.description}</span>
                     </span>
                     <span className="shrink-0 text-xs text-muted-foreground">
-                      {p.stock} on hand · {p.lead_time_days} d lead{p.needed_by_draft && <span className="ml-1 font-bold text-ember-dark">needed</span>}
+                      {p.stock} on hand · {p.lead_time_days} d lead{p.needed_by_draft && <span className="ml-1 font-bold text-orange">needed</span>}
                     </span>
                   </div>
                   <Bar value={p.lead_time_days} max={maxLead} tone={p.needed_by_draft ? "ember" : "slate"} />
@@ -427,11 +427,11 @@ function Planner({ d }: { d: PlannerDash }) {
           <ol className="relative space-y-3 border-l border-border pl-5">
             {d.decisions.map((r) => (
               <li key={`${r.wo_id}-${r.at}`} className="relative">
-                <span className={cn("absolute -left-[1.6rem] top-1 flex h-4 w-4 items-center justify-center rounded-full", r.decision === "approved" ? "bg-emerald-500" : "bg-red-500")}>
-                  {r.decision === "approved" ? <ShieldCheck className="h-3 w-3 text-white" aria-hidden /> : <Wrench className="h-3 w-3 text-white" aria-hidden />}
+                <span className={cn("absolute -left-[1.6rem] top-1 flex h-4 w-4 items-center justify-center rounded-full", r.decision === "approved" ? "bg-success" : "bg-destructive")}>
+                  {r.decision === "approved" ? <ShieldCheck className="h-3 w-3 text-background" aria-hidden /> : <Wrench className="h-3 w-3 text-background" aria-hidden />}
                 </span>
                 <p className="text-sm">
-                  <Link className="font-mono font-semibold text-ink underline decoration-slate-300" to={`/work-orders/${r.wo_id}`}>{r.wo_id}</Link>{" "}
+                  <Link className="font-mono font-semibold text-foreground underline decoration-muted-foreground" to={`/work-orders/${r.wo_id}`}>{r.wo_id}</Link>{" "}
                   <StatusChip status={r.decision} /> <span className="text-muted-foreground">by {r.actor} · {when(r.at)} UTC</span>
                 </p>
                 {r.reason && <p className="text-xs text-muted-foreground">{r.reason}</p>}
@@ -465,7 +465,7 @@ export function Dashboard() {
 
   return (
     <Page>
-      {error && <p className="text-red-700">{error}</p>}
+      {error && <p className="text-destructive">{error}</p>}
       {!data && !error && <Skeleton className="h-48" />}
       {data?.role === "technician" && switches.role === "technician" && <Technician d={data} />}
       {data?.role === "planner" && switches.role === "planner" && <Planner d={data} />}

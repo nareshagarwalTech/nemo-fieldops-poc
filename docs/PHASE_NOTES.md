@@ -527,3 +527,17 @@ from the first click to the approval. The Exception Desk smoke evaluation passed
 right but has no source. R1 is also a miss in the committed scorecard of 23 December, so this is not new. The new script does not use that question.
 
 - Not run: the full FieldOps golden set, the 60 Exception Desk cases, and the live site, which still runs the version of 25 December.
+
+## Standard UI (2026-12-31)
+
+The interface is drawn with Standard UI, the design shared by all projects.
+
+- `frontend/src/standard-ui/` is a copy of the `standard-ui` repository; `index.css` imports its tokens, Tailwind theme and component classes.
+- The project's own colours became shared tokens: `ink` is `foreground`, `ai` is `violet`, `safety` is `success`, `tool` is `primary`,
+  `person` and `ember` are `orange`, `system` is `muted-foreground`, and the green `nv` is `lime`. The main button is blue, not black.
+- `Button`, `Input`, `Select` and `Card` in `shell/components/ui.tsx` use the Standard UI classes. The Geist font is gone: the system font is the standard.
+- Chart and diagram colours are tokens too (`var(--violet)`), so they follow the theme.
+- `npm run ui:check` fails on a colour that is not a token. It runs in `make ui-test` and in CI.
+
+**Tested:** typecheck, 148 unit tests and the production build. The Overview screen was looked at in a browser without the API.
+**Not run:** the Playwright scene tests and the screens that need the API.
