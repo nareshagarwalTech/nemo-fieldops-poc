@@ -43,7 +43,7 @@ function inline(text: string, open: (id: string) => void) {
         <button
           onClick={() => open(id)}
           data-testid="citation-chip"
-          className="mx-0.5 rounded bg-tool/10 px-1.5 font-mono text-sm text-tool hover:bg-tool/20"
+          className="mx-0.5 rounded bg-primary/10 px-1.5 font-mono text-sm text-primary hover:bg-primary/20"
         >
           {id}
         </button>
@@ -76,8 +76,8 @@ export function SourceDrawer({ chunkId, onClose }: { chunkId: string | null; onC
   return (
     <Dialog.Root open={chunkId != null} onOpenChange={(o) => !o && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 bg-black/30" />
-        <Dialog.Content className="fixed right-0 top-0 h-full w-[32rem] max-w-full overflow-auto bg-card p-5 shadow-xl" data-testid="source-drawer">
+        <Dialog.Overlay className="fixed inset-0 bg-overlay" />
+        <Dialog.Content className="fixed right-0 top-0 h-full w-[32rem] max-w-full overflow-auto bg-card p-5 shadow-lg" data-testid="source-drawer">
           <Dialog.Title className="font-mono text-sm text-muted-foreground">{chunkId}</Dialog.Title>
           {chunk && (
             <>
@@ -87,7 +87,7 @@ export function SourceDrawer({ chunkId, onClose }: { chunkId: string | null; onC
               <p className="mt-4 text-xs text-muted-foreground">Synthetic manual written for this demo.</p>
             </>
           )}
-          {error && <p className="mt-3 text-red-700">{error}</p>}
+          {error && <p className="mt-3 text-destructive">{error}</p>}
           {!chunk && !error && <p className="mt-3 text-muted-foreground">Loading…</p>}
           <Dialog.Close className="absolute right-4 top-4 rounded-md border px-2">Close</Dialog.Close>
         </Dialog.Content>

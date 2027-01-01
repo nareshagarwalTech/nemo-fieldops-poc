@@ -90,7 +90,7 @@ function RunView({ id, api, playAt }: { id: string; api: string; playAt: (run: R
     });
   }, [id, api, recorded, nav, domain]);
   const steps = useMemo(() => (domain && run ? journey(domain.story, run.events, false) : []), [domain, run]);
-  if (error) return <Card title={id}><p className="text-red-700">{error}</p></Card>;
+  if (error) return <Card title={id}><p className="text-destructive">{error}</p></Card>;
   if (!run) return <Card title={id}><Skeleton className="h-40" /></Card>;
   const dur = run.finished_at && run.started_at ? (run.finished_at - run.started_at) * 1000 : null;
   return (
@@ -125,7 +125,7 @@ function RunView({ id, api, playAt }: { id: string; api: string; playAt: (run: R
         <TabsContent value="steps"><Waterfall events={run.events} /></TabsContent>
         <TabsContent value="spans"><SpanTree path={recorded ? null : `${api}/runs/${id}/trace`} /></TabsContent>
         <TabsContent value="raw">
-          <pre className="max-h-[60vh] overflow-auto rounded-md bg-ink p-3 text-xs text-slate-100" data-testid="raw-events">{run.events.map((e) => JSON.stringify(e)).join("\n")}</pre>
+          <pre className="max-h-[60vh] overflow-auto rounded-md bg-foreground p-3 text-xs text-background" data-testid="raw-events">{run.events.map((e) => JSON.stringify(e)).join("\n")}</pre>
         </TabsContent>
       </Tabs>
     </Card>

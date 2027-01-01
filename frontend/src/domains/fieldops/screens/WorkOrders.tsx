@@ -71,7 +71,7 @@ export function WorkOrders() {
         }
       >
         {resetMsg && <p className="mb-2 text-sm text-muted-foreground">{resetMsg}</p>}
-        {!rows && <div className="h-24 animate-pulse rounded-lg bg-slate-200/70" />}
+        {!rows && <div className="h-24 animate-pulse rounded-lg bg-secondary-hover/70" />}
         {rows?.length === 0 && <Empty>No work orders with this status.{filter === "awaiting_approval" && <> <Link className="link" to="/copilot">Investigate an alert</Link> and the agent drafts one.</>}</Empty>}
         {Boolean(rows?.length) && <table className="w-full text-sm" data-testid="wo-table">
           <thead className="text-left text-xs text-muted-foreground"><tr><th className="pb-2 font-medium">Number</th><th className="pb-2 font-medium">Asset</th><th className="pb-2 font-medium">Work</th><th className="pb-2 text-right font-medium">Status</th></tr></thead>
@@ -118,7 +118,7 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
     }
   }
 
-  if (!wo) return <Card title={id}>{error ? <p className="text-red-700">{error}</p> : <div className="h-24 animate-pulse rounded-lg bg-slate-200/70" />}</Card>;
+  if (!wo) return <Card title={id}>{error ? <p className="text-destructive">{error}</p> : <div className="h-24 animate-pulse rounded-lg bg-secondary-hover/70" />}</Card>;
   const planner = switches.role === "planner";
   return (
     <Card title={<span className="font-mono">{wo.wo_id}</span>} right={<span data-testid="wo-status"><StatusChip status={wo.status} /></span>}>
@@ -167,7 +167,7 @@ function Detail({ id, onChange }: { id: string; onChange: () => void }) {
             </Button>
           </div>
         )}
-        {error && <p className="text-red-700" data-testid="wo-error">{error}</p>}
+        {error && <p className="text-destructive" data-testid="wo-error">{error}</p>}
       </div>
     </Card>
   );

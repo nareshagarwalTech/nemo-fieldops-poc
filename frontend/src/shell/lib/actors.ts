@@ -5,11 +5,11 @@ import type { TraceRow } from "./derive";
 export type Actor = "system" | "ai" | "safety" | "tool" | "person";
 
 export const ACTOR: Record<Actor, { label: string; icon: LucideIcon; color: string; text: string; bg: string; soft: string; border: string }> = {
-  system: { label: "System", icon: Database, color: "#5b6474", text: "text-system", bg: "bg-system", soft: "bg-system/10", border: "border-system" },
-  ai: { label: "AI model", icon: Bot, color: "#6d5ce8", text: "text-ai", bg: "bg-ai", soft: "bg-ai/10", border: "border-ai" },
-  safety: { label: "Safety check", icon: ShieldCheck, color: "#0f8a7e", text: "text-safety", bg: "bg-safety", soft: "bg-safety/10", border: "border-safety" },
-  tool: { label: "Tool", icon: Wrench, color: "#2f6fde", text: "text-tool", bg: "bg-tool", soft: "bg-tool/10", border: "border-tool" },
-  person: { label: "Person", icon: UserRound, color: "#c8590f", text: "text-person", bg: "bg-person", soft: "bg-person/10", border: "border-person" },
+  system: { label: "System", icon: Database, color: "var(--muted-foreground)", text: "text-muted-foreground", bg: "bg-muted-foreground", soft: "bg-muted-foreground/10", border: "border-muted-foreground" },
+  ai: { label: "AI model", icon: Bot, color: "var(--violet)", text: "text-violet", bg: "bg-violet", soft: "bg-violet/10", border: "border-violet" },
+  safety: { label: "Safety check", icon: ShieldCheck, color: "var(--success)", text: "text-success", bg: "bg-success", soft: "bg-success/10", border: "border-success" },
+  tool: { label: "Tool", icon: Wrench, color: "var(--primary)", text: "text-primary", bg: "bg-primary", soft: "bg-primary/10", border: "border-primary" },
+  person: { label: "Person", icon: UserRound, color: "var(--warning)", text: "text-orange", bg: "bg-orange", soft: "bg-orange/10", border: "border-orange" },
 };
 
 const BY_KIND: Record<TraceRow["kind"], Actor> = { rail: "safety", llm: "ai", tool: "tool", approval: "person", node: "system" };

@@ -48,7 +48,7 @@ export function UnderTheHood() {
 function AllLayers() {
   const base = useBase();
   return (
-    <div className="overflow-hidden rounded-xl border bg-card shadow-xs" data-testid="hood-layers">
+    <div className="overflow-hidden rounded-xl border bg-card shadow-sm" data-testid="hood-layers">
       <div className="hidden grid-cols-[17rem_1fr_1fr] gap-6 border-b px-5 py-3 md:grid"><span className="text-sm text-muted-foreground">Layer</span><span><Today /></span><span><Design /></span></div>
       {GROUPS.map((g) => (
         <section key={g.title}>
@@ -146,7 +146,7 @@ function Sizing() {
               return (
                 <li key={b.name}>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4 text-[15px]"><span className="font-medium">{b.name}</span><span className={cn("tabular-nums", share > 1 ? "font-semibold text-destructive" : "text-muted-foreground")}>{n0(b.load)} of {n0(b.limit)}, {n0(share * 100)}%</span></div>
-                  <div className="mt-1 h-2 rounded bg-muted"><div className={cn("h-2 rounded", share > 1 ? "bg-destructive" : "bg-safety")} style={{ width: `${Math.min(100, share * 100)}%` }} /></div>
+                  <div className="mt-1 h-2 rounded bg-muted"><div className={cn("h-2 rounded", share > 1 ? "bg-destructive" : "bg-success")} style={{ width: `${Math.min(100, share * 100)}%` }} /></div>
                   {share > 1 && <p className="mt-1 text-sm text-muted-foreground">{b.fix}.</p>}
                 </li>
               );
@@ -296,7 +296,7 @@ function AtScale({ layer }: { layer: Layer }) {
   const stages: [string, string][] = [["Today", layer.today], ["One paying customer", layer.stages.one], ["Many customers", layer.stages.many]];
   return (
     <div className="space-y-5">
-      <div className="grid gap-px overflow-hidden rounded-xl border bg-border shadow-xs md:grid-cols-3">
+      <div className="grid gap-px overflow-hidden rounded-xl border bg-border shadow-sm md:grid-cols-3">
         {stages.map(([t, text]) => <div key={t} className="bg-card p-5"><h2 className="text-sm font-medium text-muted-foreground">{t}</h2><p className="mt-1 text-[15px] leading-relaxed">{text}</p></div>)}
       </div>
       <div className="grid items-start gap-5 grid-cols-[minmax(0,1fr)] xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">

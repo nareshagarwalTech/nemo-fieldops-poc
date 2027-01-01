@@ -27,10 +27,10 @@ export function RunSettings({ summary, changed, children }: { summary: string; c
       <Popover.Trigger className={buttonVariants({ variant: "ghost" })} data-testid="run-settings" aria-label="Run settings">
         <SlidersHorizontal aria-hidden />
         <span className="hidden xl:inline">{summary}</span>
-        {changed && <span className="size-2 rounded-full bg-ember" title="Changed from the defaults" />}
+        {changed && <span className="size-2 rounded-full bg-orange" title="Changed from the defaults" />}
       </Popover.Trigger>
       <Popover.Portal>
-        <Popover.Content onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} align="end" sideOffset={8} className="z-30 w-88 rounded-xl outline-none border bg-card p-4 shadow-xl data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95" data-testid="run-settings-panel">
+        <Popover.Content onOpenAutoFocus={(e) => { e.preventDefault(); (e.currentTarget as HTMLElement).focus(); }} align="end" sideOffset={8} className="z-30 w-88 rounded-xl outline-none border bg-card p-4 shadow-lg data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95" data-testid="run-settings-panel">
           <p className="text-sm font-semibold">Run settings</p>
           <p className="mb-1 text-xs text-muted-foreground">They apply to your own runs, from the next one you start.</p>
           <div className="divide-y">

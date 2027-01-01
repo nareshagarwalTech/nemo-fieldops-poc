@@ -100,7 +100,7 @@ function Decision({ view, replaying, rest, onReplayOn }: { view: CaseView; repla
               <Button disabled={busy} variant="danger" onClick={() => void decide("reject")} data-testid="reject">Reject</Button>
               {!mayDecide && <span className="flex flex-wrap items-center gap-2 text-sm text-muted-foreground">You are signed in as {ROLE[switches.deskRole]}, so the server will refuse. {roles[0] && <Button size="sm" variant="ghost" onClick={() => { setError(null); setSwitch("deskRole", roles[0] as DeskRole); }} data-testid="be-approver">Switch to {ROLE[roles[0]] ?? roles[0]}</Button>}</span>}
             </div>
-            {error && <p className="text-sm font-medium text-red-700" data-testid="decision-error">{error}</p>}
+            {error && <p className="text-sm font-medium text-destructive" data-testid="decision-error">{error}</p>}
           </div>
         )}
         {view.applied && (
@@ -166,8 +166,8 @@ export function CasePage() {
     };
   }, [recorded, id, replay]);
 
-  if (error) return <Card title={id}><p className="text-red-700">{error}</p></Card>;
-  if (!x) return <div className="h-60 animate-pulse rounded-lg bg-slate-200/70" />;
+  if (error) return <Card title={id}><p className="text-destructive">{error}</p></Card>;
+  if (!x) return <div className="h-60 animate-pulse rounded-lg bg-secondary-hover/70" />;
   const v = mine ? view : caseView([]);
   const running = Boolean(mine && run.running);
   const problem = (mine && run.error) || v.error;
@@ -194,7 +194,7 @@ export function CasePage() {
           {!recorded && switches.recordedOnly && (
             <p className="text-sm" data-testid="no-live-runs">This copy shows recorded runs only. <Link className="link" to={BASE}>Pick a recorded case in the inbox.</Link></p>
           )}
-          {problem && <p className="rounded bg-red-50 p-2 text-sm text-red-800" data-testid="case-error">{problem}</p>}
+          {problem && <p className="rounded bg-destructive-soft p-2 text-sm text-destructive" data-testid="case-error">{problem}</p>}
         </div>
       </Card>
 
@@ -203,14 +203,14 @@ export function CasePage() {
         <Card title="Result">
           <p className="text-2xl font-semibold tabular-nums" data-testid="no-draft">{ACTION[v.proposal.action]}</p>
           <p className="mt-1 text-sm">{v.proposal.summary}</p>
-          {v.proposal.forced && accepted.problems.map((p) => <p key={p} className="mt-1 text-sm text-red-800">{p}</p>)}
+          {v.proposal.forced && accepted.problems.map((p) => <p key={p} className="mt-1 text-sm text-destructive">{p}</p>)}
         </Card>
       )}
       <Decision view={v} replaying={Boolean(recorded)} rest={rest} onReplayOn={() => void replay(rest, id, run.events)} />
 
       {v.withheld.length > 0 && (
-        <section className="rounded-xl border border-amber-300 bg-amber-50 p-4" data-testid="withheld">
-          <HelpTip id="desk.withheld" icon><h2 className="text-base font-semibold text-amber-900">Text withheld from the agents</h2></HelpTip>
+        <section className="rounded-xl border border-warning/30 bg-warning-soft p-4" data-testid="withheld">
+          <HelpTip id="desk.withheld" icon><h2 className="text-base font-semibold text-warning">Text withheld from the agents</h2></HelpTip>
           {v.withheld.map((w) => <p key={w.text} className="mt-1 text-sm">“{w.text}” <span className="text-xs text-muted-foreground">({words(w.pattern)}, in {w.field})</span></p>)}
         </section>
       )}
@@ -219,12 +219,12 @@ export function CasePage() {
         <Card title="Review">
           <ol className="space-y-3" data-testid="review">
             {v.looks.map((look, i) => (
-              <li key={i} className={cn("rounded-lg border p-3", look.problems.length ? "border-red-200 bg-red-50/50" : "border-green-200 bg-green-50/50")}>
+              <li key={i} className={cn("rounded-lg border p-3", look.problems.length ? "border-destructive/30 bg-destructive-soft/50" : "border-success/30 bg-success-soft/50")}>
                 <p className="flex items-center gap-2 text-sm font-semibold">
                   <Chip tone={look.problems.length ? "red" : "green"}>{look.problems.length ? "Sent back by the checks" : "Passed the checks"}</Chip>
                   {ACTION[look.proposal.action ?? ""] ?? "No valid proposal"}
                 </p>
-                {look.problems.map((p) => <p key={p} className="mt-1 text-sm text-red-800">{p}</p>)}
+                {look.problems.map((p) => <p key={p} className="mt-1 text-sm text-destructive">{p}</p>)}
                 {i === v.looks.length - 1 && (
                   <>
                     <p className="mt-2 text-sm">{look.proposal.summary}</p>
@@ -252,8 +252,8 @@ export function CasePage() {
               </table>
             )}
             {v.plan?.tasks.map((t) => (
-              <div key={t.specialist} className="border-l-2 border-ai/40 pl-3">
-                <p className="text-sm font-semibold">{words(t.specialist)} {v.working.includes(t.specialist) && <span className="animate-pulse font-normal text-ai">is working…</span>}</p>
+              <div key={t.specialist} className="border-l-2 border-violet/40 pl-3">
+                <p className="text-sm font-semibold">{words(t.specialist)} {v.working.includes(t.specialist) && <span className="animate-pulse font-normal text-violet">is working…</span>}</p>
                 <p className="text-xs text-muted-foreground">{t.task}</p>
                 <ul className="mt-1 space-y-2">
                   {bySpecialist.get(t.specialist)?.map((f, i) => (

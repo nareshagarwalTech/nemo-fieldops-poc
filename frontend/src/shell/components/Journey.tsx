@@ -19,12 +19,12 @@ export function Journey({ steps, selected, onSelect, testId = "journey", compact
             <span className="flex items-center">
               <span className={cn(
                 "relative grid size-9 shrink-0 place-items-center rounded-full border-2 transition-colors",
-                state === "stopped" ? "border-red-600 bg-red-600 text-white" : reached ? cn(actor.border, actor.bg, "text-white") : "border-input bg-card text-muted-foreground",
+                state === "stopped" ? "border-destructive bg-destructive text-destructive-foreground" : reached ? cn(actor.border, actor.bg, "text-background") : "border-input bg-card text-muted-foreground",
                 state === "now" && "animate-pulse",
                 on && "ring-4 ring-ring/20",
               )}>
                 <Icon className="size-4" aria-hidden />
-                {state === "done" && <span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full border border-white bg-nv-dark text-white"><Check className="size-2.5" strokeWidth={3} aria-hidden /></span>}
+                {state === "done" && <span className="absolute -bottom-1 -right-1 grid size-4 place-items-center rounded-full border border-background bg-lime text-lime-foreground"><Check className="size-2.5" strokeWidth={3} aria-hidden /></span>}
               </span>
               {i < steps.length - 1 && <span className={cn("ml-2 hidden h-0.5 flex-1 rounded xl:block", steps[i + 1]!.state !== "todo" ? "bg-foreground/50" : "bg-border")} aria-hidden />}
             </span>

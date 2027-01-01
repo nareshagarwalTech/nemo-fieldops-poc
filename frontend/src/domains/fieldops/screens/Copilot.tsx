@@ -184,7 +184,7 @@ function RunView({ onNew }: { onNew: () => void }) {
           <Card title={block ? "Stopped" : "Answer"}>
             <div className="min-h-16">
               {block && (
-                <div className="rounded-md border border-red-300 bg-red-50 p-3 text-red-900" data-testid="blocked">
+                <div className="rounded-md border border-destructive/30 bg-destructive-soft p-3 text-destructive" data-testid="blocked">
                   <p className="font-semibold">Blocked by {block.rail}</p>
                   <p>{block.reason}</p>
                 </div>
@@ -195,9 +195,9 @@ function RunView({ onNew }: { onNew: () => void }) {
                   {streamingText(run.events) || "The agent is still gathering evidence."}
                 </p>
               )}
-              {run.error && <p className="text-red-700">Error: {run.error}</p>}
+              {run.error && <p className="text-destructive">Error: {run.error}</p>}
               {toolBlocks(run.events).map((b, i) => (
-                <p key={i} className="mt-2 text-sm text-amber-800" data-testid="tool-block">
+                <p key={i} className="mt-2 text-sm text-warning" data-testid="tool-block">
                   Tool refused by {b.rail}: {b.reason}
                 </p>
               ))}

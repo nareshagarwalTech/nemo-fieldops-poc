@@ -45,7 +45,7 @@ export function Inbox() {
         <div className="flex flex-wrap gap-2">
           {Object.entries(STATE).filter(([id]) => data?.states[id]).map(([id, s]) => (
             <HelpTip key={id} id="desk.tile">
-              <button className={cn("min-w-28 rounded-lg border bg-card px-4 py-2.5 text-left shadow-xs hover:bg-accent", state === id && "border-primary ring-2 ring-ring/20")} onClick={() => setState(state === id ? "" : id)} aria-pressed={state === id}>
+              <button className={cn("min-w-28 rounded-lg border bg-card px-4 py-2.5 text-left shadow-sm hover:bg-accent", state === id && "border-primary ring-2 ring-ring/20")} onClick={() => setState(state === id ? "" : id)} aria-pressed={state === id}>
                 <span className="block text-2xl font-semibold leading-none tabular-nums">{data?.states[id]}</span>
                 <span className="text-xs">{s.label}</span>
               </button>
@@ -79,8 +79,8 @@ export function Inbox() {
           </span>
         }
       >
-        {error && <p className="text-red-700">{error}</p>}
-        {!data && !error && <div className="h-40 animate-pulse rounded-lg bg-slate-200/70" />}
+        {error && <p className="text-destructive">{error}</p>}
+        {!data && !error && <div className="h-40 animate-pulse rounded-lg bg-secondary-hover/70" />}
         {data && rows.length === 0 && <Empty>No exception matches these filters.</Empty>}
         {rows.length > 0 && (
           <div className="overflow-x-auto">

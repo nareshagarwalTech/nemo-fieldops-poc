@@ -20,7 +20,7 @@ interface Asset {
 const SIGNALS = ["vibration", "temperature", "pressure", "flow"];
 const WINDOWS = [[72, "3 days"], [168, "7 days"], [720, "30 days"]] as const;
 const human = (s: string) => s.replaceAll("_", " ");
-const Loading = () => <div className="h-24 animate-pulse rounded-lg bg-slate-200/70" />;
+const Loading = () => <div className="h-24 animate-pulse rounded-lg bg-secondary-hover/70" />;
 
 export function Assets() {
   const { id } = useParams();
@@ -120,7 +120,7 @@ function History({ assetId }: { assetId: string }) {
             <ol className="ml-1 border-l-2 border-border">
               {g.rows.map((r) => (
                 <li key={r.wo_id} className="relative py-1.5 pl-4 text-sm" data-testid="repair">
-                  <span className="absolute -left-[5px] top-3.5 h-2 w-2 rounded-full bg-nv" aria-hidden />
+                  <span className="absolute -left-[5px] top-3.5 h-2 w-2 rounded-full bg-lime" aria-hidden />
                   <p>
                     <span className="font-mono text-muted-foreground">{r.opened?.slice(0, 10)}</span>{" "}
                     <Link to={`/work-orders/${r.wo_id}`} className="font-medium link">{r.title}</Link>

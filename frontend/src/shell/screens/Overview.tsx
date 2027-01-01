@@ -50,7 +50,7 @@ function Told({ domain }: { domain: Domain }) {
 
   return (
     <Page data-testid="overview">
-      <section className="grid gap-6 rounded-xl border bg-card p-6 shadow-xs lg:grid-cols-[1.1fr_1fr] lg:p-8">
+      <section className="grid gap-6 rounded-xl border bg-card p-6 shadow-sm lg:grid-cols-[1.1fr_1fr] lg:p-8">
         <div>
           <h1 className="max-w-xl text-3xl font-semibold leading-[1.15] tracking-tight lg:text-4xl" data-testid="page-title">{story.headline}</h1>
           <div className="mt-6 flex flex-wrap gap-2">

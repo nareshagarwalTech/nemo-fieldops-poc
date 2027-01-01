@@ -45,7 +45,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       className={className}
       title={
         <span className="flex items-center gap-2">
-          {run.running && <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-nv" aria-hidden />}
+          {run.running && <span className="h-2.5 w-2.5 animate-pulse rounded-full bg-lime" aria-hidden />}
           {showAnswer ? <>{run.running ? "Live: " : "Last run: "}{run.label}</> : "What the agent did"}
         </span>
       }
@@ -58,8 +58,8 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       }
     >
       {run.running && (
-        <div className="-mt-1 mb-2 h-1 overflow-hidden rounded-full bg-ai/15" role="progressbar" aria-label="The agent is working">
-          <div className="h-1 w-1/3 animate-[slide_1.4s_ease-in-out_infinite] rounded-full bg-ai" />
+        <div className="-mt-1 mb-2 h-1 overflow-hidden rounded-full bg-violet/15" role="progressbar" aria-label="The agent is working">
+          <div className="h-1 w-1/3 animate-[slide_1.4s_ease-in-out_infinite] rounded-full bg-violet" />
         </div>
       )}
       <ol className="space-y-1" data-testid="live-run">
@@ -72,15 +72,15 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
               <button
                 className={cn(
                   "grid w-full grid-cols-[1.5rem_1fr_4.5rem] items-start gap-3 rounded-md px-1.5 py-1.5 text-left text-sm outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring",
-                  r.status === "running" && "bg-ai/8",
-                  r.status === "blocked" && "bg-red-50 text-red-800",
-                  r.status === "skipped" && "text-muted-foreground line-through decoration-slate-300",
-                  r.status === "error" && "text-amber-800",
+                  r.status === "running" && "bg-violet/8",
+                  r.status === "blocked" && "bg-destructive-soft text-destructive",
+                  r.status === "skipped" && "text-muted-foreground line-through decoration-muted-foreground",
+                  r.status === "error" && "text-warning",
                 )}
                 onClick={() => setOpen(open === r.id ? null : r.id)}
                 aria-expanded={open === r.id}
               >
-                <span className={cn("mt-px grid size-6 place-items-center rounded-md", r.status === "blocked" ? "bg-red-100 text-red-700" : cn(actor.soft, actor.text))}><actor.icon className="size-3.5" aria-label={actor.label} /></span>
+                <span className={cn("mt-px grid size-6 place-items-center rounded-md", r.status === "blocked" ? "bg-destructive-soft text-destructive" : cn(actor.soft, actor.text))}><actor.icon className="size-3.5" aria-label={actor.label} /></span>
                 <span>
                   <span className={cn(r.status === "running" && "font-medium")}>{domain?.describe?.(r) ?? describeStep(r, llm)}</span>
                   {summary && <span className="block text-xs text-muted-foreground">{summary}</span>}
@@ -104,7 +104,7 @@ export function LiveRun({ className, showAnswer = true }: { className?: string; 
       {showAnswer && (text || block || error) && (
         <div className="mt-3 border-t pt-2">
           <p className="mb-1 text-xs font-semibold text-muted-foreground">{final ? "Answer" : block ? "Blocked" : error ? "Error" : "Latest model text"}</p>
-          {block ? <p className="text-sm text-red-800">{block.reason}</p> : error && !text ? <p className="text-sm text-red-800">{error}</p> : (
+          {block ? <p className="text-sm text-destructive">{block.reason}</p> : error && !text ? <p className="text-sm text-destructive">{error}</p> : (
             <pre className="max-h-64 overflow-auto whitespace-pre-wrap break-words text-sm">{text}</pre>
           )}
           {final?.work_order_ids?.length ? (

@@ -55,3 +55,14 @@ docs/PHASE_NOTES.md and docs/STACK_NOTES.md before any work.
   file docs/explain/STAGE-N.md.
 - If a NeMo API does not behave as documented, stop and report it. Do not
   work around it silently.
+
+## Interface: Standard UI
+
+Every screen follows the Standard UI design system. Use the `standard-ui` skill for any interface work.
+
+- Colours, radii, shadows and type sizes come from tokens: `bg-card`, `text-muted-foreground`, `border-border`,
+  `var(--primary)`. Never a raw colour or a Tailwind palette class such as `bg-blue-600`.
+- `frontend/src/standard-ui/` is a copy of https://github.com/nareshagarwalTech/standard-ui. Do not edit it: change the design
+  there and run its `scripts/sync.mjs`.
+- Who does a step keeps one colour everywhere: AI model `violet`, safety check `success`, tool `primary`, person `orange`, system `muted-foreground`.
+- `npm --prefix frontend run ui:check` lists anything that is not a token. Keep it at 0 errors.

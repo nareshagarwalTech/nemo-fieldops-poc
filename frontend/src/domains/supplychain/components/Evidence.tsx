@@ -11,7 +11,7 @@ export function EvidenceChips({ ids, open, onOpen }: { ids: string[]; open: stri
       {ids.map((id) => (
         <HelpTip key={id} id="desk.evidence">
           <button
-            className={cn("rounded-md border px-1.5 py-0.5 font-mono text-xs", open === id ? "border-ai bg-ai/10 text-ai" : "border-border bg-card text-foreground hover:border-ai")}
+            className={cn("rounded-md border px-1.5 py-0.5 font-mono text-xs", open === id ? "border-violet bg-violet/10 text-violet" : "border-border bg-card text-foreground hover:border-violet")}
             onClick={() => onOpen(id)}
             data-testid="evidence-chip"
           >
@@ -34,13 +34,13 @@ export function EvidencePanel({ id, row, onClose }: { id: string; row: Record<st
   }, [id, row]);
   const isPassage = typeof found?.text === "string" && "section" in found;
   return (
-    <div className="sticky bottom-0 z-10 rounded-xl border border-ai/40 bg-card p-3 shadow-lg" data-testid="evidence-panel">
+    <div className="sticky bottom-0 z-10 rounded-xl border border-violet/40 bg-card p-3 shadow-lg" data-testid="evidence-panel">
       <div className="mb-2 flex items-center justify-between gap-2">
         <span className="font-mono text-sm font-semibold">{id}</span>
         <button aria-label="Close evidence" onClick={onClose}><X size={18} /></button>
       </div>
-      {error && <p className="text-sm text-red-700">This row is not in the run on screen.</p>}
-      {!found && !error && <div className="h-10 animate-pulse rounded-lg bg-slate-200/70" />}
+      {error && <p className="text-sm text-destructive">This row is not in the run on screen.</p>}
+      {!found && !error && <div className="h-10 animate-pulse rounded-lg bg-secondary-hover/70" />}
       {found && isPassage && (
         <div className="text-sm">
           <p className="font-semibold">{String(found.title ?? "")} · {String(found.section)}</p>

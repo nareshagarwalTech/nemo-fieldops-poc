@@ -45,10 +45,10 @@ function PromptView({ text }: { text: string }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="mt-2">
-      <button className="inline-flex items-center gap-1 text-xs font-semibold text-ai" onClick={() => setOpen(!open)} aria-expanded={open}>
+      <button className="inline-flex items-center gap-1 text-xs font-semibold text-violet" onClick={() => setOpen(!open)} aria-expanded={open}>
         <ChevronDown className={cn("h-3.5 w-3.5 transition", open && "rotate-180")} aria-hidden /> Judge prompt
       </button>
-      {open && <pre className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-ink p-3 text-xs text-slate-100">{text}</pre>}
+      {open && <pre className="mt-1 max-h-64 overflow-auto whitespace-pre-wrap rounded-lg bg-foreground p-3 text-xs text-background">{text}</pre>}
     </div>
   );
 }
@@ -62,7 +62,7 @@ function ControlCard({ c, on, masterOn, onToggle }: { c: Control; on: boolean; m
     >
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className={cn("text-lg font-bold leading-tight", active ? "text-ink" : "text-muted-foreground")}>{c.title}</p>
+          <p className={cn("text-lg font-bold leading-tight", active ? "text-foreground" : "text-muted-foreground")}>{c.title}</p>
           <p className="text-xs font-medium text-muted-foreground">{STAGE[c.stage] ?? c.stage}</p>
         </div>
         {c.switchable ? (
@@ -70,14 +70,14 @@ function ControlCard({ c, on, masterOn, onToggle }: { c: Control; on: boolean; m
             <Toggle label={on ? "On" : "Off"} checked={on} onChange={onToggle} testId={`rail-switch-${c.id}`} />
           </HelpTip>
         ) : (
-          <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">
+          <span className="inline-flex items-center gap-1 rounded-full bg-success-soft px-2 py-0.5 text-xs font-semibold text-success">
             <Lock className="h-3.5 w-3.5" aria-hidden /> Always on
           </span>
         )}
       </div>
       <p className={cn("mt-2 text-sm", active ? "text-foreground" : "text-muted-foreground")}>{c.checks}</p>
       {c.locked_reason && <p className="mt-1 text-xs text-muted-foreground">{c.locked_reason}</p>}
-      {c.switchable && on && !masterOn && <p className="mt-1 text-xs font-semibold text-ember-dark">Off because all guardrails are off.</p>}
+      {c.switchable && on && !masterOn && <p className="mt-1 text-xs font-semibold text-orange">Off because all guardrails are off.</p>}
       {c.judge_model && <p className="mt-2 text-xs text-muted-foreground">Judge: <span className="font-mono">{c.judge_model}</span></p>}
       {c.prompt && <PromptView text={c.prompt} />}
       <div className="mt-auto flex items-end justify-between gap-2 pt-3 text-xs text-muted-foreground">
@@ -107,9 +107,9 @@ function RecentBlocks({ blocks }: { blocks: RecentBlock[] }) {
   const base = useBase();
   const [open, setOpen] = useState<string | null>(null);
   return (
-    <section className="rounded-xl border bg-card p-5 shadow-xs" data-testid="recent-blocks">
+    <section className="rounded-xl border bg-card p-5 shadow-sm" data-testid="recent-blocks">
       <div className="mb-3 flex flex-wrap items-center gap-3">
-        <span className="rounded-lg bg-red-100 p-1.5 text-red-700"><ShieldCheck className="h-4 w-4" aria-hidden /></span>
+        <span className="rounded-lg bg-destructive-soft p-1.5 text-destructive"><ShieldCheck className="h-4 w-4" aria-hidden /></span>
         <h2 className="text-base font-semibold">Recent blocks</h2>
         <span className="text-sm text-muted-foreground">What was asked, which rail stopped it, and why. Open one to see the judge's prompt and reply, or re-check it.</span>
       </div>
@@ -185,7 +185,7 @@ export function Guardrails({ api = "/api" }: { api?: string }) {
           </div>
           <div className="flex flex-col items-end gap-2">
             <HelpTip id="page.guardrails-master">
-              <span className="flex items-center rounded-lg border bg-card px-3 py-2 shadow-xs">
+              <span className="flex items-center rounded-lg border bg-card px-3 py-2 shadow-sm">
                 <Toggle label="All guardrails" checked={switches.guardrails} onChange={(v) => setSwitch("guardrails", v)} testId="rails-master" />
               </span>
             </HelpTip>
@@ -198,17 +198,17 @@ export function Guardrails({ api = "/api" }: { api?: string }) {
         </div>
       </section>
 
-      {error && <p className="text-red-700">{error}</p>}
-      {!controls && !error && <div className="h-40 animate-pulse rounded-lg bg-slate-200/70" />}
+      {error && <p className="text-destructive">{error}</p>}
+      {!controls && !error && <div className="h-40 animate-pulse rounded-lg bg-secondary-hover/70" />}
 
       {controls &&
         LAYERS.map((layer) => {
           const items = controls.filter((c) => c.layer === layer.id);
           if (!items.length) return null;
           return (
-            <section key={layer.id} className="rounded-xl border bg-card p-5 shadow-xs">
+            <section key={layer.id} className="rounded-xl border bg-card p-5 shadow-sm">
               <div className="mb-3 flex flex-wrap items-center gap-3">
-                <span className="rounded-lg bg-ai/10 p-1.5 text-ai">{layer.icon}</span>
+                <span className="rounded-lg bg-violet/10 p-1.5 text-violet">{layer.icon}</span>
                 <h2 className="text-base font-semibold">{layer.title}</h2>
                 <span className="text-sm text-muted-foreground">{layer.blurb}</span>
               </div>

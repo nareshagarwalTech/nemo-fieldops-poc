@@ -17,12 +17,12 @@ function Box({ data }: NodeProps<Node<BoxData>>) {
       data-testid={`arch-node-${node.id}`}
       data-on={order !== null}
       className={cn(
-        "flex size-full items-center gap-2 rounded-lg border bg-card px-2.5 text-left shadow-xs transition-[opacity,box-shadow]",
+        "flex size-full items-center gap-2 rounded-lg border bg-card px-2.5 text-left shadow-sm transition-[opacity,box-shadow]",
         order !== null && "border-2 shadow-md", order !== null && a.border,
         (idle || optional) && "border-dashed",
         idle && "bg-muted",
         dim && "opacity-60",
-        stopped && "border-red-600 bg-red-50 ring-4 ring-red-200",
+        stopped && "border-destructive bg-destructive-soft ring-4 ring-destructive/30",
       )}
     >
       {(["Top", "Bottom", "Left", "Right"] as const).map((side) => (
@@ -31,12 +31,12 @@ function Box({ data }: NodeProps<Node<BoxData>>) {
           <Handle id={`t${side}`} type="target" position={Position[side]} isConnectable={false} className="!size-1 !min-h-0 !min-w-0 !border-0 !bg-transparent" />
         </Fragment>
       ))}
-      <span className={cn("grid size-7 shrink-0 place-items-center rounded-md", idle ? "bg-slate-200 text-muted-foreground" : cn(a.soft, a.text))}><a.icon className="size-4" aria-hidden /></span>
+      <span className={cn("grid size-7 shrink-0 place-items-center rounded-md", idle ? "bg-secondary-hover text-muted-foreground" : cn(a.soft, a.text))}><a.icon className="size-4" aria-hidden /></span>
       <span className="min-w-0">
         <span className="line-clamp-2 text-[12.5px] font-semibold leading-tight">{node.label}</span>
         <span className="block truncate text-xs leading-tight text-muted-foreground">{stopped ? "stopped here" : idle ? "not in use now" : node.sub}</span>
       </span>
-      {order !== null && <span className={cn("absolute -left-2 -top-2 grid size-5 place-items-center rounded-full text-xs font-semibold text-white", stopped ? "bg-red-600" : a.bg)}>{order}</span>}
+      {order !== null && <span className={cn("absolute -left-2 -top-2 grid size-5 place-items-center rounded-full text-xs font-semibold text-background", stopped ? "bg-destructive" : a.bg)}>{order}</span>}
     </div>
   );
 }
@@ -95,7 +95,7 @@ function Flow({ model, path, health, onNode, stopped }: Props) {
       const stepPosition = a.row === b.row ? 0.5 : (ROW - H) / 2 / (Math.abs(a.row - b.row) * ROW - H);
       const lit = on.has(id);
       // The colour of a lit line is the one of the part the request goes to.
-      const color = lit ? ACTOR[(path.indexOf(from) < path.indexOf(to) ? b : a).actor].color : "#c3cbd7";
+      const color = lit ? ACTOR[(path.indexOf(from) < path.indexOf(to) ? b : a).actor].color : "var(--muted-foreground)";
       return {
         id, source: from, target: to, sourceHandle: `s${s}`, targetHandle: `t${t}`, type: "smoothstep", pathOptions: { stepPosition }, animated: lit, focusable: false, zIndex: lit ? 1 : 0,
         label: lit ? label : undefined, labelStyle: { fontSize: 11, fontWeight: 600 }, labelBgPadding: [5, 2] as [number, number], labelBgBorderRadius: 4,
@@ -111,7 +111,7 @@ function Flow({ model, path, health, onNode, stopped }: Props) {
         onNodeClick={(_, n) => n.type === "box" && onNode(n.id)}
         aria-label="Architecture diagram"
       >
-        <Background gap={24} color="#e8ebf0" />
+        <Background gap={24} color="var(--border)" />
         <Controls showInteractive={false} position="top-right" orientation="horizontal" />
       </ReactFlow>
     </div></div>

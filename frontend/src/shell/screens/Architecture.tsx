@@ -111,9 +111,9 @@ function Explorer({ domain }: { domain: Domain }) {
         This is a real run. Press Play, or click a step, and the parts that did the work light up in order. Click a part to see what it is and where its code is.
       </PageHeader>
 
-      <section className="overflow-hidden rounded-xl border bg-card shadow-xs">
+      <section className="overflow-hidden rounded-xl border bg-card shadow-sm">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b p-4" data-testid="arch-step">
-          {error ? <p className="text-sm text-red-700">This run could not be loaded: {error}</p> : !step ? (wanted === LIVE ? <Empty>No run is on screen. Pick one above.</Empty> : <Skeleton className="h-12 w-96" />) : (
+          {error ? <p className="text-sm text-destructive">This run could not be loaded: {error}</p> : !step ? (wanted === LIVE ? <Empty>No run is on screen. Pick one above.</Empty> : <Skeleton className="h-12 w-96" />) : (
             <>
               <div className="flex gap-1">
                 <Button variant="ghost" size="icon" aria-label="Previous step" disabled={at === 0} onClick={() => go(steps[at - 1]!.id)}><ChevronLeft /></Button>

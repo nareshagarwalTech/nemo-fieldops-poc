@@ -15,7 +15,7 @@ const ROLE: Record<string, string> = {
 
 function Json({ value }: { value: unknown }) {
   return (
-    <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded bg-ink p-2 text-xs text-slate-100">
+    <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words rounded bg-foreground p-2 text-xs text-background">
       {typeof value === "string" ? value : JSON.stringify(value, null, 2)}
     </pre>
   );
